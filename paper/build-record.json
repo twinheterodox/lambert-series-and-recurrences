@@ -1,0 +1,22 @@
+{
+  "title": "Rational relations among sparse Lambert sums",
+  "author": "twinheterodox",
+  "edition": "November 29, 2026 exposition revision",
+  "source": "paper/sparse-lambert-sums.tex",
+  "output": "output/pdf/sparse-lambert-sums.pdf",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 6,
+  "build": "Two pdfLaTeX passes from a fresh source directory reproduced the reader PDF byte for byte. The final TeX log had no box, citation or reference warnings. qpdf verified the PDF structure.",
+  "layout": "Inspected all six rendered pages. The title fits on one line. Page 3 contains the three-row table and its interpretation. The rounding target follows equation (7) on page 4.",
+  "links": {
+    "text_color": "#1655A5",
+    "internal": 35,
+    "external": 7,
+    "validation": "Every internal destination resolved. Every internal and external link rectangle contained text painted in the link color."
+  },
+  "checks": {
+    "command": "make check",
+    "project": "All three rows at d=35, including exact cancellation at e=7, 6480 progression means and 8878 off-multiple cancellations passed. For six signed multiples at d=3360, the checker verifies the error bound and recovers the coefficient -3 by rounding in bases 2 and 3.",
+    "independent": "12960 progression means, 27 CRT unit distributions, 4210 off-multiple cancellations, 464 multiple/corner checks, and both denominator transformations in four bases passed."
+  }
+}

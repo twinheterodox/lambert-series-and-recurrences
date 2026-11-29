@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,left=.96in,right=.96in,top=.77in,bottom=.77in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1655A5}
+\newcommand{\papertitle}{Rational relations among sparse Lambert sums}
+\usepackage[colorlinks=true,allcolors=linkblue,pdftitle={\papertitle},
+  pdfauthor={twinheterodox},pdfsubject={Irrationality of Lambert series with signed integer coefficients}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{1.3em}
+\title{\vspace{-14pt}\Large\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-.7\baselineskip}
+\begin{abstract}
+Fix an integer \(b\ge2\). For signed integer weights \(a_d\) with
+\(\sum_{d\ge1}|a_d|/d<\infty\), we prove that
+\(\sum_{d\ge1}a_d/(b^d-1)\) is rational exactly when \(a_d\) vanishes
+eventually. The exponents may have arbitrary common factors.
+A rational linear combination of such sums is rational
+precisely when its combined coefficients vanish at every sufficiently
+large exponent. In particular, two subseries have irrational difference
+if their set of disagreements is infinite and has finite reciprocal sum.
+\end{abstract}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+
+\section{Rational differences}\label{sec:intro}
+
+Choose any two subseries of \(\sum_{n\ge1}1/(2^{n^2}-1)\). Changing
+finitely many choices changes the sum by a rational number. Can
+infinitely many changes have the same effect? Each infinite selection
+has an irrational sum by the reciprocal-summability criterion of Erd\H{o}s
+and Cook \cite[p.~222]{erdos}, \cite[Theorem~A.1]{cook}, since
+\(\sum_n 1/n^2<\infty\). Two irrational numbers, however, can differ by a
+rational number. We show that the difference is irrational whenever the
+selections disagree infinitely often.
+
+Fix an integer \(b\ge2\). For a sequence of integers \(a=(a_d)_{d\ge1}\),
+write
+\[
+ S(a)=\sum_{d\ge1}\frac{|a_d|}{d},
+ \qquad L_b(a)=\sum_{d\ge1}\frac{a_d}{b^d-1}.
+\]
+If \(S(a)<\infty\), then \(|a_d|\le dS(a)\), so \(L_b(a)\) converges
+absolutely. The support of \(a\) is the set of \(d\) with \(a_d\ne0\).
+
+\begin{theorem}\label{thm:main}
+For every integer \(b\ge2\) and every integer sequence \(a\) with
+\(S(a)<\infty\), the value \(L_b(a)\) is rational if and only if
+\(a\) has finite support.
+\end{theorem}
+
+\begin{corollary}\label{cor:sets}
+Suppose \(A,B\subseteq\N=\{1,2,\ldots\}\) and their symmetric
+difference \(A\mathbin{\triangle}B\) satisfies
+\(\sum_{d\in A\mathbin{\triangle}B}1/d<\infty\). Then
+\[
+ \sum_{d\in A}\frac1{b^d-1}-\sum_{d\in B}\frac1{b^d-1}\in\Q
+ \quad\Longleftrightarrow\quad A\mathbin{\triangle}B\ \text{is finite}.
+\]
+\end{corollary}
+Both subseries converge absolutely for arbitrary \(A,B\). Common
+terms cancel, leaving coefficients \(\ind_A(d)-\ind_B(d)\) supported
+on \(A\mathbin{\triangle}B\). For example, both selections can contain
+every nonsquare. Infinitely many disagreements on the squares still
+force an irrational difference. More generally, for integer sequences
+\(a^{(1)},\ldots,a^{(m)}\) of finite \(S\) and scalars \(q_j\in\Q\),
+\begin{equation}\label{eq:relations}
+ \sum_{j=1}^m q_j L_b(a^{(j)})\in\Q
+ \quad\Longleftrightarrow\quad
+ \sum_{j=1}^m q_j a^{(j)}_d=0\quad\text{for all sufficiently large }d.
+\end{equation}
+Clear the denominators of the \(q_j\) and apply Theorem~\ref{thm:main}
+to the combined sequence. When its support is finite, the surviving terms
+give the rational value explicitly. In particular, partitioning any
+infinite set of finite reciprocal sum into finitely many infinite pieces
+gives Lambert sums linearly independent over \(\Q\) together with \(1\).
+
+\paragraph{Earlier results.}
+Erd\H{o}s proved the indicator case for pairwise coprime exponents and
+stated that coprimality could be omitted \cite[p.~222]{erdos}. Cook
+proved that extension for every integer \(b\ge2\)
+\cite[Appendix~A]{cook}. His proof also gives the theorem for unbounded
+nonnegative integer coefficients, as we explain in
+Section~\ref{sec:grid}. Kova\v{c} and Tao observed that distinct
+indicator subseries have distinct sums even without a sparseness
+condition \cite[Remark~4.1]{kt}. Corollary~\ref{cor:sets} decides when
+their difference can take \emph{any} rational value under reciprocal
+summability.
+
+Jha's finite-support criterion \cite[Theorem~1.1]{jha} permits signed
+coefficients at prime powers \(p^k\). It assumes bounded coefficients at
+the primes and weighted absolute summability at higher prime powers.
+At the primes it also covers the case of divergent reciprocal weight.
+Duverney and Tachiya \cite[Theorems~1.1--1.2]{dt} obtain rationality
+and independence criteria through divisibility conditions on the
+coefficients of \(b^{-n}\), which here are \(\sum_{d\mid n}a_d\).
+Our hypothesis is on the original \(a_d\). It allows signed coefficients
+at products of distinct primes and places no restriction on how the
+supported exponents divide one another.
+
+\paragraph{Idea of the proof.}
+If \(QL_b(a)\in\Z\), multiplying by powers of \(b\) and removing
+integers gives a family of values in \(Q^{-1}\Z\). To test the
+coefficient at \(d=pq\), with \(p,q\) distinct primes, we vary the
+residues at \(p\) and \(q\) independently. Subtracting in each
+coordinate gives a four-term difference. An exponent missing one of
+the two primes contributes equally with opposite signs and disappears.
+Every multiple of \(pq\) survives this operation, potentially
+infinitely many. We choose the residues so that the \(pq\)-term at one
+corner outweighs the sum of all remaining contributions in absolute
+value. The resulting grid point is nonzero and tends to zero along
+large supported exponents, contradicting the spacing \(1/Q\).
+
+\section{A rational grid on prescribed residues}\label{sec:grid}
+
+For an integer \(n\ge0\), let \([n]_e\in\{0,\ldots,e-1\}\) denote its
+least residue modulo \(e\). Put
+\begin{equation}\label{eq:kernel}
+ T_e(n)=\frac{b^{[n]_e}}{b^e-1}
+       =\sum_{j\ge1}b^{-j}\ind_{e\mid n+j},
+ \qquad F(n)=\sum_{e\ge1}a_e T_e(n).
+\end{equation}
+The first positive \(j\) in the geometric sum is \(e-[n]_e\). For
+\(e>n\) we have \([n]_e=n\), so the series for \(F(n)\) converges
+absolutely. For \(e\le n\), the integer \(b^e-1\) divides
+\(b^n-b^{[n]_e}\). Thus \(b^nL_b(a)-F(n)\) is an integer, and
+\begin{equation}\label{eq:grid}
+ QL_b(a)\in\Z\quad\Longrightarrow\quad F(n)\in Q^{-1}\Z
+ \quad(n\ge0).
+\end{equation}
+
+Keeping \(n\equiv30\bmod 2^k\) for every \(k\ge1\) forces \(n=30\),
+since every power of \(2\) divides \(n-30\). An ordinary integer cannot
+then also satisfy \(n\equiv23\bmod 5\). The Chinese remainder theorem
+realizes each finite list of these congruences on a progression.
+Matching finitely many summands still allows \(T_e(n)>1/b\) for large
+\(e\mid n+1\). Averaging the absolute tail on the progression will put
+the prescribed value on the grid.
+
+In general choose a nonnegative integer \(c_p\) for each prime \(p\),
+all drawn from a finite set \(C\). For \(x=(c_p)_p\), let \(x_e\) be the
+unique residue in \([0,e)\) congruent to \(c_p\) modulo every exact prime
+power \(p^v\parallel e\), by the Chinese remainder theorem. In particular,
+\(x_1=0\), and \(x_e\equiv x_g\bmod g\) for \(g\mid e\).
+Write \(T_e(x)=b^{x_e}/(b^e-1)\).
+
+\begin{lemma}\label{lem:grid}
+Suppose \(S(a)<\infty\) and \(QL_b(a)\in\Z\) for some positive
+integer \(Q\). For every such choice \(x\), the series
+\(F(x)=\sum_{e\ge1}a_eT_e(x)\) converges absolutely and lies in
+\(Q^{-1}\Z\).
+\end{lemma}
+
+\begin{proof}
+We approximate the prescribed residues by the progression
+\(n\equiv x_M\bmod M\). Fix \(M\), and write \(A(e,M)\) for the
+limiting mean of \(T_e(n)\) on this progression. If \(g=\gcd(e,M)\),
+one period visits each of \(x_g,x_g+g,\ldots,x_g+e-g\) once. With
+\(u=g-x_g\ge1\), summing the geometric progression gives the mean
+\begin{equation}\label{eq:mean}
+ A(e,M)=\frac{g}{e}\frac{b^{x_g}}{b^g-1}
+       =\frac{g}{e}\frac{b^{-u}}{1-b^{-g}}.
+\end{equation}
+At the zero residue this is Cook's progression average
+\cite[Appendix~A, (8)]{cook}. Jha uses the corresponding periodic
+kernel and conditions at one prime \cite[Proposition~2.1]{jha}.
+Here we need a bound uniform in \(M\) when different primes receive
+different prescribed values.
+
+Each \(p^v\parallel g\) divides \(u+c_p\), since \(x_g\equiv c_p\bmod
+p^v\). Hence
+\begin{equation}\label{eq:product}
+ g\ \bigm|\ \prod_{c\in C}(u+c).
+\end{equation}
+The positive integer on the right grows polynomially in \(u\).
+Multiplying by \(b^{-u}\) and using \eqref{eq:mean} gives
+\(A(e,M)\le K/e\) with \(K=K(b,C)\). Taking \(M=e\) gives
+\(T_e(x)\le K/e\), proving absolute convergence.
+
+We next justify averaging an infinite sum while \(M\) is fixed. For
+positive integers \(X,j\), the number of \(0\le n<X\) with \(e\mid n+j\)
+is at most \((X+j)/e\), by counting positive multiples of \(e\).
+Using \eqref{eq:kernel} gives
+\[
+ \frac1X\sum_{0\le n<X}\sum_{e>Y}|a_e|T_e(n)
+ \ \le\
+ \left(\sum_{j\ge1} b^{-j}(1+j/X)\right)\sum_{e>Y}\frac{|a_e|}{e}.
+\]
+The progression has density \(1/M\), so restricting the mean to that
+progression costs at most a factor \(M\) in the limit superior.
+For fixed \(M\) the right-hand tail still tends to zero as \(Y\to\infty\).
+Consequently, for every \(Z\) the limiting progression mean of
+\(\sum_{e>Z}|a_e|T_e(n)\) equals \(\sum_{e>Z}|a_e|A(e,M)\).
+
+Now take \(M=\lcm(1,\ldots,Z)\). The first \(Z\) terms of \(F(n)\)
+and \(F(x)\) agree on the progression. By \eqref{eq:grid}, the distance
+from \(F(x)\) to the grid is at most \(|F(n)-F(x)|\) for each such
+\(n\). Averaging this inequality and bounding both absolute tails yields
+\[
+ \dist(F(x),Q^{-1}\Z)
+ \le \sum_{e>Z}|a_e|\bigl(A(e,M)+T_e(x)\bigr)
+ \le 2K\sum_{e>Z}\frac{|a_e|}{e}.
+\]
+The last bound is uniform in \(M\), so we can now let \(Z\to\infty\).
+The grid is closed, giving the assertion.
+\end{proof}
+
+At \(x=0\) these are Cook's two limits \cite[Appendix~A, (8)--(9)]{cook}.
+For nonnegative weights of infinite support, \(F(n)-F(0)>0\) whenever
+\(n>0\). Each term is nonnegative and some supported \(e>n\) contributes
+strictly positively. The weighted estimates just proved give progression
+means tending to zero, whereas rationality forces every positive
+displacement to be at least \(1/Q\). With signed weights we need a
+different reason for nonvanishing.
+
+\section{Isolating one exponent}\label{sec:isolate}
+
+The summand \(T_e(x)=b^{-(e-x_e)}/(1-b^{-e})\) decays exponentially
+in the distance to the \emph{next} multiple of \(e\). For a supported
+exponent \(d\), we arrange one small distance at \(d\) and much larger
+distances for every other contribution from a multiple of \(d\).
+
+Take \(d=35\) and start all coordinates at \(30\). The alternatives at
+\(5\) and \(7\) are \(23\) and \(20\), respectively. The set \(I\)
+records which coordinates change.
+\[
+ \begin{array}{c@{\qquad}rrrr}
+ \toprule
+ I&\varnothing&\{5\}&\{7\}&\{5,7\}\\
+ \midrule
+ 7-x_7&5&5&1&1\\
+ 35-x_{35}&5&12&15&22\\
+ 70-x_{70}&40&12&50&22\\
+ \bottomrule
+ \end{array}
+\]
+At \(e=7\) the signs \(+,-,-,+\) cancel both pairs, including the
+two large distance-one terms, for every \(a_7\). This is why we subtract
+before taking absolute values. In the \(\{5\}\) column \(x_{35}=23\)
+lifts to the even residue \(x_{70}=58\), giving distance \(12\) in
+both surviving rows.
+
+For \(d\mid e\), the positive distance \(e-x_e\) is congruent to
+\(d-x_d\) modulo \(d\), so it is at least \(d-x_d\). It suffices to
+separate the residues modulo \(d\). A shift of \(k_p d/p\) covers the fraction \(k_p/p\)
+of a full period modulo \(d\). To separate every changed point from the
+initial one, we keep every nonempty sum of these fractions away from
+the integers.
+
+\begin{lemma}\label{lem:steps}
+Let \(P\) be the set of primes dividing \(d>1\), let \(r=|P|\), and
+put \(\delta=1/(4(r+1)2^r)\). There are integers \(1\le k_p<p\)
+for \(p\in P\) such that, for every nonempty \(I\subseteq P\),
+\begin{equation}\label{eq:steps}
+ \dist\left(\sum_{p\in I}\frac{k_p}{p},\Z\right)\ge\delta.
+\end{equation}
+Moreover, \(\delta d=d^{1-o(1)}\) as \(d\to\infty\).
+\end{lemma}
+
+\begin{proof}
+Choose the \(k_p\) independently and uniformly in \(\{1,\ldots,p-1\}\).
+For fixed nonempty \(I\), put \(D=\prod_{p\in I}p\). Modulo \(p\in I\),
+the integer \(\sum_{q\in I}k_qD/q\) equals \(k_pD/p\), a uniform
+nonzero residue. Thus the numerator of the sum in \eqref{eq:steps}
+over the denominator \(D\) is uniform on the units modulo \(D\).
+At most \(2\delta D\) nonzero residues are within distance \(<\delta D\)
+of a multiple of \(D\). Since the \(i\)th smallest prime of \(I\)
+is at least \(i+1\),
+\[
+ \frac{D}{\varphi(D)}=\prod_{p\in I}\frac p{p-1}
+ \le\prod_{i=1}^{|I|}\frac{i+1}{i}=|I|+1\le r+1 .
+\]
+Here \(\varphi\) is Euler's totient. The probability of failure for any
+nonempty \(I\) is at most \((2^r-1)\,2\delta(r+1)<1/2\), by the
+union bound. Finally \(d\ge(r+1)!\), hence \(r=o(\log d)\) and
+\(\log(1/\delta)=o(\log d)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A finitely supported sum is rational. Suppose that the support is
+infinite and \(QL_b(a)\in\Z\) for some positive integer \(Q\).
+Take a large supported \(d\), use the notation of Lemma~\ref{lem:steps},
+and set
+\[
+ h=\lfloor\sqrt d\rfloor,\qquad t=d-h,\qquad H=\delta d-h.
+\]
+The initial distance \(h\) grows fast enough that \(d\,b^{-h}\to0\),
+but is much smaller than the separation \(\delta d\). For each
+\(I\subseteq P\), form a point \(x(I)\) by taking the coordinate
+\(t-k_p d/p\) at \(p\in I\) and \(t\) at every other prime. The
+singleton case of \eqref{eq:steps} gives \(1-k_p/p\ge\delta\), so
+every changed coordinate is at least \(H>0\) for large \(d\).
+All the coordinates lie in \([0,d]\) and take at most \(r+1\) values.
+By Lemma~\ref{lem:grid} the alternating difference
+\begin{equation}\label{eq:delta}
+ \Delta_d=\sum_{I\subseteq P}(-1)^{|I|}F(x(I))
+ \quad\text{belongs to }Q^{-1}\Z .
+\end{equation}
+We will show that \(b^h\Delta_d=a_d+o(1)\), so rounding to the nearest
+integer recovers \(a_d\) for all sufficiently large supported \(d\).
+This calls for an error \(o(b^{-h})\) in the unscaled difference.
+
+If \(d\nmid e\), there is some \(p\in P\) with \(v_p(e)<v_p(d)\),
+where \(v_p\) denotes the exponent of \(p\) in the factorization.
+Changing the \(p\)-coordinate by \(k_pd/p\) preserves its residue
+modulo \(p^{v_p(e)}\) and leaves all other prime coordinates unchanged.
+Pairing subsets that differ at \(p\) cancels the entire \(e\)-term
+in \eqref{eq:delta}. Absolute convergence at the finitely many points
+justifies doing this term by term. Cook obtains a related cancellation
+by taking prime-power differences of divisor coefficients
+\cite[Lemma~6.57]{cook-companion}. Our differences act on the values
+of \(F\) in the grid. We still have to bound every surviving multiple of \(d\).
+
+At \(I=\varnothing\) every coordinate is \(t\), so \(x(\varnothing)_e=t\)
+for \(e\ge d\). The \(d\)-term is exactly \(a_d b^{-h}/(1-b^{-d})\).
+Every proper multiple \(e\) is at least \(2d\), and their total absolute
+contribution is bounded by
+\begin{equation}\label{eq:central}
+ S(a)\sup_{e\ge2d}\frac{e\,b^{t-e}}{1-b^{-e}}
+ \ll_b S(a)\,d\,b^{-d-h}.
+\end{equation}
+
+For a nonempty \(I\), reduction at each exact prime power dividing \(d\)
+gives
+\[
+ x(I)_d\equiv t-\sum_{p\in I}k_p d/p \pmod d.
+\]
+Indeed, at \(p\in P\) each shift indexed by a different prime is
+divisible by \(p^{v_p(d)}\). Thus for any \(d\mid e\) the positive
+distance \(u=e-x(I)_e\) is congruent modulo \(d\) to
+\(h+d\sum_{p\in I}k_p/p\). By \eqref{eq:steps}, adding \(h\) to the
+latter sum of shifts leaves distance at least \(\delta d-h=H\) from
+every multiple of \(d\). In particular \(u\ge H\).
+
+The weights are summable after division by \(e\), so we must control
+\(e\,T_e(x(I))\). For the set \(C_I\) of coordinate values of \(x(I)\),
+the divisibility \eqref{eq:product} with modulus \(e\) gives
+\[
+ e\le\prod_{c\in C_I}(u+c)\le (d+u)^{r+1}.
+\]
+For instance, at the \(\{5\}\) corner of the table, every exponent
+giving distance \(12\) divides \((12+23)(12+30)\).
+Summing \(|a_e|/e\) and then summing over the nonempty
+subsets bounds their entire contribution in absolute value by
+\begin{equation}\label{eq:other}
+ \frac{2^r S(a)}{1-b^{-1}}\,
+       \sup_{u\ge H}(d+u)^{r+1}b^{-u}=o(b^{-h}).
+\end{equation}
+To see the decay explicitly, \(d^{3/4}/2\le H\le d\) for large \(d\)
+by Lemma~\ref{lem:steps}. The logarithmic derivative of the expression
+under the supremum is \((r+1)/(d+u)-\log b<0\), so its maximum over
+real \(u\ge H\) is at \(H\). There \(\log(2^r(d+H)^{r+1})
+=O((\log d)^2)\), whereas \(H-h\ge d^{3/4}/2-\sqrt d\).
+
+Combining \eqref{eq:central} and \eqref{eq:other} with the surviving
+\(d\)-term yields
+\begin{equation}\label{eq:main-estimate}
+ b^h\Delta_d=\frac{a_d}{1-b^{-d}}+o(1)=a_d+o(1).
+\end{equation}
+Indeed, the denominator correction has magnitude
+\(|a_d|/(b^d-1)\le dS(a)/(b^d-1)\to0\). For fixed \(b\) and \(S(a)\)
+the error is uniform along the support, so eventually
+\(|b^h\Delta_d-a_d|<1/2\). Since \(|a_d|\ge1\), this gives \(\Delta_d\ne0\).
+Also \(|a_d|\le dS(a)\) gives
+\(|\Delta_d|\ll_b (dS(a)+1)b^{-h}\to0\). This contradicts
+\eqref{eq:delta}, in which every nonzero value has magnitude at least
+\(1/Q\).
+\end{proof}
+
+\section{Other denominators and examples}\label{sec:scope}
+
+\begin{corollary}\label{cor:variants}
+For each integer \(b\ge2\) and integer sequence \(a\) with \(S(a)<\infty\),
+each of the two sums
+\[
+ \sum_{d\ge1}\frac{a_d}{b^d+1},\qquad
+ \sum_{d\ge1}\frac{a_d}{(-b)^d-1}
+\]
+is rational if and only if \(a\) has finite support.
+\end{corollary}
+\begin{proof}
+The identity \(1/(z+1)=1/(z-1)-2/(z^2-1)\) writes the first sum as
+\(L_b(c)\), where \(c_m=a_m\) for odd \(m\) and
+\(c_{2d}=a_{2d}-2a_d\). Then \(S(c)\le2S(a)\). If \(c\) vanishes
+beyond \(N\), a nonzero \(a_d\) with \(d>N\) would force
+\(a_{2^k d}=2^k a_d\) for every \(k\). These terms alone would
+contribute \(|a_d|/d\) infinitely often to \(S(a)\). Thus \(c\)
+has finite support exactly when \(a\) does. Apply Theorem~\ref{thm:main}.
+
+For the second sum, each odd \(d\) contributes
+\(-a_d/(b^d+1)\), which gives weight \(-a_d\) at \(d\) and
+\(2a_d\) at \(2d\) in base \(b\). Even exponents keep their original
+terms. The new weighted sum of absolute coefficients is at most \(2S(a)\).
+Its odd coefficients recover all the original odd weights. Once these
+are known, subtracting their contributions at the doubled indices recovers
+all the original even weights. Finite support is therefore equivalent
+in the two representations, and Theorem~\ref{thm:main} applies again.
+\end{proof}
+
+For an example with overlapping factors, let \(p_j\) be the \(j\)th odd
+prime and take all exponents \(d_{j,k}=2^k p_jp_{j+1}\), \(j\ge1\),
+\(k\ge0\). They are distinct by unique factorization, and their
+reciprocals sum to \(2\sum_j (p_jp_{j+1})^{-1}\le2\sum_j p_j^{-2}<\infty\).
+Giving each exponent either sign therefore gives an irrational sum for
+all three denominators. Adjacent prime pairs share a factor, and each
+\(d_{j,k}\) divides every later exponent in its own chain.
+
+Without the summability hypothesis even bounded nonnegative weights can
+give a rational infinite sum. Apply Kova\v{c} and Tao's two-base theorem
+\cite[Theorem~2.3]{kt} to \(2\) and \(4\). Its strict inequality holds
+because \(1/(2-1)+1/(4-1)=4/3>1\). There are sets \(A,B\subseteq\N\),
+at least one infinite, for which
+\[
+ \sum_{n\in A}\frac1{2^n-1}+\sum_{n\in B}\frac1{4^n-1}
+ \quad\text{is rational}.
+\]
+Write \(2B=\{2n:n\in B\}\). Since \(4^n=2^{2n}\), the coefficient
+at exponent \(d\) in base two is \(\ind_A(d)+\ind_{2B}(d)\), which
+belongs to \(\{0,1,2\}\). The support is infinite, so Theorem~\ref{thm:main}
+forces its weighted reciprocal sum to diverge. Overlapping selections may
+give weight \(2\). The question whether every infinite base-two
+\emph{indicator} subseries is irrational remains open.
+
+With signs, a rational example follows from the M\"obius function
+\(\mu\). An absolutely convergent geometric expansion gives
+\[
+ \sum_{d\ge1}\frac{\mu(d)}{b^d-1}
+ =\sum_{n\ge1}b^{-n}\sum_{d\mid n}\mu(d)=\frac1b.
+\]
+Here \(S(\mu)\) diverges already on the primes. For the plus denominator
+a rational example occurs on a single chain of exponents. The identity
+in the proof of Corollary~\ref{cor:variants} telescopes to
+\(\sum_{k\ge0}2^k/(b^{2^k}+1)=1/(b-1)\). The support has reciprocal
+sum \(\sum_{k\ge0}2^{-k}=2\). Each exponent \(d=2^k\) contributes
+\(2^k/2^k=1\) to \(S(a)\), so \(S(a)\) diverges.
+
+\section*{Verification}
+On November 29, 2026 an independent AI reviewer checked the mathematical
+argument in the working proof, including \eqref{eq:main-estimate}, the
+linear relations and both denominator variants. A separate exposition
+review examined the first typeset edition. The mathematical review's
+script, \texttt{python3 checks/independent\_checks.py}, reproduces
+12,960 exact progression means, 4,210 mixed-difference cancellations
+and checks on the surviving multiples. The worked example at \(d=35\)
+and a larger example at \(d=3360\) can be reproduced with
+\texttt{python3 checks/check\_corners.py}.
+
+\begin{thebibliography}{9}
+\bibitem{cook}
+W.~Cook, \emph{Irrationality criteria for Lambert subseries}, September
+30, 2026. \href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Author's manuscript}.
+
+\bibitem{cook-companion}
+W.~Cook, \emph{Reciprocal Mersenne subseries}, September 30, 2026.
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Author's manuscript}.
+
+\bibitem{dt}
+D.~Duverney and Y.~Tachiya, Refinement of the Chowla--Erd\H{o}s method
+and linear independence of certain Lambert series, \emph{Forum Math.}
+\textbf{31} (2019), 1557--1566.
+\href{https://doi.org/10.1515/forum-2018-0299}{doi:10.1515/forum-2018-0299}.
+
+\bibitem{erdos}
+P.~Erd\H{o}s, On the irrationality of certain series, \emph{Math. Student}
+\textbf{36} (1968), 222--226, issued 1969.
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{Author's collected papers}.
+
+\bibitem{jha}
+S.~K.~Jha, \emph{Rationality and periodicity for additive arithmetic
+functions}, November 27, 2026.
+\href{https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf}{Author's manuscript}.
+
+\bibitem{kt}
+V.~Kova\v{c} and T.~Tao, On several irrationality problems for Ahmes
+series, \emph{Acta Math. Hungar.} \textbf{175} (2025), 572--608.
+\href{https://doi.org/10.1007/s10474-025-01528-0}{doi:10.1007/s10474-025-01528-0}.
+Corrected proof of Theorem~2.3 in
+\href{https://arxiv.org/abs/2406.17593v4}{arXiv:2406.17593v4}.
+\end{thebibliography}
+\end{document}

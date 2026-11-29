@@ -1,0 +1,29 @@
+Rational relations among sparse Lambert sums
+Scope of the November 29, 2026 reviews
+
+An independent AI reviewer audited the November 29 working proof before
+it was typeset. The mathematical review covered the integer grid,
+progression averaging at prescribed residues, the choice of shifts, the
+bound for all supported multiples of a given exponent, the fixed-grid
+contradiction, rational linear relations and both denominator variants.
+The reviewer found no gap. The separate historical search located no
+earlier theorem with the full signed, mixed-exponent conclusion under
+the single weighted summability hypothesis.
+
+The independent program in checks/independent_checks.py is the program
+from that review. It enumerates the progression means and cancellations
+and checks sample surviving multiples and denominator transformations.
+The limiting estimates are proved in the text.
+
+The first typeset edition added the worked example at exponent 35 and
+stated the subseries corollary with the hypothesis only on the symmetric
+difference. The latter follows by cancellation of common terms in two
+absolutely convergent subseries.
+
+A separate November 29 exposition audit examined all six pages of that
+first typeset edition, including the introduction read independently.
+The editorial revision uses the residues of 30 and 23 to motivate
+Lemma 3, adds the cancelling row at exponent 7 to the table, and explains
+how rounding recovers the coefficient in (10). The abstract states the
+rational linear combination criterion, and the last example identifies
+both the reciprocal sum of its support and the weighted sum.

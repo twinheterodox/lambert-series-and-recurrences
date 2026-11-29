@@ -1,0 +1,40 @@
+Rational relations among sparse Lambert sums
+Sources used for the November 29, 2026 manuscript
+
+P. Erdős, On the irrationality of certain series, Math. Student 36
+(1968), 222–226, issued in 1969. Page 222 gives the pairwise-coprime
+result and states that the coprimality assumption can be removed.
+https://www.renyi.hu/~p_erdos/1969-09.pdf
+
+W. Cook, Irrationality criteria for Lambert subseries (September 30,
+2026). Appendix A, Theorem A.1 and equations (8)–(9) give the indicator
+theorem, the zero-residue progression mean and the two successive
+limits. The same displacement proof permits unbounded nonnegative
+integer weights with finite weighted reciprocal sum.
+https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+
+W. Cook, Reciprocal Mersenne subseries (September 30, 2026).
+Lemma 6.57 gives commuting prime-power differences for divisor counts.
+In the present argument the differences act on the periodic Lambert tails.
+https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+
+S. K. Jha, Rationality and periodicity for additive arithmetic functions
+(November 27, 2026 manuscript). Theorem 1.1 gives the prime-power
+criterion. Proposition 2.1 gives the periodic kernel and single-prime
+conditioning in the summable case. Jha's first-prime weights may have
+divergent reciprocal sum under the boundedness hypothesis.
+https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+
+D. Duverney and Y. Tachiya, Refinement of the Chowla–Erdős method and
+linear independence of certain Lambert series, Forum Math. 31 (2019),
+1557–1566. Theorems 1.1–1.2 impose divisibility and growth conditions
+on the coefficients of the power series.
+https://doi.org/10.1515/forum-2018-0299
+
+V. Kovač and T. Tao, On several irrationality problems for Ahmes series,
+Acta Math. Hungar. 175 (2025), 572–608. Remark 4.1 shows that distinct
+indicator subseries have distinct values. Theorem 2.3 at bases 2 and 4
+gives the bounded nonnegative example without reciprocal summability.
+We used the authors' corrected proof in arXiv version 4 (July 14, 2025).
+https://doi.org/10.1007/s10474-025-01528-0
+https://arxiv.org/abs/2406.17593v4
