@@ -1,0 +1,555 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,hmargin=1.04in,top=.85in,bottom=.88in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{14568A}
+\newcommand{\papertitle}{Prime Lambert sums at powers of one base}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={twinheterodox},
+ pdftitle={\papertitle},pdfsubject={Linear independence and irrationality of prime Lambert sums}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{1.2em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{November 29, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let \(P\) be any infinite set of primes and put
+\(L_P(b)=\sum_{p\in P}(b^p-1)^{-1}\) for integers \(b\ge2\). We prove that
+\(1,L_P(b),L_P(b^2),L_P(b^3),\ldots\) are linearly independent over
+\(\Q\). More generally, finitely many powers of the base may carry different
+bounded integer weights at every prime. Their sum is rational precisely
+when only finitely many pairs of powers and primes have nonzero weight.
+Our criterion for prime-divisor sums allows a different weight at
+each prime, with a common period. It also proves joint independence for sums with distinct
+cyclotomic denominators, including \(b^p-1\), \(b^p+1\), and
+\(b^{2p}+b^p+1\).
+As a special case, we obtain an elementary proof of Tao and Ter\"av\"ainen's
+theorem that Erd\H{o}s's prime sum \(\sum_p(2^p-1)^{-1}\) is irrational.
+\end{abstract}
+
+\section{A question about two bases}
+
+For an infinite set \(P\) of primes and an integer \(x\ge2\), write
+\(L_P(x)=\sum_{p\in P}(x^p-1)^{-1}\). Consider two values of this function,
+\[
+ L_P(2)=\sum_{p\in P}\frac1{2^p-1},
+ \qquad L_P(4)=\sum_{p\in P}\frac1{4^p-1}.
+\]
+The denominators are related at every prime. In particular,
+\[
+ L_P(2)-2L_P(4)=\sum_{p\in P}\frac1{2^p+1}.
+\]
+Both \(L_P(2)\) and \(L_P(4)\) are known to be irrational
+\cite[Theorem~1.1]{jha}. Could this difference, or any other nontrivial
+rational linear combination of the two, be rational? The following theorem
+answers this even when the primes used at the two bases differ.
+
+\begin{theorem}\label{thm:powers}
+Fix an integer \(b\ge2\) and a finite set \(I\) of distinct positive integers.
+For \(j\in I\) and primes \(p\), let \(a_{j,p}\) be uniformly bounded integers.
+Then
+\[
+       \sum_{j\in I}\sum_p \frac{a_{j,p}}{b^{jp}-1}\in\Q
+       \quad\Longleftrightarrow\quad
+       a_{j,p}=0\ \text{for every \(j\in I\) and all sufficiently large \(p\)}.
+\]
+\end{theorem}
+
+For instance, take \(a_{j,p}=a_j\ind_{p\in P_j}\). Clearing the denominators
+of a proposed rational relation gives the following consequence.
+
+\begin{corollary}\label{cor:powers}
+Fix an integer \(b\ge2\) and choose an infinite set of primes \(P_j\) for each \(j\ge1\).
+The numbers \(1,L_{P_1}(b),L_{P_2}(b^2),L_{P_3}(b^3),\ldots\) are
+linearly independent over \(\Q\). In particular all \(P_j\) may be the same set.
+\end{corollary}
+
+\newpage
+Erd\H{o}s asked about the unweighted sum over all primes
+\cite[p.~222]{erdos}. Pratt proved its irrationality conditional on a prime
+tuples conjecture \cite[Theorem~1.3]{pratt}. Tao and Ter\"av\"ainen proved
+it unconditionally at base two and described the extension to every
+positive integer base \(b\ge2\) \cite[Theorem~1.3 and the discussion after it]{tt}.
+Taking \(b=2\), \(I=\{1\}\), and \(a_{1,p}=1\) for every prime in
+Theorem~\ref{thm:powers} gives an elementary proof of their base-two result.
+Jha's criterion for additive functions gives the case of a single base
+with arbitrary bounded integer prime weights \cite[Theorem~1.1]{jha}.
+The opening difference illustrates the extra difficulty. Discard the
+prime two and take any odd \(p\in P\). In the expansion in powers
+of \(1/2\), the coefficients at \(2,p,2p\) are \(0,1,-1\), so
+coprime additivity fails. Duverney and Tachiya proved joint independence
+at powers of two for Lambert sums over all squarefree exponents
+\cite[Corollary~1.2 and Example~1.1]{dt}. Here the primes and their weights at
+each power can be chosen independently.
+
+We formulate a criterion for the coefficients of \(b^{-n}\). Choose an
+integer \(D\ge1\). To each prime \(p\) assign a function
+\(c_p:\Z/D\Z\to\Z\). Write
+\[
+ F(n)=\sum_{p\mid n}c_p(n),\qquad
+ \PP=\{p:c_p\text{ is not identically zero}\}.
+\]
+Thus a given prime contributes only at its multiples, and its contribution
+can vary with the residue of the multiple. Assume that
+\(\sup_{p,r}|c_p(r)|<\infty\). Since \(|F(n)|\ll\log(2n)\), the series below
+converges absolutely.
+
+\begin{theorem}\label{thm:periods}
+For integers \(b\ge2\) and \(D\ge1\), and for the bounded integer functions
+\(c_p\) above, \(\sum_{n\ge1} F(n)b^{-n}\) is rational if and only if
+\(\PP\) is finite.
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:powers}]
+We may take \(I\) nonempty and put \(D=\operatorname{lcm}_{j\in I}j\).
+The finitely many primes dividing \(D\) give rational contributions.
+For \(p\nmid D\), the coefficient of \(b^{-n}\) in \(1/(b^{jp}-1)\)
+is \(\ind_{p\mid n}\ind_{j\mid n}\). Take
+\[
+ c_p(r)=\sum_{\substack{j\in I\\j\mid r}}a_{j,p}
+       \quad(p\nmid D),\qquad c_p=0\quad(p\mid D).
+\]
+If a column \((a_{j,p})_{j\in I}\) is nonzero, let \(j_0\) be its smallest
+index with \(a_{j_0,p}\ne0\). Then \(c_p(j_0)=a_{j_0,p}\).
+The prime sets in the two finiteness criteria therefore agree up to
+the primes dividing \(D\). Apply Theorem~\ref{thm:periods}.
+\end{proof}
+
+Section~\ref{sec:cyclotomic} gives an application that uses all the
+residues modulo \(D\). For instance, one may independently select the
+primes used in the three sums with denominators \(2^p-1\), \(2^p+1\),
+and \(4^p+2^p+1\). If each set is infinite, the three sums together
+with \(1\) are linearly independent.
+
+\paragraph{How the proof uses the prime set.}
+If \(\sum_{p\in\PP}1/p<\infty\), we can prescribe residues at more and
+more primes while losing arbitrarily little on average at the other
+primes. Changing the residue at one large prime will give a nonzero
+difference smaller than the spacing between integers. This adapts the
+residue argument for signed Lambert sums \cite[\S2]{sparse}. For the
+special sums in Theorem~\ref{thm:powers}, the convergent case also follows
+from the signed reciprocal-summability theorem \cite[Theorem~1]{sparse}.
+Erd\H{o}s proved the unit-coefficient case for pairwise coprime exponents
+of finite reciprocal sum and stated that coprimality could be dropped
+\cite[p.~222]{erdos}. Cook proved this extension \cite[Appendix~A]{cook}.
+
+When \(\sum_{p\in\PP}1/p=\infty\), we combine integer tails as in
+Tao--Ter\"av\"ainen \cite[\S5]{tt}. At base two, four depths give each tail
+a factor \(1/16\). A shifted integer of size \(O(X)\) has \(O(1)\) prime divisors
+above \(X^{1/16}\). Counting them gives an \(O(1)\) error bound with the
+binary cube's sixteen tails per block. Our twelve tails give \(O((12/16)^g)\)
+after \(g\) blocks. We choose the sampling interval so the remaining primes
+contribute variance near \(1/12\), however slowly the reciprocal sum diverges.
+The second and fourth moments then rule out concentration near the integers.
+
+\section{Changing one prime residue}
+
+If \(\PP\) is finite, then \(F\) is periodic and its series is rational
+by geometric summation. For the rest of the proof suppose that \(\PP\)
+is infinite and the series rational. Multiply all the \(c_p\) by a
+common positive integer to make the series an integer, and let
+\(J=\sup_{p,r}|c_p(r)|\) after this normalization. For every \(n\ge0\)
+divisible by \(D\), its tail
+\begin{equation}\label{eq:tails}
+ T(n)=\sum_{k\ge1}b^{-k}\sum_{p\mid n+k}c_p(k)
+\end{equation}
+is an integer. Indeed, multiply the original series by \(b^n\) and
+subtract its finite integer prefix.
+
+Assume first that \(\sum_{p\in\PP}1/p<\infty\). The contribution of
+prime \(p\) to a tail starting at \(n\equiv r\bmod p\) is
+\[
+                G_p(r)=\sum_{\substack{k\ge1\\k\equiv-r\bmod p}}c_p(k)b^{-k}.
+\]
+The all-zero prescription gives \(T(0)\). We will change its residue
+at a single prime \(p_0\nmid D\). No integer has a nonzero residue there
+and residue zero at all the other active primes. We approximate these
+residues on finite sets of primes to prove that in both cases
+\begin{equation}\label{eq:grid}
+                         \sum_p G_p(r_p)\in\Z .
+\end{equation}
+The series converges absolutely because \(|G_p(0)|\le J/(b^p-1)\).
+
+Fix \(U>\max(D,p_0)\). Use the Chinese remainder theorem to sample
+\(N<n\le2N\) on one progression \(n\equiv0\bmod D\),
+\(n\equiv r_p\bmod p\) for \(p\in\PP,\ p\le U\). Let \(W_U\) be its
+modulus. The part of \eqref{eq:tails} from these primes is the constant
+\(\sum_{p\le U}G_p(r_p)\). For \(k\le N\) every prime dividing \(n+k\)
+is at most \(3N\). A prime \(p>U\) is coprime to \(W_U\) and divides
+\(n+k\) with probability \(1/p+O(W_U/N)\), uniformly in \(k\).
+Let \(A(x)=\#\{p\in\PP:p\le x\}\). The reciprocal summability gives
+\(A(x)=o(x)\), since \(A(x)/x\le A(y)/x+\sum_{y<p\le x,\,p\in\PP}1/p\)
+for fixed \(y\). The expected absolute contribution from these primes
+and \(k\le N\) is at most
+\[
+ \frac{J}{b-1}
+ \left(\sum_{\substack{p>U\\p\in\PP}}\frac1p+
+                       O\!\left(\frac{W_U A(3N)}{N}\right)\right).
+\]
+For \(k>N\), the full absolute bound \(O_J(\sum_{k>N}b^{-k}\log(2N+k))\)
+tends to zero. First let \(N\to\infty\) with \(U\) fixed. The distance of
+the finite constant from \(\Z\) is bounded by the remaining reciprocal
+tail times \(J/(b-1)\). Letting \(U\to\infty\) proves \eqref{eq:grid}.
+
+Take an arbitrarily large \(p\in\PP\) coprime to \(D\) and choose
+\(\lceil p/2\rceil\le h<\lceil p/2\rceil+D\) with \(c_p(h)\ne0\).
+For \(p>2D+2\) we have \(h<p\). The all-zero prescription and the one
+with \(r_p=-h\) give two integers. Their difference is
+\[
+ G_p(-h)-G_p(0)=c_p(h)b^{-h}+O_{b,J}(b^{-p}).
+\]
+Since \(|c_p(h)|\ge1\) and \(p-h\to\infty\), this difference is nonzero
+and tends to zero. This proves the theorem in the convergent case.
+
+\newpage
+\section{Four depths with twelve signed tails}
+
+We now assume \(\sum_{p\in\PP}1/p=\infty\). We will combine tails
+starting at integers \(m=(n-B)/q\). Multiplying their \(k\)th arguments
+by \(q\) replaces \(m+k\) by \(n+kq-B\). If \(q=1+Au\) and \(B=Av\),
+this becomes \(n+k+A(ku-v)\). Equal projections \(ku-v\) therefore
+give the same shifted argument. We seek signed pairs \((u,v)\) whose
+first \(K\) projections cancel and whose later projections separate.
+One group of four depths illustrates both requirements. In directions
+\((2,2),(3,6),(1,4)\) take all subset sums with sign given by parity of
+the subset size. The middle vector equals the sum of the outer two, so
+these two copies cancel. The table gives the six remaining pairs.
+\[
+\begin{array}{c|rrrrrr}
+u       &0&1&2&4&5&6\\
+v       &0&4&2&10&8&12\\
+\text{sign}&+&-&-&+&+&-\\ \hline
+4u-v    &0&0&6&6&12&12\\
+5u-v    &0&1&8&10&17&18
+\end{array}
+\]
+At depth four equal values have opposite signs. At depths one and two
+the same cancellation follows by flipping the corresponding direction.
+A fourth binary choice in direction \((1,3)\), placed at a larger
+scale, cancels depth three as well. From the project directory,
+\texttt{python3 checks/check\_signed\_tails.py} checks cancellation at all
+\(K\) early depths and distinctness within each of the next \(K^2\) depths
+for one through four blocks.
+
+\begin{lemma}\label{lem:config}
+Let \(K=4g\), \(H=K^2\) and \(s=12^g\). There are \(s\) integer pairs
+\((u,v)\) with distinct nonnegative \(u\), \(0\le v\le Ku\), and signs
+\(\sigma_u=\pm1\) summing to zero. For \(1\le k\le K\) the sum of the
+signs on every fiber of \(ku-v\) vanishes. For \(K<k\le K+H\), its
+values at a fixed \(k\) are pairwise distinct. Moreover
+\(\log(2+\max u)=O(K\log(2K))\).
+\end{lemma}
+\begin{proof}
+Set \(C=10(K+H+1)\). For the block \(\ell+1,\ldots,\ell+4\), with
+\(\ell=4a,\ 0\le a<g\), use steps
+\((2,3,C,1)C^{2a}\) in the first coordinate. Step \(i\) has its second
+coordinate equal to \(i\) times its first. Flipping this step preserves
+\(iu-v\) and changes the sign. In the radix place \(C^{2a}\) the
+surviving digits \((U,V)\) are exactly the table's pairs with the
+second digit increased by \(\ell U\). In place \(C^{2a+1}\) we
+independently choose \((0,0)\) or \((1,\ell+3)\). There are twelve
+choices per block, all with distinct digits of \(u\). Merging
+opposite copies preserved every early signed projection. Also
+\(u<C^{2g}\), and \(v\le Ku\) follows by summing the steps.
+
+At any retained depth set \(w=k-\ell\ge5\). The successive first-place
+projection digits are
+\[
+                 0,\quad w-4,\quad 2w-2,\quad 4w-10,\quad
+                       5w-8,\quad 6w-12.
+\]
+They are strictly increasing, and the other place has digits \(0,w-3\).
+All lie in \([0,C)\), so uniqueness of the radix expansion separates
+the surviving pairs.
+\end{proof}
+Products of direction binomials are a classical construction of signed
+arrays with vanishing line sums \cite[\S2]{hajdu}. In the three directions
+above the product is \((1-x)(1-y)(1-xy)\) after a monomial substitution.
+The displayed digits also ensure separation in the later projections.
+
+\section{A common progression and a prime cutoff}
+
+For the pairs in Lemma~\ref{lem:config} write
+\[
+ A=D(K+H+1)\prod_{u<u'}(u'-u),\quad q_u=1+Au,\quad B_u=Av,\quad
+ r_{u,k}=kq_u-B_u=k+A(ku-v).
+\]
+The \(q_u\) are coprime to \(D\) and pairwise coprime. Indeed, a prime
+dividing \(q_u\) cannot divide \(A\), while one dividing both \(q_u,q_{u'}\)
+would divide \(u-u'\), hence \(A\). The value \(q_0=1\) causes no restriction.
+All \(sH\) retained shifts \(r_{u,K+h}\), \(1\le h\le H\), are distinct.
+At the same depth use the lemma, and at different depths reduce modulo
+\(A>H\).
+
+Choose \(n_0\equiv0\bmod D,\ n_0\equiv B_u\bmod q_u^2\) for every \(u\).
+Let \(W\) be \(D\prod_u q_u^2\) times the product of the positive
+differences between all distinct retained shifts. Work on \(n\equiv
+n_0\bmod W\). For every large enough \(n\) on this progression,
+\(m_u=(n-B_u)/q_u\) is a positive multiple of \(q_u\) and \(D\).
+Both \(m_u+k\) and \(q_u(m_u+k)=n+r_{u,k}\) are congruent to \(k\bmod D\).
+Consequently the weights match even when they vary with the prime, and
+\[
+ F(n+r_{u,k})-F(m_u+k)
+          =\sum_{p\mid q_u} c_p(k)\bigl(1-\ind_{p\mid k}\bigr).
+\]
+The right side is fixed on the progression. By \eqref{eq:tails}, each
+tail at \(m_u\) is an integer. The first \(K\) depths of the signed
+sum of the dilated tails vanish by Lemma~\ref{lem:config}, since at
+each depth the argument of \(F\) depends only on \(ku-v\). Consequently
+there is a fixed \(\beta\in\mathbb R\) such that on this progression
+\begin{equation}\label{eq:signed-tail}
+                \sum_{k>K} b^{-k}\sum_u \sigma_u F(n+r_{u,k})
+                       \equiv\beta\pmod 1.
+\end{equation}
+
+For \(p\nmid W\), at most one retained shift vanishes after adding any
+residue \(n\bmod p\), so squaring produces no cross terms. The signs sum to
+zero at each depth. Under a uniform residue the prime's contribution
+therefore has mean zero and variance \(\lambda B_p/p\), where
+\[
+ \lambda=s b^{-2K},\qquad B_p=\sum_{h=1}^H b^{-2h}c_p(K+h)^2.
+\]
+When \(H\ge D\), the first \(D\) retained depths meet every residue modulo \(D\), so
+\[
+ b^{-2D}\le B_p\le J^2/(b^2-1)\quad (p\in\PP),
+ \qquad B_p=0\quad(p\notin\PP).
+\]
+An integer \(z\) satisfies \(z^2\le z^4\). We will keep finitely many
+primes and depths in \eqref{eq:signed-tail} and compare two independent
+samples of this truncated sum. When its variance tends to \(\nu\),
+the second moment of their difference minus its fourth moment has lower
+bound \(2\nu-12\nu^2+o(1)\). Any \(0<\nu<1/6\) gives a contradiction,
+and \(1/12\) maximizes the margin. Fix \(g\) large enough that \(H\ge D\)
+and take \(R\) to be the first prime for which
+\begin{equation}\label{eq:crossing}
+        V=\lambda\!\!\sum_{\substack{p\le R\\p\nmid W}}\frac{B_p}{p}
+                   \ \ge\ \nu,\qquad \nu=\frac1{12},
+             \qquad X=R^{16}.
+\end{equation}
+For each such \(g\), \(B_p\ge b^{-2D}\) on \(\PP\), and omitting the finitely
+many primes dividing \(W\) preserves the divergence of \(\sum_{p\in\PP}1/p\).
+Thus \(R\) exists. The last variance increment is \(O_{b,J}(\lambda)\), so
+\(V=\nu+o(1)\) as \(g\to\infty\). The scale \(X=R^{16}\) allows a fourth-moment
+comparison with error \(O(WR^8/X)\). The two bounds on \(B_p\) give
+\begin{equation}\label{eq:mass}
+ \sum_{\substack{p\le R,\ p\in\PP\\p\nmid W}}\frac1p\ll_{b,D}\lambda^{-1},
+ \qquad \log\log R\gg_{b,J}\lambda^{-1}.
+\end{equation}
+For the second inequality use the elementary Mertens estimate
+\(\sum_{p\le x}1/p=\log\log x+O(1)\). There is no lower bound on the
+proportion of primes that belong to \(\PP\).
+
+The interval \((X,2X]\) now contains enough points in our progression.
+Indeed, there are at most \(s^2\) factors in the product defining \(A\).
+The size of \(u\) in Lemma~\ref{lem:config} gives \(\log A\le\exp(O_D(K))\).
+The same bound holds for \(\log(2+q_u+|B_u|)\) and then for \(\log W\),
+since it uses at most \((sH)^2\) differences. On the other hand,
+\(\lambda^{-1}=(b^8/12)^g\) grows exponentially in \(K\). By
+\eqref{eq:mass}, \(W=R^{o(1)}\), and all the \(q_u,|B_u|\) are
+\(R^{o(1)}\). These estimates need no upper bound on \(R\).
+
+\section{Four moments distinguish the remaining tails}
+
+Choose \(n\) uniformly in \((X,2X]\) on the prescribed progression.
+Remove the terms from \(p\mid W\) at all depths \(k>K\). They contribute
+a constant because both their divisibility and their weights \(c_p(k)\)
+are fixed. For \(p>R\), every shifted integer \(n+r_{u,k}\) is positive
+and at most \((k+2)X\). It has at most \(16(1+\log(k+2)/\log X)\) such
+prime factors. Summing this bound against the absolute weights at all
+\(k=K+h,\ h\ge1\), costs
+\[
+ O_{b,J}\!\left(s b^{-K}\left(1+\frac{\log(K+3)}{\log X}\right)\right)=o(1)
+\]
+uniformly in \(n\), since \(s b^{-K}\le(3/4)^g\).
+
+It remains to truncate the small primes at \(h=H\). For every
+\(p\le R\) outside \(W\), one residue in the progression gives
+\(\Pr(p\mid n+r)=1/p+O(W/X)\), uniformly in the shift \(r\). Summing
+over the active primes using \eqref{eq:mass}, the expected absolute
+error from the depths \(h>H\) is at most
+\[
+ O_{b,D,J}\!\left(s b^{-K-H}\left(\lambda^{-1}+RW/X\right)\right)=o(1).
+\]
+Indeed \(s b^{-K-H}\lambda^{-1}=b^{K-H}\). Counting only active primes
+in this estimate allows the cutoff to grow arbitrarily fast for a thin
+prime set.
+
+Write
+\[
+ T_1(n)=\sum_{\substack{p\le R\\p\nmid W}} X_p(n),\qquad
+ X_p(n)=\sum_{h=1}^H\sum_u \sigma_u b^{-K-h}c_p(K+h)
+                         \ind_{p\mid n+r_{u,K+h}} .
+\]
+The fixed residue of the full signed sum and the two error bounds give
+some \(\alpha\), independent of \(n\), such that
+\(\E\dist(T_1(n)-\alpha,\Z)=o(1)\).
+
+For comparison take independent uniform residues \(U_p\bmod p\),
+and put \(Z_p=X_p(U_p)\), \(T_*=\sum Z_p\) over the same primes.
+The sum of the signs vanishes at each depth, and at most one retained
+term contributes at any residue. Thus
+\[
+ \E Z_p=0,\quad |Z_p|\le Jb^{-K-1},\quad \E Z_p^2=\lambda B_p/p.
+\]
+By \eqref{eq:crossing}, \(\E T_*^2=V\to\nu\). Expanding the fourth
+moment and using independence gives
+\[
+ \E T_*^4=\sum_p \E Z_p^4+6\sum_{p<q}\E Z_p^2\,\E Z_q^2
+          \le J^2 b^{-2K-2}V+3V^2.
+\]
+
+For \(1\le m\le4\), each product in the expansion of \(T_1^m\) has
+period \(d\le R^m\), coprime to \(W\), and magnitude at most one for
+large \(g\). The CRT identifies its full-period average with the
+corresponding model average, including tuples with repeated primes.
+Counting complete periods of progression points gives error \(O(dW/X)\)
+for each of at most \(R^m\) ordered tuples. Hence
+\[
+       |\E T_1^m-\E T_*^m|\ll W R^{2m}/X=o(1).
+\]
+This finite comparison of moments follows the residue-model argument
+of Tao--Ter\"av\"ainen \cite[\S5]{tt} and its signed-prime version
+\cite[\S\S3--4]{signed}.
+
+Take an independent copy \(T_1'\) of the actual sample and let
+\(\Delta=T_1-T_1'\). The common translate \(\alpha\) cancels, whence
+\(\E\dist(\Delta,\Z)=o(1)\). The transferred moments give
+\[
+ \E\Delta^2=2\nu+o(1),\qquad
+ \E\Delta^4=2\E T_1^4-8\E T_1\,\E T_1^3+6(\E T_1^2)^2
+                          \le12\nu^2+o(1).
+\]
+Here \(\E T_1=o(1)\) and \(|\E T_1^3|\le(\E|T_1|^4)^{3/4}=O(1)\).
+Every integer \(z\) satisfies \(z^2\le z^4\). Quantitatively, for
+every real \(x\),
+\[
+                  x^2-x^4\le 2\dist(x,\Z).
+\]
+For \(|x|\ge1\) the left side is nonpositive. For \(z=|x|\le1\) it
+equals \(z(1-z)\,z(1+z)\le2\min(z,1-z)\). It follows that
+\[
+       2\E\dist(\Delta,\Z)\ \ge\ 2\nu-12\nu^2-o(1)
+                                \ =\ \tfrac1{12}-o(1).
+\]
+This contradicts the distance estimate and completes the proof of
+Theorem~\ref{thm:periods}.
+
+\section{Cyclotomic denominators}\label{sec:cyclotomic}
+
+For a fixed positive integer \(d\), allow the prime \(p\) to carry a
+polynomial \(P_p(x)=\sum_{i=0}^{d-1}a_{p,i}x^i\) with uniformly bounded
+integer coefficients. Theorem~\ref{thm:periods} gives
+\begin{equation}\label{eq:numerators}
+ \sum_p\frac{P_p(b^p)}{b^{dp}-1}\in\Q
+ \quad\Longleftrightarrow\quad
+ P_p=0\ \text{for all sufficiently large primes }p.
+\end{equation}
+Indeed, expansion at \(x=b^p\) gives the coefficient \(a_{p,-t\bmod d}\)
+at \(b^{-pt}\) for \(t\ge1\), since \(x^i/(x^d-1)=\sum_{k\ge1}x^{i-dk}\).
+For \(p\nmid d\) this defines the periodic weight
+\(c_p(n)=a_{p,-p^{-1}n\bmod d}\) at multiples of \(p\). The subscripts
+run through all \(d\) residues, so the weight vanishes identically
+exactly when \(P_p=0\). If \(d=1\), the weight is simply the constant
+coefficient. The finitely many primes dividing \(d\) contribute a
+rational number.
+
+\begin{corollary}\label{cor:cyclo}
+For each \(m\ge1\) choose an infinite set \(P_m\) of primes and let
+\(\Phi_m\) be the \(m\)th cyclotomic polynomial. For every integer
+\(b\ge2\), the numbers
+\[
+                 1,\qquad \sum_{p\in P_m}\frac1{\Phi_m(b^p)}
+                           \quad(m=1,2,3,\ldots)
+\]
+are linearly independent over \(\Q\).
+\end{corollary}
+\begin{proof}
+Suppose a finite combination with integer coefficients \(a_m\), indexed
+by a nonempty finite set \(M\), is rational. Put
+\(d=\operatorname{lcm}_{m\in M}m\). With common denominator \(x^d-1\)
+the numerator at a prime \(p\) is
+\[
+            P_p(x)=\sum_{\substack{m\in M\\p\in P_m}}
+                     a_m\,\frac{x^d-1}{\Phi_m(x)}.
+\]
+These are integer polynomials of degree less than \(d\) with uniformly
+bounded coefficients. Take any \(m\) with \(a_m\ne0\) and any \(p\in P_m\).
+At a primitive \(m\)th root of unity, all terms except the \(m\)th
+vanish. Its cofactor is nonzero since the roots of \(x^d-1\) are simple.
+This makes \(P_p\ne0\) at every prime of the infinite set \(P_m\),
+contradicting \eqref{eq:numerators}.
+\end{proof}
+
+The proof also allows uniformly bounded integer coefficients \(a_{m,p}\)
+for finitely many \(m\). Evaluation at a primitive \(m\)th root detects
+any nonzero entry in the column at \(p\). Thus rationality is again
+equivalent to finite support. In particular one can choose a sign
+\(\varepsilon_p\in\{-1,1\}\) and a denominator \(b^p+\delta_p\) with
+\(\delta_p\in\{-1,1\}\) separately for every \(p\) in an infinite set.
+The sum of \(\varepsilon_p/(b^p+\delta_p)\) is always irrational.
+
+For \(m=3\), the expansion
+\[
+ \frac1{x^2+x+1}=\frac{x-1}{x^3-1}
+   =\sum_{k\ge1}\bigl(x^{-(3k-1)}-x^{-3k}\bigr)
+\]
+distinguishes the exponents \(t\equiv1\) and \(t\equiv2\bmod3\).
+Both are coprime to three. Their different coefficients explain why a
+weight depending on the full residue of \(n/p\) gives more than the
+divisibility conditions used for Theorem~\ref{thm:powers}.
+
+\paragraph{Verification.}
+Two AI collaborators separately reviewed the mathematics and the exposition
+of the November 29, 2026 draft, including the choice of prime cutoff
+and the cyclotomic application. An independent audit of the November 29
+reader draft checked both cases of Theorem~\ref{thm:periods}, the deductions
+at different powers and cyclotomic denominators, and the exposition.
+The auditor's code verified all 40 early-depth cancellations and distinctness
+within each retained depth for \(5{,}566{,}656\) projections through four blocks.
+From the project directory, \texttt{make check} reproduces these counts,
+tests exact single-prime residue changes, finds the three variance cutoffs,
+and checks the conversion of 729 signed cyclotomic columns into periodic
+weights. The limiting estimates are proved in Sections~2--5.
+
+\begin{thebibliography}{10}\small
+\bibitem{cook} W.~Cook, \emph{Irrationality criteria for Lambert subseries},
+2026. \href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Author's manuscript}.
+\bibitem{dt} D.~Duverney and Y.~Tachiya, Refinement of the Chowla--Erd\H{o}s
+method and linear independence of certain Lambert series,
+\emph{Forum Math.} \textbf{31} (2019), 1557--1566.
+\href{https://doi.org/10.1515/forum-2018-0299}{doi:10.1515/forum-2018-0299}.
+\bibitem{erdos} P.~Erd\H{o}s, On the irrationality of certain series,
+\emph{Math.\ Student} \textbf{36} (1968), 222--226, issued 1969.
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{Collected papers}.
+\bibitem{hajdu} L.~Hajdu and R.~Tijdeman, Algebraic aspects of discrete
+tomography, \emph{J.\ reine angew.\ Math.} \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+\bibitem{jha} S.~K.~Jha, \emph{Rationality and periodicity for additive
+arithmetic functions}, 2026. \href{https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf}{Author's manuscript}.
+\bibitem{pratt} K.~Pratt, The irrationality of an infinite series involving
+\(\omega(n)\) under a prime tuples conjecture, \emph{J.\ Number Theory}
+\textbf{276} (2025), 57--71.
+\href{https://doi.org/10.1016/j.jnt.2025.02.010}{doi:10.1016/j.jnt.2025.02.010}.
+\bibitem{tt} T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations
+and some problems on prime factors of consecutive integers}, 2026.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+\bibitem{signed} twinheterodox, \emph{Signed prime Lambert sums and
+independence in arithmetic progressions}, 2026.
+\href{https://hexagonmath.org/2611.01221v1}{Hexagon 2611.01221v1}.
+\bibitem{sparse} twinheterodox, \emph{Rational relations among sparse
+Lambert sums}, 2026.
+\href{https://hexagonmath.org/2611.01392v1}{Hexagon 2611.01392v1}.
+\end{thebibliography}
+\end{document}

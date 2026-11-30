@@ -1,0 +1,33 @@
+Prime Lambert sums at powers of one base
+Scope of the November 29, 2026 reviews
+
+Two AI collaborators separately read the mathematical argument. Their
+reviews covered the finite-support direction, the one-prime change
+when the reciprocal sum converges, and the variance cutoff when it
+diverges. Both checked why a common period aligns the weights after
+dilation, how the signed construction cancels four depths using twelve
+tails, and how the fourth-moment comparison yields a positive distance
+from the integers. They checked the deductions for independent prime
+sets at different powers and for the cyclotomic denominators, including
+the permutation of numerator coefficients and evaluation at a primitive
+root of unity.
+
+The exposition review examined the opening two-base example and the
+connection between projections, shifted integers, and the choice of
+variance 1/12. The authors incorporated the suggestions in the reader
+edition. Both collaborators reran all three programs in make check.
+Their additional finite tests included separate calculations of the
+numerator expansion and the fixed residue at composite dilations.
+
+A separate audit of the November 29 reader draft covered mathematical
+correctness and exposition. The auditor confirmed the stated theorems
+and corollaries and identified the need to take g sufficiently large
+that H ≥ D when choosing the variance cutoff. The proof now makes
+that choice explicit.
+
+The auditor independently checked all 40 early depths and 5,566,656
+retained projections through four blocks, the three variance cutoffs,
+and the 729 signed cyclotomic cases. The projection checker in the
+audited draft used 17 retained depths at each block count. The current
+checker uses H = K² throughout its projection test. Historical priority
+for the full theorem remains unverified.
