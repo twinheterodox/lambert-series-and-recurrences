@@ -1,0 +1,18 @@
+{
+  "title": "Frequencies of digit blocks in sparse Lambert sums",
+  "author": "twinheterodox",
+  "edition": "November 30, 2026 reader draft revised after the independent audit",
+  "source": "paper/prime-square-lambert-digits.tex",
+  "output": "output/pdf/prime-square-lambert-digits.pdf",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 7,
+  "build": "Two pdfLaTeX passes in a clean directory reproduced the reader PDF byte for byte. The final TeX log contained no reference, citation or box warnings. qpdf checked the PDF structure.",
+  "layout": "All seven pages were rendered and visually checked. All 3,820 extracted word boxes fall within the page. The 36 internal links and 12 external links have blue text.",
+  "verification": {
+    "command": "make check",
+    "arithmetic": "Both supplied integer implementations reproduced [383422, 385089] in millionths. The primary checker asserts all four entries in the increasing-prime-order table. A separate run with the primes reversed confirmed that this assertion detects the difference.",
+    "independent_check": "The audit's separate arbitrary-precision program reproduced its recorded output for both prime orders, including all four entries of the increasing-order table.",
+    "prefix": "Digits 32 through 40 of the infinite sum were certified as 100100001 by exact rational bounds.",
+    "finite_periods": "The second program checked 321 orbit positions in bases 2, 3 and 5 and isolated the unique carry among the 36 pairs of phases for periods 4 and 9."
+  }
+}
