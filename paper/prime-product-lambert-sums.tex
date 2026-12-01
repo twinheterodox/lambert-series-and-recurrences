@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,hmargin=1in,top=.82in,bottom=.82in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{14568A}
+\newcommand{\papertitle}{Lambert sums over products of distinct primes}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={twinheterodox},
+pdftitle={\papertitle},pdfsubject={Irrationality and linear independence of Lambert sums indexed by the number of prime factors}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.1em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 1, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The sum of \(1/(2^{pq}-1)\) over all unordered pairs of distinct primes
+\(p,q\) is irrational. More generally, for each integer base \(b\ge2\),
+let \(S_j(b)\) be the sum of \(1/(b^m-1)\) over squarefree integers \(m\)
+with exactly \(j\) prime factors. We prove that \(1,S_1(b),S_2(b),\ldots\)
+are linearly independent over \(\Q\). Equivalently, if \(\omega(n)\)
+counts the distinct prime divisors of \(n\), then
+\(\sum_{n\ge1}P(\omega(n))b^{-n}\) is irrational for every nonconstant
+rational polynomial \(P\).
+\end{abstract}
+
+\section{Letting both primes vary}
+
+Erd\H{o}s and Graham asked whether the sum of \(1/(2^m-1)\) over an
+arbitrary infinite set of positive integers \(m\) is irrational
+\cite[p.~62, (iii)]{eg}. This question remains open in general
+(\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem~257}).
+
+For integers \(b\ge2\) and \(j\ge1\), let \(S_j(b)\) be the sum of
+\(1/(b^m-1)\) over all \(m\) that are products of exactly \(j\) distinct
+primes.
+Even the case of prime exponents was a longstanding question of
+Erd\H{o}s. Tao and Ter\"av\"ainen proved that the prime sum
+\(S_1(2)=\sum_{p\ \mathrm{prime}}1/(2^p-1)\) is irrational
+\cite[Theorem~1.3]{tt}.
+
+What happens when each exponent is a product of two distinct primes?
+We prove that the sum of \(1/(2^{pq}-1)\) over all pairs of primes
+\(p<q\) is irrational. Each exponent \(m=pq\) occurs once in
+\[
+ S_2(2)=\sum_{p<q}\frac{1}{2^{pq}-1}
+ =\frac{1}{2^6-1}+\frac{1}{2^{10}-1}+\frac{1}{2^{14}-1}
+  +\frac{1}{2^{15}-1}+\cdots .
+\]
+The pair sum remains irrational after subtracting any rational multiple
+of the prime sum.
+
+When \(q\) is the next prime after \(p\), there is one exponent \(pq\)
+per prime \(p\), and \(1/(pq)<1/p^2\). The reciprocal sum of the
+exponents is finite, so the sparse Lambert theorem \cite[Theorem~1]{sparse}
+proves this subseries irrational even with arbitrary signs. For the full
+set of pairs, fix \(p=2\) and let \(q\) run through the odd primes.
+These exponents \(2q\) already have divergent reciprocal sum.
+
+The finite-multiplier theorem \cite[Theorem~1]{powers} proves
+irrationality when the smaller prime \(p\) ranges over a fixed finite set
+and \(q\) ranges over all primes greater than \(p\). Restricting to
+\(p\le y\) therefore gives an irrational sum for each cutoff \(y\ge2\).
+These sums increase to \(S_2(2)\) as \(y\to\infty\), and a limit of
+irrational numbers can be rational.
+
+\begin{theorem}\label{thm:main}
+For every integer \(b\ge2\), put
+\[
+ S_j(b)=\sum_{p_1<\cdots<p_j}\frac{1}{b^{p_1\cdots p_j}-1}
+ \qquad(j\ge1),
+\]
+where the \(p_i\) are primes. Then \(1,S_1(b),S_2(b),\ldots\) are
+linearly independent over \(\Q\).
+\end{theorem}
+
+The proof in Sections~\ref{sec:cancel}--\ref{sec:detect} uses the
+coefficients of these sums. Since \(1/(b^m-1)=\sum_{r\ge1}b^{-rm}\),
+the exponent \(m\) contributes one copy of \(b^{-n}\) exactly when \(m\mid n\).
+
+For \(n=30\), the pair exponents that contribute are
+\(6,10,15\), giving coefficient \(3\). In general, choosing \(j\)
+of the distinct primes dividing \(n\) determines one such exponent. Thus
+\begin{equation}\label{eq:divisors}
+ S_j(b)=\sum_{n\ge1}\binom{\omega(n)}{j}b^{-n},
+ \qquad \omega(n)=\#\{p\text{ prime}:p\mid n\}.
+\end{equation}
+With \(x=\omega(n)\), the coefficients of \(b^{-n}\) in \(S_1(b)\) and
+\(S_2(b)\) are \(x\) and \(\binom{x}{2}=x(x-1)/2\). The coefficient in
+\(S_2(b)-cS_1(b)\) is therefore the quadratic \(\binom{x}{2}-cx\)
+for every \(c\in\Q\).
+
+More generally, the binomial polynomials, together with \(1\), form a
+basis of \(\Q[x]\), and \(\sum_{n\ge1}b^{-n}=1/(b-1)\). By
+\eqref{eq:divisors}, Theorem~\ref{thm:main} is equivalent to the
+irrationality of \(\sum_{n\ge1}P(\omega(n))b^{-n}\) for every
+nonconstant \(P\in\Q[x]\). These series converge absolutely.
+
+\paragraph{Earlier results.}
+Under a quantitative prime tuples conjecture, Pratt proved \(S_1(b)\)
+irrational for every integer \(b\ge2\) \cite[Theorem~1.3]{pratt}.
+Tao and Ter\"av\"ainen prove the base-two case unconditionally and
+describe the extension to all integer bases, leaving the details to the
+reader \cite[discussion after Theorem~1.3]{tt}. Jha's criterion for
+additive functions \cite[Theorem~1.1]{jha} and the elementary proof
+in \cite[Theorem~1]{powers} each prove irrationality for all these
+bases. This supplies degree one. Sections~\ref{sec:cancel}--\ref{sec:detect}
+treat degrees two and higher, including prime pairs.
+
+Duverney and Tachiya take all squarefree exponents and vary the base
+through \(2,2^2,2^3,\ldots\). The resulting sums and \(1\) are linearly
+independent over \(\Q\) \cite[Corollary~1.2 and Example~1.1]{dt}.
+Theorem~\ref{thm:main} fixes the base and varies the number of prime factors.
+
+Their example also recalls the M\"obius identity
+\(\sum_{m\ge1}\mu(m)/(2^m-1)=1/2\). Separating \(m=1\) and grouping
+by prime count gives \(S_1(2)-S_2(2)+\cdots=1/2\). For every integer \(b\ge2\),
+\[
+ S_1(b)-S_2(b)+S_3(b)-S_4(b)+\cdots=\frac{1}{b(b-1)} .
+\]
+Indeed, the coefficient of \(b^{-n}\) on the left is
+\(\sum_{j\ge1}(-1)^{j-1}\binom{\omega(n)}j\), equal to one for \(n>1\)
+and zero for \(n=1\). The regrouping is absolute since each squarefree
+exponent occurs once. Cook uses the same identity to group exponents
+by parity \cite[\S11]{cook}. Every nonempty finite truncation is
+irrational by Theorem~\ref{thm:main}, even with arbitrary nonzero
+rational coefficients.
+
+\paragraph{Why force many primes at one place?}
+Suppose a position in the base-\(b\) series has \(T\) prescribed prime
+divisors and \(Y\) others. Its pair count is
+\begin{equation}\label{eq:pairs}
+ \binom{T+Y}{2}=\binom{T}{2}+TY+\binom{Y}{2}.
+\end{equation}
+Each extra prime pairs with all \(T\) prescribed primes. A large \(T\)
+offsets the small weight \(b^{-k}\) at position \(k\). For a polynomial \(P\)
+of degree at least two the growing slope \(P'(T)\) plays the same role.
+
+Discarding \(m\) terms and multiplying the remainder by \(b^m\) gives
+a shifted tail. Rationality gives all such tails a common denominator.
+We use the signed tails of \cite[\S3, Lemma~4]{powers} to cancel the
+first \(K\) positions by matching numerators and equalizing the number
+of distinct primes lost in division. At one surviving position we
+prescribe \(T\) primes.
+
+Under rationality the amplified term, up to a shift common to all samples,
+would approach the integers in mean distance as \(K\) grows. Subtracting two
+independent samples cancels the shift, so their difference must also
+approach the integers. We choose \(T\) so that the limiting second moment
+of this difference exceeds its limiting fourth moment.
+Section~\ref{sec:detect} turns that excess into a positive lower bound
+for the mean distance from the integers.
+
+\section{Cancelling the early positions}\label{sec:cancel}
+
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+Fix an integer \(b\ge2\). For \(P(x)=ax+c\) with \(a\ne0\) and
+\(a,c\in\Q\), equation~\eqref{eq:divisors} gives
+\(\sum_{n\ge1}P(\omega(n))b^{-n}=aS_1(b)+c/(b-1)\), which is
+irrational by the prime case. Now let \(P\in\Q[x]\) have degree
+\(d\ge2\) and suppose that its series is rational.
+Multiplying \(P\) by a nonzero integer, we can assume
+that \(P\in\Z[x]\), its leading coefficient \(c_d\) is positive, and
+the series itself is an integer. For each integer \(m\ge0\) the tail
+\begin{equation}\label{eq:tails}
+ \mathcal T(m)=\sum_{k\ge1} b^{-k}P(\omega(m+k))
+ \quad\text{belongs to }\Z.
+\end{equation}
+Indeed, it differs from \(b^m\mathcal T(0)\) by an integer.
+Integer tails and signed differences of shifts also enter the proof
+of Tao and Ter\"av\"ainen \cite[\S5]{tt}.
+
+If each cancellation doubled the number of tails, cancelling \(K\)
+positions would give \(2^K\) tails, exhausting the factor \(2^{-K}\)
+at base two. The next lemma uses twelve tails per block of four
+positions. Taking \(K=4g\) and \(s=12^g\) gives
+\(s b^{-K}\le(12/16)^g\to0\). We retain the positions from \(K+1\)
+through \(J=K+K^2\).
+
+Index the tails by integer pairs \((u,v_u)\). We will choose positive
+integers \(a,A\) common to all tails and let \(n\) vary in a residue
+class that makes every starting point \(m_u\) integral. Then
+\[
+ m_u=\frac{n-Av_u}{a+Au},\qquad
+ m_u+k=\frac{n+ka+A(ku-v_u)}{a+Au}.
+\]
+At a fixed depth \(k\), equal values of \(ku-v_u\) give the same
+numerator. Through depth \(K\) we balance the signs on each common
+numerator. Once division removes the same number of distinct primes,
+the corresponding terms cancel. At each retained depth we need
+distinct numerators. Lemma~\ref{lem:balance} will also separate
+different depths, so we can prescribe primes at just one surviving term.
+
+\begin{lemma}[{\cite[Lemma~4]{powers}}]\label{lem:array}
+There are \(s\) integer pairs \((u,v_u)\) with distinct nonnegative
+\(u\), \(0\le v_u\le Ku\), and signs \(\sigma_u\in\{-1,1\}\). They
+include \((0,0)\) of sign \(+1\), and \(\log(2+\max u)=O(K\log(2K))\).
+For each \(1\le k\le K\) the signs sum to zero on each fiber of
+\(u\mapsto ku-v_u\). For each \(K<k\le J\) all these projections
+are distinct.
+\end{lemma}
+\begin{proof}
+We use the direction-polynomial construction for vanishing line sums
+\cite[\S2]{ht}. Set \(C=10(J+1)\). In the block of four positions
+\(\ell+i\), \(\ell=4t\), \(i=1,2,3,4\), use four vectors whose first
+coordinates are respectively \(2,3,C,1\) times \(C^{2t}\). Each vector
+has second coordinate \(\ell+i\) times its first. Take subset sums of
+the vectors in all blocks \(0\le t<g\), with sign given by parity of
+subset size. Toggling the vector at position \(k\) leaves \(ku-v\)
+fixed and reverses the sign, so each early fiber cancels.
+
+Within a block, the second vector is the sum of the first and fourth.
+After opposite copies cancel, these three choices leave the following
+six pairs of digits at place \(C^{2t}\).
+\[
+\begin{array}{c|rrrrrr}
+ U&0&1&2&4&5&6\\
+ V-\ell U&0&4&2&10&8&12\\
+ \text{sign}&+&-&-&+&+&-
+\end{array}
+\]
+The third vector makes an independent binary choice in place
+\(C^{2t+1}\). This gives twelve choices per block with distinct first
+coordinates, \(u<C^{2g}\), and \(v\le Ku\). The empty subset gives the
+specified positive sign. For a retained position put \(w=k-\ell\ge5\).
+The six projected digits are \(0,w-4,2w-2,4w-10,5w-8,6w-12\), in
+strictly increasing order. The binary place gives \(0,w-3\). All
+digits lie in \([0,C)\), so the radix expansion separates the projections.
+\end{proof}
+
+Write \(q_u=a+Au\), \(B_u=Av_u\), and \(\rho_{u,k}=kq_u-B_u\).
+Then \(m_u+k=(n+\rho_{u,k})/q_u\). Dividing a common numerator by
+different \(q_u\) can remove different numbers of distinct primes.
+
+\begin{samepage}
+Suppose the common numerator has \(r\) distinct prime divisors and the
+two divisions leave \(r-1\) and \(r-2\). The prime counts differ by one.
+The pair counts differ by
+\(\binom{r-1}{2}-\binom{r-2}{2}=r-2\), which varies with the
+numerator.\par
+\end{samepage}
+To cancel the pair counts exactly, we arrange for the two
+divisions to remove the same number of primes.
+For example, division by \(5\) removes one distinct prime if the
+quotient is coprime to \(5\). Division by \(7\cdot11\) also removes
+just one if \(7\) still divides the quotient and \(11\) does not.
+We implement this adjustment simultaneously at all the early positions.
+
+\begin{lemma}\label{lem:balance}
+For all sufficiently large \(K\) one can choose pairwise coprime
+integers \(q_u>1\), offsets \(B_u\ge0\), an integer \(M\), and a
+nonempty residue class of \(n\) modulo
+\(W_0=\prod_u q_u\rad(q_u)\), with the following properties.
+\begin{enumerate}
+\item Each \(m_u=(n-B_u)/q_u\) is an integer. For \(n>\max B_u\) and
+ \(1\le k\le K\), one has
+ \(\omega(m_u+k)=\omega(n+\rho_{u,k})-M\). At each such \(k\) the
+ values of \(\rho_{u,k}\) are equal on each fiber in Lemma~\ref{lem:array}.
+\item All \(\rho_{u,k}\) with \(K<k\le J\) are distinct, including
+ across different \(k\). At each such position \(m_u+k\) is coprime to
+ \(W_0\).
+\item The size bound is
+ \[
+ \log\big(2+W_0+\max_u B_u+\max_{u,\,1\le k\le J}|\rho_{u,k}|\big)
+ \le \exp(O(K\log(2K))).
+ \]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Choose \(D=4(J+1)(1+\max u)+4(1+\max v_u)\). Then \(D>J\) and
+it exceeds every absolute difference \(|u-w|\) and
+\(|k(u-w)-v_u+v_w|\) for \(k\le J\).
+Put \(A=D!\) and seek \(q_u=a+Au,\ B_u=A v_u\) with \(a\equiv1\bmod A\).
+Thus \(\rho_{u,k}=ka+A(ku-v_u)\), giving the required fibers at fixed
+\(k\). Also \(\rho_{u,k}\equiv k\bmod A\), which separates distinct
+positions \(k\le J\). Each \(q_u\) has all its prime factors above \(D\).
+A common prime factor of \(q_u,q_w\) would divide \(u-w\), so the
+dilations are pairwise coprime.
+
+We need enough prime factors in each \(q_u\) to equalize their
+contributions at \(K\) different positions. Set \(M=s^2\). For each
+\(u\) reserve \(M\) primes \(r>D\), disjoint across \(u\), and impose
+\(a\equiv-Au\bmod r\). Let \(V\) be \(A\) times the product of all
+reserved primes. The Chinese remainder theorem (CRT) gives one class
+for \(a\bmod V\), and exactly the \(M\) primes reserved for \(u\)
+among the primes of \(V\) divide \(q_u\). We may take the first \(sM\)
+primes after \(D\). By Bertrand's postulate the last is at most
+\(2^{sM}(2D)\), so \(\log V\le\exp(O(K\log(2K)))\). This bound also
+uses \(\log(D!)\le D\log D\) and the size bound of Lemma~\ref{lem:array}.
+
+Take \(Z=V^4\) and sample \(a\) uniformly from its class in \((Z,2Z]\).
+Then \(q_u\le3Z\). For \(p\nmid V\), divisibility of \(a+Au\) selects
+one residue of the progression index modulo \(p\), so its probability
+is \(1/p+O(V/Z)\). Summing to \(Z^{1/4}\) and allowing at most
+five larger prime factors per \(q_u\) gives
+\[
+ \E\big(\omega(q_u)-M\big)\ll 1+\log\log Z\ll K\log(2K).
+\]
+Here we used the prime harmonic sum \(\sum_{p\le x}p^{-1}=\log\log
+x+O(1)\). Fix an \(a\) for which the sum over \(u\) of the nonnegative
+excesses \(e_u=\omega(q_u)-M\) is \(O(sK\log(2K))\). Thus
+\(K e_u\le M\) for every \(u\) once \(K\) is large.
+
+For each \(u\), assign \(e_u\) different prime factors of \(q_u\) to
+each \(k=1,\ldots,K\), with disjoint assignments. Choose \(t_u\) modulo
+\(\rad(q_u)\), the product of the distinct prime factors of \(q_u\).
+Give it residue \(-k\) at the primes assigned to \(k\), and residue
+zero at the unassigned primes. To prescribe the quotient
+\((n-B_u)/q_u\) modulo every prime dividing \(q_u\), we lift the
+congruence for \(n\) from modulus \(q_u\) to modulus
+\(q_u\rad(q_u)\). Impose
+\begin{equation}\label{eq:balancecrt}
+ n\equiv B_u+q_u t_u\pmod{q_u\rad(q_u)}\qquad\text{for every }u .
+\end{equation}
+The moduli are coprime. Now \(m_u\equiv t_u\bmod\rad(q_u)\).
+All these primes exceed \(J\), so exactly \(e_u\) of them divide
+\(m_u+k\) at each early \(k\). Multiplication by \(q_u\) adds
+\(\omega(q_u)-e_u=M\) distinct primes there. This proves the first
+assertion.
+
+At a retained \(k\) the same rule gives \(\gcd(m_u+k,q_u)=1\).
+For a prime \(r\mid q_w\), \(w\ne u\), reduce \(n+\rho_{u,k}\) modulo
+\(r\). Equation~\eqref{eq:balancecrt} gives \(n\equiv Av_w\), and
+\(a\equiv-Aw\), so the residue is
+\(A[k(u-w)-v_u+v_w]\). The bracket is nonzero by retained separation
+in Lemma~\ref{lem:array}, and its absolute value is less than \(D<r\).
+Thus this prime also misses \(m_u+k\). Finally,
+\(\log W_0\le2s\log(3Z)\), and the formulas for \(B_u,\rho_{u,k}\)
+give the stated bounds.
+\end{proof}
+
+\section{Amplifying one surviving position}
+
+At every \(k\le K\), the signs on each fiber cancel and
+Lemma~\ref{lem:balance} gives the same prime count throughout the
+fiber. Thus the early contributions cancel for any function of
+\(\omega\). For our polynomial \(P\), rationality also makes the
+signed sum of shifted tails \(\sum_u\sigma_u\mathcal T(m_u)\) an
+integer by \eqref{eq:tails}. We single out \((u,k)=(0,K+1)\),
+whose sign is positive, and write \(\rho_*=\rho_{0,K+1}\).
+Pratt's conditional argument also singles out the first position after
+the controlled block and bounds its prime count from below
+\cite[Proposition~2.1(3)]{pratt}. Here we prescribe individual primes
+at that position to amplify the variation in the number of remaining
+prime factors.
+
+We will sample \(n\) in \((X,2X]\) with \(X=\exp(\exp L)\).
+The modulus of the progression constructed below has double logarithm
+\(O_{P,b}(K\log(2K))\), so taking \(K\log(2K)=o(L)\) leaves many
+sample points. Taking \(L=o(K^2)\) also lets \(b^{-J}\) absorb the
+factor \((\log X)^d=\exp(dL)\) in the discarded tail.
+Both conditions hold for \(L=K^{3/2}\).
+
+At depth \(K+1\), write \(Y\) for the number of unprescribed prime
+divisors. Its standard deviation is asymptotic to \(\sqrt L\) by
+Lemma~\ref{lem:moments}. Prescribing \(T\) primes there gives \(TY\)
+pairs with one prime of each kind, as in \eqref{eq:pairs}. Their
+weighted count fluctuates on the scale \(b^{-(K+1)}T\sqrt L\).
+For the polynomial \(P\), the slope \(P'(T)\) takes the place of \(T\). Choose
+\begin{equation}\label{eq:amplification}
+ T=\left\lfloor\left(\frac{b^{K+1}}{4d c_d\sqrt L}\right)^{1/(d-1)}
+       \right\rfloor,\qquad
+ \lambda=b^{-(K+1)}P'(T).
+ \qquad\text{Then }\lambda\sqrt L\longrightarrow \tfrac14 .
+\end{equation}
+The factor \(b^{K+1}\) compensates for the weight of the chosen
+position. The constant \(1/4\) will let two moments detect a positive
+distance from the integers.
+
+Choose \(T\) distinct primes above
+\(2+2\max_{u,k\le J}|\rho_{u,k}|+\max q_u\). For each such prime
+impose \(n\equiv-\rho_*\) modulo that prime. These prescriptions are
+compatible with \eqref{eq:balancecrt}. Each of the \(T\) primes divides
+the distinguished argument, and separation of the retained shifts
+excludes it from every other retained argument. Let \(W\) be \(W_0\)
+times the product of the \(T\) primes. We can choose successive primes
+above the threshold. Since \(T=\exp(O_{P,b}(K))\), Bertrand's postulate
+and Lemma~\ref{lem:balance} give
+\begin{equation}\label{eq:size}
+ \log W\le \exp(O_{P,b}(K\log(2K))),\qquad W=X^{o(1)} .
+\end{equation}
+In particular \(X/W\to\infty\) and \(\max B_u=o(X)\).
+
+Sample \(n\) uniformly from this progression modulo \(W\) in \((X,2X]\).
+For each retained \((u,k)\) let \(Y_{u,k}\) count the primes outside
+\(W\) that divide \(m_u+k\). Here and below a prime outside \(W\)
+means one that does not divide \(W\). By Lemma~\ref{lem:balance} the
+actual prime count is \(Y_{u,k}\) at every retained argument except
+the distinguished one, where it is \(T+Y_*\).
+
+\begin{lemma}\label{lem:moments}
+Set \(h=\max(d,4)\) and \(R=X^{1/(4h)}\). For any retained argument
+write \(Y\) for its count and \(Z_R\) for the count restricted to
+primes at most \(R\). Then \(0\le Y-Z_R=O_h(1)\), and
+\(\E(1+Y)^j\ll_h(1+L)^j\) for \(1\le j\le h\), uniformly in the
+argument. Let \(U\) be the sum of independent Bernoulli variables
+indexed by \(p\le R,\ p\nmid W\), with success probabilities \(1/p\).
+Then
+\begin{equation}\label{eq:momentmodel}
+ \big|\E Z_R^j-\E U^j\big|\ll_h X^{-1/2}\quad(1\le j\le h),
+ \qquad \operatorname{Var}(U)\sim L .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since \(1\le m_u+k\le3X\), there are at most \(O_h(1)\) prime
+divisors exceeding \(R\). For distinct primes \(p_1,\dots,p_i\nmid W\),
+divisibility of \(m_u+k\) by their product imposes the single
+congruence \(n\equiv-\rho_{u,k}\) modulo that product. Counting the
+progression indices in an interval gives the probability
+\[
+ (p_1\cdots p_i)^{-1}+O(W/X).
+\]
+In a power of \(Z_R\), repetitions of a prime impose its condition
+just once. Expanding the \(j\)th power and comparing term by term
+with the independent model gives an error \(O_h(R^j W/X)\), which is
+\(O_h(X^{-1/2})\) by \eqref{eq:size}, for large \(K\).
+
+The harmonic sum of primes dividing \(W\) is
+\(O(1+\log\log\log(3W))\). Indeed, split at \(\log(3W)\), use the
+prime harmonic sum below the split, and bound the remainder by
+\(\omega(W)/\log(3W)\). This loss is \(O_{P,b}(\log(2K))=o(L)\)
+by \eqref{eq:size}. Also \(\log\log R=L+O_h(1)\). Hence
+\(\E U=\sum_{p\le R,\,p\nmid W}1/p\sim L\). Subtracting the bounded
+sum of \(1/p^2\) gives the variance estimate. Grouping the terms of
+\(\E U^j\) by their number \(i\) of distinct indices bounds their
+sum by \(O_h(\sum_{i=0}^j(\E U)^i)\). Moment comparison and the bounded
+difference \(Y-Z_R\) give the asserted uniform bound for \(Y\).
+\end{proof}
+
+We can now discard all but a constant and a multiple of the prime
+count at our distinguished position. Write \(\|x\|=\dist(x,\Z)\)
+and let \(Z_*\) be \(Z_R\) there. We claim that
+\begin{equation}\label{eq:grid}
+ \E\|\gamma+\lambda Z_*\|=o(1),
+ \qquad \gamma=b^{-(K+1)}P(T).
+\end{equation}
+There are three errors to bound. First, truncate the signed tails
+after \(J\). Since \(\omega(m_u+k)\le\log(2X+k)/\log2\), the total
+discarded is at most
+\[
+ O_{P,b}\big(s b^{-J}((\log X)^d+(J+1)^d+1)\big)=o(1)
+\]
+uniformly, by summing the geometric tail with a polynomial factor.
+Here \(J=K+K^2\) dominates \(dL=dK^{3/2}\) in the logarithm of
+this bound. Second, all ordinary retained terms have combined mean
+absolute contribution
+\[
+ \ll_{P,b} s b^{-K}(1+L)^d=o(1)
+\]
+by Lemma~\ref{lem:moments} and the saving \((3/4)^g\). No estimate of
+correlations between different retained positions enters this bound.
+
+Third, at the distinguished position expand
+\[
+ P(T+Y_*)=P(T)+P'(T)Y_*+
+ O_P\big((1+T)^{d-2}(1+Y_*)^d\big).
+\]
+After multiplication by \(b^{-(K+1)}\), the error in mean is
+\(\ll_{P,b}b^{-K}(1+T)^{d-2}(1+L)^d=o(1)\). Indeed,
+\(b^{-K}T^{d-1}\asymp_{P,b}L^{-1/2}\), and \(T\) grows exponentially
+in \(K\). Replacing \(Y_*\) in the linear term by \(Z_*\) costs
+\(O_h(|\lambda|)=o(1)\). Together with exact early cancellation,
+these estimates bound the mean distance of \(\gamma+\lambda Z_*\)
+from the integer \(\sum_u\sigma_u\mathcal T(m_u)\), proving \eqref{eq:grid}.
+
+\section{Detecting the fluctuation}\label{sec:detect}
+
+Every integer \(m\) satisfies \(m^2\le m^4\). Thus if the second
+moment of a random variable exceeds its fourth, it must take values
+away from the integers. The inequality \(x^2-x^4\le2\|x\|\) below
+turns the excess into a lower bound on the mean distance.
+To apply this test, take two independent samples to eliminate the
+unknown translate \(\gamma\).
+Let \(Z_*'\) be an independent copy of \(Z_*\) and put
+\(D_K=\lambda(Z_*-Z_*')\). The triangle inequality in
+\eqref{eq:grid} gives \(\E\|D_K\|=o(1)\) under rationality. We use
+the independent copies and fourth-moment test of \cite[\S5]{powers}
+on the single amplified count.
+
+Let \(U'\) be an independent copy of the Bernoulli sum in
+Lemma~\ref{lem:moments}, and write \(v=\operatorname{Var}(U)\sim L\).
+In \(U-U'\) the prime contributions are independent, centered and
+bounded by one. Their variances sum to \(2v\). Expanding the
+fourth power gives
+\[
+ \E(U-U')^2=2v,\qquad \E(U-U')^4=3(2v)^2+O(v).
+\]
+Indeed, terms using two indices twice give three times the square of
+the total variance after the diagonal correction. The sum of the
+individual fourth moments and the sum of squared individual variances
+are each \(O(v)\). By independence of the copies, the moments of
+each difference through order four are polynomials in the raw moments
+of one copy. Equation~\eqref{eq:momentmodel} therefore transfers both
+identities to \(Z_*-Z_*'\) with additional error
+\(O_h(X^{-1/2}(1+L)^4)=o(1)\).
+Using \(\lambda\sqrt L\to1/4\), we obtain
+\begin{equation}\label{eq:gap}
+ \lim_{K\to\infty}\big(\E D_K^2-\E D_K^4\big)
+ =\frac18-\frac{3}{64}=\frac5{64}.
+\end{equation}
+For every real \(x\), \(x^2-x^4\le2\|x\|\). For \(|x|\le1/2\) use
+\(x^2\le |x|\). For \(1/2\le |x|\le1\) factor out \(1-|x|\) and
+use \(x^2(1+|x|)\le2\). For \(|x|\ge1\) the left side is
+nonpositive. Equation~\eqref{eq:gap} now gives
+\(\liminf_{K\to\infty}\E\|D_K\|\ge5/128\), contradicting the
+convergence to zero forced by rationality. This proves irrationality
+for every \(P\) of degree at least two. In particular, at \(b=2\)
+the quadratic \(P(x)=\binom{x}{2}-cx\) gives the irrationality of
+\(S_2(2)-cS_1(2)\) for every \(c\in\Q\), including the prime-pair
+sum itself when \(c=0\). Together with the linear case,
+\eqref{eq:divisors} completes the proof of Theorem~\ref{thm:main}.
+\hfill\(\square\)
+
+\paragraph{Verification.}
+An independent AI reviewer checked the proof of Theorem~\ref{thm:main}
+and its exposition in the six-page draft of December 1, 2026, and
+found no mathematical gap.
+The audit program, \texttt{checks/independent\_checks.py} in the source
+bundle, verifies \(240{,}000\) coefficients in \eqref{eq:divisors} and
+\(5{,}566{,}656\) retained projections in Lemma~\ref{lem:array} through
+four blocks. On complete periods of \(2{,}310\) and \(30{,}030\) residues,
+it checks the prime-count distributions and the second and fourth moments
+of the difference of two independent counts. From the project directory,
+\texttt{make check} runs this program and \texttt{checks/check\_prime\_products.py},
+which also tests the common prime loss and the isolation of the marked primes.
+
+\begin{thebibliography}{10}\small
+\bibitem{cook} W.~Cook, \emph{Reading eight Erd\H{o}s problems together:
+subsum sets, congruences and limits of irrationality methods}, 2026.
+\href{https://wcook04.github.io/practical-formal-verification/papers/optimal-sparse-perturbations.pdf}{Author's manuscript}.
+\bibitem{dt} D.~Duverney and Y.~Tachiya, Refinement of the
+Chowla--Erd\H{o}s method and linear independence of certain Lambert
+series, \emph{Forum Math.} \textbf{31} (2019), 1557--1566.
+\href{https://doi.org/10.1515/forum-2018-0299}{doi:10.1515/forum-2018-0299}.
+\bibitem{eg} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems
+and Results in Combinatorial Number Theory}, Monographies de
+l'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Author's archive}.
+\bibitem{ht} L.~Hajdu and R.~Tijdeman, Algebraic aspects of discrete
+tomography, \emph{J. reine angew. Math.} \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+\bibitem{jha} S.~K.~Jha, \emph{Rationality and periodicity for additive
+arithmetic functions}, 2026.
+\href{https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf}{Author's manuscript}.
+\bibitem{pratt} K.~Pratt, The irrationality of an infinite series involving
+\(\omega(n)\) under a prime tuples conjecture, \emph{J. Number Theory}
+\textbf{276} (2025), 57--71.
+\href{https://doi.org/10.1016/j.jnt.2025.02.010}{doi:10.1016/j.jnt.2025.02.010}.
+\bibitem{tt} T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations
+and some problems on prime factors of consecutive integers}, 2026.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+\bibitem{sparse} twinheterodox, \emph{Rational relations among sparse
+Lambert sums}, 2026.
+\href{https://hexagonmath.org/2611.01392v1}{Hexagon 2611.01392v1}.
+\bibitem{powers} twinheterodox, \emph{Prime Lambert sums at powers of
+one base}, 2026.
+\href{https://hexagonmath.org/2611.01468v1}{Hexagon 2611.01468v1}.
+\end{thebibliography}
+\end{document}

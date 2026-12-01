@@ -1,0 +1,62 @@
+Sources for Lambert sums over products of distinct primes
+
+P. Erdős and R. L. Graham, Old and New Problems and Results in
+Combinatorial Number Theory, 1980. Printed page 62, item (iii), asks
+the base-two question for every increasing sequence of exponents.
+https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+
+Erdős Problem 257. The Erdős Problems database lists the arbitrary-set
+question as open, as does the Formal Conjectures entry (checked 1 December 2026).
+https://www.erdosproblems.com/257
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/257.lean
+
+twinheterodox, Rational relations among sparse Lambert sums, version 1.
+Theorem 1 applies to arbitrary signed coefficients with finite weighted
+reciprocal sum. The example after the denominator variants includes
+products of consecutive odd primes.
+https://hexagonmath.org/2611.01392v1
+
+twinheterodox, Prime Lambert sums at powers of one base, version 1.
+Theorem 1 allows exponents jp for finitely many multipliers j. Lemma 4
+gives the twelve signed pairs per four positions. Section 5 uses independent
+copies and four moments to detect distance from an integer.
+https://hexagonmath.org/2611.01468v1
+
+K. Pratt, The irrationality of an infinite series involving ω(n) under
+a prime tuples conjecture, Journal of Number Theory 276 (2025).
+Theorem 1.3 in the author's preprint gives the conditional prime case
+for every integer base b >= 2. Proposition 2.1(3) lower-bounds the prime
+count at the first position after the controlled block.
+https://doi.org/10.1016/j.jnt.2025.02.010
+https://arxiv.org/abs/2409.15185v1
+
+T. Tao and J. Teräväinen, Quantitative correlations and some problems
+on prime factors of consecutive integers, arXiv version 2. Theorem 1.3
+proves the prime case unconditionally at base two. The following
+discussion states that the method extends to every integer base b >= 2
+and leaves the modifications to the reader. Section 5 starts from
+integral shifted tails and uses dilations, signed shifts and comparison
+with a residue model.
+https://arxiv.org/abs/2512.01739v2
+
+S. K. Jha, Rationality and periodicity for additive arithmetic functions,
+2026. Theorem 1.1 applies to ω(n). The pair-count coefficient fails
+coprime additivity already on two distinct primes.
+https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+
+D. Duverney and Y. Tachiya, Refinement of the Chowla–Erdős method and
+linear independence of certain Lambert series, Forum Mathematicum 31
+(2019). Corollary 1.2 and Example 1.1 treat all squarefree exponents,
+including 1, as the base ranges over powers of two. Example 1.1 also
+records the signed Möbius identity at base two.
+https://doi.org/10.1515/forum-2018-0299
+
+W. Cook, Reading Eight Erdős Problems Together, 22 September 2026.
+Section 11 groups squarefree exponents by parity using the Möbius
+Lambert identity. The paper here instead fixes the number of factors.
+https://wcook04.github.io/practical-formal-verification/papers/optimal-sparse-perturbations.pdf
+
+L. Hajdu and R. Tijdeman, Algebraic aspects of discrete tomography,
+Journal für die reine und angewandte Mathematik 534 (2001). Section 2
+defines the direction polynomials used to construct vanishing line sums.
+https://doi.org/10.1515/crll.2001.037
