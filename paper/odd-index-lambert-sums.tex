@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,hmargin=1.05in,top=.80in,bottom=.82in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{17568A}
+\newcommand{\papertitle}{Linear independence of two odd-index Lambert sums}
+\usepackage[colorlinks=true,allcolors=linkblue,pdfauthor={twinheterodox},
+  pdftitle={\papertitle},pdfsubject={Irrationality and rational linear independence of Lambert sums at integer bases}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\oddpos}{\substack{d\ge1\\d\ {\rm odd}}}
+\DeclareMathOperator{\ord}{ord}
+\setlength{\emergencystretch}{1em}
+\title{\Large\bfseries\papertitle}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{December 2, 2026}
+
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{8.5pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8.5pt plus 2pt minus 3pt}
+
+\begin{abstract}
+We prove that the sum of \(d^2/(2^d-1)\) over the positive odd integers
+\(d\) is irrational. More generally, for each integer \(b\ge2\) we show
+that \(1\) and the two sums of \(1/(b^d-1)\) and \(d^2/(b^d-1)\) over
+those same indices are linearly independent over \(\Q\). In particular,
+the sum with numerator \(d^2-r\) is irrational for every rational \(r\),
+extending Krisman's result for \(r=1\).
+\end{abstract}
+
+\section{The question at base two}
+
+Consider the two sums
+\[
+ A_2=1+\frac17+\frac1{31}+\frac1{127}+\cdots,\qquad
+ B_2=1+\frac97+\frac{25}{31}+\frac{49}{127}+\cdots .
+\]
+Their denominators are \(2^d-1\) for \(d=1,3,5,\ldots\). The numerators
+are \(1\) in \(A_2\) and \(d^2\) in \(B_2\).
+Peter Borwein's 1991 theorem implies that \(A_2\) is irrational
+\cite[p.~253]{borwein}.
+Krisman proved that \(B_2-A_2\) is irrational \cite[Theorem~1.1]{integer}.
+Could \(B_2\) itself be rational? If it were, \(B_2-A_2\) would still
+be irrational. We prove that \(B_2-rA_2\) is irrational for every
+rational \(r\), and that this holds at every integer base.
+In particular, taking \(r=0\) shows that \(B_2\) itself is irrational.
+
+\begin{theorem}\label{thm:main}
+For each integer \(b\ge2\), let
+\[
+       A_b=\sum_{\oddpos}\frac{1}{b^d-1},\qquad
+       B_b=\sum_{\oddpos}\frac{d^2}{b^d-1}.
+\]
+Then \(1,A_b,B_b\) are linearly independent over \(\Q\). In particular
+\(\sum_{\oddpos}(d^2-r)/(b^d-1)\) is irrational for every \(r\in\Q\).
+\end{theorem}
+
+Borwein's theorem applies to \(A_b\) for every \(b\), since
+\(A_b=b\sum_{n\ge1}((b^2)^n-b)^{-1}\) uses \(q=b^2\) and \(r=-b\).
+The restriction to odd indices also relates two different bases. If
+\(Z_j(b)=\sum_{d\ge1}d^{j-1}/(b^d-1)\), then removing the even terms gives
+\begin{equation}\label{eq:two-bases}
+ A_b=Z_1(b)-Z_1(b^2),\qquad B_b=Z_3(b)-4Z_3(b^2).
+\end{equation}
+Bundschuh and Väänänen \cite[Corollary~2]{bv} and, independently,
+Zudilin \cite[corollary to Theorem~1]{zlog} proved independence of
+\(1,Z_1(b),Z_1(b^2)\). Our earlier single-base theorem gives independence
+of \(1,Z_1(b),Z_2(b),Z_3(b)\) \cite[Theorem~1]{mersenne}.\footnote{In the
+notation \(M_j=\sum_{n\ge1}(b^n-1)^{-j}\) of that paper, geometric
+series give \(Z_1=M_1\), \(Z_2=M_1+M_2\) and \(Z_3=M_1+3M_2+2M_3\).
+The change of basis is invertible over \(\Q\).} The expression for
+\(B_b\) in \eqref{eq:two-bases} uses \(Z_3\) at \emph{both} bases.
+There is also a reciprocal-sum interpretation. Put
+\(x_n=(b^n-b^{-n})^{-1}=b^n/(b^{2n}-1)\). Expanding
+\((b^d-1)^{-1}=\sum_{n\ge1}b^{-nd}\) and summing over odd \(d\) first gives
+\begin{equation}\label{eq:krisman}
+ A_b=\sum_{n\ge1}x_n,\qquad B_b-A_b=8\sum_{n\ge1}x_n^3 .
+\end{equation}
+Krisman's integer-base theorem proves irrationality of the cube sum
+\cite[Theorem~1.1]{integer}. Theorem~\ref{thm:main} gives independence
+of \(1\) and the two sums on the right of \eqref{eq:krisman}.
+Krisman proved the corresponding mixed-weight result for Lucas sums at
+real quadratic units \cite[Theorem~1.1]{mixed}. That proof uses the
+second real embedding of the quadratic field. At an integer base the
+primes dividing \(b\) supply the needed divisibility.
+
+Our proof starts with a putative rational value of \(uA_b+vB_b\)
+for integers \(u,v\), not both zero.
+Krisman's mixed determinant already supplies arbitrarily large nonzero
+values that are small over the reals. Under rationality we want to
+turn these values into integers of absolute value less than one. For
+a determinant of size \(K\), real decay saves \(\tfrac29 K^3\log b\)
+and divisibility supplies a further \(\tfrac56 K^3\log b\) to leading
+order. The cost of clearing denominators must therefore stay below
+\(2/9+5/6=19/18\) in the same units of \(K^3\log b\).
+For the weight \(d^2-1\), Krisman constructed a common
+denominator with cost below \(19/18\) \cite[Sections~3--6]{integer}.
+To use it for every mixture we bound the determinant's poles with
+\(1/b\) as a variable. The estimates at the roots of unity of order
+greater than one control the leading cost. At the root \(1\), the
+moment of the constant polynomial has a pole when the weight \(u+v\)
+at \(d=1\) is nonzero. The coarse count there would require only one
+extra factor \(\Phi_1(b)=b-1\), independent of \(K\) and equal to \(1\) at
+\(b=2\). A sharper count of the rows that can contribute this pole
+shows that the \emph{same denominator} works for every mixture.
+
+\section{Encoding a rational relation}\label{sec:det}
+
+Fix integers \(u,v\), not both zero, and write \(\xi=uA_b+vB_b\).
+All the weights in this one number can be recovered from a quadratic
+polynomial. With \(d=2k+1\), put
+\[
+ P(k)=u+v(2k+1)^2=ck(k+1)+h,\qquad c=4v,\quad h=u+v.
+\]
+Set \(t=1/b\), \(w=t^2\), and \(\theta=s\,d/ds\). The differential
+operator \(c\theta(\theta+1)+h\) multiplies \(s^k\) by \(P(k)\).
+Following \cite[Definition~2.3 and Lemma~2.4]{mixed}, set
+\[
+ L(g)=\sum_{n\ge1}t^n\big[(c\theta(\theta+1)+h)g\big](w^n)
+\]
+for \(g\) analytic in a neighborhood of \(|s|\le t\). On monomials
+the geometric series gives the rational moments
+\begin{equation}\label{eq:mom}
+          \nu_k=L(s^k)=P(k)\frac{t^{2k+1}}{1-t^{2k+1}},\qquad k\ge0.
+\end{equation}
+There is one other family on which \(L\) is easy to compute. Define
+\[
+   \psi_n=t^n\left(\frac{h}{1-w^n}+\frac{2cw^n}{(1-w^n)^3}\right),
+   \qquad S_a=\sum_{n=1}^a\psi_n,\quad S_0=0 .
+\]
+The generating function \(\sum_{k\ge0}P(k)x^k=h/(1-x)+2cx/(1-x)^3\)
+gives \(\xi=\sum_{n\ge1}\psi_n\) by absolute convergence. Shifting
+the index \(n\) in this identity gives
+\begin{equation}\label{eq:tail}
+          L\big((1-w^as)^{-1}\big)=t^{-a}(\xi-S_a),\qquad a\ge0.
+\end{equation}
+In particular \(u=-1,v=1\) gives \(h=0,c=4\) and explains the
+factor \(8\) in \eqref{eq:krisman}.
+
+For \(K\ge2\) put \(D_K(s)=\prod_{a=1}^K(1-w^as)\). Partial fractions
+of \(s^{i+j}/D_K(s)\) involve only monomials and the simple poles in
+\eqref{eq:tail}. Hence the only unknown number in any of their
+\(L\)-values is \(\xi\). Introduce an indeterminate \(X\) and let \(L_X\)
+map \(s^k\) to \(\nu_k\) and \((1-w^as)^{-1}\) to \(t^{-a}(X-S_a)\).
+Extend \(L_X\) linearly to these partial fractions and define
+\begin{equation}\label{eq:det}
+      \Delta_K(X)=\det\!\left[L_X(s^{i+j}/D_K(s))\right]_{0\le i,j<K}.
+\end{equation}
+This is a polynomial of degree at most \(K\) with rational coefficients.
+At \(X=\xi\) it is the moment determinant of the original functional.
+
+The use of rationally modified moments goes back to Uvarov
+\cite{uvarov}. Krattenthaler expresses the modified Hankel determinant
+in terms of the original orthogonal polynomials and their Cauchy
+transforms \cite[Theorem~1]{kratt}. Zudilin obtained cubic decay for
+Hankel determinants in a \(q\)-logarithm irrationality argument
+\cite[Section~4]{zgen}. A moving denominator with a second derivative
+on a geometric lattice was used for \(Z_3(b)\) in \cite[Sections~1--2]{uplift}.
+For the mixed functional above, Krisman proves
+\cite[Propositions~3.1 and~6.1]{mixed}
+\begin{align}
+ |\Delta_K(\xi)|&\le \exp\!\big(-\tfrac29 K^3\log b+O_{b,c,h}(K^2)\big),
+                                                       \label{eq:real}\\
+ \Delta_K(\xi)&\ne0\quad\text{for infinitely many }K. \label{eq:nonzero}
+\end{align}
+Krisman's geometric weight \(\rho^n\) is \(t^n\) here, and \(w=t^2\).
+The two estimates hold for
+\(0<t\le(\sqrt5-1)/2\), which includes \(t=1/b\).
+For \eqref{eq:real}, triple zeros at the early lattice points \(w^n\)
+make their contributions vanish even after two differentiations.
+For \eqref{eq:nonzero}, the Cauchy transform \(L((z-s)^{-1})\) has
+a pole at every \(w^n\), of order three for \(c\ne0\) and order one
+otherwise. Eventual vanishing of the determinants in \eqref{eq:det}
+would, by the interpolation argument of \cite[Proposition~6.1]{mixed},
+make this transform rational. It remains to turn \(\Delta_K(\xi)\) into
+an integer while preserving enough of the decay in \eqref{eq:real}.
+
+\section{Divisibility at the primes dividing the base}\label{sec:base}
+
+The arithmetic estimate at a prime dividing \(b\) concerns the
+coefficients of \(\Delta_K(X)\). This is why we introduced \(X\)
+before specializing at a hypothetical rational value. Write
+\[
+      G_K=K^2(K+1)-\frac{K(K+1)(K+2)}6=\tfrac56 K^3+O(K^2).
+\]
+\begin{lemma}\label{lem:base}
+If \(p\mid b\), every coefficient of \(\Delta_K(X)\) has \(p\)-adic
+valuation at least \(G_K v_p(b)\).
+\end{lemma}
+\begin{proof}
+We use the divisibility argument of \cite[Proposition~3.1]{integer}.
+Put \(r_a=w^{-a}=b^{2a}\) and \(F(s)=\prod_{a=1}^K(s-r_a)\), so that
+\(D_K=(-1)^K b^{-K(K+1)}F\). The moments \(\nu_k\) have denominators
+\(b^{2k+1}-1\). In \(\psi_n\) the two summands are
+\[
+       \frac{h b^n}{b^{2n}-1},\qquad
+       \frac{2c b^{3n}}{(b^{2n}-1)^3}.
+\]
+Thus all \(\nu_k\) and \(S_a\) are \(p\)-integral, for either sign of
+the weights. In dividing \(s^m\) by the monic \(F\) the polynomial
+quotient is integral. The residue at \(r_a\) is \(r_a^m/F'(r_a)\),
+and \(L_X((s-r_a)^{-1})=-b^{-a}(X-S_a)\).
+
+Measure valuations temporarily in units of \(v_p(b)\). The factor
+\(r_a-r_j\) contributes \(2\min(a,j)\), so \(F'(r_a)\) has valuation
+\(2aK-a^2-a\). The \(a\)-th proper fraction after applying \(L_X\)
+therefore has coefficient valuations at least
+\[
+          a^2-2a(K-m)\ \ge\ -(K-m)_+^2,\qquad x_+=\max(x,0).
+\]
+With \(m=i+j\), replacing \(F\) by \(D_K\) adds \(K(K+1)\) to this
+bound. Convexity gives
+\((K-i-j)_+^2\le((K-2i)_+^2+(K-2j)_+^2)/2\). Along any permutation
+the total loss is consequently at most
+\(\sum_{i=0}^{K-1}(K-2i)_+^2=K(K+1)(K+2)/6\). Each determinant term
+has the claimed divisibility.
+\end{proof}
+
+\section{What happens when the poles meet}\label{sec:local}
+
+To handle the other primes, replace \(t\) by an indeterminate \(\tau\)
+in \eqref{eq:mom}--\eqref{eq:det}. Denote the result by
+\(\Delta_{K,\tau}(X)\), so \(\Delta_K=\Delta_{K,1/b}\). Apart from
+powers of \(\tau\), the denominators arise from \(1-\tau^{2k+1}\)
+in a moment, \(1-\tau^{2n}\) in a partial sum, or differences between
+the nodes \(r_a=\tau^{-2a}\). A polynomial quotient here has degree at
+most \((2K-2)-K=K-2\), so only \(\nu_0,\ldots,\nu_{K-2}\) occur.
+The leading coefficient of \(D_K\)
+is a Laurent unit. All coefficients therefore belong to
+\(\Z[\tau,\tau^{-1},\Phi_d(\tau)^{-1}:d\ge1]\), where \(\Phi_d\)
+is the \(d\)-th cyclotomic polynomial \cite[Lemma~4.1]{mixed}.
+
+Let \(C_K(\tau)\) be Krisman's common denominator for the pure cube
+\cite[Theorem~5.1 and Corollary~5.3]{integer}. We give its exponents
+explicitly in \eqref{eq:caps} below. The arithmetic assertion needed
+for all \(c,h\) is
+\begin{equation}\label{eq:clear}
+             C_K(\tau)\Delta_{K,\tau}(X)\in\Z[\tau,\tau^{-1}][X].
+\end{equation}
+The geometric expansion and the simple-pole estimate used for the
+cube in \cite[Section~9]{integer} suggest how to prove \eqref{eq:clear}
+for the new moments. We bound the pole order at each primitive \(d\)-th root
+\(\zeta\). Write \(\varpi=\tau/\zeta-1\) and let \(\ord_\varpi\) be the
+order of a Laurent series at \(\varpi=0\). For polynomials in \(X\) take
+the minimum order of the coefficients. Set \(e=\ord(\zeta^2)\), the
+multiplicative order of \(\zeta^2\). Thus \(e=d\) for odd \(d\) and
+\(e=d/2\) for even \(d\). The nodes
+coincide at \(\tau=\zeta\) precisely when their indices agree modulo
+\(e\). For \(1\le l\le e\) write
+\[
+      I_l=\{1\le a\le K:a\equiv l\pmod e\},\qquad m_l=|I_l|.
+\]
+Two distinct nodes in one cluster have difference of order one.
+Nodes in different clusters have difference of order zero.
+The partial sum \(S_a\) has pole order at most three and is regular
+for \(a<e\). Each \(\nu_k\) has at most a simple pole, occurring only
+if \(d\mid 2k+1\). Finally \(D_K/F\) is a unit at \(\zeta\), so we
+may use the monic \(F\) in every local calculation.
+
+\subsection{Finite differences at a root of even order}
+
+At a root of even order every moment is regular. For an example take
+\(\zeta=-1\). All nodes then coincide at \(s=1\), and \(\nu_k\)
+reduces to \(-P(k)/2\). Applying \(L\) to \((s-1)^j\) takes the
+\(j\)-th forward difference of this quadratic at \(k=0\). The value
+is \(-c\) for \(j=2\) and zero for \(j=3\). Thus two powers of
+vanishing can be lost. To bound the determinant we need to track each
+further power. The following lemma tracks vanishing also
+in the parameter \(\varpi\). Here \(L\) on polynomials means the
+linear map specified by the formal moments \eqref{eq:mom}.
+
+\begin{lemma}\label{lem:jets}
+Let \(d\) be even, \(\mathcal O=\Q(\zeta)[[\varpi]]\), and \(q\in\mathcal O[s]\).
+If \(q(\omega+\varpi Y)\) has order at least \(\lambda\ge0\) for every
+\(e\)-th root of unity \(\omega\), where \(Y\) is an indeterminate and
+\(\lambda\) an integer, then
+\[
+                   \ord_\varpi L(q)\ge\max(0,\lambda-2).
+\]
+\end{lemma}
+\begin{proof}
+Write \(q=\sum_{n\ge0}\varpi^n q_n(s)\). For \(n+j<\lambda\), the
+coefficient of \(\varpi^{n+j}Y^j\) gives \(q_n^{(j)}(\omega)/j!=0\).
+Hence \((s^e-1)^{\lambda-n}\) divides \(q_n\) for \(n<\lambda\).
+
+Fix \(k\) modulo \(e\). The value \(\zeta^{2k+1}\) is constant on the
+class and differs from one. Substitute
+\(x=\zeta^{2k+1}(1+\varpi)^{2k+1}\) into \(x/(1-x)\). Its coefficient
+at \(\varpi^r\) has degree at most \(r\) in \(k\). Indeed, the coefficient at
+each order \(j\) of the increment in \(x\) is a constant times
+\(\binom{2k+1}{j}\), and the orders in a product add to \(r\).
+Multiplying by \(P(k)\) gives degree at most \(r+2\).
+Now \([\varpi^r]L(s^k(s^e-1)^j)\) is the \(j\)-th forward difference,
+with step \(e\), of this polynomial. It vanishes for \(j>r+2\).
+Taking \(j=\lambda-n\) and using the divisibility of \(q_n\) kills
+every coefficient of \(L(q)\) of order \(n+r<\lambda-2\). Regularity
+of the moments gives the additional bound zero.
+\end{proof}
+
+We now show that for even \(d\) and \(e\le K\) the pole order of
+\(\Delta_{K,\tau}\) is at most \(3K\). Use the monic basis
+\(\phi_i(s)=\prod_{a=1}^i(s-r_a)\), \(0\le i<K\), in both rows
+and columns of the determinant. For an entry with indices \(i,j\) put
+\[
+ n_l(i)=|I_l\cap[1,i]|,\qquad
+ \lambda=\min_l\{n_l(i)+n_l(j)-m_l\}.
+\]
+In cluster \(l\), substitute \(s=\omega+\varpi Y\), where
+\(\omega=\zeta^{-2l}\). Each factor from that cluster has order one
+in \(\Q(\zeta)(Y)((\varpi))\), and each other factor has order zero.
+Thus \(\phi_i\phi_j/F\) has order \(n_l(i)+n_l(j)-m_l\) there.
+At each surviving node \(a\in I_l\) its residue has order one higher,
+since \(F'(r_a)\) omits the factor \(s-r_a\). After division by
+\(s-r_a\), that proper fraction has order at least \(\lambda\)
+at every cluster. Subtracting all proper fractions leaves an integral
+polynomial quotient \(q\) with the same lower bound at every cluster.
+Lemma~\ref{lem:jets} gives \(\ord_\varpi L(q)\ge\lambda-2\) if
+\(\lambda\ge0\), and regularity suffices if \(\lambda<0\). Each residue
+also gives order at least \(\lambda-2\) after applying \(L_X\), since
+\(L_X((s-r_a)^{-1})=-\tau^a(X-S_a)\) costs at most three orders.
+
+We now sum the entry bounds using the row weights from Krisman's
+proof of \cite[Theorem~5.1]{integer}. Set \(U_i=\min_l(n_l(i)-m_l/2)-1\).
+The order of entry \(i,j\) is at least \(U_i+U_j\). Write
+\(K=qe+s_0\), \(i=pe+a_0\) with \(0\le s_0,a_0<e\).
+Cluster \(l\) has \(q+\mathbf1_{l\le s_0}\) nodes, of which
+\(p+\mathbf1_{l\le a_0}\) occur among the first \(i\). Consequently
+\[
+ U_i+1=p-\frac q2-\frac12\mathbf1_{a_0<s_0}.
+\]
+Over \(0\le i<K\), the \(p\)'s sum to \(eq(q-1)/2+qs_0\) and the
+indicators to \((q+1)s_0\). Hence \(\sum_i(U_i+1)=-K/2\).
+Every determinant term has order at least \(2\sum_i U_i=-3K\).
+
+\subsection{The constant moment at a root of odd order}
+
+For odd \(d\) a polynomial quotient can contribute a simple pole.
+We use a basis adapted to the individual clusters, as in
+\cite[Proposition~4.3]{mixed} and \cite[Theorem~5.1]{integer}.
+Assume \(e\le K\). If \(I_l=\{a_1<\cdots<a_m\}\), take
+\[
+  F_l(s)=\prod_{a\in I_l}(s-r_a),\qquad
+  N_{l,j}(s)=\frac{F(s)}{F_l(s)}
+       \prod_{i=m-j+1}^m(s-r_{a_i}),\quad 0\le j<m .
+\]
+These polynomials give a change of basis with unit determinant at
+\(\zeta\). Indeed, modulo \(\varpi\), \(F/F_l\) vanishes on every other
+cluster with its full multiplicity. At its own cluster it is a unit
+modulo \((s-\zeta^{-2l})^m\). Multiplying it by the successive powers
+of \(s-\zeta^{-2l}\) gives a basis of that quotient. The Chinese
+remainder theorem gives the assertion.
+
+For entries from different clusters \(F\) divides the product, so
+there is only a polynomial term. For every entry the polynomial
+quotient is integral and \(L\) sends it to a function of order at
+least \(-1\). In a single cluster the residue of \(N_{l,j}N_{l,k}/F\)
+at a surviving node has order \(j+k-(m-1)\). The tail at that node
+can lower the order by three. There is one useful exception. If
+\(l<e\) and \(\max(j,k)=m-1\), choosing the \emph{last} nodes in
+the basis product leaves only \(a_1=l\). Its tail \(S_l\) is regular.
+
+Let \(W_0\) be the total row and column weight for the proper fractions.
+To cover the polynomial quotient's possible simple pole as well,
+give every row and column weight at least \(1/2\). This gives \(W_1\).
+For a cluster \(l\) of size \(m\), set
+\[
+  \gamma_{l,j}=
+  \begin{cases}
+     0,& l<e,\ j=m-1,\\
+     m+2-2j,&\text{otherwise},
+  \end{cases}
+  \qquad W_f=\sum_{l=1}^e\sum_{j=0}^{m_l-1}\max(f,\gamma_{l,j})
+       \quad(f=0,1).
+\]
+In \(W_1\) the weight of row \((l,j)\) and of its column is
+\(H_{l,j}=\frac12\max(1,\gamma_{l,j})\). For an ordinary single-cluster
+entry, \(H_{l,j}+H_{l,k}\ge m+2-j-k\), the pole order allowed for its
+proper fraction.
+In the exceptional case the surviving proper term is regular.
+Summation along each permutation bounds the determinant's pole
+order by \(2\sum_{l,j}H_{l,j}=W_1\).
+
+At \(d=1\), the degree-zero moment \(\nu_0=h\tau/(1-\tau)\) has a
+pole if \(h\ne0\). The coarse bound \(W_0+K-1\)
+\cite[Proposition~4.3]{mixed} exceeds the cube allowance by one.
+Here all \(K\) nodes form one cluster and no row is exceptional.
+Only the rows with \(\gamma_{1,j}\le0\) gain weight, so the cube
+allowance \(W_0+K-2\) suffices by the count
+\begin{equation}\label{eq:rootone}
+  W_1-W_0=\#\{0\le j<K:K+2-2j\le0\}
+        =\left\lfloor\frac{K-2}{2}\right\rfloor\le K-2 .
+\end{equation}
+
+\subsection{Putting the local estimates together}
+
+For odd \(d\ge3\), the first moment that can have a pole has index
+\(k_0=(d-1)/2\). If a row polynomial has degree at most \(k_0\),
+its product with any column polynomial has degree at most \(k_0+K-1\).
+The quotient by \(F\) then has degree \(<k_0\), so all its moments
+are regular. The matrix of simple poles contributed by the polynomial
+quotients thus has rank at most \(\rho_d=\max(0,K-1-k_0)\).
+When \(e\le K\), compute \(W_0,W_1\) from the clusters for the given
+\(d\), at either parity.
+In our notation the pure-cube denominator of \cite[Theorem~5.1]{integer}
+is \(C_K(\tau)=\prod_{d\le2K}\Phi_d(\tau)^{M_{K,d}}\), where
+\begin{equation}\label{eq:caps}
+ M_{K,d}=
+ \begin{cases}
+  W_0+K-2,&d=1,\\
+  \min(W_0,3K),& d\ \text{even},\ e\le K,\\
+  \min(W_0+\rho_d,W_1),&d\ge3\ \text{odd},\ e\le K,\\
+  0,&d\ \text{even},\ e>K,\\
+  \rho_d,&d\ \text{odd},\ e>K .
+ \end{cases}
+\end{equation}
+The bounds \(W_0\) at even order and \(W_0+\rho_d\) at odd order
+\(d\ge3\) already hold for the mixed functional
+\cite[Proposition~4.3]{mixed}. For \(e>K\) the nodes are distinct and
+the last two bounds are \cite[Lemmas~4.1 and~4.4]{mixed}. For \(d>2K\)
+there are no poles. Our even-order argument supplies \(3K\), and the
+odd-order argument supplies \(W_1\), including \eqref{eq:rootone}.
+Thus \(M_{K,d}\) bounds the pole order of every mixed determinant
+coefficient. Since the only possible denominator factors apart from
+\(\tau\) are the monic \(\Phi_d\), divisibility in \(\Q[\tau]\) by
+their required powers gives divisibility in \(\Z[\tau]\) after clearing
+a Laurent monomial. This proves \eqref{eq:clear}. The programs in
+the \hyperref[sec:verification]{Verification section} check these bounds
+at integer bases and with the base left as an indeterminate.
+
+\subsection{The cost of the common denominator}
+
+For fixed \(b\ge2\), Krisman's estimate for the exponents
+in \eqref{eq:caps} gives
+\begin{equation}\label{eq:cost}
+ \log C_K(b)\le(C+o(1))K^3\log b,\qquad
+ \pi^2 C=8I_e+4(I_o+\tfrac13).
+\end{equation}
+Krisman computes the even-order integral \(I_e=21/32\) and bounds
+\(C\le1.0505756\) \cite[Section~6 and Proposition~6.5]{integer}.
+For odd orders \(d\), put \(x=d/K\). The cyclotomic degrees
+\(\varphi(d)=\deg\Phi_d\) give the limiting weight \((4/\pi^2)x\,dx\),
+since their sum over odd \(d\le y\) is asymptotic to \(2y^2/\pi^2\).
+When \(K<d\le2K\), \eqref{eq:caps} gives the exponent
+\(\rho_d=K(1-x/2)-1/2\). Thus these orders supply the term
+\(\int_1^2 x(1-x/2)\,dx=1/3\) in \eqref{eq:cost}.
+
+The remaining integral \(I_o\) comes from odd orders \(d\le K\).
+Write \(K=md+s\), \(0\le s<d\). Of the \(d\) clusters, \(d-s\) have
+size \(m\) and \(s\) have size \(m+1\). For a cluster \(l<e\) of size
+\(m\), the contributions to \(W_0,W_1\) are
+\[
+ c_m=\sum_{j=0}^{m-2}\max(0,m+2-2j),\qquad
+ \widetilde c_m=1+\sum_{j=0}^{m-2}\max(1,m+2-2j).
+\]
+The counts divided by \(K\) are \((m+1)x-1\) and \(1-mx\), both
+linear in \(x\). At \(x=1/m\) all clusters have size \(m\).
+The ordinary cluster weights thus give linear interpolants \(g,\widetilde g\)
+with respective values \(c_m/m,\widetilde c_m/m\) at these nodes.
+The exceptional cluster \(l=e\) changes each normalized total by at most
+\(3/K\) \cite[Lemma~6.1]{integer}.
+The minimum in the odd-order exponent of \eqref{eq:caps} gives
+\[
+ I_o=\int_0^1 x\min\!\big(g(x)+1-x/2,\widetilde g(x)\big)\,dx .
+\]
+On \([1/3,1]\) the first three nodes give \(g(x)=4-4x\) and
+\(\widetilde g(x)=4-3x\). The two branches of the minimum cross at
+\(2/3\), so this part of the integral is
+\[
+ \int_{1/3}^{2/3}(4-3x)x\,dx
+ +\int_{2/3}^{1}(5-\tfrac92x)x\,dx=\frac{20}{27}.
+\]
+For \(m=3\) the difference \(\widetilde c_m-c_m\) is \(1\).
+For \(m\ge4\) it is \(\lfloor(m-2)/2\rfloor\), by counting the terms
+raised to \(1\). Thus \(\widetilde g-g\le1/2\) at every node
+\(1/m\le1/3\) and throughout \((0,1/3]\) by interpolation.
+Since \(1-x/2\ge5/6\) there, the minimum is \(\widetilde g\).
+
+We now integrate \(x\widetilde g(x)\) on \((0,1/3]\).
+Write \(\epsilon_m=(-1)^m\). Summing the cluster weights for even
+and odd \(m\) gives the node value
+\[
+ y_m=\widetilde g(1/m)=\frac m4+2+\frac{7+\epsilon_m}{8m}
+ \qquad(m\ge3).
+\]
+On \([a,z]=[1/(m+1),1/m]\), integration of the affine interpolant gives
+\[
+ T_m=\int_a^z x\widetilde g(x)\,dx
+    =\frac{z-a}{6}\big((2a+z)y_{m+1}+(a+2z)y_m\big).
+\]
+Substituting \(y_m,y_{m+1}\) and collecting terms gives a telescoping sum
+\[
+ T_m=R_m-R_{m+1}+\frac{1-\epsilon_m}{12m^2},\qquad
+ R_m=\frac1{6m}+\frac{23+\epsilon_m}{24m^2}
+                  +\frac{7+\epsilon_m}{24m^3}.
+\]
+The \hyperref[sec:verification]{audit program} checks this identity
+after clearing denominators for each parity of \(m\).
+Since \(R_3=1/6\) and \(R_m\to0\), only the odd reciprocal squares
+contribute to the remaining series. Their sum over all positive odd
+integers is \(\pi^2/8\), so
+\[
+ \int_0^{1/3}x\widetilde g(x)\,dx=\sum_{m\ge3}T_m
+   =\frac16+\frac16\left(\frac{\pi^2}{8}-1\right)=\frac{\pi^2}{48}.
+\]
+Adding the two integrals and substituting into \eqref{eq:cost} gives
+\begin{equation}\label{eq:exact-cost}
+ I_o=\frac{20}{27}+\frac{\pi^2}{48},\qquad
+ C=\frac1{12}+\frac{1031}{108\pi^2}<\frac{19}{18}.
+\end{equation}
+The strict inequality is equivalent to \(\pi^2>1031/105\), which
+follows from \(\pi>3.14\). Numerically \(C\approx1.05057537347\),
+leaving a margin of \(19/18-C\approx0.00498018208\).
+
+\section{Proof of Theorem~\texorpdfstring{\ref*{thm:main}}{1}}\label{sec:finish}
+
+\begin{proof}
+Suppose \(1,A_b,B_b\) satisfy a nontrivial rational relation. Clearing
+denominators gives integers \(u,v\), not both zero, for which
+\(\xi=uA_b+vB_b=a/m\) with \(a\in\Z\), \(m\ge1\).
+By cyclotomic reciprocity, \(C_K(1/b)\) and \(C_K(b)\) differ by a
+signed power of \(b\). Evaluating \eqref{eq:clear} at \(1/b\) therefore
+puts every coefficient of \(C_K(b)\Delta_K(X)\) in \(\Z[1/b]\).
+At the primes dividing \(b\), Lemma~\ref{lem:base} allows division by
+\(b^{G_K}\). The resulting polynomial has integer coefficients and
+degree at most \(K\), so
+\[
+     Y_K=m^K C_K(b)b^{-G_K}\Delta_K(a/m)\in\Z .
+\]
+Infinitely many \(Y_K\) are nonzero by \eqref{eq:nonzero}.
+The fixed denominator \(m\) costs only \(K\log m\). Combining
+\eqref{eq:real} and \eqref{eq:cost} along these indices gives
+\[
+     \log |Y_K|\le
+       \big(C-\tfrac56-\tfrac29+o(1)\big)K^3\log b .
+\]
+By \eqref{eq:exact-cost}, \(C<5/6+2/9=19/18\).
+Thus eventually \(0<|Y_K|<1\), a contradiction.
+This proves independence. In particular \(u=0,v=1,b=2\) gives the
+irrationality of the square-weighted sum that opened the paper.
+\end{proof}
+
+\clearpage
+\section*{Verification}\label{sec:verification}
+
+An independent AI audit of the December 2 draft found no gap in the
+written proof of Theorem~\ref{thm:main}. It checked the cited decay and
+nonvanishing arguments at \(t=1/b\) and the denominator bounds for
+arbitrary signed mixtures. From the root of the source bundle,
+\texttt{make check} runs the following programs. The last two use Python-FLINT.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \texttt{checks/check\_mixed.py} checks all 693 coefficient
+divisibilities in 111 determinant polynomials at bases \(2,3,6\), and
+the finite differences in Lemma~\ref{lem:jets}.
+\item \texttt{checks/check\_symbolic.py} computes 25 determinants over
+the rational function field in the base, including their pole orders
+at \(1\), and checks 100 integer-base specializations.
+\item \texttt{checks/independent\_checks.py} uses the basis \(F(s)/(s-r_a)\)
+to reproduce both determinant calculations. Three further examples at
+\(b=12\) bring the coefficient count to 716. It also checks the
+telescoping identity leading to \eqref{eq:exact-cost} as a polynomial
+identity for each parity of \(m\).
+\end{itemize}
+
+{\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{borwein} P.~B.~Borwein, On the irrationality of
+\(\sum (1/(q^n+r))\), \emph{J. Number Theory} \textbf{37} (1991), 253--259.
+\href{https://doi.org/10.1016/S0022-314X(05)80041-1}{doi:10.1016/S0022-314X(05)80041-1}.
+\bibitem{bv} P.~Bundschuh and K.~Väänänen,
+Linear independence of certain Lambert and allied series,
+\emph{Acta Arith.} \textbf{120} (2005), 197--209.
+\href{https://doi.org/10.4064/aa120-2-7}{doi:10.4064/aa120-2-7}.
+\bibitem{kratt} C.~Krattenthaler,
+A determinant identity for moments of orthogonal polynomials that
+implies Uvarov's formula for the orthogonal polynomials of rationally
+related densities (2021).
+\href{https://arxiv.org/abs/2103.03969}{arXiv:2103.03969}.
+\bibitem{mixed} S.~Krisman,
+Linear independence of reciprocal and reciprocal-cube sums of Lucas
+sequences (2026).
+\href{https://hexagonmath.org/2611.00702v1}{Hexagon 2611.00702v1}.
+\bibitem{integer} S.~Krisman,
+The series \(\sum_{n\ge1}b^{3n}/(b^{2n}-1)^3\) is irrational for every
+integer \(b\ge2\) (2026).
+\href{https://hexagonmath.org/2612.00128v1}{Hexagon 2612.00128v1}.
+\bibitem{mersenne} twinheterodox,
+The sum of the reciprocal Mersenne cubes is irrational (2026).
+\href{https://hexagonmath.org/2611.00643v1}{Hexagon 2611.00643v1}.
+\bibitem{uplift} uplift-universal-inc,
+Irrationality of the Lambert-series value \(\zeta_{1/p}(3)\),
+research draft, October 12, 2026.
+\href{https://github.com/uplift-universal-inc/qzeta_3-irrationality/blob/main/paper/main.pdf}{Author's manuscript}.
+\bibitem{uvarov} V.~B.~Uvarov, The connection between systems of
+polynomials orthogonal with respect to different distribution functions,
+\emph{USSR Comput. Math. Math. Phys.} \textbf{9} (1969), no.~6, 25--36.
+\href{https://doi.org/10.1016/0041-5553(69)90124-4}{doi:10.1016/0041-5553(69)90124-4}.
+\bibitem{zlog} W.~Zudilin, Approximations to \(q\)-logarithms and
+\(q\)-dilogarithms, with applications to \(q\)-zeta values,
+\emph{J. Math. Sci. (N.Y.)} \textbf{137} (2006), 4673--4683.
+\href{https://doi.org/10.1007/s10958-006-0263-y}{doi:10.1007/s10958-006-0263-y}.
+\bibitem{zgen} W.~Zudilin, On the irrationality of generalized
+\(q\)-logarithm, \emph{Res. Number Theory} \textbf{2} (2016), article~15.
+\href{https://doi.org/10.1007/s40993-016-0042-x}{doi:10.1007/s40993-016-0042-x}.
+\end{thebibliography}}
+\end{document}

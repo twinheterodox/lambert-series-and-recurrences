@@ -1,0 +1,59 @@
+Linear independence of two odd-index Lambert sums
+Review scope for the December 2, 2026 manuscript
+
+An independent AI session examined the December 2 working proof for every
+integer base b ≥ 2. It checked how Krisman's analytic estimates apply to
+the mixed weights and how the cyclotomic denominator extends to those
+weights. In particular, it checked the constant moment at the root 1,
+the even-root finite differences and the strict denominator-cost
+inequality. It also produced the elementary upper bound used in the
+first typeset draft.
+
+Two AI reviewers then independently read the first typeset December 2
+draft for mathematics, attribution and exposition. Both found the
+argument sound, including the order-one denominator estimate and the
+final strict inequality. One compared the full text with the working
+proof and identified Borwein's 1991 result for the unweighted sum.
+The other compared the analytic estimates with both Krisman papers,
+checked the base-prime exponent and checked the even-order row-weight
+sum for all cluster periods through determinant size 50. The revised
+manuscript incorporates their attribution and rank explanations.
+
+A subsequent independent AI audit examined the written proof in the
+December 2 typeset draft containing the bound I_o ≤ 1645/1728.
+It checked the use of the two analytic inputs at t=1/b for signed
+mixtures, the local denominator bounds, and the contradiction at every
+integer base. Its scope did not include rebuilding the external Lean
+projects. The audit evaluated the odd-order integral exactly. Section 4.4
+of the revised paper gives the telescoping calculation and its margin
+below 19/18. The introduction now explains the reciprocal and cube sums
+and the effect of the additional pole at 1.
+
+A final independent audit reviewed the eight-page December 2 version
+that explicitly answers the opening question by taking r = 0. It found
+the written proof ready for submission. By collecting the integral's
+contributions by interpolation node, the auditor independently obtained
+I_o = 20/27 + π²/48 and C = 1/12 + 1031/(108π²). The auditor rebuilt
+the PDF byte for byte, reproduced the outputs of the three verification
+programs, and checked the cited written arguments. The subsequent edit
+to Section 4.4 explains the mesh x = d/K for odd orders and the separate
+contribution from K < d ≤ 2K.
+
+The verification programs use different arithmetic. check_mixed.py
+works at specified integer bases, reconstructs the determinant as a
+polynomial in the unknown sum and checks its coefficients for divisibility.
+It also checks the formal power series identities and finite differences.
+check_symbolic.py independently constructs the full determinant with an
+indeterminate base using fraction-free elimination. Its 25 symbolic
+calculations determine pole orders at roots of unity. It checks the
+combined denominator and base divisibility at 100 specializations.
+
+independent_checks.py is the subsequent auditor's separate implementation.
+Its basis consists of the polynomials F(s)/(s-r_i). It checks the 25
+symbolic determinants and 100 specializations, all 693 original integer-base
+coefficients and 23 more at base 12. It also verifies the two parities
+of the telescoping identity as polynomial identities and gives independent
+rational bounds on the integral from 3,000 subintervals.
+
+The general result is the written proof in Sections 2–5. The programs
+test the finite ranges listed in their accompanying output files.
