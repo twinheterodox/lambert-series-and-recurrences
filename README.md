@@ -13,3 +13,7 @@ When the exponents are pairwise coprime and their reciprocals have finite sum, e
 Run `make check` with Python 3.9 or newer and NumPy. The two programs independently reproduce the bounds for the frequency of ones. Run `make` to build the paper with pdfLaTeX.
 
 [Reproduction details](README.txt) · [Verification programs](checks/) · [Audit scope](review/scope.txt)
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
