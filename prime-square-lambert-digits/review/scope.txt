@@ -1,0 +1,28 @@
+Review scope for the November 30, 2026 working manuscript
+
+The mathematical review covered the uniform prefix estimate, finite
+residue distributions, the support and atom arguments, the Fourier
+estimate for singularity, the digit-agreement limit along multiples
+of the periods, and the error terms in the numerical enclosure.
+The signed extension uses a conditional residue calculation to identify
+the support of the limiting distribution.
+
+The verification programs certify digits 32 through 40, compare 321
+finite orbit positions with exact fractional parts, enumerate the
+36 possible phases for periods 4 and 9, and reproduce the bounds
+[0.383422, 0.385089] by two integer implementations. These are finite
+computations. The estimates in the paper justify the infinite limits.
+
+An independent reviewer audited the November 30 reader draft before
+the carry and rounding-order clarifications. The review covered
+Theorems 1–3, the order of limits in the digit-disagreement formula,
+and the exposition. It included the support and singularity arguments
+for signed weights with overlapping exponents.
+
+Using arbitrary-precision arithmetic, the reviewer independently
+reproduced all four integers in the ascending-order certificate. Reversing
+the primes changed the missing mass from 11,623,950 units to 234,174.
+Both calculations gave [0.383422, 0.385089] after outward rounding.
+The revised proof specifies the prime order and distinguishes the carry
+for fixed phases from its expectation. The shift formula now appears in
+the introduction with the disagreement frequency for a normal expansion.

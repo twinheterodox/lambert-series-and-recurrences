@@ -1,0 +1,4 @@
+.build/
+__pycache__/
+/README.txt
+/paper/build-record.json

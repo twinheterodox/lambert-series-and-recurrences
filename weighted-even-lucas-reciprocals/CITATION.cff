@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the paper you use. The higher-weight paper is the preferred citation. The weight-two paper is listed under references."
+title: "Weighted reciprocal Lucas sums"
+type: software
+authors:
+  - name: twinheterodox
+repository-code: "https://github.com/twinheterodox/weighted-even-lucas-reciprocals"
+license: Apache-2.0
+preferred-citation:
+  type: report
+  title: "Higher weighted Lucas sums and even q-beta values"
+  authors:
+    - name: twinheterodox
+  year: 2026
+  url: "https://github.com/twinheterodox/weighted-even-lucas-reciprocals/blob/main/output/pdf/higher-weight-lucas-sums.pdf"
+references:
+  - type: article
+    title: "A weighted reciprocal Lucas sum lies outside ℚ(√5)"
+    authors:
+      - name: twinheterodox
+    year: 2026
+    journal: Hexagon
+    number: "2611.00639v1"
+    url: "https://hexagonmath.org/2611.00639v1"

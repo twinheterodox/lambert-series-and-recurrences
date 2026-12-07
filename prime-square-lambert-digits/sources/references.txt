@@ -1,0 +1,64 @@
+Reading and attribution for the November 30, 2026 manuscript
+
+The infinite-series arguments and the numerical enclosure are given in
+the manuscript. The related works below identify the earlier results
+used to formulate the digit-frequency question and the residue model.
+
+P. Erdős, On the irrationality of certain series, Math. Student 36,
+222–226. The theorem on p. 222 treats positive selections on pairwise
+coprime exponents with summable reciprocals.
+https://www.renyi.hu/~p_erdos/1969-09.pdf
+
+L. Mirsky, Arithmetical pattern problems relating to divisibility by
+rth powers, Proc. London Math. Soc. (2) 50, 497–508. The comparison
+with squarefree indicator patterns follows the statement and attribution
+in Cellarosi and Sinai, Section 3. The publisher's original PDF was
+unavailable in the literature search.
+https://doi.org/10.1112/plms/s2-50.7.497
+
+F. Cellarosi and Ya. G. Sinai, Ergodic properties of square-free numbers.
+Section 2 gives the squarefree density, Section 3 describes the pattern
+formula, and the Main Theorem identifies the rotation for the indicator.
+https://doi.org/10.4171/JEMS/394
+
+E. H. El Abdalaoui, M. Lemańczyk and T. de la Rue, A dynamical point of
+view on the set of B-free integers. Section 2.3 and Theorem 4.1 model
+the divisibility indicator using the product of finite cyclic groups.
+https://doi.org/10.1093/imrn/rnu164
+https://arxiv.org/abs/1311.3752v3
+
+R. Crandall, The googol-th bit of the Erdős–Borwein constant. The
+concluding questions ask about the frequency of ones and recurrence of 11
+for the sum over all positive integer exponents.
+https://doi.org/10.1515/integers-2012-0007
+
+J. M. Campbell, On the binary digits of the Erdős–Borwein constant.
+Theorem 1 proves that 11 recurs infinitely often in the full series.
+Section 4 asks about recurrence of arbitrary binary words.
+https://arxiv.org/abs/2605.24160v1
+
+A. G. Postnikov and I. I. Pyatetskii, On Bernoulli-normal sequences
+of symbols. Historical comparison based on the bibliographic record
+and the account in Madritsch and Mance, Section 5.4.
+https://www.mathnet.ru/eng/im4030
+
+M. G. Madritsch and B. Mance, Construction of μ-normal sequences.
+Section 5.4 gives an unfair-coin example and credits the earlier work
+of Postnikov and Pyatetskii.
+https://doi.org/10.1007/s00605-015-0837-1
+https://arxiv.org/abs/1206.4950v3
+
+A. DeLapo, Bernoulli randomness and Bernoulli normality. Example 3.2
+and Theorem 3.3 of the preprint give the explicit one-third example
+and the frequencies of all words under the digit recoding.
+https://doi.org/10.1002/malq.202000082
+https://arxiv.org/abs/2007.01854v2
+
+W. Cook, Irrationality criteria for Lambert subseries, Appendix A.
+The average over the zero residue class is the same finite geometric
+sum used to put the starting point in the support in Theorem 3.
+https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+
+twinheterodox, Rational relations among sparse Lambert sums. Theorem 1
+characterizes the irrational case for the signed weights in Theorem 3.
+https://hexagonmath.org/2611.01392v1

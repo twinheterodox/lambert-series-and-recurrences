@@ -1,0 +1,38 @@
+December 1, 2026 working manuscript
+
+The authoring review checked the equal prime-count losses at the first
+K positions, avoidance of all dilation primes at the retained positions,
+the size of the marked-prime modulus relative to the sample interval,
+and the transfer of four moments after taking independent copies.
+It also compared the theorem with the signed sparse-support criterion,
+the finite-multiplier theorem, and the all-squarefree and parity examples.
+The revised opening was read starting at Section 1. It defines the
+smaller and larger primes before using them and explains which restriction
+on the pair enters each of the two earlier results.
+
+An independent AI reviewer examined the six-page December 1 reader draft before
+the revision that introduced the prime sum and the prime-pair sum together.
+It checked Theorem 1 from exact cancellation and isolation of the marked
+position through the uniform moments and the lower bound 5/128 for the
+lower limit of the mean distance. It reported no gap and also reviewed the exposition.
+It used the published degree-one results and did not establish priority.
+
+The auditor's program in checks/independent_checks.py reproduces 240,000
+divisor coefficients, all 40 early depths and 5,566,656 retained
+projections through four blocks, and the laws on periods 2,310 and 30,030.
+The post-audit revision incorporates the review's suggestions on reading
+order, historical attribution, equal prime losses, and the moment test.
+The revised seven-page PDF was rendered and read in order. A clean
+build reproduced it byte for byte. Both checkers passed, and the
+independent checker's output matched the original audit log.
+
+A subsequent exposition review covered the abstract, introduction, entire
+proof, verification paragraph, and layout of the seven-page revision.
+The reviewer read the introduction without the abstract and endorsed
+its account of the prime-pair case. The two main recommendations were
+to derive the numerator before Lemma 2 and to carry the proof overview
+through the contradiction from the second and fourth moments. The local
+recommendations concerned the lead-in to Theorem 1, the interpretation
+of the quadratic coefficient, the comparison with Duverney and Tachiya,
+and identifying the independent AI reviewer. These edits are included
+in the subsequent revision.

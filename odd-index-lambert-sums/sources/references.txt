@@ -1,0 +1,26 @@
+Linear independence of two odd-index Lambert sums
+Primary proof inputs
+
+Shawn Krisman, Linear independence of reciprocal and reciprocal-cube
+sums of Lucas sequences, Hexagon 2611.00702v1.
+https://hexagonmath.org/2611.00702v1
+
+Definition 2.3 and Lemma 2.4 supply the mixed functional and its moments.
+Propositions 3.1 and 6.1 give decay and nonvanishing at the real parameter
+used here. Section 4 gives the coarse cyclotomic bounds.
+
+Shawn Krisman, The series ∑_{n≥1} b^{3n}/(b^{2n}−1)^3 is irrational
+for every integer b≥2, Hexagon 2612.00128v1.
+https://hexagonmath.org/2612.00128v1
+
+Proposition 3.1 treats divisibility at primes of the base. Theorem 5.1
+and Corollary 5.3 specify the cyclotomic denominator for the cube.
+Section 6 supplies the integral formula for the cost of this choice of
+denominator, and Proposition 6.5 gives its numerical upper bound.
+Section 4 of the present manuscript proves that this same denominator
+works for arbitrary mixed weights and evaluates its odd-order integral
+in closed form.
+
+The references in the manuscript give the original sources for
+rationally modified moments, the determinant estimates for q-series,
+and the earlier independence results at one and two bases.

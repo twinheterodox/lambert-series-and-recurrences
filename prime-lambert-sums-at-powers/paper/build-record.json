@@ -1,0 +1,17 @@
+{
+  "title": "Prime Lambert sums at powers of one base",
+  "author": "twinheterodox",
+  "edition": "November 29, 2026 working paper",
+  "source": "paper/prime-lambert-sums-at-powers.tex",
+  "output": "output/pdf/prime-lambert-sums-at-powers.pdf",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 8,
+  "build": "Two pdfLaTeX passes from a clean copy reproduced the reader PDF byte for byte. The final TeX log contained no box, reference, or citation warnings. qpdf verified the PDF structure.",
+  "layout": "All eight pages were rendered and visually checked. Every extracted word box is inside the page margins. The PDF has nine distinct external reference targets.",
+  "checks": {
+    "command": "make check",
+    "signed_tails": "40 early-depth cancellations, 5,566,656 retained projections tested for distinctness within each depth, 360 infinite-tail identities in finite prime models, 60 signed phases, and 48 local variances.",
+    "periodic_masks": "696 exact one-prime changes, 770 progression checks, and 1467 coefficient and mask checks.",
+    "prime_weights": "The three exact variance cutoffs were 3557, 6761, and 5437. All 729 cyclotomic columns and 2916 exact expansions passed."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Lambert sums over products of distinct primes",
+  "author": "twinheterodox",
+  "edition": "December 1, 2026 manuscript revised after the mathematical and exposition audits",
+  "source": "paper/prime-product-lambert-sums.tex",
+  "output": "output/pdf/prime-product-lambert-sums.pdf",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 7,
+  "build": "Two pdfLaTeX passes. A clean replay reproduced the PDF byte for byte. The final log has no box, citation or reference warnings. qpdf checked the PDF structure.",
+  "layout": "All seven pages rendered and inspected. All 4,713 extracted word boxes are inside the page area. The reader PDF has ten external reference targets and uses blue text for links.",
+  "checks": {
+    "command": "make check",
+    "coefficients": 5000,
+    "early_depths": 12,
+    "retained_projections": 9408,
+    "balanced_early_arguments": 64,
+    "marked_or_unmarked_retained_arguments": 192,
+    "finite_model_period": 2310,
+    "independent": {
+      "program": "checks/independent_checks.py",
+      "coefficients": 240000,
+      "early_depths": 40,
+      "retained_projections": 5566656,
+      "max_blocks": 4,
+      "balanced_early_arguments": 168,
+      "marked_or_unmarked_retained_arguments": 252,
+      "finite_model_periods": [2310, 30030]
+    }
+  }
+}

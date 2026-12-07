@@ -1,0 +1,9 @@
+{
+  "stdout_lines": [
+    "trace=3, A=3, r=1, n=1: 2 rational coefficients; all integral after clearing; denominator has 2 digits",
+    "trace=3, A=21, r=3, n=1: 11 rational coefficients; all integral after clearing; denominator has 28 digits",
+    "trace=3, A=21, r=3, n=3: 11 rational coefficients; all integral after clearing; denominator has 87 digits",
+    "trace=3, A=21, r=3, n=5: 11 rational coefficients; all integral after clearing; denominator has 192 digits",
+    "trace=4, A=21, r=3, n=3: 11 rational coefficients; all integral after clearing; denominator has 107 digits"
+  ]
+}

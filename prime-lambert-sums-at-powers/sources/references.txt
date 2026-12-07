@@ -1,0 +1,52 @@
+Sources for Prime Lambert sums at powers of one base
+
+P. Erdős, On the irrationality of certain series. Page 222 records the
+all-prime question and the positive result for pairwise coprime
+exponents with convergent reciprocal sum.
+https://www.renyi.hu/~p_erdos/1969-09.pdf
+
+K. Pratt, The irrationality of an infinite series involving ω(n) under
+a prime tuples conjecture. Theorem 1.3 treats each fixed integer base
+under a uniform prime-tuples hypothesis.
+https://doi.org/10.1016/j.jnt.2025.02.010
+
+T. Tao and J. Teräväinen, Quantitative correlations and some problems
+on prime factors of consecutive integers. Theorem 1.3 gives the binary
+all-prime result. The discussion just after the theorem gives the base
+extension. Section 5 supplies the integer-tail, signed-cube, and
+independent-residue arguments adapted here.
+https://arxiv.org/abs/2512.01739v2
+
+S. K. Jha, Rationality and periodicity for additive arithmetic functions.
+Theorem 1.1 includes bounded integer prime weights at a single base
+by taking the higher prime-power increments to be zero.
+https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+
+D. Duverney and Y. Tachiya, Refinement of the Chowla–Erdős method and
+linear independence of certain Lambert series. Theorem 1.2 assumes both
+a divisibility condition and a progression growth condition. Corollary
+1.2 and Example 1.1 give independence at powers of two for the sums over
+squarefree exponents.
+https://doi.org/10.1515/forum-2018-0299
+
+L. Hajdu and R. Tijdeman, Algebraic aspects of discrete tomography.
+Section 2 describes the directional-polynomial construction for signed
+arrays with vanishing line sums. The paper here uses six surviving
+digits and checks their separation in later projections.
+https://doi.org/10.1515/crll.2001.037
+
+W. Cook, Irrationality criteria for Lambert subseries, September 30,
+2026. Appendix A gives a proof of the positive case with arbitrary
+exponents of finite reciprocal sum.
+https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+
+twinheterodox, Signed prime Lambert sums and independence in arithmetic
+progressions. Sections 3–4 develop the signed residue model.
+https://hexagonmath.org/2611.01221v1
+
+twinheterodox, Rational relations among sparse Lambert sums. Theorem 1
+already implies the power-base criterion when the active primes have
+convergent reciprocal sum. After removing the primes dividing the common
+period, the exponents jp in that application are distinct. Section 2
+develops the finite-residue approximation used in the sparse branch.
+https://hexagonmath.org/2611.01392v1

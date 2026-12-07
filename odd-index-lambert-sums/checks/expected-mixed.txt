@@ -1,0 +1,8 @@
+Checked formal series coefficients through degree 160: 5600
+Exact rational determinant polynomials: 111
+Coefficients simultaneously satisfying both divisibility bounds: 693
+The order-one exponent uses the sharper odd-cluster bound.
+Determinants checked at two extra rational arguments and by their leading coefficients.
+Bases 2, 3, 6; K=2,...,8 for five weights, K=9,10 also for (u,v)=(-9,1).
+Vanishing finite differences at even roots in F_241: 27990
+Orders 2,4,6,8,10,12,16,20,24; all primitive roots; Taylor degrees 0,...,5.
