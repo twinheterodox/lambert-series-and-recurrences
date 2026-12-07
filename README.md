@@ -15,3 +15,7 @@ $$
 The paper proves that $1,A_b,B_b$ are linearly independent over the rationals. In particular, $B_b-rA_b$ is irrational for every rational $r$.
 
 The [build and verification instructions](README.txt) explain how to reproduce the eight-page PDF and run the [three exact-arithmetic checks](checks/). The [review record](review/scope.txt) describes the scope of the independent checks.
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
