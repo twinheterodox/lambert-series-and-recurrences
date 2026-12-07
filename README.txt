@@ -47,3 +47,10 @@ The named external inputs, versions and section numbers are in the
 manuscript. The proof for unbounded determinant size uses those results
 and the arguments in Sections 3–5. The finite checks can be replayed
 independently of the PDF build.
+
+License
+
+Project-owned material in this repository, including the corresponding files
+in earlier public versions and downloads, is available under the Apache
+License, Version 2.0. The full text is in LICENSE. Third-party material
+retains its own terms. Existing license grants continue to apply.
