@@ -4,7 +4,7 @@ title: "Weighted reciprocal Lucas sums"
 type: software
 authors:
   - name: twinheterodox
-repository-code: "https://github.com/twinheterodox/weighted-even-lucas-reciprocals"
+repository-code: "https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/weighted-even-lucas-reciprocals"
 license: Apache-2.0
 preferred-citation:
   type: report
@@ -12,7 +12,7 @@ preferred-citation:
   authors:
     - name: twinheterodox
   year: 2026
-  url: "https://github.com/twinheterodox/weighted-even-lucas-reciprocals/blob/main/output/pdf/higher-weight-lucas-sums.pdf"
+  url: "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/main/weighted-even-lucas-reciprocals/output/pdf/higher-weight-lucas-sums.pdf"
 references:
   - type: article
     title: "A weighted reciprocal Lucas sum lies outside ℚ(√5)"

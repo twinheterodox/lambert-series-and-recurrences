@@ -8,7 +8,7 @@ The alternating sum of the reciprocal cubes of the Fibonacci numbers is irration
 
 ## Reproduce the finite checks
 
-From the repository root, run
+From this paper’s directory, run
 
 ~~~sh
 python3 -m pip install -r checks/requirements.txt

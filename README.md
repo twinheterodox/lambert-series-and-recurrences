@@ -1,4 +1,24 @@
-# The weight-three Lambert sum at the golden ratio is irrational
+# Lambert series and recurrence sequences
+
+Project-owned material is available under the [Apache License, Version 2.0](LICENSE). Earlier license grants and third-party notices continue to apply.
+
+## Prime and sparse exponents
+
+- [Signed prime Lambert sums and independence in arithmetic progressions](prime-lambert-sums/output/pdf/prime-lambert-sums.pdf) · [Source and checks](prime-lambert-sums/)
+- [Prime Lambert sums at powers of one base](prime-lambert-sums-at-powers/output/pdf/prime-lambert-sums-at-powers.pdf) · [Source and checks](prime-lambert-sums-at-powers/)
+- [Lambert sums over products of distinct primes](prime-product-lambert-sums/output/pdf/prime-product-lambert-sums.pdf) · [Source and checks](prime-product-lambert-sums/)
+- [Rational relations among sparse Lambert sums](sparse-lambert-sums/output/pdf/sparse-lambert-sums.pdf) · [Source and checks](sparse-lambert-sums/)
+- [Frequencies of digit blocks in sparse Lambert sums](prime-square-lambert-digits/output/pdf/prime-square-lambert-digits.pdf) · [Source and checks](prime-square-lambert-digits/)
+
+## Lucas sequences, Fibonacci numbers and odd-index sums
+
+- [Higher weighted Lucas sums and even q-beta values](weighted-even-lucas-reciprocals/output/pdf/higher-weight-lucas-sums.pdf) · [Source and checks](weighted-even-lucas-reciprocals/)
+- [A weighted reciprocal Lucas sum lies outside ℚ(√5)](weighted-even-lucas-reciprocals/output/pdf/weighted-even-lucas-reciprocals.pdf) · [Source and checks](weighted-even-lucas-reciprocals/)
+- [The alternating sum of reciprocal Fibonacci cubes is irrational](alternating-lucas-cubes/output/pdf/alternating-lucas-cubes.pdf) · [Source and checks](alternating-lucas-cubes/)
+- [A signed sum of reciprocal Fibonacci squares](signed-fibonacci-squares/output/pdf/signed-fibonacci-squares.pdf) · [Source and checks](signed-fibonacci-squares/)
+- [Linear independence of two odd-index Lambert sums](odd-index-lambert-sums/output/pdf/odd-index-lambert-sums.pdf) · [Source and checks](odd-index-lambert-sums/)
+
+## The weight-three Lambert sum at the golden ratio is irrational
 
 **twinheterodox · 18 November 2026 · Number theory**
 

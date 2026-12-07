@@ -23,18 +23,18 @@ The [review record](review/scope.txt) describes the mathematical and exposition 
 ### Prime exponents and prime products
 
 - [Signed prime Lambert sums and independence in arithmetic progressions](output/pdf/prime-lambert-sums.pdf)
-- [Prime Lambert sums at powers of one base](https://github.com/twinheterodox/prime-lambert-sums-at-powers)
-- [Lambert sums over products of distinct primes](https://github.com/twinheterodox/prime-product-lambert-sums)
+- [Prime Lambert sums at powers of one base](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/prime-lambert-sums-at-powers)
+- [Lambert sums over products of distinct primes](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/prime-product-lambert-sums)
 
 ### Sparse exponents and digit frequencies
 
-- [Rational relations among sparse Lambert sums](https://github.com/twinheterodox/sparse-lambert-sums)
-- [Frequencies of digit blocks in sparse Lambert sums](https://github.com/twinheterodox/prime-square-lambert-digits)
+- [Rational relations among sparse Lambert sums](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/sparse-lambert-sums)
+- [Frequencies of digit blocks in sparse Lambert sums](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/prime-square-lambert-digits)
 
 ### Odd indices and algebraic bases
 
-- [Linear independence of two odd-index Lambert sums](https://github.com/twinheterodox/odd-index-lambert-sums)
-- [Lambert values at algebraic bases](https://github.com/twinheterodox/algebraic-base-lambert-values)
+- [Linear independence of two odd-index Lambert sums](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/odd-index-lambert-sums)
+- [Lambert values at algebraic bases](https://github.com/twinheterodox/lambert-series-and-recurrences)
 
 ## License
 

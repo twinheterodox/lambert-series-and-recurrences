@@ -4,7 +4,7 @@ title: "The weight-three Lambert sum at the golden ratio is irrational"
 type: software
 authors:
   - name: twinheterodox
-repository-code: "https://github.com/twinheterodox/algebraic-base-lambert-values"
+repository-code: "https://github.com/twinheterodox/lambert-series-and-recurrences"
 license: Apache-2.0
 preferred-citation:
   type: report
@@ -19,10 +19,10 @@ references:
     authors:
       - name: twinheterodox
     year: 2026
-    url: "https://github.com/twinheterodox/algebraic-base-lambert-values/blob/main/output/pdf/lambert-height.pdf"
+    url: "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/main/output/pdf/lambert-height.pdf"
   - type: report
     title: "The sum of the reciprocal Mersenne cubes is irrational"
     authors:
       - name: twinheterodox
     year: 2026
-    url: "https://github.com/twinheterodox/algebraic-base-lambert-values/blob/main/output/pdf/reciprocal-mersenne-cubes.pdf"
+    url: "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/main/output/pdf/reciprocal-mersenne-cubes.pdf"

@@ -8,7 +8,7 @@ denominator L_(2m) lies outside the rational span of 1 and the sum with
 numerator m. The proof also gives infinite rational rank for the weighted
 sums at each fixed even Lucas stride.
 
-Read output/pdf/higher-weight-lucas-sums.pdf. From the repository root
+Read output/pdf/higher-weight-lucas-sums.pdf. From this paper’s directory
 run the following commands to reproduce its five pages and exact checks.
 
     mkdir -p build/higher-weight-lucas-sums

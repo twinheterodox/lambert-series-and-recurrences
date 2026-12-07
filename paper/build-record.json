@@ -1,8 +1,8 @@
 {
   "source": "paper/algebraic-base-lambert-values.tex",
-  "source_sha256": "8394f64f34fa76d89bb2a46416fd267d788bf3e8023543d4f3eaceba12a9c39e",
+  "source_sha256": "6fc1b0f3d1ea9659f65147e3b2800f73ba46d6871d9f53d471ad633caf45dbbd",
   "pdf": "output/pdf/algebraic-base-lambert-values.pdf",
-  "pdf_sha256": "8e0b1a5d0fb47efb06d477e398aa36df762ce48583b816372e8f3fcb65859ac2",
+  "pdf_sha256": "a76f91d10e56d8191db3d0169aa16470865c14c393bba34148bf13bab1de1b3a",
   "pages": 7,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,
