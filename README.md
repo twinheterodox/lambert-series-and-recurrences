@@ -13,3 +13,7 @@ The sum $\sum_{p<q} 1/(2^{pq}-1)$ over pairs of distinct primes is irrational. I
 Run `make check` with Python 3.8 or later. The two programs use only the standard library. The independent checker verifies 240,000 divisor coefficients and tests the signed construction through four blocks. Run `make` to build the paper with pdfLaTeX.
 
 [Reproduction details](README.txt) · [Verification programs](checks/) · [Independent audit scope](review/scope.txt)
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
