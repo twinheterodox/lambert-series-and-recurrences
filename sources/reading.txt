@@ -1,0 +1,49 @@
+Source editions and their role in the argument
+
+The references in the manuscript link to the editions below.
+
+S. Krisman, Hexagon 2612.00428v1. The inputs used are the determinant in
+Section 2, Propositions 3.2, 4.1 and 5.1, Definition 6.2, Corollary 6.8,
+Lemma 7.5 and Proposition 7.6(i). The real base restrictions are examined
+in Section 3 of the present paper. Krisman's Corollary 1.2, Conjecture 1.3
+and Remark 9.5(2) fix the historical scope. Section 5 of his article
+contains the translated tails and the exceptional entry used in the
+direct proof for quadratic bases. In Proposition 4.1 the kernel equations
+kill the first K coefficients of the auxiliary transform at infinity.
+Multiplication by the interpolation polynomial supplies its prescribed zeros.
+https://hexagonmath.org/abs/2612.00428v1
+
+twinheterodox, Hexagon 2611.00639v1, Sections 3 and 5. Source of the
+polynomial normalization and closed unit disk norm argument for conductor
+four. The present manuscript gives their conductor-three counterparts.
+https://hexagonmath.org/abs/2611.00639v1
+
+W. Zudilin, Research in Number Theory 2 (2016), article 15, Section 4,
+equation (8). A human antecedent for cubic Hankel determinant decay.
+https://doi.org/10.1007/s40993-016-0042-x
+
+uplift-universal-inc, Irrationality of the q-Catalan value, Sections 3–4.
+These are the conductor-four prime-divisibility and cyclotomic calculations
+adapted by Krisman for conductor three.
+https://github.com/uplift-universal-inc/q-catalan-irrationality
+
+D. Duverney, Ke. Nishioka, Ku. Nishioka and I. Shiokawa, Proc. Japan
+Acad. Ser. A 73 (1997), 140–142. Bibliographic details from the journal
+record. The authors' 1998 RIMS exposition, Theorem 2, p. 94, applies
+with s = 1, alpha = phi^2 and beta = phi^(-2), where phi is the golden
+ratio. Then alpha - beta = sqrt(5) and U_n = F_(2n), giving
+transcendence of the unsigned sum on exactly the even Fibonacci indices.
+https://doi.org/10.3792/pjaa.73.140
+https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1060-10.pdf#page=4
+
+H. Ei, F. Luca and Y. Tachiya, Studia Sci. Math. Hungar. 54 (2017),
+61–81. The comparison uses the first-power character sums displayed in
+the authors' 2015 MSJ announcement, talk 48. The journal metadata and
+abstract were checked separately.
+https://doi.org/10.1556/012.2017.54.1.1354
+https://www.mathsoc.jp/en/assets/file/meeting/kyoto-sangyo15sept/program/summary15sept_en_20150825.pdf
+
+F. Calegari, V. Dimitrov and Y. Tang, arXiv:2408.15403v2. The principal
+linear-independence theorem gives the endpoint T=2. The cited edition and
+the Berkeley and Chicago author copies agree on that statement.
+https://arxiv.org/abs/2408.15403v2

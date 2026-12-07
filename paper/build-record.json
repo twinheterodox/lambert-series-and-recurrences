@@ -1,0 +1,24 @@
+{
+  "source": "paper/signed-fibonacci-squares.tex",
+  "output": "output/pdf/signed-fibonacci-squares.pdf",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "command": "make",
+  "pages": 7,
+  "source_date_epoch": 1796558400,
+  "pdf_author": "twinheterodox",
+  "clean_rebuild_byte_identical": true,
+  "exact_checks": {
+    "command": "make check",
+    "sympy": "1.14.0",
+    "output": "checks/expected.txt",
+    "matched_recorded_output": true
+  },
+  "layout_checks": {
+    "all_pages_raster_reviewed": true,
+    "undefined_references_or_citations": false,
+    "overfull_boxes": false,
+    "internal_link_annotations": 59,
+    "external_link_annotations": 11,
+    "blue_text_verified_at_every_link": true
+  }
+}

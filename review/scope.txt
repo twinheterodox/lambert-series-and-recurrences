@@ -1,0 +1,28 @@
+Scope of the December 6, 2026 review
+
+Two independent AI collaborators checked the research argument before it
+was typeset. They compared the conductor-three determinant inputs with
+Krisman's December 4 preprint and checked the specialization to quadratic
+bases and to Pisot and Salem bases.
+
+Both subsequently read the seven-page manuscript. The mathematical review
+covered Corollary 3, the real-variable estimates (including 1 < b < 2),
+Laurent and polynomial integrality, the closed unit disk estimate, and
+the direct calculation at the reciprocal embedding. The reader of the
+introduction checked that the Fibonacci example could be followed without
+the abstract and compared the historical claims with the cited sources.
+
+The final version identifies the earlier nonintegral rational traces
+T = B + 1/B, credits the translated-tail calculation used in the direct
+argument, and points to that proof from the proof of Theorem 1. The written
+argument takes the cited cyclotomic denominator bounds as input. The
+bundled checks cover the finite examples listed in the Verification section.
+
+A separate December 6 audit reviewed the revision whose abstract names
+Pisot and Salem bases. It covered the field exclusion, the trace and
+Fibonacci specializations, and both determinant arguments. Its
+independent calculation bounded the cubic saving 1.3984375 - C(7/8)
+between 0.057149191038 and 0.057149195811. Rerunning the audit program
+reproduced its recorded output. The subsequent exposition revision
+identifies the classical unsigned sum on the same even indices and
+derives the two interpolation conditions from the kernel equations.

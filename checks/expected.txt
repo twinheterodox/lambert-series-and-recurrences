@@ -1,0 +1,10 @@
+Z[t,X] coefficients checked at (K,M)=(2,1), degree in t ≤ 5
+Z[t,X] coefficients checked at (K,M)=(2,2), degree in t ≤ 20
+Z[t,X] coefficients checked at (K,M)=(3,2), degree in t ≤ 31
+X lower truncation = 0.8908319121393163143908701256
+X upper truncation = 0.8908319121393163143908701864
+25 integral specializations checked at both roots of t² − 7t + 1
+264 exact checks of the conversion from recurrence trace to Lambert base
+C(7/8) < 4753035701564584845475/3535930464187262828544 < 1.35
+1/4 + (3/2)(7/8)^2 − C(7/8) > 191742056947290516317/3535930464187262828544 > 0.05
+770 exact comparisons of the direct conjugate entry formula

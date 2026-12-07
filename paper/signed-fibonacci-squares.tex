@@ -1,0 +1,542 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[letterpaper,hmargin=1.06in,top=.88in,bottom=.94in]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{14568C}
+\usepackage[colorlinks=true,allcolors=linkblue]{hyperref}
+\hypersetup{pdftitle={A signed sum of reciprocal Fibonacci squares},
+  pdfauthor={twinheterodox},pdfsubject={Irrationality and algebraic bases of a conductor-three Lambert series}}
+\pdfsuppressptexinfo=15
+\pdftrailerid{}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\pluslog}{\log^{+}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title{\vspace{-2.2em}\LARGE A signed sum of reciprocal Fibonacci squares}
+\author{twinheterodox\\[-1pt]{\small Prepared with Codex}}
+\date{\small December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Take the even-index Fibonacci numbers in order. Add the reciprocal square of
+the first, subtract that of the second, skip the third, and repeat. We prove
+that the resulting sum lies outside \(\Q(\sqrt5)\), answering a question of
+Krisman \cite[Remark~9.5(2)]{krisman}. The same pattern gives a sum outside
+\(\Q(\sqrt{T^2-4})\) for every
+integer \(T\ge3\) when the even-index Fibonacci numbers are replaced by the
+sequence \(U_0=0,\ U_1=1,\ U_{n+1}=TU_n-U_{n-1}\), starting at \(U_1\).
+More generally, the Lambert series \(\sum_{m\ge1}m/(b^m+1+b^{-m})\)
+lies outside \(\Q(b)\) for every Pisot or Salem number \(b\).
+\end{abstract}
+
+\section{The Fibonacci question}
+Write \(F_0=0,\ F_1=1,\ F_{n+2}=F_{n+1}+F_n\). The even-index Fibonacci
+numbers \(F_2,F_4,F_6,\ldots\) begin \(1,3,8,21,55,144\).
+Their unsigned reciprocal-square sum \(\sum_{n\ge1}1/F_{2n}^2\) is
+transcendental by a theorem of Duverney, Ke.~Nishioka, Ku.~Nishioka
+and Shiokawa \cite[1998 exposition, Theorem~2]{dnns}.
+What happens when we add, subtract and skip these same reciprocal squares in
+turn? Krisman singled out the irrationality of this sum in
+\cite[Remark~9.5(2)]{krisman}.
+
+\begin{theorem}\label{thm:fib}
+The number
+\[
+ X=\sum_{k=0}^{\infty}
+      \left(\frac{1}{F_{6k+2}^{\,2}}-\frac{1}{F_{6k+4}^{\,2}}\right)
+   =1-\frac1{3^2}+\frac1{21^2}-\frac1{55^2}+\cdots
+\]
+lies outside \(\Q(\sqrt5)\). In particular, \(X\) is irrational.
+\end{theorem}
+
+Ei, Luca and Tachiya studied character-weighted sums with first powers
+\(1/F_n\) \cite{elt}. Even knowing that the two positive subsums in
+\(X\) were each irrational would leave open whether their difference is
+rational. Theorem~\ref{thm:fib} rules out every value
+\(u+v\sqrt5\) with \(u,v\in\Q\).
+
+To see why this particular field occurs, put \(\phi=(1+\sqrt5)/2\).
+Binet's formula writes \(F_{2n}=(\phi^{2n}-\phi^{-2n})/\sqrt5\). Thus the
+reciprocal square introduces powers of \(b=\phi^4=(7+3\sqrt5)/2\).
+This base and its reciprocal are the two roots of \(t^2-7t+1\).
+
+\subsection*{A Lambert series and the proof of Theorem~\ref{thm:fib}}
+Let \(\chi=\chi_{-3}\) take the values \(1,-1,0\) at \(1,2,0\bmod 3\),
+respectively. For real \(b>1\) and \(g(z)=z/(1-z)^2\), put
+\begin{equation}\label{eq:xi}
+ \xi(b)=\sum_{n\ge1}\chi(n)g(b^{-n})
+       =\sum_{m\ge1}\frac{m}{b^m+1+b^{-m}} .
+\end{equation}
+Indeed \(g(z)=\sum_{m\ge1}mz^m\), and
+\(\sum_{n\ge1}\chi(n)z^n=(z-z^2)/(1-z^3)=z/(1+z+z^2)\).
+Both expansions converge absolutely at the arguments in \eqref{eq:xi}.
+
+\begin{theorem}\label{thm:field}
+Let \(b>1\) be a real algebraic integer. If every conjugate of \(b\) other
+than \(b\) has modulus at most one, then \(\xi(b)\notin\Q(b)\).
+\end{theorem}
+
+Among the bases in the theorem, those with all other conjugates strictly
+inside the unit circle are the Pisot numbers, including every integer
+\(b\ge2\). Those with a conjugate on the circle are the Salem numbers.
+Krisman proved the integer-base
+case \cite[Theorem~1.1]{krisman}. The algebraic-base assertion lets us
+return to Fibonacci numbers.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fib}]
+For \(b=\phi^4\), squaring Binet's formula gives
+\[
+ \frac1{F_{2n}^2}=\frac{5}{b^n+b^{-n}-2}
+                 =5g(b^{-n}).
+\]
+The signs defining \(X\) give \(X=\sum_{n\ge1}\chi(n)/F_{2n}^2=5\xi(b)\).
+Here \(\Q(b)=\Q(\sqrt5)\) and the conjugate \(b^{-1}\) lies in \((0,1)\).
+Theorem~\ref{thm:field}, proved in Section~\ref{sec:norm}, gives
+\(X\notin\Q(\sqrt5)\). Section~\ref{sec:quadratic} gives a second
+proof using the reciprocal conjugate directly.
+\end{proof}
+
+There are two natural parameters in this problem. The integer base in
+\eqref{eq:xi} gives Krisman's theorem. The integer in the recurrence
+for \(F_{2n}\) is its trace \(T=3\), since \(F_{2n+2}=3F_{2n}-F_{2n-2}\).
+As the next statement shows, an integer trace \(T\ge3\) gives a
+\emph{quadratic} base in \eqref{eq:xi}.
+
+\begin{corollary}\label{cor:trace}
+For each integer \(T\ge3\), set \(U_0=0,\ U_1=1,\ U_{n+1}=TU_n-U_{n-1}\).
+Then
+\[
+ \sum_{n\ge1}\frac{\chi(n)}{U_n^2}\ \notin\ \Q\bigl(\sqrt{T^2-4}\bigr).
+\]
+For every integer \(a\ge1\) one also has
+\(\sum_{n\ge1}\chi(n)/F_{2an}^2\notin\Q(\sqrt5)\).
+\end{corollary}
+
+\begin{proof}
+Put \(x=(T+\sqrt{T^2-4})/2\). The recurrence gives
+\(U_n=(x^n-x^{-n})/(x-x^{-1})\), so the first sum equals
+\((T^2-4)\xi(x^2)\). The base \(x^2=(T^2-2+T\sqrt{T^2-4})/2\)
+has conjugate \(x^{-2}<1\), is an algebraic integer, and generates
+\(\Q(\sqrt{T^2-4})\). Apply Theorem~\ref{thm:field}. For the second sum,
+Binet's formula gives \(5\xi(\phi^{4a})\). The two conjugates of
+\(\phi^{4a}\) are distinct and reciprocal, so the same theorem applies.
+\end{proof}
+
+Corollary~\ref{cor:trace} settles all integer traces \(T\ge3\) in Krisman's
+Conjecture~1.3 for weight two and \(\chi_{-3}\). At \(T=2\) the recurrence
+gives \(U_n=n\), and the sum becomes \(L(2,\chi_{-3})\). Calegari, Dimitrov
+and Tang proved the stronger linear independence of
+\(1,\zeta(2),L(2,\chi_{-3})\) \cite{cdt}. For nonintegral rational
+traces \(T=B+B^{-1}\) with \(B\ge2\) an integer, the sum equals
+\((B-B^{-1})^2\xi(B^2)\). For instance \(T=5/2\) gives
+\((9/4)\xi(4)\), covered by Krisman's integer-base theorem
+\cite[Corollary~1.2]{krisman}. Irrationality for all rational traces
+\(T\ge2\) remains open.
+
+\section{What an algebraic base requires}\label{sec:det}
+At integer bases, Krisman constructs a sequence of determinants which,
+under a rationality assumption, give nonzero integers tending to zero.
+For the Fibonacci sum the analogous construction gives algebraic integers
+in \(\Q(\sqrt5)\). For instance, the powers of \((7-3\sqrt5)/2\) tend
+to zero at one embedding while their norms are all one. To rule out
+this behavior we need an estimate at the other embedding as well.
+
+We retain Krisman's determinant and its conductor-three denominator
+estimate. Following the conductor-four argument in \cite[\S\S3, 5]{lucas},
+we first make the normalized determinant a polynomial in the base \(t\)
+and a prospective value \(Y\). An embedding then acts on this finite
+polynomial term by term. We will show exponential decay of order \(K^3\)
+at \(t=b,\ Y=\xi(b)\), where \(K\) is the matrix size, and bound the
+growth at \emph{any} fixed \(Y\) for \(|t|\le1\) by the exponential of
+\(o(K^3)\). This is enough to make the product over all embeddings small.
+
+\subsection*{Encoding the tails}
+Regard \(t\) as an indeterminate. The partial sums and moments needed for
+the construction are
+\[
+ S_j=\sum_{n=1}^{j}\chi(n)\frac{t^n}{(t^n-1)^2},\qquad
+ \nu_0=0,\qquad \nu_j=\frac{j t^j}{1+t^j+t^{2j}}\quad(j\ge1).
+\]
+At a real base \(b>1\) both arise from the linear functional
+\[
+ \mathcal L(h)=\sum_{n\ge1}\chi(n)\, b^{-n}h'(b^{-n}).
+\]
+Indeed \(\mathcal L(s^j)=\nu_j\) at \(t=b\). For the simple pole
+\(h(s)=(1-s/b^{3a})^{-1}\) its differentiated value is
+\(b^{-n}h'(b^{-n})=g(b^{-(n+3a)})\). A shift of \(3a\) preserves the
+character, so \(\mathcal L(h)=\xi(b)-S_{3a}\). This explains the pole
+positions and why a single variable \(Y\) can stand for the unknown
+series in every tail.
+
+Choose \(K\ge2,\ M=\lfloor7K/8\rfloor\), put \(r_a=t^{3a}\) for
+\(1\le a\le M\), and write \(D(s)=\prod_{a=1}^M(1-s/r_a)\).
+Use partial fractions to define \(L_Y\) on rational functions with
+denominator \(D\) by
+\[
+ L_Y(s^j)=\nu_j,\qquad L_Y\bigl((1-s/r_a)^{-1}\bigr)=Y-S_{3a}.
+\]
+The determinant of Krisman \cite[\S2]{krisman}, written with base \(t\)
+in place of his parameter \(1/t\), is
+\begin{equation}\label{eq:delta}
+ \Delta_K(t,Y)=\det\bigl[L_Y(s^{i+j}/D(s))\bigr]_{0\le i,j<K}.
+\end{equation}
+Its \(Y\)-degree is at most \(M\). Indeed the coefficient of the pole
+\((1-s/r_a)^{-1}\) in \(s^{i+j}/D\) is a fixed scalar times
+\(r_a^i r_a^j\). Thus the coefficient of \(Y\) in the matrix is a sum of
+\(M\) rank-one matrices. Multilinearity in the columns gives the degree
+bound.
+
+\subsection*{Two rows}
+For \(K=2\) there is a single pole \(r=t^3\). Write \(H=Y-S_3\).
+The identity \(s/(1-s/r)=r((1-s/r)^{-1}-1)\), followed by one more
+multiplication by \(s\), gives
+\[
+ \Delta_2(t,Y)=
+ \det\begin{pmatrix}H&rH\\rH&r^2H-r\nu_1\end{pmatrix}
+ =-t^3\nu_1 H.
+\]
+Here \(S_3=t/(t-1)^2-t^2/(t^2-1)^2\) and
+\(\nu_1=t/(1+t+t^2)\). Clear the denominators by
+\(C_2(t)=(t^2-1)^2(t^2+t+1)\), then remove the factor \(t^3\). What
+remains is the integer polynomial
+\begin{equation}\label{eq:two}
+ t^{-3}C_2(t)\Delta_2(t,Y)
+ =t^2(t^2+t+1)-t(t^2-1)^2Y .
+\end{equation}
+At \(t=b\) and \(t=b^{-1}\) the same formula can now be evaluated at
+any \(Y\). We next do this in every size \(K\), keeping track of how much
+decay survives the clearing of denominators.
+
+\section{Decay at the real base}\label{sec:real}
+Fix a real \(b>1\) and write \(q=b^{-1}\).
+Krisman's real-variable argument supplies the decay and nonvanishing estimates
+\begin{align}
+ \log|\Delta_K(b,\xi(b))|&\le -\tfrac14 K^3\log b+O_b(K^2),\label{eq:decay}\\
+ \Delta_K(b,\xi(b))&\ne0\quad\text{for infinitely many }K.\label{eq:nonzero}
+\end{align}
+We recall why both hold throughout \(0<q<1\), including bases \(1<b<2\).
+
+For \eqref{eq:decay}, only the nodes \(q,q^2,q^4,q^5,\ldots\) contribute
+to \(\mathcal L\). In the matrix \eqref{eq:delta} change the monomial of
+degree \(j\) to the monic polynomial \(B_j\) whose \(j\) roots, in order,
+are the first \(j\) terms of \(q,q,q^2,q^2,q^4,q^4,\ldots\).
+The triangular change of basis preserves the determinant. Repeating each
+root twice kills the derivative as well as the value at that node.
+The product of the moduli of the roots of \(B_j\) is \(q^{a_j}\) with
+\(a_j=3j^2/8+O(j)\). Indeed the \(m\)-th active node has exponent
+\(\lceil3m/2\rceil-1\), and each exponent occurs twice in this list.
+After the vanished terms have been discarded, the entry with factors
+\(B_iB_j\) is \(O_b((i+j+1)q^{a_i+a_j})\)
+\cite[Lemma~3.1 and Proposition~3.2]{krisman}. In that estimate the ratio
+of the remaining node sum to its first node is at most \((1-q)^{-1}\).
+On \(|s|\le q\), the weight \(1/D(s)\) is bounded by
+\(\prod_{a\ge1}(1-q^{3a+1})^{-1}\), and its logarithmic derivative is
+bounded by \(\sum_{a\ge1}q^{3a}/(1-q^{3a+1})\). These are finite for
+each fixed \(q<1\). Extracting \(q^{a_i}\) from row \(i\) and \(q^{a_j}\)
+from column \(j\), Hadamard's inequality gives \eqref{eq:decay} because
+\(2\sum_{j<K}a_j=K^3/4+O(K^2)\). Cubic decay of a Hankel determinant
+on geometric nodes occurs already in Zudilin's work on the generalized
+\(q\)-logarithm \cite[\S4, (8)]{zudilin}. Here the signs remove every
+third node and the derivative requires double roots.
+
+For \eqref{eq:nonzero}, the transform of the functional is
+\[
+ \mathcal F(z)=\mathcal L\bigl((z-s)^{-1}\bigr)
+              =\sum_{n\ge1}\frac{\chi(n)q^n}{(z-q^n)^2}.
+\]
+It has a genuine double pole at every active node and cannot be rational.
+Krisman's interpolation argument \cite[Proposition~4.1]{krisman} shows
+why this forces infinitely many nonzero determinants. Suppose
+\(\Delta_K(b,\xi(b))=0\). Choose a nonzero vector \((c_0,\ldots,c_{K-1})\)
+in the kernel of the matrix in \eqref{eq:delta} and set
+\(Q_K(s)=\sum_{j=0}^{K-1}c_js^j\). The \(K\) row equations say that
+\(\mathcal L(s^iQ_K(s)/D(s))=0\) for \(0\le i<K\).
+To collect these moments, apply \(\mathcal L\) in the variable \(s\) and set
+\[
+ R_K(z)=\mathcal L_s\!\left(\frac{Q_K(s)}{D(s)(z-s)}\right)
+       =\sum_{i\ge0}\frac{\mathcal L_s(s^i Q_K(s)/D(s))}{z^{i+1}}
+ \qquad (|z|>q).
+\]
+The first \(K\) coefficients vanish, so \(R_K(z)=O(z^{-K-1})\) at infinity.
+Now define
+\[
+ T_K(z)=\mathcal F(z)Q_K(z)-D(z)R_K(z)
+       =\mathcal L_s\!\left(
+          \frac{Q_K(z)D(s)-D(z)Q_K(s)}{(z-s)D(s)}\right).
+\]
+The numerator is divisible by \(z-s\), so \(T_K\) is a polynomial in
+\(z\). The error \(\mathcal F Q_K-T_K=D R_K\) vanishes at the \(M\)
+roots \(r_a=b^{3a}>1\) of \(D\), since \(R_K\) is analytic there.
+At infinity the error is \(O(z^{M-K-1})\), since \(\deg D=M\).
+
+If the next determinant also vanishes, \(T_K Q_{K+1}-T_{K+1}Q_K\)
+vanishes at all \(M\) common points. The bounds at infinity give it degree
+at most \(M-1\), since the number of interpolation points increases by at
+most one. Thus \(T_K/Q_K=T_{K+1}/Q_{K+1}\). If all sufficiently
+large determinants vanished, the common reduced fraction \(T/Q\) would
+give a fixed nonzero Laurent series \(\mathcal FQ-T\) at infinity.
+Multiplying it by \(Q_K/Q\), a nonzero polynomial, cannot send its leading
+exponent to \(-\infty\), whereas \(M-K-1\to-\infty\). This proves
+\eqref{eq:nonzero}.
+
+\subsection*{How much of the decay survives}
+Let \(\Phi_d\) denote the \(d\)-th cyclotomic polynomial and set
+\[
+ C_K(t)=\prod_{d\ge1}\Phi_d(t)^{e_d},\qquad
+ E=\tfrac32M(M+1)(K-1),
+\]
+where \(e_d\) are the nonnegative exponents of
+\cite[Definition~6.2]{krisman}. Krisman adapts the conductor-four
+calculations in \cite[\S\S3--4]{uplift} to obtain the following
+conductor-three estimates. First, \(C_K(t)\Delta_K(t,Y)\in\Z[t,t^{-1},Y]\) by
+\cite[Corollary~6.8]{krisman}, since replacing \(1/t\) by \(t\) in the
+cyclotomic product changes it by a unit of \(\Z[t,t^{-1}]\).
+Second, evaluation at a rational prime \(p\) gives
+\(\Delta_K(p,Y)\in p^E\Z_{(p)}[Y]\) by \cite[Proposition~5.1]{krisman}.
+Third, the cost of clearing all the roots of unity satisfies
+\begin{equation}\label{eq:cost}
+ \deg C_K\le 1.3412884\,K^3+O(K^2\log^2(2K)),\qquad
+ e_d\ll K^2/d,\qquad e_d=0\quad(d>6K).
+\end{equation}
+The degree bound is \cite[Lemma~7.5 and Proposition~7.6(i)]{krisman}.
+For the pointwise estimate, the proof of that lemma gives
+\(e_d\ll M^2/d+1\) if \(3\nmid d\) and \(e_{3j}\ll M^2/j+2K\)
+on the stated support.
+
+\begin{lemma}\label{lem:poly}
+The normalization \(P_K(t,Y)=t^{-E}C_K(t)\Delta_K(t,Y)\) belongs to
+\(\Z[t,Y]\) and has degree at most \(M\) in \(Y\).
+\end{lemma}
+\begin{proof}
+All coefficients in \(Y\) are already integer Laurent polynomials in
+\(t\). Suppose one has lowest term \(A t^{-h}\) with \(h>0\).
+Choose a prime \(p\nmid A\). Its value at \(t=p\), multiplied by \(p^h\),
+is \(A\bmod p\). But every coefficient of \(P_K(p,Y)\) is \(p\)-integral
+by the second arithmetic estimate and \(C_K(p)\in\Z\). The same product
+must be zero modulo \(p\), a contradiction. The construction of
+\eqref{eq:delta} gives the degree bound.
+\end{proof}
+
+For fixed \(b>1\), the cyclotomic product formula gives
+\(\log|\Phi_d(b)|=\varphi(d)\log b+O_b(1)\), uniformly in \(d\), since
+\(\sum_{j\ge1}|\log(1-b^{-j})|<\infty\). Here \(\varphi\) is Euler's
+totient. From \eqref{eq:cost}, \(\sum_de_d=O(K^2\log(2K))\).
+Combine this estimate with \eqref{eq:decay} and
+\(E=\tfrac32(7/8)^2K^3+O(K^2)\) to obtain
+\begin{equation}\label{eq:realP}
+ \log|P_K(b,\xi(b))|\le -\delta K^3\log b+O_b(K^2\log^2(2K)).
+\end{equation}
+Here \(\delta=\tfrac14+\tfrac32(7/8)^2-1.3412884=0.0571491\).
+The choice of seven poles per eight rows on average makes the two savings,
+one from the real determinant and one from \(t^{-E}\), exceed the degree
+of the denominator. This positive margin is what the conjugates must
+preserve.
+
+\section{The conjugates and the norm}\label{sec:norm}
+A field embedding sends a polynomial value \(P_K(b,\xi(b))\) to
+\(P_K(\sigma(b),\sigma(\xi(b)))\) if \(\xi(b)\in\Q(b)\).
+The second coordinate is unknown. The next estimate holds for
+every fixed complex value of that coordinate, even at a base on the
+unit circle. Write \(\pluslog x=\log\max(1,x)\) for \(x\ge0\).
+
+\begin{lemma}\label{lem:disk}
+For every fixed \(Y\in\C\),
+\[
+ \max_{|t|\le1}\pluslog|P_K(t,Y)|=O_Y(K^2\log^3(2K)).
+\]
+\end{lemma}
+\begin{proof}
+The entries of \(\Delta_K\) can have poles at roots of unity, while
+Lemma~\ref{lem:poly} gives a polynomial after normalization. Estimate its
+factors on \(|t|=R=1+1/K\), then apply the maximum modulus principle
+to the polynomial. This choice puts the circle far enough from the poles
+to bound every entry, while \(R^{\deg C_K}=\exp(O(K^2))\).
+
+On this circle \(1<|r_a|\le e^3\), and
+\(|1-r_a/r_c|\ge1/(K+1)\) for \(a\ne c\), by the difference of their
+moduli. Thus each partial-fraction coefficient of \(1/D\) has modulus
+at most \((K+1)^{M-1}\). Also \(|S_{3a}|=O(K^3)\) and
+\(|\nu_j|=O(K^2)\) for \(1\le j\le2K\), using
+\(|t^n-1|\ge1/K\) and \(\nu_j=j t^j(t^j-1)/(t^{3j}-1)\).
+For a single pole, \(V_{a,j}=L_Y(s^j/(1-s/r_a))\) obeys
+\[
+ V_{a,0}=Y-S_{3a},\qquad V_{a,j+1}=r_a(V_{a,j}-\nu_j).
+\]
+Iteration to \(j\le2K\) bounds \(|V_{a,j}|\) by
+\(\exp(O_Y(K+\log(2K)))\). Multiplication by the partial-fraction
+coefficients of \(1/D\) and summation over \(a\) bound each entry of
+\eqref{eq:delta} by \(\exp(O_Y(K\log(2K)))\). Hadamard's inequality
+gives \(\pluslog|\Delta_K|=O_Y(K^2\log(2K))\).
+
+For the remaining factor, \(1/(K+1)\le |1-t^{-h}|\le2\) for every
+\(h\ge1\). The M\"obius product formula for \(\Phi_d(t)\) gives
+\[
+ \log|\Phi_d(t)|\le \varphi(d)\log R+\tau(d)\log(2K+2),
+\]
+where \(\tau(d)\) is the number of divisors of \(d\).
+By \eqref{eq:cost},
+\(\sum_d e_d\tau(d)\ll K^2\sum_{uv\le6K}(uv)^{-1}
+ =O(K^2\log^2(2K))\).
+It follows that \(\pluslog|C_K(t)|=O(K^2\log^3(2K))\).
+Since \(|t^{-E}|\le1\) on the circle, this proves the required bound
+there and hence throughout its interior.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:field}]
+Suppose \(\xi(b)\in F=\Q(b)\), and choose an integer \(h\ge1\) such that
+\(h\xi(b)\) is an algebraic integer. By Lemma~\ref{lem:poly} the number
+\(A_K=h^M P_K(b,\xi(b))\) is an algebraic integer. Infinitely many of
+these numbers are nonzero by \eqref{eq:nonzero}, since \(b>1\) and
+\(C_K(b)\ne0\). Their absolute norms are positive integers. At the
+given real embedding we have \eqref{eq:realP}. At each other embedding
+\(\sigma\), the hypothesis gives \(|\sigma(b)|\le1\), and
+\(Y=\sigma(\xi(b))\) is fixed as \(K\) varies. Lemma~\ref{lem:disk}
+therefore bounds each such conjugate. Along the nonzero subsequence,
+\[
+ 0\le \log|N_{F/\Q}(A_K)|
+ \le [F:\Q]M\log h-\delta K^3\log b+O_{b,\xi(b)}(K^2\log^3(2K)).
+\]
+The right side tends to \(-\infty\). This contradiction proves
+\(\xi(b)\notin\Q(b)\).
+\end{proof}
+
+\section{A direct proof for reciprocal quadratic bases}\label{sec:quadratic}
+For the Fibonacci sum there is only one other embedding, and it sends
+\(b\) to \(1/b\). Here one can see the saving of \(E\) powers directly
+in the conjugate determinant. We use the translated tails and the
+exceptional matrix entry from Krisman's prime-adic calculation
+\cite[\S5, (5.1)]{krisman}. At the reciprocal base, a bound on the
+ordinary complex absolute values in each row gives a second proof of
+Theorem~\ref{thm:fib}. It uses \eqref{eq:decay}--\eqref{eq:nonzero},
+Laurent integrality and the degree estimate \eqref{eq:cost}.
+
+\begin{proposition}\label{prop:inner}
+For fixed \(0<|t|<1\) and \(Y\in\C\) there is a constant \(A_{t,Y}\)
+such that \(|\Delta_K(t,Y)|\le |t|^E A_{t,Y}^{\,K}\) for every \(K\ge2\).
+\end{proposition}
+\begin{proof}
+Write \(F_M(s)=\prod_a(s-r_a)\), \(\kappa=\prod_a r_a=t^{3M(M+1)/2}\),
+and \(T_k=L_Y(s^k/F_M(s))\). Since \(D=(-1)^MF_M/\kappa\), the
+determinant picks up \(\kappa^K\) in absolute value. We will show that
+only the entry \(T_0\) costs a factor of \(|\kappa|^{-1}\).
+
+Set \(\eta=\sum_{n\ge1}\chi(n)g(t^n)\) and \(Z=Y-\eta\). The identities
+\(g(z)=g(1/z)\) and \(\chi(n+3a)=\chi(n)\) give
+\(\eta-S_{3a}=\sum_{j\ge1}\nu_j r_a^j\). Define \(h_\ell=0\) for
+\(\ell<0\) and \(\sum_{\ell\ge0}h_\ell z^\ell=\prod_a(1-r_a z)^{-1}\).
+Polynomial division and partial fractions yield
+\begin{align}
+ T_k&=a_k+\mathbf1_{k=0}(-1)^M Z/\kappa,\label{eq:inner}\\
+ a_k&=\sum_{j\ge1}\nu_j(h_{k-M-j}-h_{k-M+j})-Z h_{k-M}.\nonumber
+\end{align}
+Indeed the quotient of \(s^k\) by \(F_M\) supplies the first \(h\)-sum.
+The pole at \(r_a\) contributes
+\(-r_a^{k-1}(Y-S_{3a})/F'_M(r_a)\) to \(T_k\).
+Expanding \(1/F_M\) at infinity gives
+\(\sum_a r_a^\ell/F'_M(r_a)=h_{\ell-M+1}\) for \(\ell\ge0\).
+The exponent \(\ell=-1\) occurs only for \(k=0\) in the term containing
+\(Z\). Evaluation at zero gives
+\(\sum_a r_a^{-1}/F'_M(r_a)=-1/F_M(0)=(-1)^{M+1}/\kappa\).
+This yields precisely the exceptional term in \eqref{eq:inner}.
+
+Both \(\sum_{j\ge1}|\nu_j|\) and the bound
+\(\sum_\ell|h_\ell|\le\prod_{a\ge1}(1-|t|^{3a})^{-1}\) are finite,
+uniformly in \(M\). Summing the shifted sequences in \eqref{eq:inner}
+therefore gives \(\sum_{k\ge0}|a_k|=O_{t,Y}(1)\).
+Multiplying the first row of \([T_{i+j}]\) by \(\kappa\) leaves every
+row with bounded sum of absolute values. Hadamard's inequality and the
+original factor \(\kappa^K\) give
+\(|\Delta_K(t,Y)|\le|\kappa|^{K-1} A_{t,Y}^{\,K}\).
+\end{proof}
+
+To finish the direct proof, let \(b>1\) be a quadratic algebraic unit
+with conjugate \(b^{-1}\), and suppose \(\xi(b)\in\Q(b)\).
+Choose \(h\) as in the norm proof. The Laurent integrality of
+\(C_K\Delta_K\) suffices to make
+\(h^M C_K(b)\Delta_K(b,\xi(b))\) integral, since \(b^{-1}\) is integral.
+The real embedding contributes at most \(-(K^3/4)\log b+O_b(K^2)\)
+to the logarithm of the determinant norm by \eqref{eq:decay}.
+At the other embedding Proposition~\ref{prop:inner} gives the upper
+bound \(-E\log b+O_{b,Y}(K)\) with
+\(Y\) the conjugate of \(\xi(b)\).
+Cyclotomic reciprocity gives
+\[
+ |C_K(b)C_K(b^{-1})|
+   =b^{-\deg C_K}|C_K(b)|^2
+   =\exp\bigl((\deg C_K)\log b+O_b(K^2\log(2K))\bigr).
+\]
+Thus the logarithm of the absolute norm is at most
+\(-\delta K^3\log b+O_{b,Y,h}(K^2\log^2(2K))\). By \eqref{eq:nonzero}
+this again contradicts the positive integer norm for arbitrarily large
+\(K\). Taking \(b=\phi^4\) and \(X=5\xi(b)\) proves the Fibonacci
+assertion directly.
+
+\section*{Verification}
+Independent AI reviews covered the mathematics and exposition of the
+December~6 manuscript. A separate audit checked both proofs in the Pisot and
+Salem revision.
+
+Run \texttt{make check} from the root of the source bundle.
+In \texttt{checks/}, \texttt{check\_fibonacci.py} verifies \eqref{eq:two},
+three symbolic determinants \((K,M)=(2,1),(2,2),(3,2)\), and 25 integral
+specializations at both roots of \(t^2-7t+1\). It checks the Fibonacci
+conversion through \(n=31\) and the recurrence identity at 264 pairs
+\((T,n)\). The partial sums through \(n=30,31\) give
+\[
+ 0.89083191213931631439087012<X<0.89083191213931631439087019.
+\]
+Using \(\pi>3.14\), \texttt{check\_margin.py} integrates Krisman's weights
+\cite[\S7]{krisman} on rational intervals and bounds the tails to certify a
+cubic saving greater than \(1/20\). The sharper bound in \eqref{eq:cost}
+is Krisman's. For \eqref{eq:inner}, \texttt{check\_entry.py} compares the
+partial-fraction formula with the single-pole recurrence in 770 exact tests
+on finite moment sequences.
+
+\begin{thebibliography}{9}
+\small
+\raggedright
+\setlength{\itemsep}{0.25em}
+\bibitem{cdt}
+F. Calegari, V. Dimitrov and Y. Tang, \emph{The linear independence of
+\(1,\zeta(2)\), and \(L(2,\chi_{-3})\)}.
+\href{https://arxiv.org/abs/2408.15403v2}{arXiv:2408.15403v2}.
+\bibitem{dnns}
+D. Duverney, Ke. Nishioka, Ku. Nishioka and I. Shiokawa,
+Transcendence of Rogers--Ramanujan continued fraction and reciprocal
+sums of Fibonacci numbers, \emph{Proc. Japan Acad. Ser.~A Math. Sci.}
+\textbf{73} (1997), 140--142.
+\href{https://doi.org/10.3792/pjaa.73.140}{doi:10.3792/pjaa.73.140}.
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1060-10.pdf\#page=4}{Authors' 1998 exposition, Theorem~2, p.~94}.
+\bibitem{elt}
+H. Ei, F. Luca and Y. Tachiya, Linear independence results for the reciprocal
+sums of Fibonacci numbers associated with Dirichlet characters,
+\emph{Studia Sci. Math. Hungar.} \textbf{54} (2017), 61--81.
+\href{https://doi.org/10.1556/012.2017.54.1.1354}{doi:10.1556/012.2017.54.1.1354}.
+\href{https://www.mathsoc.jp/en/assets/file/meeting/kyoto-sangyo15sept/program/summary15sept_en_20150825.pdf}{Authors' 2015 announcement, talk 48}.
+\bibitem{krisman}
+S. Krisman, \emph{The series \(\sum_{m\ge1}m\,b^m/(b^{2m}+b^m+1)\)
+is irrational for every integer \(b\ge2\)}, 2026.
+\href{https://hexagonmath.org/abs/2612.00428v1}{Hexagon 2612.00428v1}.
+\bibitem{lucas}
+twinheterodox, \emph{A weighted reciprocal Lucas sum lies outside
+\(\Q(\sqrt5)\)}, 2026.
+\href{https://hexagonmath.org/abs/2611.00639v1}{Hexagon 2611.00639v1}.
+\bibitem{uplift}
+uplift-universal-inc, \emph{Irrationality of the \(q\)-Catalan value
+\(\beta_{1/p}(2)\)}, 2026.
+\href{https://github.com/uplift-universal-inc/q-catalan-irrationality/blob/main/paper/main.pdf}{Manuscript and determinant estimates}.
+\bibitem{zudilin}
+W. Zudilin, On the irrationality of generalized \(q\)-logarithm,
+\emph{Res. Number Theory} \textbf{2} (2016), article 15.
+\href{https://doi.org/10.1007/s40993-016-0042-x}{doi:10.1007/s40993-016-0042-x}.
+\end{thebibliography}
+\end{document}
