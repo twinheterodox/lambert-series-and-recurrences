@@ -12,3 +12,7 @@ Theorem 1 allows bounded integer weights at each prime and each of finitely many
 Run `make -B` to rebuild the eight-page paper with pdfLaTeX and `make check` to repeat the three finite verification programs with Python 3.9 or later.
 
 [Reproduction instructions](README.txt) · [Scope of the reviews](review/scope.txt) · [Sources and earlier results](sources/references.txt)
+
+## License
+
+Project-owned material in this repository, including the corresponding files in earlier public versions and downloads, is available under the [Apache License, Version 2.0](LICENSE). Third-party material retains its own terms. Existing license grants continue to apply.
