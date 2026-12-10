@@ -1,0 +1,9 @@
+{
+  "build_date_utc": "2026-12-10",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "command": "make all check",
+  "pages": 8,
+  "clean_build_reproduced_pdf_byte_for_byte": true,
+  "finite_programs_passed": 3,
+  "undefined_references": false
+}

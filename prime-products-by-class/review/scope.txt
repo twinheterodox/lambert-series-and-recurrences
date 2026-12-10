@@ -1,0 +1,54 @@
+Mathematical verification, 10 December 2026
+
+Two collaborating AI reviewers independently checked the written proof.
+They examined the polynomial reduction, the signed projection array,
+the prime losses at every early depth in every class, the Chinese
+remainder conditions isolating the distinguished argument, and the
+variance after the prescribed primes are removed. They checked the raw
+moment comparison, the signed second and fourth moments after taking
+two independent samples, and the lower bound of 5/128 for the mean
+distance from the integers under the rationality assumption.
+
+Both reviewers checked the two cases of the unrestricted one-class
+result. The finite reciprocal-sum case invokes the published signed
+sparse Lambert theorem. Divergence supplies arbitrarily large x with
+more than sqrt(x) available primes and hence a suitable subsequence of
+sampling parameters. With several classes the stated reciprocal-sum
+hypothesis supplies enough primes in all classes simultaneously.
+
+For antecedents the reviewers compared the statement with the scalar
+prime-product theorem, the results on bounded additive prime weights,
+the sparse-support theorem and earlier results on multiplicatively
+generated supports. The references file identifies the dependencies
+and the sections used. Historical priority is a separate question.
+
+The check_mixed_classes.py program compares direct divisor counts and
+the polynomial coefficients in 465,000 cases. It also checks modular
+prime-pair support, signed projections, the marked-prime conditions and
+the exact joint distribution over a residue period of 255,255. A separate
+program, check_proof.py, checks the signed rows, examples with repeated
+prime factors in the dilations, and signed second and fourth moments over
+a period of 15,015.
+
+A separate mathematical and exposition audit of the December 10 reader
+draft checked Theorem 1 and Corollary 2, including the supply of primes,
+the conditions isolating one quotient and the final bound of 5/128.
+Its independently written check_audit.py checks 204,034 divisor
+coefficients for three classes modulo 8. For one through four blocks it
+tests all early signed projections and the distinctness of all 5,566,656
+retained projections. It also checks 112 quotient positions with repeated
+prime factors in both denominators, three marked primes, and the signed
+second and fourth moments on a complete period of 15,015. Run make check
+in the manuscript directory to reproduce these exact calculations.
+
+The final audit rechecked Theorem 1 and Corollary 2 in the revised
+eight-page reader draft. A separate audit program checked 592,896
+retained projections at the proof's cutoffs for K = 4 and 8. On a
+997-term sample it checked all 31 nonempty products of five primes
+and the first four raw moments. The audit also observed that the sparse
+Lambert theorem gives independence with 1 for disjoint infinite prime
+classes when every class has finite reciprocal sum.
+
+The reader PDF was rebuilt and checked for page breaks, references,
+hyperlink colors and authorship metadata. The work supplies a written
+proof and exact finite checks. It has not been formally verified in Lean.

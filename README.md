@@ -7,6 +7,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 - [Signed prime Lambert sums and independence in arithmetic progressions](prime-lambert-sums/output/pdf/prime-lambert-sums.pdf) · [Source and checks](prime-lambert-sums/)
 - [Prime Lambert sums at powers of one base](prime-lambert-sums-at-powers/output/pdf/prime-lambert-sums-at-powers.pdf) · [Source and checks](prime-lambert-sums-at-powers/)
 - [Lambert sums over products of distinct primes](prime-product-lambert-sums/output/pdf/prime-product-lambert-sums.pdf) · [Source and checks](prime-product-lambert-sums/)
+- [Independent Lambert sums over prescribed prime classes](prime-products-by-class/output/pdf/prime-products-by-class.pdf) · [Source and checks](prime-products-by-class/)
 - [Rational relations among sparse Lambert sums](sparse-lambert-sums/output/pdf/sparse-lambert-sums.pdf) · [Source and checks](sparse-lambert-sums/)
 - [Frequencies of digit blocks in sparse Lambert sums](prime-square-lambert-digits/output/pdf/prime-square-lambert-digits.pdf) · [Source and checks](prime-square-lambert-digits/)
 

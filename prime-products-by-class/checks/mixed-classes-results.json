@@ -1,0 +1,104 @@
+{
+  "coefficients_mod4": {
+    "compositions": 9,
+    "equalities": 180000,
+    "limit": 20000,
+    "squarefree_support_elements": 7876
+  },
+  "coefficients_three_classes": {
+    "compositions": 19,
+    "equalities": 285000,
+    "limit": 15000,
+    "squarefree_support_elements": 3609
+  },
+  "coherent_CRT_fixture": {
+    "depth_5_negative_control_gcd": 13,
+    "dilations": [
+      55151,
+      55361,
+      55781,
+      55991
+    ],
+    "early_vector_losses_checked": 8,
+    "modulus_digits": 37,
+    "retained_coprimalities_checked": 8,
+    "retained_depths": [
+      3,
+      4
+    ]
+  },
+  "local_balancing": {
+    "balanced_depth_checks": 84,
+    "includes_prime_powers_and_unclassified_prime": true,
+    "max_depth": 6
+  },
+  "mixed_pairs_mod4": {
+    "coefficient_at_1365": 4,
+    "limit": 20000,
+    "support_size": 1917
+  },
+  "moments": {
+    "complete_residue_period": 255255,
+    "joint_count_cells": 16,
+    "mixed_moments": 15,
+    "weighted_difference_checks": [
+      {
+        "fourth_correction": "238307431255467107036/1415063004640326916875",
+        "g": [
+          1,
+          1
+        ],
+        "variance": "46500232754/65155115025"
+      },
+      {
+        "fourth_correction": "141738462157346735188/52409740912604700625",
+        "g": [
+          2,
+          -3
+        ],
+        "variance": "36134443474/7239457225"
+      },
+      {
+        "fourth_correction": "37035008/949132107",
+        "g": [
+          0,
+          -4
+        ],
+        "variance": "364832/53361"
+      }
+    ]
+  },
+  "negative_controls": {
+    "diagonal_gradient_failure": true,
+    "finite_class_polynomial_failure": true,
+    "finite_prime_deletion_identity_checks": 1000,
+    "scalar_loss_insufficiency": true
+  },
+  "scope": "Finite exact identities only; not a proof of asymptotic estimates or irrationality.",
+  "signed_arrays": [
+    {
+      "J": 20,
+      "K": 4,
+      "one_batch_nonzero_brackets": 191,
+      "retained_projections": 192,
+      "signed_terms": 12,
+      "zero_early_fibres": 24
+    },
+    {
+      "J": 72,
+      "K": 8,
+      "one_batch_nonzero_brackets": 9215,
+      "retained_projections": 9216,
+      "signed_terms": 144,
+      "zero_early_fibres": 552
+    },
+    {
+      "J": 156,
+      "K": 12,
+      "one_batch_nonzero_brackets": 248831,
+      "retained_projections": 248832,
+      "signed_terms": 1728,
+      "zero_early_fibres": 9792
+    }
+  ]
+}

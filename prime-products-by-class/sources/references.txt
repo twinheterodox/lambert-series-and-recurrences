@@ -1,0 +1,63 @@
+Sources and their roles in the written proof
+
+Erdős and Graham, Old and New Problems and Results in Combinatorial
+Number Theory (1980), p. 62, item (iii). The historical question allows
+any infinite increasing sequence of exponents at base two.
+https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+
+Pratt, The irrationality of an infinite series involving ω(n) under a
+prime tuples conjecture (2025), Theorem 1.3. Conditional prime-only
+result for each integer base.
+https://doi.org/10.1016/j.jnt.2025.02.010
+
+Tao and Teräväinen, Quantitative correlations and some problems on prime
+factors of consecutive integers, v2. Theorem 1.3 proves the unconditional
+base-two result. The authors discuss other integer bases immediately
+afterward. Section 5 is the starting point for signed sums of tails.
+https://arxiv.org/abs/2512.01739v2
+
+Jha, Rationality and periodicity for additive arithmetic functions,
+Theorem 1.1, revised manuscript. Set higher prime-power coefficients
+equal to zero to obtain the finite-support criterion for bounded prime
+weights used in the degree-one case.
+https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf
+
+Hajdu and Tijdeman, Algebraic aspects of discrete tomography (2001),
+Section 2. Direction polynomials give cancellation of projections along
+prescribed slopes.
+https://doi.org/10.1515/crll.2001.037
+
+Duverney and Tachiya, Refinement of the Chowla–Erdős method and linear
+independence of certain Lambert series (2019), Corollary 1.2 and Examples
+1.1–1.2. Their support contains finite products of all lengths from a
+pairwise coprime sequence with a growth bound. Example 1.2 takes the
+exponents representable as sums of two squares and varies the denominator
+parameters. Here the base is fixed and the numbers of factors vary.
+https://doi.org/10.1515/forum-2018-0299
+
+Cook, Irrationality criteria for Lambert subseries (30 September 2026),
+Theorems 1.2, 3.1 and 4.1. Weighted-support and divisor-cover criteria
+give irrationality for individual subseries of designated supports.
+https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf
+
+twinheterodox, Signed prime Lambert sums and independence in arithmetic
+progressions, v1, Theorem 1. Historical base-two result on prime classes.
+https://hexagonmath.org/2611.01221v1
+
+twinheterodox, Rational relations among sparse Lambert sums, v1,
+Theorem 1. Gives independence with 1 for the sums indexed by factor
+counts when every prime class is infinite and has finite reciprocal sum.
+https://hexagonmath.org/2611.01392v1
+
+twinheterodox, Prime Lambert sums at powers of one base, v1. Theorem 3
+with period one gives the bounded-prime-weight result at any integer
+base. Lemma 4 supplies the four-depth construction used in Section 3.
+Section 5 uses independent copies and the second and fourth moments to
+bound the mean distance of their difference from the integers.
+https://hexagonmath.org/2611.01468v1
+
+twinheterodox, Lambert sums over products of distinct primes, v1,
+Theorem 1 and Sections 2–4. All-primes predecessor and source for
+equalizing the number of factors lost under division and amplifying one
+term. The present proof equalizes each prime class separately.
+https://hexagonmath.org/2612.00132v1
