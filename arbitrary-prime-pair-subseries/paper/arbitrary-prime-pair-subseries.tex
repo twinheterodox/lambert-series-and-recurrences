@@ -1,0 +1,1080 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{crossblue}{RGB}{24,70,146}
+\definecolor{citegreen}{RGB}{0,104,74}
+\definecolor{urlpurple}{RGB}{117,40,145}
+\usepackage[
+  colorlinks=true,
+  allcolors=crossblue,
+  linkcolor=crossblue,
+  citecolor=citegreen,
+  urlcolor=urlpurple,
+  breaklinks=true,
+  pdftitle={Every infinite selection of prime pairs gives an irrational Lambert sum},
+  pdfauthor={twinheterodox}
+]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\listV}{\mathcal V}
+\newcommand{\dZ}{\delta_{\Z}}
+\newcommand{\ind}{\mathbf 1}
+
+\title{Every infinite selection of prime pairs\\
+       gives an irrational Lambert sum}
+\author{twinheterodox\\{\small Prepared with Codex}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every integer \(b\ge2\) and every infinite set \(E\) of unordered
+pairs of distinct primes, we prove that
+\(\sum_{\{p,q\}\in E}1/(b^{pq}-1)\) is irrational. Each pair can be
+selected separately: there is no condition on how many partners a
+prime has or on the reciprocal sum of the selected products. At base
+two this proves the assertion asked about by Erd\H{o}s and Graham for
+every infinite set of exponents consisting of products of two
+distinct primes.
+\end{abstract}
+
+\section{Which pairs may we keep?}\label{sec:intro}
+
+Start with the sum of \(1/(2^{pq}-1)\) over unordered pairs of distinct
+primes. Pair off the primes in increasing order, keeping \(\{2,3\}\),
+\(\{5,7\}\), \(\{11,13\}\), and so on. Every prime now occurs. We can still
+choose whether to include \(\{2,7\}\), whether to include
+\(\{3,11\}\), and so on, making a separate decision for every
+remaining pair. Could one of these choices give a rational sum?
+Knowing that the sum over \emph{all} pairs is irrational
+\cite[Theorem~1]{products} does not answer this question. We prove
+that every infinite selection gives an irrational sum, whether or not
+it uses every prime.
+
+\begin{theorem}\label{thm:main}
+Let \(b\ge2\) be an integer and let \(E\) be any infinite set of
+unordered pairs of distinct primes. Then
+\[
+ S_E(b)=\sum_{\{p,q\}\in E}\frac1{b^{pq}-1}
+\]
+is irrational.
+\end{theorem}
+
+In particular, \(\sum_{\{p,q\}\in E}1/(2^{pq}-1)\) is irrational
+no matter which infinitely many pairs are chosen. Erd\H{o}s and
+Graham asked whether \(\sum_{m\in A}1/(2^m-1)\) is irrational for
+every infinite set \(A\) of positive integers \cite[p.~62, (iii)]{eg}.
+By unique factorization, Theorem~\ref{thm:main} answers their question
+when \(A\) is any infinite subset of the squarefree products of two
+primes. The question for unrestricted \(A\) remains open
+(\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem~257}).
+The theorem concerns unit weights and distinct primes, not signed
+weights or prime squares.
+
+It helps to think of a selected pair as an edge of a graph on the
+primes. Our earlier one-class theorem \cite[Theorem~1]{oneclass}
+allows an arbitrary infinite \emph{vertex} set, but then takes every
+pair of vertices in that set. Our class-count theorem
+\cite[Theorem~1]{manyclasses} can, for example, select pairs with one
+red and one blue endpoint, but then takes \emph{every} red-blue pair.
+Here two edges with the same endpoint colors need not receive the same
+decision.
+
+There are other ways for a selection to fall under earlier results.
+The products \(2\cdot3,5\cdot7,11\cdot13,\ldots\) in the opening
+pairing are pairwise coprime. Their reciprocals have finite sum,
+since \(1/(pq)<1/p^2\) for each pair \(p<q\). Thus
+the pairing alone already satisfies the criterion Erd\H{o}s proved
+at base two \cite[p.~222]{erdos}. He also stated that coprimality
+could be dropped. Cook gives a proof of this extension
+\cite[Theorem~A.1]{cook}. For signed sums see \cite[Theorem~1]{sparse}.
+Adding all pairs incident to \(2\) already makes the reciprocal sum
+diverge.
+
+In Section~\ref{sec:blocks} we divide the primes into infinitely many
+finite blocks and take all pairs within each block. No rule based on
+finitely many endpoint colors can select exactly these pairs. Indeed,
+take an edge from each block and read its colors in increasing prime
+order. Two edges in different blocks have the same color pair. The
+smaller endpoint of the earlier edge and the larger endpoint of the
+later edge would then also be selected, although they belong to
+different blocks. Every prime in this example has finitely many
+partners, yet the selection falls outside the sufficient criteria
+of Cook and Ringer considered in Section~\ref{sec:blocks}.
+
+For prime exponents, Tao and Ter\"av\"ainen proved the irrationality
+of the all-prime sum at base two \cite[Theorem~1.3]{tt}. We use their
+idea of combining integer tails and separating one retained
+contribution from the others \cite[\S\S5.1--5.2]{tt}; see also
+\cite[\S5]{powers}. For arbitrary edges, removing a prime divisor
+changes the coefficient by the number of its \emph{neighbors} still
+present. We will not make these numbers equal or assume that they
+are small. Instead we construct many integer tests that share their
+unknown neighbor counts. The prime input for constructing the tests
+is the Green--Tao theorem on arithmetic progressions, not a
+prime-correlation estimate.
+
+\section{An integer tail and what division removes}\label{sec:tails}
+
+Let \(F(y)\) count the selected edges whose two endpoints divide the
+positive integer \(y\). Expanding each Lambert summand geometrically
+and grouping its nonnegative terms gives
+\[
+ S_E(b)=\sum_{y\ge1}b^{-y}F(y).
+\]
+Indeed, an edge \(\{p,q\}\) contributes to the coefficient at \(y\)
+exactly when \(pq\mid y\). If \(\omega(y)\) counts the distinct prime
+divisors of \(y\), then
+\(F(y)\le\binom{\omega(y)}2\ll(1+\log y)^2\), so the series
+converges. Suppose it is rational and fix a positive integer \(L\)
+with \(LS_E(b)\in\Z\). For every integer \(m\ge0\) we then have the
+actual integer tail
+\begin{equation}\label{eq:tail}
+ \TT(m):=L\sum_{k\ge1}b^{-k}F(m+k)
+      =b^mLS_E(b)-L\sum_{y=1}^m b^{m-y}F(y)\ \in\Z .
+\end{equation}
+We call \(k\) the depth in this tail.
+
+For example, suppose the selected edges among \(2,3,5\) are
+\(\{2,3\}\) and \(\{3,5\}\). At \(y=2\cdot3\cdot5^2\) both count.
+Division by \(2\) erases the first edge but not the second: among the
+other divisors only \(3\) is a neighbor of \(2\). Division by \(5\)
+just once would erase nothing. In general write \(v\sim p\) if
+\(\{v,p\}\in E\), and set
+\[
+ G_p(y)=\#\{v:v\text{ prime},\ v\mid y,\ v\sim p\}.
+\]
+When \(p\mid y\) and \(p\nmid y/p\), the vertex \(p\) disappears
+on division, and
+\begin{equation}\label{eq:delete}
+ F(y/p)=F(y)-G_p(y).
+\end{equation}
+The hypothesis on the multiplicity of \(p\) will be enforced by
+congruences. There is no hypothesis on its degree in the graph.
+
+\paragraph{Why make several tests?}
+In each signed combination of tails we will distinguish an early
+contribution, known only up to a list of possibilities, and a later
+term at which we can choose a contribution near zero or near \(1/2\).
+For one test an unknown early value could undo either choice. For a
+small example of what changes in several tests, suppose the early
+vector modulo \(1\) is one of
+\[
+ (0,0,0,0),\qquad (1/2,1/2,1/2,1/2).
+\]
+Add the signal vector \((1/2,0,1/2,0)\). With \emph{either} early
+vector, two coordinates are half-integers. This is true even if we
+choose the early vector after seeing the signal. In the proof the
+list is much larger. With \(D\) tests we have \(D\) bits to choose,
+one per test. We will show that the logarithm of the number of
+possible early vectors is small compared with \(D\).
+
+Write
+\[
+ \dZ(t)=\min_{z\in\Z}|t-z|
+\]
+for distance to the nearest integer, also regarded as a function on
+\(\R/\Z\). Our estimates will concern the average of these
+\emph{distances}, not the distance of an average.
+
+\section{Canceling the common edge count}\label{sec:inner}
+
+Put \(K=4g\), where \(g\) will tend to infinity, and let
+\(\kappa=K+1\), \(H=K^6\). Depths \(1,\ldots,K\) are early; we call
+\(\kappa,\ldots,H\) the retained window. Each inner row will have a
+pair \((u,v_u)\), a sign \(\sigma_u\), and a prime \(d_u=a+Au\).
+For \(B_u=Av_u\) its start and the signed integer test are to be
+\begin{equation}\label{eq:inner-test}
+ m_u(x)=\frac{x-B_u}{d_u},\qquad
+ I(x)=\sum_u\sigma_u\TT(m_u(x)).
+\end{equation}
+We will restrict \(x\) so that all starts are nonnegative integers.
+At depth \(k\) the numerator of the argument is
+\begin{equation}\label{eq:inner-shift}
+ d_u(m_u(x)+k)=x+h_{u,k},\qquad
+ h_{u,k}=kd_u-B_u=ka+A e_{u,k},\qquad e_{u,k}=ku-v_u .
+\end{equation}
+Equal early projections \(e_{u,k}\) give equal edge counts
+\(F(x+h_{u,k})\) \emph{before} division. We need opposite signs to
+cancel these common counts. At later depths we want distinct shifts
+so we can mark just one argument.
+
+We must also pay for all the rows in estimating the terms that do
+not cancel. At base two, four more early depths reduce the remaining
+geometric weight by \(1/16\). Using all sixteen signed subsets of
+four directions would spend the whole saving. The four-depth array
+of \cite[Lemma~4]{powers}, used for prime products in
+\cite[\S\S2--4]{products}, needs only twelve rows per block.
+Consequently the factor left after \(g\) blocks is
+\begin{equation}\label{eq:saving}
+ s\,2^{-K}=(12/16)^g,\qquad s=12^g.
+\end{equation}
+This exponential decay will absorb polynomially growing errors even
+at the smallest base.
+
+\begin{lemma}\label{lem:inner}
+There are \(s\) signed rows with distinct nonnegative first
+coordinates \(u\), with \(0\le v_u\le Ku\) and \(\sigma_u=\pm1\).
+The zero row is \((0,0,+1)\). At each \(1\le k\le K\) the signs
+sum to zero on every fiber of \(u\mapsto e_{u,k}\); at each
+\(\kappa\le k\le H\) this map is injective. Both
+\(\log(2+\max u)\) and \(\log(2+\max_{u,\,1\le k\le H}|e_{u,k}|)\)
+are \(O(K\log K)\).
+\end{lemma}
+
+\begin{proof}
+The signed subset construction uses direction binomials as in
+Hajdu and Tijdeman \cite[\S2]{ht}. Take \(C=10(H+1)\). In block
+\(t\), \(0\le t<g\), use four vectors of respective slopes
+\(4t+1,\ldots,4t+4\) and first coordinates \((2,3,C,1)C^{2t}\).
+Sign each subset sum of all the vectors by its parity. Toggling the
+vector of slope \(k\le K\) preserves \(ku-v\) and reverses the sign.
+
+Within a block, the first and fourth vectors add to the second in
+both coordinates. The two copies at that sum cancel. After removing
+the common scale and subtracting \(4t\) times the first coordinate
+from the second, those three vectors leave the six digit pairs
+\[
+ (0,0),\ (1,4),\ (2,2),\ (4,10),\ (5,8),\ (6,12).
+\]
+The vector of slope \(4t+3\) gives an independent binary choice in
+the next place. Thus \(12^g\) rows remain, all with distinct
+\(u<C^{2g}\) and signs of magnitude one. Removing opposite copies
+at an identical pair has not changed any signed projection sum.
+The empty subset gives the positive zero row, and the slopes give
+\(0\le v_u\le Ku\).
+
+At retained \(k\), put \(w=k-4t\ge5\). The six low-place projection
+digits are
+\[
+ 0,\quad w-4,\quad 2w-2,\quad 4w-10,\quad 5w-8,\quad 6w-12 .
+\]
+They are strictly increasing, and the next digit is \(0\) or \(w-3\).
+All digits lie in \([0,C)\), so the projection determines each block
+choice. Finally \(2g\log C=O(K\log K)\) and
+\(|e_{u,k}|\le(H+K)\max u\) through depth \(H\).
+\end{proof}
+
+\paragraph{The first prime progression.}
+We reserve at most one graph vertex before choosing any row primes.
+If the graph does not contain arbitrarily large complete bipartite
+graphs \(K_{v,v}\) and has a vertex of infinite degree, fix one such
+vertex \(p_c\). It will be used at the signals, not as a row prime.
+Otherwise there is no reserved center. Here and below a biclique
+\(K_{v,v}\) means a subgraph, not necessarily an induced subgraph.
+
+We use the following consequence of Green and Tao
+\cite[Theorem~1.1]{gt} twice. For a fixed finite set of nonnegative
+indices, we can put primes at all those indices of one increasing
+arithmetic progression, beyond any fixed cutoff. We can require the
+step to be a multiple of a fixed positive integer and to exceed a
+fixed bound. Indeed, take a sufficiently long nonconstant progression
+of primes, drop an initial segment to pass the cutoff, and take a
+subprogression at index spacing a sufficiently large multiple of the
+given integer. Keep it long enough to cover all the indices and at
+least two terms. Its initial term and step are coprime, since a
+common divisor would divide two distinct prime terms. Neither the
+initial term nor the step is independently prescribed.
+
+Apply this consequence at the indices \(u\) of Lemma~\ref{lem:inner}
+to obtain the primes \(d_u=a+Au\) with \(A>H\).
+Require the primes to exceed \(H\), the reserved \(p_c\) if present,
+and all \(|e_{u,k}-e_{v,k}|\) for \(k\le H\). These bounds have
+already been fixed. Write \(\DD=\{d_u\}_u\) for the inner row primes.
+The retained \(h_{u,k}\) in \eqref{eq:inner-shift} are distinct:
+use the lemma at the same depth, and reduce modulo \(A\) at different
+depths, since \((a,A)=1\) and \(H<A\). The selected shift will be
+\(h_*=h_{0,\kappa}=\kappa a\).
+
+Let \(W_0=\prod_u d_u^2\). The Chinese remainder theorem gives
+\(x_0\bmod W_0\) satisfying \(x_0\equiv B_u\bmod d_u^2\) for each
+\(u\). When \(x\equiv x_0\bmod W_0\), \(m_u(x)\) is a multiple of
+\(d_u\). Thus \(d_u\) divides \(x+h_{u,k}\) exactly once through
+depth \(H<d_u\). At retained depths no other \(d_v\) divides the
+quotient either: \(d_v\mid x+h_{v,k}\), whereas
+\[
+ x+h_{u,k}\equiv A(e_{u,k}-e_{v,k})\not\equiv0\pmod{d_v}
+ \qquad(v\ne u).
+\]
+Here \(d_v\nmid A\) and the nonzero difference has absolute value
+less than \(d_v\). We do not need this last exclusion at early
+depths.
+
+Let \(A_K(x)\) denote the contribution from \(1\le k\le K\) to
+\(I(x)\). Using \eqref{eq:delete} and canceling the common
+\(F(x+h_{u,k})\) on each early fiber gives the exact remainder
+\begin{equation}\label{eq:early-first}
+ A_K(x)=-L\sum_{k=1}^K b^{-k}
+                   \sum_u\sigma_u G_{d_u}(x+h_{u,k}).
+\end{equation}
+For a complete pair pattern one can work with counts of factors lost
+on division. Here two row primes can have quite different neighbors.
+The inner array has canceled the common \emph{edge count}, not these
+neighbor counts.
+
+\section{Sharing the early neighbor counts}\label{sec:outer}
+
+We will run \(D\) tests on one sampling integer \(n\). The input to
+test \(i\) will be \(x_i=(n-C_i)/q_i\equiv x_0\bmod W_0\), with a
+new row prime \(q_i\) and a shift \(C_i\). Write
+\[
+ I_i(n)=I(x_i),\qquad A_i(n)=A_K(x_i).
+\]
+Give each test a bit \(\xi_i\in\{0,1\}\). Our aim is to prescribe
+a term close to \(\xi_i/2\) at its selected position. The quantity
+we shall estimate is
+\begin{equation}\label{eq:distance}
+ \mathcal M(n,\xi)=\frac1D\sum_{i=1}^D
+                         \dZ\bigl(A_i(n)+\xi_i/2\bigr).
+\end{equation}
+Because each \(I_i(n)\) is an integer, small errors from the signals
+and the ordinary terms will give a small mean for \(\mathcal M\).
+On the other hand the bits can keep this mean positive if the
+\emph{vector} of early contributions has a short enough list of
+possibilities modulo \(1\).
+
+Here is what a second array must buy. The neighbor count at \(x_i+h\)
+in \eqref{eq:early-first} can be read at the numerator
+\(q_i(x_i+h)=n+q_i h-C_i\), with a correction for the one vertex
+\(q_i\). For an early \(h\) we want few different offsets \(q_i h-C_i\)
+as \(i\) varies, so many tests read the same count. For retained
+\(h\) we want every offset distinct, so prescribing a prime at one
+signal does not prescribe it at another test.
+
+\paragraph{A digit that identifies two choices.}
+We will make the offsets at a fixed \(h\) depend on a projection
+\(hU_i-V_i\). For a small example of one digit, take \(a=7\),
+\(A=30\), and \(h=a+A=37\). Try the digit pair
+\((z+20,7z+30z^2)\) for \(-20\le z\le20\). Its projection is
+\[
+ 37(z+20)-(7z+30z^2)=740+30z(1-z).
+\]
+Thus \(z=-2\) and \(z=3\) give the same projection, \(560\).
+In fact reflection \(z\mapsto1-z\) pairs all but the boundary choice
+\(-20\), giving only \(21\) images of \(41\) inputs. The quadratic
+digit lets the reflection center depend on \(h\). At a retained
+shift the corresponding reflected choice will not be an integer.
+
+\paragraph{The outer array.}
+Put
+\[
+ R=20\bigl(1+\max_{u,\,1\le k\le H}|e_{u,k}|\bigr),\qquad
+ N=2R+1,\qquad \ell=10K .
+\]
+Use \(K\ell\) places, \(\ell\) of each type \(j=1,\ldots,K\).
+At a place of type \(j\) use the digit pair
+\((z+R,ja z+A z^2)\), taking all integers \(-R\le z\le R\).
+Two choices \(z,z'\) have projected difference
+\begin{equation}\label{eq:digit}
+ (z-z')\bigl(h-ja-A(z+z')\bigr).
+\end{equation}
+For early \(h=ka+A e_{u,k}\), a place of type \(k\) therefore
+identifies \(z\) with \(e_{u,k}-z\) whenever both are in range.
+Writing \(e=e_{u,k}\), there are \(N-|e|\) inputs whose reflection
+is in range, with at most one fixed point. Even counting each
+boundary input separately gives at most
+\[
+ |e|+\frac{N-|e|+1}{2}\le\frac34N
+\]
+images, since \(|e|\le R/20\) and \(R\ge20\).
+
+At a retained \(h=h_{u,k}\), we have
+\(h-ja\equiv(k-j)a\not\equiv0\bmod A\) for every type \(j\).
+Thus \eqref{eq:digit} never vanishes for distinct inputs. Choose a
+positive radix greater than \(N\) and than all absolute differences
+in \eqref{eq:digit} at retained shifts. Sum the digit pairs times
+successive powers of this radix to obtain \((U_i,V_i)\), using all
+\[
+ D=N^{K\ell}\quad\text{choices},\qquad
+ \log D=O(K^3\log K)
+\]
+by Lemma~\ref{lem:inner}. The \(U_i\) are distinct nonnegative
+integers. At a retained shift, equality of two projections forces
+equality of the lowest projected digits by reduction modulo the
+radix. Divide and repeat: the whole choices agree. This uses small
+\emph{differences} of digits, not positivity of the projected digits.
+At an early shift the product of the digit image sizes is an upper
+bound even if there are further coincidences. We have proved
+\begin{equation}\label{eq:outer-images}
+ \begin{aligned}
+ \#\{hU_i-V_i:1\le i\le D\}&\le D(3/4)^\ell
+                  &&(h=h_{u,k},\ 1\le k\le K),\\
+ i\longmapsto hU_i-V_i&\text{ is injective}
+                  &&(h=h_{u,k},\ \kappa\le k\le H).
+ \end{aligned}
+\end{equation}
+
+\paragraph{The second prime progression.}
+Apply Green--Tao \cite[Theorem~1.1]{gt} by the subprogression
+argument of Section~\ref{sec:inner}, now at the fixed indices \(U_i\).
+Choose primes \(q_i=\alpha+\Delta U_i\) with the following requirements:
+\begin{itemize}
+\item The step \(\Delta\) is a multiple of \(W_0\), of every prime
+at most \(2D\), and of \(p_c\) if reserved. It exceeds every
+\(|h-h'|\) for shifts through depth \(H\).
+\item Every prime \(q_i\) exceeds all inner row primes, the reserved
+center if present, \(sH\), and all
+\(\lvert h(U_i-U_j)-V_i+V_j\rvert\) for retained \(h\) and all
+\(i,j\).
+\end{itemize}
+All these data are fixed \emph{before} choosing the progression.
+Write \(\QQ=\{q_i\}_{i=1}^D\) for the outer row primes; this set is
+disjoint from \(\DD\). We have \((\alpha,\Delta)=1\).
+Set \(C_i=\Delta V_i\) and define the global offsets
+\begin{equation}\label{eq:rho}
+ \rho_{i,h}=q_i h-C_i=\alpha h+\Delta(hU_i-V_i).
+\end{equation}
+All retained offsets are distinct. For different retained \(h\)'s
+reduce modulo \(\Delta\), using the strict difference bound and
+\((\alpha,\Delta)=1\); for the same \(h\) use
+\eqref{eq:outer-images}.
+
+For each \(i\) choose \(t_i\bmod q_i\) avoiding all the residues
+\(-h_{u,k}\) through depth \(H\); there are at most \(sH<q_i\)
+of them. Impose the compatible congruences
+\begin{equation}\label{eq:lifts}
+ n\equiv\alpha x_0\pmod{W_0},\qquad
+ n\equiv C_i+q_i t_i\pmod{q_i^2}\quad(1\le i\le D).
+\end{equation}
+Then \(x_i=(n-C_i)/q_i\equiv t_i\bmod q_i\), so \(q_i\nmid x_i+h\)
+through \(H\). Also \(C_i\equiv0\) and \(q_i\equiv\alpha\bmod W_0\),
+so the \emph{same} congruence \(x_i\equiv x_0\bmod W_0\) holds in
+every test. With \(m_{iu}=m_u(x_i)\) we have the exact factorizations
+\begin{equation}\label{eq:factorization}
+ n+\rho_{i,h}=q_i(x_i+h)=q_i d_u(m_{iu}+k),
+ \qquad h=h_{u,k}.
+\end{equation}
+We take \(n\) sufficiently large that the starts are nonnegative.
+
+At retained depths the quotient \(m_{iu}+k\) is coprime to
+\(\DD\cup\QQ\). The inner primes are excluded by the choice of \(x_0\);
+the own outer prime \(q_i\) is excluded by \(t_i\). For \(j\ne i\)
+the numerator satisfies
+\[
+ n+\rho_{i,h}\equiv
+ \Delta\bigl(h(U_i-U_j)-V_i+V_j\bigr)\pmod{q_j}.
+\]
+The parenthesis is nonzero by retained injectivity in
+\eqref{eq:outer-images}, has magnitude less than \(q_j\), and
+\(q_j\nmid\Delta\).
+
+\paragraph{The list of early vectors.}
+At an early \(h=h_{u,k}\), adjoining \(q_i\) to \(x_i+h\) adds exactly
+that vertex. It increases the \emph{linear} count \(G_{d_u}\) by
+\(\ind_{d_u\sim q_i}\). With the inner deletion \eqref{eq:delete}
+this gives
+\begin{equation}\label{eq:two-divisions}
+ F(m_{iu}+k)=F(x_i+h)-G_{d_u}(n+\rho_{i,h})
+                                +\ind_{d_u\sim q_i}.
+\end{equation}
+Only the first term cancels on the inner fibers. The last term is
+fixed, whether or not the two row primes are adjacent. We need not
+delete any other row primes present at an early position.
+
+For each fixed \(u,k\) with \(1\le k\le K\), make one entry for
+each distinct offset \(\rho_{i,h_{u,k}}\) over \(i\). By
+\eqref{eq:outer-images} and \eqref{eq:rho} there are at most
+\(D(3/4)^\ell\) entries. Record in each entry the \emph{neighbor
+count} \(G_{d_u}(n+\rho_{i,h_{u,k}})\) modulo \(b^K\). We do not
+record the residue of the integer being factored. The coefficient
+of the count in \(A_i(n)\) is \(-L\sigma_u b^{-k}\); changing a
+count by \(b^K\) changes its contribution by an integer.
+Allowing all possible fillings of these entries, and including the
+fixed adjacency terms, gives a single list
+\(\listV_K\subseteq(\R/\Z)^D\) containing every early vector
+\((A_i(n)\bmod1)_i\). Its size satisfies
+\begin{equation}\label{eq:list}
+ \frac{\log|\listV_K|}{D}
+ \le K^2(\log b)\,s(3/4)^\ell
+ =K^2(\log b)\,[12(3/4)^{40}]^g=o(1).
+\end{equation}
+The list is defined before choosing any bits or sampling any integer.
+
+\paragraph{What the bits can now force.}
+Choose the \(\xi_i\) independently, each zero or one with equal
+probability. For any \emph{fixed} \(v\in\listV_K\), at each
+coordinate at least one of \(\dZ(v_i)\), \(\dZ(v_i+1/2)\) is at
+least \(1/4\). If \(Q\) counts the coordinates with
+\(\dZ(v_i+\xi_i/2)\ge1/4\), independence gives
+\(\E 2^{-Q}\le(3/4)^D\). Hence
+\[
+ \Pr(Q<D/4)\le (2^{1/4}\,3/4)^D .
+\]
+By \eqref{eq:list}, the union of these exceptional events over the
+entire list has probability \(o(1)\) as \(K\to\infty\).
+For each sufficiently large \(K\), fix one choice of bits outside
+this union. For every \(v\in\listV_K\), at least \(D/4\) coordinates
+then have distance at least \(1/4\). Since the list contains the early
+vector of every \(n\) satisfying \eqref{eq:lifts} for which the tests
+are defined, we have
+\begin{equation}\label{eq:lower}
+ \mathcal M(n,\xi)\ge\tfrac1{16}\qquad\text{for every such }n .
+\end{equation}
+Later congruences will depend on these bits and can change which
+early vector occurs. The same lower bound holds for every member
+of the list.
+
+\section{Prescribing one signal per test}\label{sec:signals}
+
+We next realize the bits by prime divisibility. In test \(i\) the
+signal is the position \((i,0,\kappa)\); its numerator is
+\(n+\rho_{i,h_*}\), and its sign in the test is positive. We want
+about \(b^\kappa/(2L)\) prescribed edges there when \(\xi_i=1\),
+and none when \(\xi_i=0\). Set
+\[
+ N_0=\left\lfloor\frac{b^\kappa}{2L}\right\rfloor
+\]
+and take \(K\) large enough that \(N_0\ge1\).
+
+Choose a cutoff exceeding the primes in \(\DD\cup\QQ\), the reserved
+center if present, the number of all retained positions over all
+tests, and every absolute difference of two retained offsets
+\(\rho_{i,h}\). This is a finite choice made after both progressions
+are fixed. A \emph{large mark} \(\pi\) will be a prime beyond this
+cutoff. We build disjoint sets \(T_i\) of large marks. Write \(e(T)\)
+for the number of induced edges on a vertex set \(T\).
+
+One more prime divisor at the signal could be adjacent to every
+mark there. If this adds \(N_0\) edges, it changes the signal by
+about \(1/2\), as much as switching its bit. When the graph has
+large bicliques, we can obtain \(N_0\) edges on only
+\(O(\sqrt{N_0})\) marks, which limits the effect of each extra prime.
+When the graph forbids a fixed biclique, we can use more marks:
+only finitely many outside primes have many neighbors among them,
+and we can exclude those primes from the signals.
+
+\paragraph{Graphs with arbitrarily large bicliques.}
+Let \(t=\lceil\sqrt{N_0}\rceil\). After excluding any finite set of
+vertices we can still find a \(K_{t,t}\), by starting with larger
+sides. Its union has at least \(t^2\) induced edges, regardless of
+edges within the sides. Add its vertices one at a time until the
+induced count first reaches \(N_0\). The last vertex adds at most
+\(2t\) edges. Use the resulting set for \(T_i\) and repeat, excluding
+all earlier choices. Then
+\begin{equation}\label{eq:biclique}
+ |T_i|\le2t,\qquad N_0\le e(T_i)\le N_0+2t .
+\end{equation}
+
+\paragraph{Graphs forbidding a biclique.}
+Otherwise fix \(r\ge2\) such that the graph has no \(K_{r,r}\).
+If all degrees are finite, choose an induced matching of \(DN_0\)
+edges beyond the cutoff. Indeed deleting the finitely many vertices
+up to the cutoff costs only finitely many edges. After each new edge,
+delete both endpoints and their neighbors; this again costs finitely
+many edges and prevents any extra edge between chosen pairs.
+Group the matching into \(N_0\) edges for each \(i\), taking their
+endpoints for \(T_i\). Then \(e(T_i)=N_0\).
+
+If there is a vertex of infinite degree, use the center \(p_c\)
+reserved before the first progression. There are infinitely many
+neighbors beyond the cutoff. There is no clique of size \(2r\),
+so the finite Ramsey theorem, applied to a sufficiently large
+finite set of those neighbors, gives \(DN_0\) independent ones.
+Partition these leaves into sets \(T_i\) of size \(N_0\). The center
+will be present at every signal. When the leaves of \(T_i\) are
+present too, they give \(e(\{p_c\}\cup T_i)=N_0\) edges.
+
+Let \(T\) be the union of the \(T_i\), together with \(p_c\) when
+used. Write \(e_i\) for the induced count just constructed for the
+on-state of signal \(i\). In all cases, uniformly in \(i\),
+\begin{equation}\label{eq:signal-size}
+ \left|Lb^{-\kappa}e_i-\tfrac12\right|=O_L(b^{-\kappa/2})
+\end{equation}
+by \eqref{eq:biclique} or by \(e_i=N_0\).
+
+In the biclique-free cases the primes to be excluded are
+\[
+ \BB=\{p\notin T\cup\DD\cup\QQ:\ p\text{ has at least \(r\) neighbors
+ in }T\}.
+\]
+Any \(r\)-subset of \(T\) has at most \(r-1\) common neighbors
+outside \(T\), so
+\begin{equation}\label{eq:exception-set}
+ |\BB|\le(r-1)\binom{|T|}{r}.
+\end{equation}
+We exclude these exceptional primes at the signals. Row primes do
+not have to satisfy a degree bound: both families are already absent
+from the retained quotients. In the unbounded-biclique case take
+\(\BB=\varnothing\).
+
+\paragraph{Realizing the choices by congruences.}
+For each large mark \(\pi\in T_i\), prescribe
+\(n\equiv-\rho_{i,h_*}\bmod\pi\) if \(\xi_i=1\). If \(\xi_i=0\),
+choose a residue avoiding the negatives of \emph{all} retained offsets
+in all tests. The cutoff makes the latter choice possible and ensures
+that the active residue hits only the intended signal. A mark is not
+a row prime, so by \eqref{eq:factorization} it divides the quotient
+at each position it hits. If the center is used, prescribe
+\(n\equiv-\alpha h_*\bmod p_c\). Since \(p_c\mid\Delta\), this hits
+every signal. It may also hit ordinary retained positions, where it
+is at most a lone marked vertex. No separation of marks is claimed
+at early depths or beyond \(H\).
+
+At each \(p\in\BB\), choose \(n\bmod p\) independently and
+uniformly among the residues avoiding all
+\(-\rho_{i,h_*}\bmod p\). If \(p\le2D\) these residues coincide
+because \(p\mid\Delta\). If \(p>2D\) there are at most \(D<p/2\)
+of them. Thus there is always an allowed residue, and the probability
+of any particular residue is at most \(2/p\).
+
+The Chinese remainder theorem combines these prescriptions with
+\eqref{eq:lifts}. The modulus is the same for every choice:
+\begin{equation}\label{eq:W}
+ W=W_0\prod_i q_i^2\prod_{\pi\in T}\pi\prod_{p\in\BB}p .
+\end{equation}
+Only the \emph{number} of its prime factors needs a size estimate.
+We have \(|T|\ll 1+D b^\kappa\) and
+\(\omega(W)=s+D+|T|+|\BB|\). It follows from
+\eqref{eq:exception-set} and \(\log D=O(K^3\log K)\) that
+\begin{equation}\label{eq:PK}
+ P_K:=1+\log(2+sD)+\log(2+\omega(W))=O_{b,r}(K^3\log K),
+\end{equation}
+with no dependence on \(r\) in the unbounded-biclique case. No
+comparable bound on \(W\) is asserted.
+
+\section{One sample for all the shifts}\label{sec:sample}
+
+Averaging over a whole progression need not give a bounded second
+moment for the number of prime divisors as the interval grows.
+Instead we choose a common subset of the progression. In successive
+ranges of primes we exclude divisors at the first few depths of
+\emph{every} row. The bound must depend at most logarithmically on the
+number of rows; that number will be \(sD\). The sizes of the shifts
+and of the modulus may affect how far out we take the interval, but
+not the constant in the moment bound.
+
+\begin{lemma}\label{lem:moment}
+Fix \(M\ge1\) integer affine functions \(w_l(k)\), \(1\le l\le M\),
+and a residue class modulo an integer \(W\ge1\), not necessarily a
+reduced class. Put \(J=\lceil10\log\log X\rceil\), using natural
+logarithms. For all sufficiently large \(X\) there is a nonempty
+subset of this class in \((X,2X]\) such that uniform sampling from
+the subset gives, simultaneously for \(l\le M\) and \(1\le k\le J\),
+\begin{equation}\label{eq:moment}
+ \E(1+Z_{l,k})^2\le C\bigl(k+\log(2M)\bigr)^2,\qquad
+ Z_{l,k}=\#\{p:p\nmid W,\ p\mid n+w_l(k)\}.
+\end{equation}
+The constant \(C\) is absolute. The threshold for \(X\) may depend
+on all the fixed data.
+\end{lemma}
+
+\begin{proof}
+Write \(z_j=X^{2^{-j}}\), \(j\ge0\), and let \(j_1\) be the last
+\(j\) with \(z_j\ge2\). We use blocks \(z_{j+1}<p\le z_j\)
+from \(j_0=\lceil C_0\log(2M)\rceil\) through \(j_1\). The absolute
+constant \(C_0\) will be chosen below, before taking \(X\) large.
+Omit \(p\mid W\). At each remaining \(p\) in block \(j\), forbid the
+distinct residues
+\[
+ -w_l(t)\pmod p,\qquad
+ 1\le l\le M,\qquad 1\le t\le\min(j,\lfloor p/(2M)\rfloor).
+\]
+The upper bound on \(t\) ensures that the number \(\nu_p\) of
+forbidden residues is at most \(\min(Mj,p/2)\). We use as our sample
+the integers that avoid all the forbidden residues.
+
+\paragraph{Survival in the independent residue model.}
+First choose a uniform residue independently at each block prime.
+The expected number of forbidden hits in block \(j\) is
+\(\mu_j=\sum\nu_p/p\le4Mj\). To see the constant, for \(m=\lfloor
+z\rfloor\ge2\) we have
+\[
+ \sum_{p\le m}\lfloor m/p\rfloor\log p\le\log(m!)\le m\log m .
+\]
+Since \(\lfloor m/p\rfloor\ge m/(2p)\), this bounds
+\(\sum_{p\le z}(\log p)/p\) by \(2\log z\), and hence
+\(\sum_{\sqrt z<p\le z}1/p\le4\).
+The model survival probability in the block is
+\(P_j=\prod(1-\nu_p/p)\ge\exp(-2\mu_j)\).
+
+We need bounds for survival that involve short lists of congruences
+and hence can be transferred to an interval. In block \(j\) we will
+retain intersections involving at most \(64Mj\) primes. Since each
+prime is at most \(X^{2^{-j}}\), its choice contributes at most
+\(2^{-j}\) to the exponent of \(X\) in our count of congruences.
+Starting at a sufficiently large multiple \(j_0\) of \(\log(2M)\)
+keeps the sum of these costs, \(\sum_{j\ge j_0}64Mj2^{-j}\), small.
+The omitted
+\(j_0\) blocks cost only \(O(\log(2M))\) in reciprocal prime mass,
+by the bound of four per block.
+
+If \(N_j\) is the number of hits in the block, let \(U_j,L_j\)
+be the alternating sums
+of \(\binom{N_j}{m}\), starting at \(m=0\) and ending respectively
+at the even order \(a_j=64Mj\) and at \(a_j-1\).
+The Bonferroni inequalities put the indicator of \(N_j=0\) between
+\(L_j\) and \(U_j\); in particular \(U_j\ge0\). Their gap is
+\(\binom{N_j}{a_j}\). In the model its mean is at most
+\[
+ \frac{\mu_j^{a_j}}{a_j!}
+ \le \left(\frac{\exp(1)\mu_j}{a_j}\right)^{a_j}
+ \le 2^{-j-6}P_j.
+\]
+The last inequality uses \(\mu_j\le4Mj\) and \(P_j\ge e^{-8Mj}\).
+
+The product survival indicator is bounded above by \(\prod_jU_j\)
+and below by
+\[
+ \prod_jU_j-\sum_j (U_j-L_j)\prod_{d\ne j}U_d .
+\]
+Indeed, telescope the difference between the upper product and the
+product of the actual indicators, which are nonnegative and bounded
+by their upper factors. Write \(P'=\prod_jP_j\). Independence of the
+blocks in the model gives mean at most \(2P'\) for the upper
+expression and at least \(0.9P'\) for the lower one: the relative
+gaps have sum \(\sum_{j\ge j_0}2^{-j-6}<1/32\).
+
+\paragraph{Transferring the bounds to the progression.}
+In either expression expand a forbidden hit at a prime into its
+individual residue indicators. Each resulting specification prescribes
+one residue at each of a set of distinct primes outside \(W\).
+Its probability in the progression in \((X,2X]\) differs from its
+model probability by \(O(W/X)\), with an absolute constant, by the
+Chinese remainder theorem and counting consecutive progression
+indices. The number of specifications, counting multiplicity and
+ignoring signs, is at most
+\begin{equation}\label{eq:terms}
+ O(1+j_1)\prod_{j=j_0}^{j_1}(1+Mj z_j)^{a_j}.
+\end{equation}
+Indeed a block term uses at most \(a_j\) primes, with at most \(Mj\)
+residue choices per prime.
+
+Now choose \(C_0\) sufficiently large, absolutely, that
+\(\sum_{j\ge j_0}64Mj\,2^{-j}\le1/16\) for every \(M\ge1\).
+Keep \(M,W\) and the rows fixed and take \(X\) large, in particular
+with \(j_1\ge j_0\). The logarithm in \eqref{eq:terms} costs at most
+\(\tfrac1{16}\log X+o_M(\log X)\): the additional sum
+\(\sum_{j\le j_1}a_j\log(1+Mj)\) is \(o_M(\log X)\) since
+\(j_1=O(\log\log X)\). The total transfer error is therefore at most
+\(X^{-7/8}\) eventually. On the other hand
+\[
+ P'\ge\exp\bigl(-O(M(1+j_1)^2)\bigr)=X^{-o_M(1)} .
+\]
+The progression survival probability is at least \(P'/2\) for all
+sufficiently large \(X\). In particular the common sample is nonempty.
+
+We also need an upper bound on the sample probability of a
+congruence \(n\equiv c\bmod f\), for squarefree \(f\) coprime to \(W\)
+with at most two prime factors. For an upper bound, drop the sieve
+exclusions at those factors. The new model survival product is at
+most \(4P'\), because each removed factor was at least \(1/2\).
+The upper truncation still has model mean at most twice the new
+product. Imposing \(c\bmod f\) multiplies the main term of each
+remaining specification by \(1/f\), with the same absolute counting
+error \(O(W/X)\). Dividing the resulting bound by the survival lower
+bound \(P'/2\) gives
+\begin{equation}\label{eq:sieved-prob}
+ \Pr_{\rm sample}(n\equiv c\bmod f)\ll \frac1f+X^{-2/3}
+\end{equation}
+with an absolute constant, uniformly in \(f,c\). Here
+\(X^{-7/8}/P'\le X^{-2/3}\) eventually at fixed data.
+
+\paragraph{The surviving prime divisors at one position.}
+Fix \(l,k\) in the stated range and set \(j_*=\max(j_0,k)\).
+No off-\(W\) prime in \([2Mk,z_{j_*}]\) can divide \(n+w_l(k)\)
+on the sample. Such a prime lies in a block with \(j\ge k\) and
+\(\lfloor p/(2M)\rfloor\ge k\), so that very residue was forbidden.
+The reciprocal mass of the remaining candidate primes up to
+\(X^{1/8}\) is \(O(k+\log(2M))\), absolutely. Below \(2Mk\) use the
+harmonic sum, and from \(z_{j_*}\) up to \(X\) use at most \(j_*\)
+blocks of reciprocal mass at most four each. This bound also works
+when \(z_{j_*}<2\).
+
+Expand the first and second factorial moments of the count of these
+small prime divisors. Use \eqref{eq:sieved-prob} with \(f=p\) and
+with \(f=pp'\) for distinct primes. The main terms are bounded by an
+absolute constant times the candidate reciprocal mass and its square,
+respectively. The total additive error is
+\(O((X^{1/8}+X^{1/4})X^{-2/3})\). Finally
+\(0<n+w_l(k)\le3X\) throughout the range for sufficiently large
+\(X\), since the rows are fixed and affine and \(k\le J\). Taking
+the product of the prime divisors above \(X^{1/8}\) bounds their
+number by an absolute constant. These estimates give
+\eqref{eq:moment} on one and the same sample.
+\end{proof}
+
+\section{Estimating the average distance}\label{sec:finish}
+
+Keep the bits fixed as in \eqref{eq:lower}. Every admissible \(n\)
+has average distance at least \(1/16\). To obtain a contradiction
+we will bound that same average from above. First sample the
+exceptional residues at the primes in \(\BB\) as in
+Section~\ref{sec:signals}. Then sample \(n\) uniformly from the
+subset given by Lemma~\ref{lem:moment} for the resulting progression.
+At fixed \(K\) there are only finitely many such progressions. Take
+\(X\) large enough for the lemma to apply to all of them, with
+\(J>H\) and \(0\le m_{iu}\le3X\).
+
+Use \(M=sD\) and the affine shifts
+\(w_{iu}(k)=\rho_{i,h_{u,k}}=q_i(kd_u-B_u)-C_i\).
+Let \(Z_{iu,k}\) count the off-\(W\) prime factors of the shifted
+numerator. By \eqref{eq:factorization} they are exactly the
+off-\(W\) prime divisors of the quotient. Conditionally on each
+progression, \eqref{eq:moment} gives
+\[
+ \E(1+Z_{iu,k})^2\ll (k+\log(2sD))^2 \qquad(k\le J)
+\]
+with the same absolute constant. At a given position let \(Y\) count
+the prime divisors from \(\BB\). This count depends only on the
+exceptional residues. Its indicators are independent across
+\(p\in\BB\), and its mean satisfies
+\(\mu\le\sum_{p\in\BB}2/p\ll1+\log(2+|\BB|)\), by the harmonic
+bound for distinct integers. Thus
+\(\E(1+Y)^2\le1+3\mu+\mu^2\). No independence of \(Y\) and \(Z_{iu,k}\)
+is required.
+
+\paragraph{The retained window.}
+At a nonsignal position there are no row primes and at most the
+common center among the marks. The quotient has at most
+\(1+Y+Z_{iu,k}\) distinct prime divisors, so
+\[
+ \E F(m_{iu}+k)\ll (k+P_K)^2 .
+\]
+At the signal of test \(i\) there are no exceptional primes or row
+primes. The marks present induce exactly \(\xi_i e_i\) edges; when
+the bit is zero, even a center by itself contributes no edge.
+Writing \(Z=Z_{i0,\kappa}\), we have
+\begin{equation}\label{eq:signal-error}
+ 0\le F(m_{i0}+\kappa)-\xi_i e_i\le Z^2+\lambda Z ,
+ \qquad
+ \lambda=
+ \begin{cases}
+  2\lceil\sqrt{N_0}\rceil,&\text{in the unbounded-biclique case},\\
+  r-1,&\text{if \(K_{r,r}\) is forbidden}.
+ \end{cases}
+\end{equation}
+The quadratic term counts edges among the outside vertices. In the
+first case use the size of the on-set to bound the neighbors of an
+outside vertex among the marks. In the second case every such vertex
+has fewer than \(r\) neighbors even in the whole set \(T\), by the
+definition of \(\BB\).
+
+\paragraph{After the retained window.}
+For \(H<k\le J\) we allow all fixed primes to occur and use
+\(F(m_{iu}+k)\le(\omega(W)+Z_{iu,k})^2\). Beyond \(J\), use
+\(F(m_{iu}+k)\ll(1+\log(3X+k))^2\) on every sample. The absolute
+tail summed over the \(s\) rows of one test is then at most
+\begin{equation}\label{eq:far}
+ O_{b,L}\!\left(s b^{-J}
+       \big((1+\log X)^2+(J+1)^2\big)\right)=o_{X\to\infty;K}(1).
+\end{equation}
+For the estimate write \(k=J+t\) and sum the geometric weights
+against \(1+t^2\). For the limit note that \(10\log 2>2\).
+
+\paragraph{One estimate per test.}
+Subtract the early contribution and the prescribed signal from
+\(I_i(n)\). By integrality,
+\(\dZ(A_i(n)+\xi_i/2)\le|I_i(n)-A_i(n)-\xi_i/2|\).
+The signal row has sign \(+1\). Using \eqref{eq:signal-size},
+\eqref{eq:signal-error}, \eqref{eq:far}, and
+\(\sum_{k>a} b^{-k}(k+P_K)^2\ll_b b^{-a}(a+P_K)^2\), we get
+\begin{align}
+ \E\,\dZ(A_i(n)+\xi_i/2)
+ &\ll_{b,L} b^{-\kappa/2}
+       +s b^{-K}(K+P_K)^2
+       + b^{-\kappa}\lambda(K+P_K) \notag\\
+ &\quad +s b^{-H}\bigl(\omega(W)^2+(H+P_K)^2\bigr)
+       +o_{X\to\infty;K}(1).
+ \label{eq:upper}
+\end{align}
+The \(b^{-K}\) term includes the quadratic error at the signal.
+The linear error \(\lambda Z\) occurs only once in test \(i\);
+there \(\E Z\ll K+P_K\). In particular the estimate sums over \(s\)
+inner rows, not over the \(D\) tests.
+
+First take \(X\to\infty\) with \(K\) and its progressions fixed.
+Then let \(K=4g\to\infty\). The bound is uniform in \(i\).
+Indeed \(s b^{-K}\le(12/16)^g\) by \eqref{eq:saving} and \(P_K\)
+is polynomially bounded by \eqref{eq:PK}. Also
+\(\lambda=O(b^{\kappa/2}+1)\) or is fixed, and \(H=K^6\) absorbs
+even \(\omega(W)^2\) since \(\log(2+\omega(W))=O_{b,r}(K^3\log K)\).
+Thus averaging \eqref{eq:upper} over \(i\) gives
+\[
+ \lim_{g\to\infty}\ \limsup_{X\to\infty}\E\mathcal M(n,\xi)=0 .
+\]
+This contradicts \eqref{eq:lower}. The contradiction concerns mean
+absolute distance; it does not require one sample on which every
+test has small error. We conclude that no positive \(L\) makes
+\(LS_E(b)\) an integer, proving Theorem~\ref{thm:main}.
+
+\section{A block support and two sufficient criteria}\label{sec:blocks}
+
+Here is an example using every prime in which there is no vertex of
+infinite degree. List the primes in order, group them into consecutive
+pairs, and take the shortest initial run of whole pairs whose primes
+have reciprocal sum at least one. This is the first block. Repeat
+with the unused pairs. Divergence of the prime reciprocal sum makes
+each block finite; the sum \(s_B=\sum_{p\in B}1/p\) of any block
+satisfies \(1\le s_B<2\), since the last pair adds less than one.
+Select all edges within each block and none between blocks, and let
+\(T\) now denote their exponent support. Each block contributes
+\[
+ \sum_{\substack{p<q\\p,q\in B}}\frac1{pq}
+ =\tfrac12\left(s_B^2-\sum_{p\in B}p^{-2}\right)
+ \ge\tfrac12s_B(s_B-\tfrac12)\ge\tfrac14 .
+\]
+The reciprocal sum of \(T\) is therefore infinite, but the reciprocal
+sum of the partners of any one prime is at most two.
+
+We compare this example only with Cook's mixed support criterion
+\cite[Theorems~1.2, 3.1 and 4.1]{cook} and Ringer's vanishing
+fractional-moment hypothesis \cite[Theorem~9.6, (9.2)]{ringer}.
+For a support \(T\) of distinct-prime products, both require
+\begin{equation}\label{eq:rare}
+ D_R(T):=\sup_{X\ge1}\frac1X
+  \#\{n\le X:\text{some }a\in T,\ a>R,\text{ divides }n\}
+ \longrightarrow0 ,
+\end{equation}
+where \(n\) ranges over positive integers. For Ringer's hypothesis,
+the indicator in this count is bounded by any fixed positive power
+of the number of such divisors, whose mean is required to vanish
+uniformly in \(X\).
+
+For Cook's mixed criterion, first consider the part covered by the
+weighted reciprocal condition. For a fixed finite prime set \(P\),
+the \(P\)-part \(h_P(a)\) of a squarefree pair product divides
+\(\prod_{p\in P}p\). Thus \(h_P(a)/(b^{h_P(a)}-1)\) is bounded
+away from zero on these products. The selected pairs in the weighted
+part have finite reciprocal sum, and the tail of this sum bounds
+their contribution to \eqref{eq:rare}. For the other part, the
+criterion supplies a cover by finite sets \(F_j\) with divisor
+majorants
+\[
+ f_{F_j}(n)^{\alpha_j}\le\sum_{d\mid n}c_{j,d},\qquad
+ f_F(n)=\#\{a\in F:a\mid n\},\qquad
+ C_j=\sum_d c_{j,d}/d ,
+\]
+where \(0<\alpha_j\le1\) and \(c_{j,d}\ge0\). The cover cost implies
+\(\sum_j C_j<\infty\), also for the positive weights in
+\cite[\S3.3]{cook}: the cost multiplier
+\(\eta_j^{-\alpha_j}/(2^{\alpha_j}-1)\) is at least one for
+\(0<\eta_j\le1\). Once \(R\) exceeds every element of the first
+\(m\) sets, the indicator for the covered tail is at most
+\(\sum_{j>m}f_{F_j}(n)^{\alpha_j}\). Its initial-interval mean is
+at most \(\sum_{j>m}C_j\), since the mean of \(\ind_{d\mid n}\)
+is at most \(1/d\). This proves the necessity of \eqref{eq:rare}
+for the mixed criterion, even if the covering sets also contain
+other kinds of exponents.
+
+For our block support, \(D_R(T)=1\) for every \(R\). To see this,
+take a finite \(F\subset T\cap(R,\infty)\) of arbitrarily large
+reciprocal mass \(\mu=\sum_{a\in F}1/a\). On a full period of
+length \(\operatorname{lcm}(F)\), prime divisibility indicators at
+the primes involved are independent with means \(1/p\). Hence
+\(\E f_F=\mu\). Disjoint edges have zero covariance; edges \(pq,pr\)
+sharing \(p\) have covariance at most \(1/(pqr)\). It follows that
+\[
+ \operatorname{Var}(f_F)
+ \le \mu+\sum_p\frac1p\left(\sum_{q:pq\in F}\frac1q\right)^2
+ \le 5\mu .
+\]
+For the last inequality use the partner bound two and note that the
+linearized double sum counts each \(1/(pq)\) twice. Chebyshev's
+inequality gives \(\Pr(f_F>0)\ge1-5/\mu\). By periodicity this is
+also a lower bound for the natural density of integers divisible by
+some \(a\in F\). At each fixed cutoff \(R\) we can make \(\mu\)
+arbitrarily large. Hence the proportion of integers \(n\le X\)
+having a selected product \(a>R\) as a divisor tends to one as
+\(X\to\infty\). In particular \(D_R(T)=1\), so neither of the two
+criteria applies to this example.
+
+\section*{Verification}
+
+An independent AI audit checked the research proof before this paper
+was drafted. A separate December~11, 2026 audit of the original
+fourteen-page draft reviewed the mathematics and exposition and found no gap
+in Theorem~\ref{thm:main} or in the comparison in Section~\ref{sec:blocks}.
+
+The projection checker tests the three-quarters bound following
+\eqref{eq:digit} on 975 digit cases and both parts of
+\eqref{eq:outer-images} on a two-place array of \(41^2\) rows.
+It also checks the two-division identity \eqref{eq:two-divisions}
+in 27,648 cases. A separately written checker repeats these tests,
+allows all ordered choices of division primes, and checks the signed
+rows, both sets of congruences, and the block variance on finite examples.
+From the root of the extracted companion archive, run
+\begin{verbatim}
+python3 checks/check_compression.py
+python3 checks/verify_audit.py
+\end{verbatim}
+Both programs use Python's standard library. The archive's README
+links the expected output of each command.
+
+\begin{thebibliography}{99}
+
+\bibitem{cook}
+W.~Cook, \emph{Irrationality criteria for Lambert subseries},
+September 30, 2026.
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Author's manuscript}.
+
+\bibitem{erdos}
+P.~Erd\H{o}s, On the irrationality of certain series,
+\emph{Math.\ Student} \textbf{36} (1968), 222--226 (issued 1969).
+\href{https://users.renyi.hu/~p_erdos/1969-09.pdf}{Author's archive}.
+
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and
+Results in Combinatorial Number Theory}, Monographies de
+l'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Authors' archive}.
+
+\bibitem{gt}
+B.~Green and T.~Tao, The primes contain arbitrarily long arithmetic
+progressions, \emph{Ann.\ of Math.} \textbf{167} (2008), 481--547.
+\href{https://doi.org/10.4007/annals.2008.167.481}{doi:10.4007/annals.2008.167.481}.
+
+\bibitem{ht}
+L.~Hajdu and R.~Tijdeman, Algebraic aspects of discrete tomography,
+\emph{J.\ reine angew.\ Math.} \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+
+\bibitem{ringer}
+S.~Ringer, \emph{The Erd\H{o}s--Borwein constant and the digits of
+Lambert series}.
+\href{https://hexagonmath.org/2612.01141v1}{Hexagon 2612.01141v1}.
+
+\bibitem{tt}
+T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations and
+some problems on prime factors of consecutive integers}.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+
+\bibitem{sparse}
+twinheterodox, \emph{Rational relations among sparse Lambert sums}.
+\href{https://hexagonmath.org/2611.01392v1}{Hexagon 2611.01392v1}.
+
+\bibitem{powers}
+twinheterodox, \emph{Prime Lambert sums at powers of one base}.
+\href{https://hexagonmath.org/2611.01468v1}{Hexagon 2611.01468v1}.
+
+\bibitem{products}
+twinheterodox, \emph{Lambert sums over products of distinct primes}.
+\href{https://hexagonmath.org/2612.00132v1}{Hexagon 2612.00132v1}.
+
+\bibitem{oneclass}
+twinheterodox, \emph{Independent Lambert sums over prescribed prime
+classes}.
+\href{https://hexagonmath.org/2612.01085v1}{Hexagon 2612.01085v1}.
+
+\bibitem{manyclasses}
+twinheterodox, \emph{Linear independence of Lambert sums for arbitrary
+disjoint sets of primes}.
+\href{https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/arbitrary-prime-classes}{Manuscript in the author's repository}.
+
+\end{thebibliography}
+\end{document}

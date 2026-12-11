@@ -1,0 +1,3 @@
+975 early digit images met the three-quarters bound.
+1681 two-place rows passed all 12 projection checks.
+27648 two-division identities passed with arbitrary edge sets.

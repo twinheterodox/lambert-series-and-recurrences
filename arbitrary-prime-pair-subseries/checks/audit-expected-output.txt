@@ -1,0 +1,5 @@
+Inner row counts for g=1,2,3: [12, 144, 1728]
+Single-digit cases: 975 | Two-place image sizes: [861, 861, 861, 861, 861, 861, 1681, 1681, 1681, 1681, 1681, 1681]
+Two-division identities, original orientation and all orientations: (27648, 552960)
+Two-level CRT example (outer primes, complete sampled classes): ([73, 18223, 36373], 64)
+Block example (period, mean, variance): (30030, Fraction(1094, 3003), Fraction(20661439, 45090045))
