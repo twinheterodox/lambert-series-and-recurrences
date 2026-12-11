@@ -1,0 +1,954 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{crossblue}{RGB}{24,70,146}
+\definecolor{citegreen}{RGB}{0,104,74}
+\definecolor{urlpurple}{RGB}{117,40,145}
+\usepackage[
+  colorlinks=true,
+  linkcolor=crossblue,
+  citecolor=citegreen,
+  urlcolor=urlpurple,
+  breaklinks=true,
+  pdftitle={Linear independence of Lambert sums for arbitrary disjoint sets of primes},
+  pdfauthor={twinheterodox}
+]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\kv}{\mathbf{k}}
+\newcommand{\omv}{\boldsymbol{\omega}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\good}{\mathcal{G}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+
+\title{Linear independence of Lambert sums\\
+       for arbitrary disjoint sets of primes}
+\author{twinheterodox\\{\small Prepared with Codex}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix an integer \(b\ge2\) and finitely many disjoint infinite sets of
+primes. Prescribe how many distinct primes to take from each set,
+taking at least one prime in total, and sum \(1/(b^m-1)\) over the
+products \(m\) so obtained. We prove that all these sums, together
+with \(1\), are linearly independent over \(\Q\), without any density
+or reciprocal-sum condition on the sets. In particular, for any
+disjoint infinite lists of red and blue primes, the base-two sums over
+red-red, red-blue and blue-blue unordered pairs of distinct primes
+are linearly independent together with \(1\). The mixed red-blue sum
+is therefore irrational.
+\end{abstract}
+
+\section{Can the mixed sum be rational?}\label{sec:intro}
+
+Take two disjoint infinite sets of primes, one red and one blue.
+Sum \(1/(2^{pq}-1)\) over unordered pairs of distinct primes. Our
+one-class theorem \cite[Theorem~1]{classes}, applied in turn to the
+red list, the blue list and their union, shows that the red-pair sum,
+the blue-pair sum and the all-pairs sum are each irrational. Subtract
+the first two sums from the third. What remains is the sum over pairs
+with one prime of each color. Could it nevertheless be rational?
+The three irrationalities do not decide the question. We prove that
+the mixed sum is irrational. In fact, no nonzero rational combination
+of the red-red, red-blue and blue-blue sums is rational.
+
+The distinction applies to products of any length at any integer
+base \(b\ge2\). For one arbitrary infinite set of primes, we proved
+in \cite[Theorem~1]{classes} that the sums over products of \(j\)
+distinct primes, one sum for each \(j\ge1\), are linearly independent
+together with \(1\). For several disjoint sets \(\CC_i\), we could
+distinguish the number of factors from each set under a common growth
+hypothesis: for some \(\delta>0\),
+\[
+ H_i(x):=\sum_{\substack{p\le x\\p\in\CC_i}}\frac1p
+       \ \ge\ \delta\log\log\log x
+ \qquad\text{for every \(i\) and all sufficiently large \(x\)}.
+\]
+There was also a sparse case. If every class occurring in a proposed
+relation has finite reciprocal sum, the signed sparse Lambert theorem
+\cite[Theorem~1]{sparse} already rules out the relation, as we
+observed in \cite[\S2]{classes}. Here we require only infinitude and
+disjointness.
+
+For an example outside both criteria, let \(p_j\) be the \(j\)th
+prime. Color \(p_2,p_4,p_8,p_{16},\ldots\) blue and all other primes
+red. Since \(p_{2^j}\ge 2^j\) for \(j\ge1\), the blue reciprocal sum
+is at most \(\sum_{j\ge1}2^{-j}=1\), so blue fails the common growth
+hypothesis. Removing the blue primes from Euler's divergent sum of
+prime reciprocals leaves a divergent red sum. Even with the blue
+prime fixed at \(q=3\), or at any one blue prime \(q\), the mixed
+exponents \(pq\) have reciprocal sum
+\[
+ \sum_{p\ {\rm red}}\frac1{pq}=\frac1q\sum_{p\ {\rm red}}\frac1p
+ =\infty .
+\]
+Thus the signed sparse theorem does not apply to the mixed sum
+either: it is the reciprocal sum of the \emph{exponents} that would
+need to be finite.
+
+For the general statement, let \(\kv=(k_1,\ldots,k_r)\) be a vector
+of nonnegative integers. Let \(A_{\kv}\) consist of the squarefree
+positive integers having exactly \(k_i\) prime factors from \(\CC_i\)
+for each \(i\), and no prime factor outside
+\(\bigcup_{i=1}^r\CC_i\). Put
+\begin{equation}\label{eq:lambert}
+ L_{\kv}(b)=\sum_{m\in A_{\kv}}\frac1{b^m-1}.
+\end{equation}
+The sets need not exhaust the primes. The zero vector gives only
+\(m=1\), hence a rational sum, and we exclude it.
+
+\begin{theorem}\label{thm:main}
+Let \(b\ge2\) be an integer and let \(\CC_1,\ldots,\CC_r\) be
+pairwise disjoint infinite sets of primes, with \(r\) finite.
+Then \(1\) and the numbers \(L_{\kv}(b)\) for all
+\(\kv\ne\mathbf 0\) are linearly independent over \(\Q\).
+\end{theorem}
+
+\begin{corollary}\label{cor:pairs}
+For disjoint infinite prime sets \(R\) and \(B\), put
+\[
+ S_{RR}=\sum_{\substack{p,q\in R\\p<q}}\frac1{2^{pq}-1},
+ \qquad
+ S_{RB}=\sum_{\substack{p\in R\\q\in B}}\frac1{2^{pq}-1},
+ \qquad
+ S_{BB}=\sum_{\substack{p,q\in B\\p<q}}\frac1{2^{pq}-1}.
+\]
+Then \(1,S_{RR},S_{RB},S_{BB}\) are linearly independent over \(\Q\).
+In particular \(S_{RB}\) is irrational.
+\end{corollary}
+
+\begin{proof}
+Take \(b=2\) and list \(R\) before \(B\) in
+Theorem~\ref{thm:main}. Each mixed pair has a unique red member,
+so the three sums, counting each unordered pair once, are
+\[
+ (S_{RR},S_{RB},S_{BB})
+   =\bigl(L_{(2,0)}(2),L_{(1,1)}(2),L_{(0,2)}(2)\bigr).
+\]
+Restrict the theorem to these three patterns and \(1\). In particular
+\(S_{RB}\in\Q\) would give a relation involving just \(S_{RB}\) and \(1\).
+\end{proof}
+
+The inequalities \(p<q\) prevent double counting within one color.
+Prescribing the color of the \emph{smaller} prime in a mixed pair is
+a different problem: Theorem~\ref{thm:main} counts factors by class,
+not by their order of size.
+
+\begin{corollary}\label{cor:countable}
+The conclusion of Theorem~\ref{thm:main} holds for countably many
+pairwise disjoint infinite prime classes and nonzero patterns of
+finite support, with no other prime factors allowed.
+\end{corollary}
+
+\begin{proof}
+A linear relation mentions only finitely many patterns. Keep the
+finitely many classes on which at least one of them has positive
+count. Each sum in the relation is unchanged: its products already
+consist entirely of primes from the positive-count classes of its
+pattern. Theorem~\ref{thm:main} applies to the retained classes.
+\end{proof}
+
+\section{From squarefree divisors to integer tails}\label{sec:tails}
+
+In our earlier paper \cite[\S2]{classes} we counted the divisors of
+\(n\) having the prescribed number of primes from each set. This
+count enters because \(1/(b^m-1)=\sum_{l\ge1}b^{-lm}\): an exponent
+\(n\) occurs on the right exactly when \(m\mid n\).
+Write \(\omega_i(n)\) for the number of distinct prime divisors of
+\(n\) in \(\CC_i\), and \(\omv(n)=(\omega_i(n))_{i=1}^r\).
+If \(3,7\) are red and \(5\) is blue, for instance, the mixed divisors
+of \(3^2\cdot5\cdot7\) are \(15\) and \(35\). The second copy of
+\(3\) gives no new squarefree divisor. In general we choose \(k_i\)
+of the \(\omega_i(n)\) available primes from each set. Grouping by
+\(n=lm\) in \eqref{eq:lambert} gives
+\begin{equation}\label{eq:binomial}
+ L_{\kv}(b)=\sum_{n\ge1}b^{-n}
+                \prod_{i=1}^r\binom{\omega_i(n)}{k_i}.
+\end{equation}
+All the series here converge absolutely; in particular
+\(\sum_i\omega_i(n)\le\log n/\log 2\). A finite comparison of this
+coefficient with direct divisor counts is included in the
+\hyperref[par:checker]{accompanying checker}.
+
+The products \(\prod_i\binom{X_i}{k_i}\) form a basis of
+\(\Q[X_1,\ldots,X_r]\), by triangularity with respect to the ordinary
+monomials. The constant polynomial \(1\) contributes
+\(\sum_{n\ge1}b^{-n}=1/(b-1)\). Hence Theorem~\ref{thm:main} is
+equivalent to
+\begin{equation}\label{eq:goal}
+ S_F:=\sum_{n\ge1}b^{-n}F(\omv(n))\ \notin\Q
+ \qquad\text{for every nonconstant }F\in\Q[X_1,\ldots,X_r].
+\end{equation}
+Indeed, a nonconstant \(F\) has a nonzero basis coefficient at a
+nonempty pattern, so rationality would give a nontrivial relation by
+\eqref{eq:binomial}. Conversely, a nontrivial relation with \(1\)
+would give a rational value for such a polynomial. In degree one,
+after removing the constant and clearing denominators, the weights
+are bounded integers on the primes. This case also follows from
+Jha's additive-function theorem \cite[Theorem~1.1]{jha}, or from
+\cite[Theorem~3]{powers} with period one. The proof below includes
+that degree.
+
+Suppose \(S_F\in\Q\). Discard the variables absent from \(F\): by
+uniqueness of its basis expansion, their counts are zero in every
+pattern with nonzero coefficient. Henceforth \(r\) counts only the
+remaining, \emph{occurring} classes. Put \(d=\deg F\ge1\).
+Multiply \(F\) by one positive integer so that its coefficients in
+both bases and its series value \(S_F\) are integers. For every
+integer \(m\ge0\), the tail starting at \(m\) is then an integer:
+\begin{equation}\label{eq:integer-tail}
+ \TT(m):=\sum_{k\ge1}b^{-k}F(\omv(m+k))
+      =b^mS_F-\sum_{n=1}^m b^{m-n}F(\omv(n))\ \in\Z.
+\end{equation}
+We call \(k\) the \emph{depth} of the argument \(m+k\) in this tail.
+
+\paragraph{When all occurring classes have finite reciprocal sum.}
+For \(m\in A_{\kv}\), let \(a_m\) be the binomial-basis coefficient
+of \(F\) at \(\kv\), including the constant coefficient at \(m=1\).
+Put \(a_m=0\) off these sets. By \eqref{eq:binomial},
+\(S_F=\sum_m a_m/(b^m-1)\).
+If \(H_i=\sum_{p\in\CC_i}1/p<\infty\) for every occurring \(i\), then
+\[
+ \sum_{m\in A_{\kv}}\frac1m
+       \le \prod_{i=1}^r\frac{H_i^{k_i}}{k_i!}.
+\]
+Each choice of distinct primes from class \(i\) occurs in \(k_i!\)
+orders in the expansion of \(H_i^{k_i}\). Only finitely many patterns
+have nonzero coefficient, so \(\sum_m|a_m|/m<\infty\).
+Some nonempty pattern has nonzero coefficient. Fix all but one of its
+primes and vary the last one in its infinite class. This gives
+infinitely many products, and the patterns are disjoint, so \((a_m)\)
+has infinite support.
+
+The signed sparse theorem \cite[Theorem~1]{sparse} says that for an
+integer sequence with \(\sum_m|a_m|/m<\infty\), its Lambert sum at
+base \(b\) is rational if and only if the support is finite. This
+contradicts rationality of \(S_F\). The signed conclusion matters:
+the unit-coefficient reciprocal-summability criterion discussed in
+\cite{sparse} (see Erd\H{o}s \cite[p.~222]{erdos} and Cook
+\cite[Appendix~A]{cook}) concerns a single positive subseries.
+
+\paragraph{What if different classes supply primes at different scales?}
+We may now assume that at least one occurring class has divergent
+reciprocal sum. We will combine integer tails \eqref{eq:integer-tail}
+with signs. Congruences will cancel the first depths and prescribe
+many prime divisors at one surviving argument. To estimate the other
+divisors we will average over a progression in a sampling interval.
+That interval must be long compared with the modulus of the
+congruences.
+
+Suppose the red primes supply enough divisors to prescribe, but blue
+primes only become plentiful much later. Insisting on a pool of each
+color at the red scale may fail. Simply waiting for blue has a cost:
+the sampling scale could grow without any bound in terms of the
+depths we have arranged to cancel. Nor can we declare a class scarce
+and then enlarge the interval for another class without checking
+again. Primes beyond the old interval can divide arguments in the
+new one.
+
+We fix the required pool size in advance and keep each pool once
+found. Whenever another class supplies a pool within the proposed
+sampling range, we record it, enlarge the interval to leave room for
+the extra congruences, and test the remaining classes again. Each
+enlargement adds a class, so there are only finitely many. At the
+final interval, a class still short of a pool has few large primes
+that could divide the selected argument. We can handle its small
+primes by congruences and avoid those few large primes on most
+samples. Only then do we choose which count to impose in that class.
+
+\paragraph{Why aim at a half-integer?}
+Consider the unscaled mixed-pair coefficient \(xy\), where \(x\)
+and \(y\) count red and blue prime divisors. Suppose red supplies a
+pool and we can fix the blue count at the selected argument. Fixing
+it at zero would erase the coefficient. Fix it at one instead: every
+distinct red divisor now makes one mixed pair with that blue prime.
+At depth five in base two, prescribe sixteen distinct red prime
+divisors. If there are \(z\) additional red prime divisors, the term
+at that depth is
+\[
+ 2^{-5}(16+z)\cdot1=\frac12+2^{-5}z.
+\]
+The sixteen forced pairs contribute exactly \(16/2^5=1/2\); the
+extra pairs and the terms from other positions still have to be
+estimated. At depth \(k\), prescribing \(2^{k-1}\) red divisors gives
+the same forced contribution.
+
+We will use increasing depths. For a general polynomial we choose
+the fixed counts so that a nonconstant polynomial survives, then tune
+its leading term to approach \(1/2\) or \(-1/2\) after the depth
+weight. This replaces the amplification of a fluctuation in
+\cite[\S\S2--5]{classes}. It is not enough for the \emph{mean} of
+a signed integer to approach \(1/2\): an integer taking the values
+zero and one equally often already has that mean. We will make the
+\emph{mean absolute error} from a half-integer tend to zero on a set
+of samples whose probability tends to one. Every integer is at least
+\(1/2\) away from that half-integer.
+
+\section{Finding the pools and choosing the counts}\label{sec:supply}
+
+Relabel so that \(\CC_1\) occurs in \(F\) and has divergent reciprocal
+sum. We will cancel \(K=4g\) depths in blocks of four. At base two
+each block of four canceled depths reduces the remaining geometric
+weight by a factor \(1/16\). The signed array in
+Section~\ref{sec:rows} needs only twelve choices per block, so the
+number \(s=12^g\) of tails leaves the saving
+\begin{equation}\label{eq:row-saving}
+ s\,2^{-K}=(12/16)^g.
+\end{equation}
+In particular we know how many rows to budget for before we choose
+any primes.
+
+Let \(K\) run through large multiples of four, eventually along a
+subsequence. We retain depths \(\kappa\) through \(J\) for estimation.
+Put
+\[
+ \kappa=K+1,\qquad M=s^2,\qquad L=K^3,\qquad J=K^4,\qquad
+ D=\lceil\exp(K^2)\rceil .
+\]
+We seek primes larger than \(D\). For each class supplying a pool,
+we need \(M\) primes per row and another block for the selected
+argument. Budget for both by fixing the quota
+\begin{equation}\label{eq:quota}
+ N=sM+(d+1)b^\kappa+1.
+\end{equation}
+Thus \(\log N=O_{b,d}(K)\), independently of which classes we will
+use. Write
+\[
+ Y(K)=\exp(\exp(L/4)),\qquad S_j=\exp(\exp(4^jL))\quad(j\ge0).
+\]
+The \(S_j\) are possible sampling endpoints for the same \(K\).
+All logarithms are natural. Implicit constants may depend on the
+fixed base, polynomial and classes, but not on a row or a sample.
+
+\paragraph{The first pool.}
+We use the one-class subsequence argument of \cite[\S3]{classes}.
+Let \(\pi_1(x)\) count the primes up to \(x\) in \(\CC_1\). If
+\(\pi_1(x)\le\sqrt{x}\) eventually, the contribution of
+\(2^t<p\le2^{t+1}\) to the reciprocal sum would be \(O(2^{-t/2})\).
+Thus \(\pi_1(x)>\sqrt{x}\) for arbitrarily large \(x\).
+Take the least multiple of four \(K\) with \(Y(K)\ge x\). For large
+such \(K\),
+\[
+ \pi_1(Y(K))>\sqrt{Y(K-4)}>D+N,
+\]
+since \(\log\sqrt{Y(K-4)}=\tfrac12\exp((K-4)^3/4)\) and
+\(\log(D+N)=O(K^2)\). Discarding primes at most \(D\) leaves at least
+\(N\) primes in \((D,Y(K)]\) for an unbounded sequence of \(K\).
+
+\paragraph{Retesting the supply.}
+For each such \(K\), record a pool of \(N\) of these primes from
+\(\CC_1\), call its class usable, and start at endpoint \(S_0\).
+Keep \(K,D,N\) fixed throughout the following procedure. At \(S_j\)
+test the classes not yet usable:
+\begin{itemize}
+\item If each has fewer than \(N\) primes in \((D,3S_j]\), stop.
+\item Otherwise choose one class with at least \(N\) primes there.
+Record a pool of \(N\) of them, add the class to the usable ones,
+and move to \(S_{j+1}\). Repeat the test at this new endpoint.
+\end{itemize}
+We enlarge after every addition, including the last one if all classes
+have become usable. The factor \(3\) in the test covers the arguments
+to be sampled, not just the endpoint.
+
+Let \(S=S_t\) at stopping, \(U\) be the usable indices, \(E\) the
+remaining indices, and \(\ell=\log\log S\). Since \(t\le r-1\),
+\begin{equation}\label{eq:endpoint}
+ L\le\ell\le4^{r-1}L.
+\end{equation}
+The two supply bounds we need concern different intervals:
+\begin{equation}\label{eq:pools}
+ \begin{aligned}
+ i\in U:&\quad \text{the pool lies in }(D,P],
+                  \qquad P=3\exp(\exp(\ell/4));\\
+ i\in E:&\quad \#\bigl(\CC_i\cap(D,3S]\bigr)<N .
+ \end{aligned}
+\end{equation}
+If \(t=0\), the first pool ends at \(Y(K)\). If \(t\ge1\), every
+pool endpoint is at most \(3S_{t-1}=P\), since we recorded each new
+pool \emph{before} enlarging. In contrast, the shortage in the
+second line holds at the \emph{final} endpoint by the stopping test.
+We do not assert that a class in \(E\) has finite reciprocal sum.
+Multiplying \(\log\log S_j\) by four at each enlargement leaves room
+for the product of the chosen primes. A bounded additive increase
+could leave \(\log S_j\) comparable to \(\log S_{j+1}\), too little
+room if many chosen primes are near the old endpoint.
+
+\paragraph{Keeping positive degree.}
+Pass to an unbounded subsequence with \(U,E\) fixed; there are only
+finitely many partitions. Write
+\[
+ F(X_U,X_E)=\sum_\alpha X_U^\alpha A_\alpha(X_E),
+ \qquad e=\max\{|\alpha|:A_\alpha\ne0\},
+\]
+where \(|\alpha|\) is the total degree of the indicated monomial
+in the usable variables. Because \(U\) contains the occurring
+index \(1\), we have \(e\ge1\). Choose a nonzero \(A_\alpha\) with
+\(|\alpha|=e\). There exists \(\mathbf j\in\{0,\ldots,d\}^{E}\)
+at which this coefficient does not vanish. Indeed a polynomial of
+individual degrees at most \(d\) cannot vanish on a product of
+\(d+1\) distinct points in each coordinate unless it is zero:
+fix all but one variable, use the univariate root bound, and repeat
+for the coefficients. Consequently
+\[
+ Q(X_U)=F(X_U,\mathbf j)
+\]
+has degree \(e\), which can be smaller than \(d\). If \(E\) is empty
+there is no substitution to make. Apply the same grid argument to
+the top homogeneous part \(Q_e\) to obtain
+\(v\in\{1,\ldots,d+1\}^{U}\) with \(c=Q_e(v)\ne0\). Testing just
+the diagonal would not suffice for a general form. Our scaling of
+\(F\) makes \(c\) an integer.
+
+For each \(i\in E\) choose \(j_i\) distinct fixed primes in \(\CC_i\).
+Let \(h\) be the product of all these primes, or \(1\) for the empty
+product. Then \((\omega_i(h))_{i\in E}=\mathbf j\), and \(h+J<D\)
+for all sufficiently large \(K\) on the subsequence. To tune the
+contribution with weight \(b^{-\kappa}\), set
+\begin{equation}\label{eq:tuning}
+ T=\left\lfloor\left(\frac{b^\kappa}{2|c|}\right)^{1/e}\right\rfloor .
+\end{equation}
+In the pool of each \(i\in U\), \emph{mark} \(Tv_i\) primes for the
+selected argument and \emph{reserve} \(M\) primes for each of the
+\(s\) rows, all distinct. These choices fit \eqref{eq:quota}:
+\(e\ge1\), \(|c|\ge1\) and \(v_i\le d+1\) give
+\(Tv_i\le(d+1)b^\kappa\). We needed the partition to choose the
+specialization, but not to set the quota.
+
+\section{Building the signed rows and their denominators}\label{sec:rows}
+
+We combine signed, dilated tails following Tao and Ter\"av\"ainen
+\cite[\S5]{tt}. In our product construction \cite[\S\S2--4]{products}
+we balanced the prime factors lost on division and prescribed factors
+at one surviving argument. In \cite[\S3]{classes} we balanced the
+losses in each class separately. Here only the classes in \(U\) can
+supply primes for that task.
+
+Put \(A=D!\). Each row \(u\) provides an integer pair
+\((\xi_u,\eta_u)\) and a sign \(\sigma_u\). For common integers
+\(a,n\) to be chosen, put \(q_u=a+A\xi_u\) and \(B_u=A\eta_u\).
+The starting points and the signed sum we study are
+\begin{equation}\label{eq:signed}
+ m_u=\frac{n-B_u}{q_u},\qquad
+ I(n)=\sum_{u=0}^{s-1}\sigma_u\TT(m_u).
+\end{equation}
+We will make all \(m_u\) positive integers, so \(I(n)\) will be an
+integer by \eqref{eq:integer-tail}. We want its first \(K\) depths to
+cancel exactly. At depth \(\kappa\), one term is to contribute
+\(b^{-\kappa}cT^e\), up to small mean absolute error on the samples
+with the prescribed remaining-class counts. This target tends to a
+half-integer. The ordinary terms must have small total contribution
+in mean absolute value.
+
+To arrange the cancellations, observe that
+\begin{equation}\label{eq:numerator}
+ q_u(m_u+k)=n+\rho_{u,k},\qquad
+ \rho_{u,k}=ka+A\delta_{u,k},\qquad
+ \delta_{u,k}=k\xi_u-\eta_u .
+\end{equation}
+At an early depth, rows with equal projections \(\delta_{u,k}\)
+have equal numerators. We want their signs to sum to zero. To cancel
+\(F\) of the \emph{quotient} counts we must also arrange equal
+losses on division, class by class. From a numerator with three red
+and two blue prime divisors, losing one red gives \(2\cdot2\) mixed
+pairs; losing one blue gives \(3\cdot1\).
+
+At a later depth we want \emph{distinct} projections. A prime of
+\(q_w\) divides the numerator of row \(w\); the numerator of row
+\(u\) at that depth differs from it by
+\(A(\delta_{u,k}-\delta_{w,k})\). A prime coprime to \(A\) and larger
+than the nonzero projection difference in absolute value cannot
+divide both. This will keep row primes out of the other retained
+arguments at the same depth. We will also need to isolate the
+selected position across \emph{different} depths.
+
+Finally, taking all signed subsets of \(K\) directions would start
+with \(2^K\) rows. At base two their absolute geometric weight beyond
+depth \(K\) would be \(2^K\sum_{k>K}2^{-k}=1\). The coincidences
+within each block of four in the next lemma give the saving
+\eqref{eq:row-saving} instead.
+
+\begin{lemma}\label{lem:array}
+There are \(s\) rows \((\xi_u,\eta_u,\sigma_u)\), \(0\le u<s\), with
+distinct nonnegative integers \(\xi_u\), \(0\le\eta_u\le K\xi_u\),
+and \(\sigma_u\in\{-1,1\}\). Row zero is \((0,0,1)\). At every
+\(1\le k\le K\) the signs sum to zero on each set of rows with the
+same \(\delta_{u,k}\). At every fixed \(\kappa\le k\le J\) all
+\(\delta_{u,k}\) are distinct. Moreover
+\(\log(2+\max_u\xi_u)=O(K\log K)\).
+\end{lemma}
+
+\begin{proof}
+We use the four-depth array of \cite[Lemma~4]{powers}, with the radix
+chosen for the retained range as in \cite[\S3]{classes}. Its
+direction-binomial construction comes from the signed arrays
+described by Hajdu and Tijdeman \cite[\S2]{ht}. In subset-sum form,
+toggling a vector reverses the sign and preserves projection along
+that vector.
+
+Take \(C=10(J+1)\). In the block beginning after \(l=4t\),
+\(0\le t<g\), use four vectors of slopes \(l+1,\ldots,l+4\) with
+first coordinates \((2,3,C,1)C^{2t}\), respectively. Form subset
+sums across all blocks with sign \((-1)^{\text{size of subset}}\).
+For \(1\le k\le K\), toggling the vector of slope \(k\) gives the
+required cancellation at projection \(k\xi-\eta\).
+
+Removing opposite copies at an identical pair preserves every signed
+projection. In one block the vector of slope \(l+2\) equals the sum
+of the vectors of slopes \(l+1\) and \(l+4\). After the opposite
+copies at this sum cancel, those three vectors leave six digit pairs
+in place \(C^{2t}\). Subtracting \(l\) times the first coordinate
+from the second, the pairs are
+\[
+ (0,0),\ (1,4),\ (2,2),\ (4,10),\ (5,8),\ (6,12).
+\]
+The vector of slope \(l+3\) independently gives a zero or one in the
+next first-coordinate place. Hence \(12^g\) rows remain with distinct
+\(\xi_u<C^{2g}\). The empty subset gives row zero, and the slopes
+give \(\eta_u\le K\xi_u\).
+
+For \(K<k\le J\) put \(w=k-l\ge5\). The six low-place projection
+digits are
+\[
+ 0,\quad w-4,\quad 2w-2,\quad 4w-10,\quad 5w-8,\quad 6w-12.
+\]
+They are strictly increasing. The next digit is \(0\) or \(w-3\).
+All digits lie in \([0,C)\), so there are no carries and the
+projection determines the row. Finally \(2g\log C=O(K\log K)\).
+\end{proof}
+
+\phantomsection\label{par:checker}
+\noindent\emph{Finite check of the array.}
+The independent checker builds the rows directly from all \(2^K\)
+subsets for \(K=4,8,12\). It checks every early projection fiber and
+separation at every retained depth through \(J=K^4\), a total of
+\(36{,}402{,}768\) retained row/depth positions. To reproduce these
+and the other finite checks, extract the accompanying verification
+archive \texttt{arbitrary-prime-classes-checks.zip}. From the root of
+the extracted archive run
+\begin{center}
+\texttt{python3 checks/verify.py}
+\end{center}
+Only the Python standard library is needed. The reference output,
+relative to the same root, is \texttt{checks/expected-output.txt}.
+
+\paragraph{Isolating one position across depths.}
+Select row zero at depth \(\kappa\), whose shift in
+\eqref{eq:numerator} is \(\rho_*=\rho_{0,\kappa}=\kappa a\).
+Use the separating expression
+\begin{equation}\label{eq:separator}
+ \beta_{u,k}=(k-\kappa)+\delta_{u,k}\qquad(\kappa\le k\le J).
+\end{equation}
+The coefficient \(1\) on \(k-\kappa\) suffices. Indeed
+\(\delta_{u,k}\ge(k-K)\xi_u\) since \(\eta_u\le K\xi_u\).
+Thus \(\beta_{u,k}>0\) for \(k>\kappa\); at \(k=\kappa\) it is
+positive whenever \(u\ne0\), since row zero is the only row with
+\(\xi_u=0\). It vanishes at \((0,\kappa)\).
+
+For large \(K\), each of \(1+\xi_u\), \(|\xi_u-\xi_w|\),
+\(\beta_{u,k}\) and \(|\delta_{u,k}-\delta_{w,k}|\) in the retained
+range is strictly less than \(D\). Indeed all are bounded by
+\(2(J+1)(1+\max_u\xi_u)=\exp(O(K\log K))<D\), using
+Lemma~\ref{lem:array}. In particular a nonzero within-depth
+difference, a positive \(\beta_{u,k}\), or \(1+\xi_u\) stays nonzero
+modulo any chosen prime.
+
+\paragraph{Choosing \(a\).}
+Impose the congruences
+\[
+ \begin{aligned}
+ a&\equiv 1       \pmod A,\\
+ a&\equiv -A\xi_u \pmod p &&\text{if \(p\) is reserved for row \(u\)},\\
+ a&\equiv A       \pmod p &&\text{if \(p\) is marked}.
+ \end{aligned}
+\]
+The chosen primes are distinct and larger than \(D\). Thus the
+Chinese remainder theorem gives one residue class modulo \(V\), the
+product of \(A\) and all chosen primes. Since \(q_u\equiv1\bmod A\),
+all its prime factors exceed \(D\). A prime common to \(q_u,q_w\)
+for \(u\ne w\) would divide \(\xi_u-\xi_w\), a nonzero integer of
+absolute value less than \(D\). Of the primes dividing \(V\), exactly
+the reserves for \(u\) divide \(q_u\): at a mark we have
+\(q_u\equiv A(1+\xi_u)\not\equiv0\bmod p\).
+
+The pool endpoints in \eqref{eq:pools} now bound the modulus.
+There are at most \(rN\) chosen primes, so
+\begin{equation}\label{eq:V-size}
+ \log V\le D\log D+rN\log P,\qquad
+ \log\log V\le\ell/4+O(K).
+\end{equation}
+For the second inequality, \(\log(D\log D)=K^2+O(\log K)\) while
+\(\ell\ge K^3\). Also \(\log P=\exp(\ell/4)+\log3\) and
+\(\log(rN)=O(K)\). Since \(\log S=\exp(\ell)\), this gives
+\(V^4=S^{o(1)}\).
+
+Sample \(a\) uniformly on its progression in \((V^4,2V^4]\).
+Then \(q_u\le3V^4\le3S\) for large \(K\), since \(\xi_u<D\le V\).
+For \(p\nmid V\), divisibility of \(q_u\) picks one progression
+index modulo \(p\). Among \(V^3+O(1)\) consecutive indices its
+probability is \(1/p+O(V^{-3})\), uniformly in \(p\). We need only
+the elementary upper bound
+\begin{equation}\label{eq:recip-upper}
+ \sum_{p\le x}\frac1p\ll 1+\log\log x\qquad(x\ge3).
+\end{equation}
+Indeed, with \(z=1/\log x\) the left side is at most
+\(\exp(1)\sum_{p\le x}p^{-1-z}\). The latter prime sum without its
+factor \(\exp(1)\) is at most
+\(\log\prod_{p\le x}(1-p^{-1-z})^{-1}\le\log(1+1/z)\), by
+comparison with \(\sum_{n\ge1}n^{-1-z}\le1+1/z\).
+
+Sum the divisibility probabilities for \(p\le V\), \(p\nmid V\).
+This costs \(O(1+\log\log V)\) per row, and an integer at most
+\(3V^4\) has only \(O(1)\) distinct prime factors larger than \(V\).
+By \eqref{eq:endpoint} and \eqref{eq:V-size}, the expected number of
+unreserved distinct factors summed over the rows is \(O(sL)\),
+including factors outside the occurring classes.
+
+We must also exclude every prime from the remaining classes \(E\)
+from \emph{every denominator}. Such a factor of a \(q_u\) would be
+in \((D,3S]\) and outside \(V\). The final test in \eqref{eq:pools}
+leaves at most \(rN\) candidates. The probability that any occurs in
+any row is
+\[
+ O\bigl(srN(D^{-1}+V^{-3})\bigr)=o(1),
+\]
+since \(sN=\exp(O(K))\) and \(D\ge\exp(K^2)\). By Markov's
+inequality at least half the samples have at most twice the mean
+number of unreserved factors. We can therefore fix \(a\) with
+\(O(sL)\) such factors in total and no factor from \(E\) in any
+\(q_u\).
+
+For \(i\in U\) let \(\nu_{u,i}=\omega_i(q_u)-M\) be the excess over
+the reserves. We have \(\nu_{u,i}\ge0\) and \(K\nu_{u,i}\le M\)
+eventually, because \(KsL=o(s^2)\). Assign \(\nu_{u,i}\) reserves
+of \((u,i)\) to each depth \(1,\ldots,K\), disjointly across depths.
+At each early depth these are to remain in the quotient, so that
+exactly \(M\) distinct primes from class \(i\) will be lost. Write
+\(\rad(q)\) for the product of the distinct primes dividing \(q\).
+Choose \(t_u\bmod\rad(q_u)\) by prescribing
+\[
+ \begin{aligned}
+ t_u&\equiv -k\pmod p &&\text{if \(p\mid q_u\) is assigned to depth \(k\)},\\
+ t_u&\equiv  0\pmod p &&\text{for every unassigned \(p\mid q_u\)} .
+ \end{aligned}
+\]
+
+\section{The progression of starting points}\label{sec:sample}
+
+We extend the row congruences of \cite[\S3]{classes} by fixing residues
+at small primes from \(E\). Impose
+\begin{equation}\label{eq:n-crt}
+ \begin{aligned}
+ n&\equiv B_u+q_ut_u \pmod{q_u\rad(q_u)}
+                      &&\text{for each row \(u\)},\\
+ n&\equiv -\rho_* \pmod p &&\text{at each mark},\\
+ n&\equiv h-\kappa \pmod p
+                      &&\text{for \(p\le D\) in a class indexed by \(E\)}.
+ \end{aligned}
+\end{equation}
+The moduli are pairwise coprime. Let \(W\) be their product. The
+marks and the primes in the last line have combined product dividing
+\(V\), since the small-prime product divides \(A=D!\). Each row
+modulus is at most \(q_u^2\). Thus
+\begin{equation}\label{eq:W-size}
+ W\le V(3V^4)^{2s},\qquad
+ \log\log W\le\ell/4+O(K),\qquad W=S^{o(1)} .
+\end{equation}
+Indeed \(\log W\ll s\log V\), so including all \(s\) rows adds only
+\(\log s+O(1)=O(K)\) to the bound for \(\log\log V\) in
+\eqref{eq:V-size}. This accounts for the full sampling modulus,
+including when the last pool came from a much later endpoint than
+the first.
+
+Sample \(n\) uniformly on \eqref{eq:n-crt} in \((S,2S]\). There are
+\(S/W+O(1)\) choices. Since \(B_u=A\eta_u=S^{o(1)}\) by
+Lemma~\ref{lem:array} and \eqref{eq:V-size}, the starts
+\(m_u=(n-B_u)/q_u\) are positive integers. Through depth \(J\) we
+have \(m_u+k\le2S+J\le3S\). Dividing the first congruence of
+\eqref{eq:n-crt} by \(q_u\) after subtracting \(B_u\) gives
+\begin{equation}\label{eq:quotient}
+ m_u\equiv t_u\pmod{\rad(q_u)} .
+\end{equation}
+The modulus before division contains the full factor \(q_u\) times
+\(\rad(q_u)\), so \eqref{eq:quotient} holds even at primes occurring
+to higher powers in \(q_u\).
+
+\paragraph{Early depths.}
+For \(1\le k\le K\) a prime of \(q_u\) divides \(m_u+k\) exactly
+when it was assigned to \(k\), since those primes exceed \(J\).
+For \(i\in U\), exactly \(\nu_{u,i}\) of the \(M+\nu_{u,i}\)
+class-\(i\) primes of \(q_u\) thus divide the quotient. By
+\eqref{eq:numerator},
+\[
+ \omega_i(n+\rho_{u,k})-\omega_i(m_u+k)=
+ \begin{cases}
+ M,&i\in U,\\
+ 0,&i\in E.
+ \end{cases}
+\]
+The second line uses the absence of primes from \(E\) in \(q_u\).
+The loss vector does not depend on the row. Rows with the same
+\(\delta_{u,k}\) therefore have the same quotient count vector,
+and Lemma~\ref{lem:array} gives
+\begin{equation}\label{eq:early}
+ \sum_u\sigma_u F(\omv(m_u+k))=0\qquad(1\le k\le K).
+\end{equation}
+
+\paragraph{Row primes and marks at retained depths.}
+For \(\kappa\le k\le J\), \eqref{eq:quotient} excludes all primes
+of \(q_u\) from \(m_u+k\). For \(p\mid q_w\) with \(w\ne u\), the
+numerator \(n+\rho_{w,k}\) is divisible by \(p\), so
+\[
+ n+\rho_{u,k}\equiv A(\delta_{u,k}-\delta_{w,k})\not\equiv0\pmod p.
+\]
+The difference is nonzero by separation at this depth and has absolute
+value less than \(D<p\) before multiplication by \(A\).
+At a marked prime we instead have
+\[
+ n+\rho_{u,k}\equiv\rho_{u,k}-\rho_*
+       \equiv A\beta_{u,k}\pmod p .
+\]
+By \eqref{eq:separator} and its strict size bound, this vanishes
+exactly at \((0,\kappa)\). Marks are coprime to \(q_u\), so they all
+divide the selected argument \(m_0+\kappa\) and none divides any
+other retained argument.
+
+\paragraph{Counts in the remaining classes.}
+At each prime in the last line of \eqref{eq:n-crt} we have
+\(q_u\equiv1\) and \(B_u\equiv0\bmod p\). Hence
+\[
+ m_u+k\equiv h+k-\kappa\pmod p .
+\]
+Throughout the retained range \(1\le h+k-\kappa<D\). For each
+\(i\in E\) the count from primes \(p\le D\) at \((u,k)\) is therefore
+exactly \(\omega_i(h+k-\kappa)\). These small counts sum to at most
+\(\log(h+J)/\log2\). At the selected argument their vector is
+\(\mathbf j\); at other depths it need not be \(\mathbf j\).
+
+For any squarefree integer \(f\) coprime to \(W\), moving one place
+in the sampling progression changes \(m_u+k\) by \(W/q_u\), which is
+invertible modulo \(f\). Thus
+\begin{equation}\label{eq:prob}
+ \Pr(f\mid m_u+k)=\frac1f+O(W/S)
+\end{equation}
+uniformly in \(f\). Let \(\good\) be the event that no prime \(p>D\)
+from a class indexed by \(E\) divides the \emph{selected argument}
+\(m_0+\kappa\). Such a prime would be at most \(3S\) and outside
+\(W\): the row denominators have no factor from \(E\), and the marks
+belong to \(U\). There are at most \(rN\) candidates by
+\eqref{eq:pools}. Summing \eqref{eq:prob} for this one argument gives
+\begin{equation}\label{eq:good}
+ \Pr(\good^c)\ll rN(D^{-1}+W/S)=o(1),
+\end{equation}
+since \(rN=\exp(O(K))\), \(D\ge\exp(K^2)\) and
+\(W/S=S^{-1+o(1)}\).
+
+On \(\good\) the \emph{full} count vector from \(E\) at
+\(m_0+\kappa\) is exactly \(\mathbf j\). Its usable counts may include
+prime divisors besides the marks.
+
+For \(K=4\), \hyperref[par:checker]{\texttt{checks/verify.py}}
+constructs a sample in which exactly two primes from the remaining
+class divide the selected argument \(m_0+5\), namely \(3\) and \(7\).
+A large prime from the same class divides the next argument, \(m_0+6\).
+The sample still satisfies \(\good\). At ordinary
+positions we use the small-prime count above and estimate the other
+divisors without specializing \(F\).
+
+\section{The half-integer contradiction}\label{sec:finish}
+
+At a retained position let \(Y_i\) be the class-\(i\) count after
+subtracting just the prescribed marks. Thus \(Y_i=\omega_i(m_u+k)\)
+except that at \((0,\kappa)\) we subtract \(Tv_i\) for \(i\in U\).
+Put \(Z=\sum_iY_i\). We first bound the moments of these background
+counts, adapting the progression estimate of \cite[\S4]{classes}.
+
+\begin{lemma}\label{lem:moments}
+Uniformly over retained positions, the unconditional means satisfy
+\[
+ \E(1+Z)^t\ll (1+L)^t\qquad(1\le t\le d).
+\]
+\end{lemma}
+
+\begin{proof}
+Put \(R_0=S^{1/(4d)}\). An argument at most \(3S\) has only \(O_d(1)\)
+distinct prime factors larger than \(R_0\), by taking the product of
+such factors. Among primes of \(W\), only the small primes from \(E\)
+can contribute after removal of the marks. Their count is at most
+\(\log(h+J)/\log2\) on every sample.
+
+For the remaining factors, bound their count by that of \emph{all}
+dividing primes \(p\le R_0\) outside \(W\). Expand the \(t\)th power
+of this last count over ordered prime tuples. Repeated primes in a
+tuple impose the same condition only once. Thus the mean for the
+tuple is \(1/f+O(W/S)\) by \eqref{eq:prob}, where \(f\) is the
+product of its distinct primes. Grouping the main terms by the
+equality pattern among the \(t\) primes bounds their sum by
+\[
+ O_d\!\left(\left(1+\sum_{p\le R_0}1/p\right)^t\right)
+       \ll_d (1+\ell)^t
+\]
+using \eqref{eq:recip-upper}. The counting errors sum to
+\(O_d(R_0^t W/S)\le S^{-3/4+o(1)}\). Adding the bounds for the other
+factors proves the lemma, since \(\ell=O_r(L)\) and
+\(\log(h+J)=O_h(1+\log K)\). No independence assumption enters the
+moment bound.
+\end{proof}
+
+Return to the signed integer \(I(n)\) in \eqref{eq:signed}. Its first
+\(K\) depths vanish by \eqref{eq:early}. We estimate the remaining
+positions in three parts.
+
+\paragraph{Beyond \(J\).}
+For every sample,
+\(\lvert F(\omv(m_u+k))\rvert\ll_F(1+\log(2S+k))^d\).
+The absolute contribution beyond \(J\) over all rows is at most
+\begin{equation}\label{eq:far}
+ O_{F,b}\bigl(s b^{-J}(1+\log(2S)+J)^d\bigr)=o(1).
+\end{equation}
+For the bound, write \(k=J+l\) and sum using
+\(\sum_{l\ge1}b^{-l}(1+l)^d<\infty\). For the limit, the logarithm
+of the factor multiplying \(b^{-J}\) is \(O_{F,r}(K^3+\log J)\)
+by \eqref{eq:endpoint}, whereas \(J=K^4\).
+
+\paragraph{Ordinary retained positions.}
+At every retained position other than \((0,\kappa)\), we evaluate
+\(F\) entirely on the background counts. Use the global degree \(d\):
+\(\lvert F(Y)\rvert\ll_F(1+Z)^d\). By Lemma~\ref{lem:moments}, the
+sum of the \emph{unconditional} mean absolute contributions from
+these positions is
+\begin{equation}\label{eq:ordinary}
+ O_{F,b}\bigl(s b^{-K}(1+L)^d\bigr)=o(1).
+\end{equation}
+The depth weights per row sum to \(O_b(b^{-K})\), and
+\(s b^{-K}\le(12/16)^g\) by \eqref{eq:row-saving}.
+
+\paragraph{The selected position on \(\good\).}
+This row has sign \(+1\). On \(\good\), the counts from \(E\) at
+\(m_0+\kappa\) are exactly \(\mathbf j\), and the usable counts are
+\(Tv+Y_U\). The polynomial value there is \(Q(Tv+Y_U)\).
+For \(T\ge1\) and nonnegative \(y\), monomial expansion gives
+\[
+ \bigl|Q(Tv+y)-cT^e\bigr|
+      \ll_{Q,v} T^{e-1}\bigl(1+\textstyle\sum_{i\in U}y_i\bigr)^e .
+\]
+Only the degree-\(e\) part evaluated wholly on \(Tv\) contributes
+\(e\) powers of \(T\), and its coefficient is \(Q_e(v)=c\).
+Thus the expansion, like the tuning in \eqref{eq:tuning}, uses the
+specialized degree \(e\), not the global degree \(d\). Bounding the
+nonnegative background moment on \(\good\) by its unconditional
+mean, we obtain
+\[
+ \E\!\left[\mathbf{1}_{\good}\,b^{-\kappa}
+            \bigl|Q(Tv+Y_U)-cT^e\bigr|\right]
+     \ll b^{-\kappa}T^{e-1}(1+L)^e
+     \ll b^{-\kappa/e}(1+L)^e=o(1).
+\]
+Together with \eqref{eq:far} and \eqref{eq:ordinary}, this yields
+\begin{equation}\label{eq:restricted}
+ \E\!\left[\mathbf{1}_{\good}
+       \left|I(n)-b^{-\kappa}cT^e\right|\right]=o(1).
+\end{equation}
+We have not estimated the amplified polynomial on \(\good^c\),
+where the specialization need not hold.
+
+Finally, let \(x=(b^\kappa/(2|c|))^{1/e}\). Since \(x\to\infty\)
+and \(T=\lfloor x\rfloor\), the deterministic target satisfies
+\[
+ b^{-\kappa}cT^e
+   =\frac{\sgn(c)}2\left(\frac{T}{x}\right)^e
+   \ \longrightarrow\ \frac{\sgn(c)}2 .
+\]
+But \(I(n)\) is an integer for every sample. The left side of
+\eqref{eq:restricted} is therefore at least
+\[
+ \Pr(\good)\,\dist\bigl(b^{-\kappa}cT^e,\Z\bigr)
+       \ \longrightarrow\ \tfrac12
+\]
+by \eqref{eq:good}. This contradicts \eqref{eq:restricted} and
+proves \eqref{eq:goal} when an occurring class has divergent
+reciprocal sum. Together with the summable case in
+Section~\ref{sec:tails}, it proves Theorem~\ref{thm:main}.
+
+\section*{Verification}
+
+An independent AI review via API checked the underlying research
+argument, including the endpoint margin and the use of the
+specialized degree in the half-integer contradiction. A separate
+independent audit examined the mathematics and exposition of the
+eleven-page draft of December~11, 2026. The auditor also checked
+the proof of the signed sparse
+input \cite[Theorem~1]{sparse} and reported no gap in
+Theorem~\ref{thm:main} or Corollaries~\ref{cor:pairs}
+and~\ref{cor:countable} of that draft.
+
+The independent program's output was reproduced from the accompanying
+archive. Its direct enumeration compares \eqref{eq:binomial} with
+divisor counts for each of \(2{,}048\) integers and \(80\) patterns.
+The \hyperref[par:checker]{reproduction instructions and array tests}
+follow Lemma~\ref{lem:array}. The archive gives the full results
+for both separators and for the row modulus \(q\rad(q)\).
+These are finite checks of identities and congruences. The modulus
+bounds, probability estimates and limiting contradiction are analytic.
+
+\begin{thebibliography}{99}
+
+\bibitem{cook}
+W.~Cook, \emph{Irrationality criteria for Lambert subseries},
+September 2026.
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Author's manuscript}.
+
+\bibitem{erdos}
+P.~Erd\H{o}s, On the irrationality of certain series,
+\emph{Math.\ Student} \textbf{36} (1968), 222--226, issued 1969.
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{Author's collected papers}.
+
+\bibitem{ht}
+L.~Hajdu and R.~Tijdeman, Algebraic aspects of discrete tomography,
+\emph{J.\ reine angew.\ Math.} \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+
+\bibitem{jha}
+S.~K.~Jha, \emph{Rationality and periodicity for additive arithmetic
+functions}, 2026.
+\href{https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf}{Author's manuscript}.
+
+\bibitem{tt}
+T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations and some
+problems on prime factors of consecutive integers}.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+
+\bibitem{sparse}
+twinheterodox, \emph{Rational relations among sparse Lambert sums}.
+\href{https://hexagonmath.org/2611.01392v1}{Hexagon 2611.01392v1}.
+
+\bibitem{powers}
+twinheterodox, \emph{Prime Lambert sums at powers of one base}.
+\href{https://hexagonmath.org/2611.01468v1}{Hexagon 2611.01468v1}.
+
+\bibitem{products}
+twinheterodox, \emph{Lambert sums over products of distinct primes}.
+\href{https://hexagonmath.org/2612.00132v1}{Hexagon 2612.00132v1}.
+
+\bibitem{classes}
+twinheterodox, \emph{Independent Lambert sums over prescribed prime
+classes}.
+\href{https://hexagonmath.org/2612.01085v1}{Hexagon 2612.01085v1}.
+
+\end{thebibliography}
+\end{document}

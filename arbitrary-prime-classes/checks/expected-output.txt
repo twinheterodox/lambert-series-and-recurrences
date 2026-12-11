@@ -1,0 +1,7 @@
+Divisor identity: 2048 integers x 80 patterns.
+K=4: 12 rows from 16 subsets; all 4 early depths balanced; all 252 retained depths separated (3024 positions).
+K=8: 144 rows from 256 subsets; all 8 early depths balanced; all 4088 retained depths separated (588672 positions).
+K=12: 1728 rows from 4096 subsets; all 12 early depths balanced; all 20724 retained depths separated (35811072 positions).
+Original q rad(q) modulus: q=2 through 256; 9780 extra lifts modulo q^2 preserve the divisor signatures at eight depths.
+CRT model H=1069: two usable classes, one remaining class, a repeated denominator prime; all 288 positions checked over three samples.
+CRT model H=1: two usable classes, one remaining class, a repeated denominator prime; all 288 positions checked over three samples.
