@@ -1,0 +1,22 @@
+name: Palomar preflight for prime lambert sums at powers
+
+on:
+  push:
+    branches: [palomar-preflight-prpow-37d7a5e]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 37d7a5eb5efff313b7a5a731a7501b49657a1217
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: prpow37d7a5e
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"prime-lambert-sums-at-powers/lean","comparator_config_path":"prime-lambert-sums-at-powers/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
