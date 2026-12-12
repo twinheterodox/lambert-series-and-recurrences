@@ -1,0 +1,22 @@
+name: Palomar preflight for alternating lucas cubes
+
+on:
+  push:
+    branches: [palomar-preflight-lucas-8228b28]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 8228b283b4390e3ea1fb266af4693cdd777ea6a5
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: lucas8228b28
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"alternating-lucas-cubes/lean","comparator_config_path":"alternating-lucas-cubes/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
