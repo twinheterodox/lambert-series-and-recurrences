@@ -1,0 +1,26 @@
+name = "weighted-even-lucas-reciprocals"
+version = "0.1.0"
+defaultTargets = ["WeightedLucas"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "algebraic-base-lambert-values"
+path = "../../algebraic-base-lambert-values/lean"
+
+[[lean_lib]]
+name = "WeightedLucas"
+
+[[lean_lib]]
+name = "WeightedLucasChallenge"
+roots = ["WeightedLucasChallenge"]
+
+[[lean_lib]]
+name = "WeightedLucasSolution"
+roots = ["WeightedLucasSolution"]
+
+[[lean_lib]]
+name = "QCatalan"

@@ -1,0 +1,14 @@
+{
+  "challenge_module": "WeightedLucasChallenge",
+  "solution_module": "WeightedLucasSolution",
+  "theorem_names": [
+    "WeightedLucas.exclusion",
+    "WeightedLucas.all_strides"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,17 @@
+A weighted reciprocal Lucas sum lies outside ℚ(√5)
+twinheterodox
+
+QCatalan contains selected modules adapted from the Lean software of
+uplift-universal-inc/q-catalan-irrationality under the Apache License,
+Version 2.0. The original software provenance is in UPSTREAM-NOTICE.md.
+
+https://github.com/uplift-universal-inc/q-catalan-irrationality/tree/92b487d16bf83c7246defbd5a37195f7c34ec505/lean
+
+The modules use Lean 4.36.0, public imports and exposed declarations.
+QCatalan.Main retains just the coefficient integrality result and its
+dependencies. QZeta3 infrastructure is supplied by the sibling Lean
+project algebraic-base-lambert-values, which preserves its own NOTICE.
+
+WeightedLucas adapts the determinant and conjugate estimates in that
+project to the signed first Euler derivative and the odd nodes. This
+includes the complex double-root basis in WeightedLucas/Basis.lean.
