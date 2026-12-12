@@ -1,0 +1,23 @@
+name = "lambert-height"
+version = "0.1.0"
+defaultTargets = ["LambertHeight"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "algebraic-base-lambert-values"
+path = "../../lean"
+
+[[lean_lib]]
+name = "LambertHeight"
+
+[[lean_lib]]
+name = "LambertHeightChallenge"
+roots = ["LambertHeightChallenge"]
+
+[[lean_lib]]
+name = "LambertHeightSolution"
+roots = ["LambertHeightSolution"]

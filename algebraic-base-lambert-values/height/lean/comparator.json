@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LambertHeightChallenge",
+  "solution_module": "LambertHeightSolution",
+  "theorem_names": [
+    "LambertHeight.exclusion",
+    "LambertHeight.radical_exclusion",
+    "LambertHeight.family_exclusion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

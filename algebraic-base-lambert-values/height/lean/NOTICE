@@ -1,0 +1,14 @@
+A height criterion for irrational weight-three Lambert sums
+twinheterodox
+
+The companion Lean library adapts material from QZeta3, the Lean formalization
+of irrationality of zeta_{1/p}(3) by Fikreab Solomon Admasu, distributed
+under the Apache License, Version 2.0.
+
+https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/lean
+
+LambertHeight/Vandermonde.lean and LambertHeight/Weighted.lean adapt
+the leading-term and denominator arguments of QZeta3 to complex
+coefficients and the sharp height estimate. The finite sieve and
+discrepancy estimates adapt AsymptoticBeta and PeriodicDirichlet
+from the twinheterodox dirichlet-series repository.
