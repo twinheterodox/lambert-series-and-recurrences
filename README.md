@@ -10,6 +10,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 - [Independent Lambert sums over prescribed prime classes](prime-products-by-class/output/pdf/prime-products-by-class.pdf) · [Source and checks](prime-products-by-class/README.md)
 - [Linear independence of Lambert sums for arbitrary disjoint sets of primes](arbitrary-prime-classes/output/pdf/arbitrary-prime-classes.pdf) · [Source and checks](arbitrary-prime-classes/README.md)
 - [Every infinite selection of prime pairs gives an irrational Lambert sum](arbitrary-prime-pair-subseries/output/pdf/arbitrary-prime-pair-subseries.pdf) · [Source and checks](arbitrary-prime-pair-subseries/README.md)
+- [Every infinite Lambert subseries with at most three prime factors per exponent is irrational](lambert-sums-three-prime-factors/output/pdf/lambert-sums-three-prime-factors.pdf) · [Source and checks](lambert-sums-three-prime-factors/README.md)
 - [Rational relations among sparse Lambert sums](sparse-lambert-sums/output/pdf/sparse-lambert-sums.pdf) · [Source and checks](sparse-lambert-sums/)
 - [Frequencies of digit blocks in sparse Lambert sums](prime-square-lambert-digits/output/pdf/prime-square-lambert-digits.pdf) · [Source and checks](prime-square-lambert-digits/)
 

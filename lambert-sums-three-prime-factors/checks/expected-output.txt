@@ -1,0 +1,9 @@
+Deletion identity: 637440 individual contributions. Worked example: 3 - 3 + 2 - 1 = 1.
+Sparse incidence: 8768 of 16384 patterns omit K(2,2), 140288 marked-set choices.
+Signed rows through depth 128: 12 144 1728 20736
+First reflection: 140 digit projections.
+Second reflection: 61 residuals on three sets of generators.
+First three CRT moments on 480 survivors and 175 truncation bounds.
+16 bit vectors, four target signals, 64 outside valuation vectors, 4096 CRT samples
+32768 retained quotients, 28672 outside-support comparisons
+All powers selected on the test primes. Inactive signal 9, active signal 19 (marked divisors only).

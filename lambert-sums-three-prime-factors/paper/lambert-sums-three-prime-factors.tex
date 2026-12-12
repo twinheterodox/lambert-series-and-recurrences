@@ -1,0 +1,1248 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,xcolor}
+\definecolor{crossblue}{RGB}{24,70,146}
+\definecolor{citegreen}{RGB}{0,104,74}
+\definecolor{urlpurple}{RGB}{117,40,145}
+\usepackage[colorlinks,linkcolor=crossblue,citecolor=citegreen,
+ urlcolor=urlpurple,breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Every infinite Lambert subseries with at most three prime factors per exponent is irrational}]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\dx}[1]{\left\|#1\right\|}
+\title{Every infinite Lambert subseries with at most\\
+three prime factors per exponent is irrational}
+\author{twinheterodox\\{\small Prepared with Codex}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that \(\sum_{n\in E}1/(b^n-1)\) is irrational for every
+integer \(b\ge2\) and every infinite set \(E\) of positive integers
+in which all but finitely many members have at most three prime
+factors, counted with multiplicity. We may mix primes, products of
+two primes and products of three primes in any way, allowing repeated
+factors. In particular, if an infinite selection gives a rational
+sum at base two, it must include infinitely many exponents with
+at least four prime factors.
+\end{abstract}
+
+\section{Can adding terms make the sum rational?}
+
+Tao and Ter\"av\"ainen \cite[Theorem~1.3]{tt} proved that
+\[
+                  \sum_{p\ {\rm prime}}\frac1{2^p-1}
+\]
+is irrational. Suppose we may add the term \(1/(2^n-1)\) for any
+product of two or three primes. We can include \(4\) and \(6\),
+skip \(8\), and include \(12=2^2\cdot3\) without including
+\(18=2\cdot3^2\). Can we make the sum rational?
+
+We prove that the answer is no. We may even remove any of the
+original terms, provided we end up with infinitely many terms.
+Write \(\Omega(n)\) for the number of prime factors of \(n\)
+counted with multiplicity. Thus \(\Omega(1)=0\) and
+\(\Omega(8)=\Omega(12)=\Omega(30)=3\).
+
+\begin{theorem}\label{main}
+Let \(b\ge2\) be an integer and \(E\) an infinite set of positive
+integers. If \(\Omega(n)\le3\) for all but finitely many \(n\in E\), then
+\[
+ S_E(b)=\sum_{n\in E}\frac1{b^n-1}
+ \quad\text{is irrational.}
+\]
+\end{theorem}
+
+A semiprime is a product of two primes, possibly equal. Every
+infinite selection of semiprimes alone gives an irrational sum. So does every infinite selection of products of
+exactly three primes. Apart from finitely many exceptions the theorem
+allows us to choose freely among all seven forms
+\[
+                 p,\quad p^2,\quad p^3,\quad pq,\quad
+                 p^2q,\quad pq^2,\quad pqr,
+\]
+where different letters denote distinct primes.
+
+Erd\H{o}s and Graham \cite[p.~62, (iii)]{eg} asked whether \(S_E(2)\)
+is irrational for \emph{every} infinite set \(E\) of positive integers.
+Theorem~\ref{main} gives the following necessary condition for a
+negative answer to \href{https://www.erdosproblems.com/257}{Erd\H{o}s
+Problem~257}.
+
+\begin{corollary}\label{counter}
+If \(E\) is infinite and \(S_E(2)\) is rational, then infinitely many
+members of \(E\) have at least four prime factors counted with multiplicity.
+\end{corollary}
+
+\subsection{A sum already known to be normal}
+
+Let \(p_1,p_2,\ldots\) be the primes in increasing order. Consider
+\[
+ \sum_{j\ge1}\left(\frac1{2^{p_j}-1}+\frac1{2^{p_j^2}-1}
+                       +\frac1{2^{p_jp_{j+1}}-1}\right).
+\]
+Ringer \cite[Corollary~7.4]{ringer} proves that the entire sum
+is normal in base two, meaning that every binary
+string of length \(k\) occurs with limiting frequency \(2^{-k}\).
+The corollary applies because \(\sum_p1/p\) diverges while the
+exponents added to the primes satisfy
+\[
+ \sum_{j\ge1}\left(\frac1{p_j^2}+\frac1{p_jp_{j+1}}\right)
+ \le 2\sum_p\frac1{p^2}<\infty .
+\]
+
+Two other results cover the parts separately. Jha \cite[Theorem~1.1]{jha}
+proves irrationality for the first two sums together. His theorem
+allows any infinite selection of primes, prime squares and prime
+cubes, since the coefficients at primes are bounded by one and
+the higher powers contribute at most \(\sum_p(p^{-2}+p^{-3})\)
+to his summability condition. Our earlier theorem \cite[Theorem~1]{pairs}
+covers the last sum, allowing any infinite selection of products
+of two distinct primes. These two results alone do not settle the
+example, since two irrational numbers can have a rational sum.
+
+Our earlier results also cover all products of three distinct
+primes \cite[Theorem~1]{products} and allow us to color the primes
+with finitely many colors, each used infinitely often, then select
+squarefree products by the number of factors of each color
+\cite[Theorem~1]{classes}. Even the consecutive pairs above escape
+this rule. Two sufficiently far apart primes of the same color have
+disjoint sets of neighbors in the prime list, yet a color rule would
+give them the same partners outside the pair.
+
+\subsection{Adding exponents with divergent reciprocal sum}\label{blocks}
+
+We now choose a set of products of three distinct primes whose
+reciprocals have divergent sum. Group the primes in increasing order,
+ending each group as soon as the sum of its reciprocals reaches
+or exceeds one. The first group is \(2,3,5\),
+with sum \(31/30\). Start again at \(7\). Every group ends since
+the sum of the prime reciprocals diverges.
+
+Take the groups three at a time. Select all products with one prime
+from each group in the same block of three groups.
+To see why a finite coloring cannot make this selection,
+pick one triple from each block in increasing prime order. Two triples
+must have the same ordered colors. Swapping their last primes preserves
+the number of primes of each color but gives two omitted products.
+
+Erd\H{o}s \cite[p.~222]{erdos} proved irrationality at base two for
+pairwise coprime exponents with finite reciprocal sum and stated that
+one could omit coprimality. Cook \cite[Theorem~A.1]{cook} proves
+the extension. Here the reciprocal sum in each block is the product
+of its three group sums, hence at least one.
+
+In fact, for every cutoff \(R\), the integers divisible by some
+selected product greater than \(R\) have natural density one. To see
+this, start beyond \(R\) and consider finitely many whole blocks.
+For a uniformly chosen residue modulo the product of their primes,
+the events of divisibility by individual primes are independent.
+For each group \(G\) the probability of a divisor from \(G\) is
+\[
+ 1-\prod_{p\in G}(1-1/p)\ \ge\ 1-\exp\Big(-\sum_{p\in G}1/p\Big)
+ \ \ge\ 1-e^{-1}.
+\]
+The probability of finding no selected divisor in these \(h\) blocks
+is at most \((1-(1-e^{-1})^3)^h\). Periodicity gives the same
+bound on the upper density of integers missed. Let \(h\) tend to infinity.
+
+This also puts the example beyond Ringer's fractional moment
+condition \cite[Theorem~9.6, (9.2)]{ringer} and Cook's mixed criterion
+\cite[Theorems~1.2, 3.1, 4.1]{cook}. For the former, the indicator
+of having such a divisor is bounded by any positive power of their
+count, whose mean would have to tend to zero uniformly in the length
+of the averaging interval. For the latter we recall the argument of
+\cite[\S8]{pairs}. For squarefree \(a\), Cook multiplies \(1/a\) by
+\(h_P(a)/(b^{h_P(a)}-1)\), where \(h_P(a)=\prod_{p\in P,\,p\mid a}p\).
+Since \(P\) is a fixed finite set of primes, this multiplier takes
+only finitely many positive values. The part satisfying the weighted
+condition therefore has finite reciprocal sum. In the remaining part Cook's finite sets
+\(F_j\) have majorants
+\(\sum_{d\mid n}c_{j,d}\) for the indicator that some member of
+\(F_j\) divides \(n\), with \(c_{j,d}\ge0\) and
+\(\sum_{j,d}c_{j,d}/d<\infty\). Once \(R\) exceeds every element
+of the first \(m\) sets, the proportion hit by the remaining sets
+up to any \(X\) is at most \(\sum_{j>m,d}c_{j,d}/d\), since
+\(\lfloor X/d\rfloor/X\le1/d\). Both parts would therefore have
+vanishing tail density.
+
+Now return to the opening question. Add to the prime sum the terms
+for all the triples in these blocks. We may also include or omit
+the term for each prime square independently. The added exponents
+still have divergent reciprocal sum, and for each \(R\) almost every
+integer is divisible by a selected triple greater than \(R\).
+Theorem~\ref{main} proves that every such sum is irrational.
+
+\section{What changes when a prime is removed?}\label{idea}
+
+We may remove \(1\) and the finitely many exponents with
+\(\Omega(n)>3\), since this changes the sum by a rational number.
+For the rest of the proof \(1\le\Omega(n)\le3\) for every \(n\in E\).
+Let \(F(y)\) count the members of \(E\) dividing \(y\), and let
+\(\omega(y)\) count the \emph{distinct} prime divisors of \(y\).
+Expanding the summands geometrically gives
+\[
+ S_E(b)=\sum_{y\ge1}b^{-y}F(y),\qquad
+ F(y)\le 3t+3\binom{t}{2}+\binom{t}{3},\quad t=\omega(y).
+\]
+Indeed, one prime can supply \(p,p^2,p^3\), a pair can supply
+\(pq,p^2q,pq^2\), and three distinct primes can supply only \(pqr\).
+In particular \(F(y)\ll(1+\log y)^3\). All logarithms without a
+subscript are natural.
+
+If \(S_E(b)\) were rational, we could choose an integer \(L\ge1\)
+with \(LS_E(b)\in\Z\). Multiplying by \(b^m\) and removing the first
+\(m\) terms gives
+\begin{equation}\label{tail}
+ \TT(m)=L\sum_{k\ge1} b^{-k}F(m+k)\in\Z
+ \qquad(m=0,1,2,\ldots).
+\end{equation}
+We call \(k\) the depth in this tail. Following Tao and
+Ter\"av\"ainen \cite[Theorem~1.3 and \S\S5.1--5.2]{tt}, we combine
+tails at different starting points. At the first several depths the
+common divisor counts will cancel. The corrections can survive,
+so we arrange for many tails to share them.
+
+\subsection{Three divisions leave a fixed answer}
+
+Suppose two arguments are obtained by dividing the same integer
+by different primes. Their divisor counts start from a common
+value. How much does each division cost? If \(5\nmid v\), dividing
+\(5v\) by \(5\) can lose \(5\) and \(20\), but it cannot lose \(25\),
+even if we selected all three. Exactly one copy of \(5\) is present.
+
+Write \(v_d(a)\) for the exponent of a prime \(d\) in \(a\). For
+distinct primes \(d,q,r\) define
+\[
+ \begin{aligned}
+ G_d(y)&=\#\{a\in E:v_d(a)=1,\ a/d\mid y\},\\
+ J_{dq}(y)&=\#\{a\in E:v_d(a)=v_q(a)=1,\ a/(dq)\mid y\},\\
+ w_{dqr}&=\mathbf 1_{\{dqr\in E\}}.
+ \end{aligned}
+\]
+The cofactor \(a/d\) in \(G_d\) has at most two prime factors,
+and \(a/(dq)\) in \(J_{dq}\) has at most one. Either cofactor can
+equal \(1\).
+
+If \(\gcd(v,dqr)=1\), then
+\begin{equation}\label{delete}
+ F(v)=F(dv)-G_d(qdv)+J_{dq}(rqdv)-w_{dqr}.
+\end{equation}
+Indeed, adjoining \(d\) adds \(G_d(dv)\) to \(F(v)\).
+Adjoining \(q\) increases that count by \(J_{dq}(qdv)\).
+Adjoining \(r\) increases this last count by just \(w_{dqr}\),
+since the three specified primes exhaust the allowed factors.
+
+For example take \(v=12\), \((d,q,r)=(5,7,11)\) and suppose the
+selected divisors of \(4620=12\cdot5\cdot7\cdot11\) are
+\(5,12,20,70,385\). We may also select \(25\), which cannot divide
+\(4620\). The four terms on the right give
+\[
+ \underbrace{3}_{5,12,20}
+ -\underbrace{3}_{5,20,70}
+ +\underbrace{2}_{70,385}
+ -\underbrace{1}_{385}=1 .
+\]
+Only \(12\) divides \(v\). For products of four distinct primes we
+would still have to count the prime divisors that complete
+\(5,7,11\) to a selected product.
+
+\subsection{Many integer tests and one choice of bits}\label{bits}
+
+Take \(K=4g\), where \(g\) will tend to infinity. We call \(1\le k\le K\)
+early depths and \(\kappa=K+1\) through \(H=K^8\) retained depths.
+We shall form \(D\) integer tests, each a signed sum of \(s=12^g\)
+tails~\eqref{tail}. In each test we single out one term at depth
+\(\kappa\) with positive sign. Call it the signal. We aim to give
+each signal a contribution close to either zero or \(1/2\), at our
+choice. The contribution of the other retained terms should be small.
+Even in base two we can afford a polynomial in \(K\) in the mean
+size of each coefficient, since
+\begin{equation}\label{budget}
+ s b^{-K}\le (12/16)^g .
+\end{equation}
+
+The obstruction comes from the early terms. If those terms could
+respond independently in each test, they might always supply the
+missing half. Suppose, for instance, that two tests share the same
+early contribution modulo one. Giving the first a signal of zero and
+the second a signal of \(1/2\) leaves at least one of the two totals
+at distance \(1/4\) or more from an integer. Write \(\dx{x}\) for distance to the nearest integer.
+It suffices to limit the number of different ways the early terms
+can respond. The following observation, used for prime pairs in
+\cite[\S4]{pairs}, explains how little we have to know about the
+early terms.
+
+\begin{lemma}\label{bit}
+Suppose that the vectors of early contributions modulo one lie in
+a fixed finite list \(\mathcal A\subset(\mathbb R/\Z)^D\), where
+\(D\to\infty\) and \(\log|\mathcal A|=o(D)\). For all sufficiently
+large \(D\) there are bits \(\xi_\nu\in\{0,1\}\) such that
+\begin{equation}\label{lower}
+ \frac1D\sum_{\nu=1}^D\dx{a_\nu+\xi_\nu/2}\ \ge\ \frac1{16}
+ \qquad\text{for every }a\in\mathcal A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Choose independent fair bits. For fixed \(a\), in each coordinate
+at least one bit gives distance at least \(1/4\). If \(U\) counts
+such coordinates, then \(\E 2^{-U}\le(3/4)^D\). Consequently
+\(\Pr(U<D/4)\le(2^{1/4}3/4)^D\). The base is less than one, so the
+sum of these bounds over the list tends to zero. With \(D/4\)
+such coordinates the average is at least \(1/16\).
+\end{proof}
+
+We can therefore fix the bits \emph{before} choosing the integers in
+the tails. The rest of the proof has three tasks. First, we construct
+the tests and the short list using \eqref{delete}. Next, we arrange
+the desired contribution at each signal by prescribing prime divisors.
+Finally, we sample a single integer that supplies the starting points
+for all the tests, and show that integrality forces the average
+in \eqref{lower} to be small.
+
+For prime pairs \cite[\S\S2--4]{pairs} one change of variable
+sufficed to share the remaining counts. Here \eqref{delete} leaves
+two counts to share. The second change must work with shifts made
+from primes whose sizes we cannot control. Section~\ref{share}
+shows how to bound the number of tests independently of those sizes.
+In Section~\ref{marks} we use prime cubes to ensure that the same
+construction handles all seven forms of exponent together.
+
+\section{Cancelling the common divisor counts}\label{rows}
+
+The tests will be made in three stages. At the first stage, let the
+starting points be \((x-B_j)/d_j\) with \(d_j\) prime. At depth \(k\),
+multiplication by \(d_j\) gives
+\[
+ x+h_{jk},\qquad h_{jk}=kd_j-B_j.
+\]
+To cancel the first term on the right of \eqref{delete}, we need the
+signs to sum to zero at every common shift \(h_{jk}\) at an early
+depth. Later we want every shift separate, so we can prescribe
+prime divisors at a single position. For example, the two shifts
+\(5k\) and \(11k-6\) coincide at depth one and separate at depth
+two, where they give \(10\) and \(16\). Subtracting the two
+corresponding tails cancels their common divisor count at depth one,
+leaving the corrections in \eqref{delete}.
+
+\subsection{Twelve rows for four depths}
+
+A binary choice for each early depth would give \(2^K\) rows and
+lose the entire gain in \eqref{budget} at \(b=2\). We recall the
+four-depth construction of \cite[Lemma~4]{powers} in the form
+used in \cite[\S3]{pairs}. Products of direction binomials give such
+signed arrays in discrete tomography \cite[\S2]{ht}.
+
+Start with vectors \((2,2),(3,6),(Q,3Q),(1,4)\), where
+\(Q=10(H+1)\). Give each subset sum \((j,\gamma)\) the sign
+\((-1)^{\#\text{chosen vectors}}\). At depth \(k=1,2,3,4\),
+flipping the vector of slope \(k\) keeps \(kj-\gamma\) unchanged
+and reverses the sign. Also \((2,2)+(1,4)=(3,6)\). We can cancel
+these opposite copies whether or not we have chosen \((Q,3Q)\).
+This leaves twelve rows. Here are the six choices before the optional
+addition of \((Q,3Q)\), which reverses the sign.
+\[
+\begin{array}{c|rrrrrr}
+ j&0&1&2&4&5&6\\
+ \gamma&0&4&2&10&8&12\\
+ \text{sign}&+&-&-&+&+&-
+\end{array}
+\]
+
+For block \(v=0,\ldots,g-1\), replace each \((j,\gamma)\) in this
+twelve-row array by \(Q^{2v}(j,\gamma+4vj)\). Add one choice per
+block and multiply signs. The resulting \(s\) first coordinates \(j\)
+are distinct by base-\(Q\) expansion. Write \(\gamma_j,\sigma_j\)
+for their second coordinates and signs, so \(\gamma_0=0,\sigma_0=1\).
+Put \(e_{jk}=kj-\gamma_j\). At each early depth the corresponding
+block gives
+\begin{equation}\label{balance}
+ \sum_{j:\ e_{jk}=e}\sigma_j=0\qquad(e\in\Z).
+\end{equation}
+At a retained depth write \(w=k-4v\ge5\). The two digits contributed
+by block \(v\) to \(e_{jk}\) are one of
+\[
+ 0,\quad w-4,\quad 2w-2,\quad 4w-10,\quad 5w-8,\quad 6w-12
+\]
+and either \(0\) or \(w-3\). The six entries increase strictly, and
+all digits lie in \([0,Q)\). Thus at any fixed retained \(k\) the
+\(e_{jk}\) are distinct. We shall need the size estimate
+\begin{equation}\label{e0}
+ E_0=1+\max_{j,\,1\le k\le H}|e_{jk}|,\qquad
+ \log(2E_0)=O(K\log H),
+\end{equation}
+which follows from \(j<Q^{2g}\) and \(0\le\gamma_j\le Kj\).
+
+\subsection{Prime denominators and a common progression}
+
+Reserve a fixed set \(\Gamma\) of at most two primes, possibly empty.
+In Section~\ref{marks} we choose this set from \(E\) alone. All
+constructions here work for any such choice. All primes used as
+denominators, called row primes, will lie outside \(\Gamma\).
+
+We use the Green--Tao theorem \cite[Theorem~1.1]{gt} three times
+in the following form. For any finite set of nonnegative indices we
+can make the terms at these indices of an arithmetic progression
+prime, larger than any prescribed bound, with step a multiple of
+any prescribed positive integer and as large as desired. Indeed,
+take a sufficiently long progression of primes, discard an initial
+segment and pass to a subprogression of sufficiently large prescribed
+stride. We include index zero and at least one positive index.
+The initial term and step are coprime since a common prime divisor
+would divide two distinct primes.
+
+Choose primes \(d_j=a+A j>\max(2E_0,H,\max(\Gamma\cup\{1\}))\)
+with \(A>H\). Put \(B_j=A\gamma_j\), so
+\[
+ h_{jk}=ka+A e_{jk}.
+\]
+The residue modulo \(A\) recovers \(k\) through \(H\).
+Thus all retained shifts are distinct, and \eqref{balance} holds
+with \(h_{jk}\) in place of \(e_{jk}\). By the Chinese remainder
+theorem choose a class \(x_0\) modulo \(W_0=\prod_j d_j^2\) with
+\(x_0\equiv B_j\pmod{d_j^2}\) for every \(j\).
+For \(x\) in this class, \(x+h_{jk}\equiv kd_j\pmod{d_j^2}\)
+through depth \(H\), so division removes \(d_j\) completely.
+At retained depths no other \(d_{j'}\) divides \(x+h_{jk}\).
+Modulo \(d_{j'}\) it equals \(A(e_{jk}-e_{j'k})\), nonzero
+by the choice of the primes.
+
+\section{Sharing the two corrections}\label{share}
+
+Arrange the \(D\) tests in a rectangular table. Each entry is a
+whole test, with its own copy of the \(s\) signed tails. Fix one
+tail \(j\) and an early depth \(k\). We want to share the two
+corrections in \eqref{delete} in different directions.
+
+Give column \(i\) a prime \(q_i\) and row \(\ell\) a prime \(r_\ell\).
+Along a row we want many equal arguments of the first correction
+\(G_{d_j}\). For the second correction \(J_{d_jq_i}\) we work
+down a column. Here \(i\) must stay fixed, since changing \(q_i\)
+changes which selected divisors we count.
+
+First build one row by choosing offsets \(C_i\) and putting
+\(x_i=(y-C_i)/q_i\). The argument
+of \(G_{d_j}\) becomes \(y+q_i h_{jk}-C_i\), so two columns share
+that count whenever their shifts agree. Then use new offsets
+\(C'_\ell\) to form \(y_\ell=(n-C'_\ell)/r_\ell\) from a common integer
+\(n\). At both steps the retained shifts must stay distinct.
+
+\subsection{The common construction}
+
+We describe the operation once, as in the prime-pair argument
+\cite[\S4]{pairs}. Suppose \(x\) is required to lie in a class
+\(x_0\bmod W_0\), and we have finitely many shifts \(h\) through
+depth \(H\). Choose integer pairs \((U_i,V_i)\) with distinct
+nonnegative \(U_i\). For each retained \(h\) require the numbers
+\(hU_i-V_i\) to be distinct as \(i\) varies. Take primes
+\[
+ q_i=\alpha+\Delta U_i,\qquad C_i=\Delta V_i,\qquad
+ \rho_i(h)=q_i h-C_i=\alpha h+\Delta(hU_i-V_i).
+\]
+Choose \(\Delta\) divisible by \(W_0\) and larger than all absolute
+shift differences. Choose the primes beyond all old row primes,
+the reserved primes, the number of shifts, and the absolute differences
+of the projections \(hU_i-V_i\) at each retained \(h\). These
+requirements are finite before we choose the progression.
+
+For each \(i\), choose \(t_i\) different from every \(-h\bmod q_i\).
+Prescribe
+\begin{equation}\label{crt}
+ y\equiv\alpha x_0\pmod{W_0},\qquad
+ y\equiv C_i+q_i t_i\pmod{q_i^2}\quad\text{for every }i .
+\end{equation}
+Then \(x_i=(y-C_i)/q_i\) is integral and belongs to the old class
+since \(q_i\equiv\alpha\) and \(C_i\equiv0\pmod{W_0}\).
+Also \(y+\rho_i(h)=q_i(x_i+h)\), with \(q_i\nmid x_i+h\)
+through \(H\). For \(i'\ne i\), reduction modulo \(q_{i'}\) gives
+\[
+ y+\rho_i(h)\equiv
+ \Delta\big((hU_i-V_i)-(hU_{i'}-V_{i'})\big)\pmod{q_{i'}} .
+\]
+This is nonzero at retained positions. Finally, reducing
+\(\rho_i(h)\) modulo \(\Delta\) recovers \(h\), and at retained
+positions the projection then recovers \(i\). Thus all the retained
+shifts remain distinct. The new modulus is \(W_0\prod_i q_i^2\).
+
+\subsection{The first family of digits}
+
+To make two projections agree we use a quadratic. For example,
+\(2z-z^2\) has the same value at \(z=0,2\) and also at \(z=-1,3\).
+In general \(ez-z^2\) identifies \(z\) with \(e-z\). We need many
+such pairs for each early shift, whose \(e=e_{jk}\) can depend on \(j\).
+
+Put
+\[
+ R=20E_0,\qquad u=10K,\qquad m=Ku.
+\]
+Use \(m\) places, \(u\) of each type \(t=1,\ldots,K\).
+At a place of type \(t\) the digit \(z\in[-R,R]\cap\Z\)
+contributes the pair
+\[
+ (z+R,\ ta z+A z^2).
+\]
+Add the digit pairs with weights \(B^l\), \(0\le l<m\), for a
+common radix \(B\) to obtain \((U_i,V_i)\). There are
+\(D_1=(2R+1)^m\) choices. At shift \(h=h_{jk}\) the difference
+of the projections for two digits is
+\begin{equation}\label{digit}
+ (z-z')\big(h-ta-A(z+z')\big).
+\end{equation}
+At retained depths \(k> K\) the second factor is nonzero modulo
+\(A\) since \(1\le k-t<H<A\) and \((a,A)=1\).
+Take \(B\) larger than \(2R\) and all absolute one-place projection
+differences at retained shifts. Then the first coordinates and the
+retained projections are injective on digit strings. In either
+case the lowest differing place already gives a nonzero difference
+after division by its radix power and reduction modulo \(B\).
+
+At early depth \(k\), the \(u\) places of type \(k\) identify \(z\)
+with \(e_{jk}-z\). At least \(2R+1-|e_{jk}|\) digits have their
+reflections in the interval. At most one is fixed, so each such
+place gives at most \(3(2R+1)/4\) outputs. For fixed early \(j,k\),
+the number of different \(\rho_{ijk}=\rho_i(h_{jk})\) is therefore at
+most \(D_1(3/4)^u\). We can bound the number of sums by the product
+of the numbers of one-place outputs even if a sum has several expansions.
+
+Apply \eqref{crt}, additionally taking \(\Delta\) divisible by
+\(A\), by \(p^3\) for every \(p\in\Gamma\), and by every prime
+up to \(2D_1\). The cubes will let us count repeated factors.
+The small prime multiples will let us avoid unwanted divisors at
+all signals together. Write \(y_0\bmod W_1\) for the new class.
+
+\subsection{A common set for the second reflection}\label{box}
+
+We want to repeat this saving down each column, now with the
+shifts \(\rho_{ijk}\). There is a crucial difference between
+the size of a prime and the number of tests. Large primes may
+force us to sample very far out, which we can do for fixed \(K\).
+But the sieve in Section~\ref{sieve} must control \(sD\) tails
+at once. Its error bound involves \(\log(2+sD)\), which we need
+to keep polynomial in \(K\).
+
+Giving each shift its own set of digit places could cost as many
+as \(sKD_1\) types. Even using one type per depth, we cannot simply
+choose an interval long enough to contain all the new reflection
+centers. Its length would depend on the size of the prime progression.
+We need a bound on the \emph{number} of digits in terms of \(K\)
+alone.
+
+Subtract the common depth term and put
+\(v_{ijk}=\rho_{ijk}-\alpha ka\). At place \(l\) of type \(t\)
+the contribution to \(h_{jk}U_i-V_i\), before multiplication by
+\(B^l\), is
+\[
+ a\big[k(z+R)-tz\big]+A\big[e_{jk}(z+R)-z^2\big].
+\]
+The other term in \(v_{ijk}\) is \(\alpha A e_{jk}\). Hence all
+early \(v_{ijk}\) are in a single finite set
+\begin{equation}\label{boxdef}
+ P(N_0)=\left\{\sum_{h=1}^d n_h g_h:\ n_h\in\Z,\ |n_h|\le N_0\right\},
+ \qquad d=1+2m,\qquad N_0=10(K+1)R^2 ,
+\end{equation}
+with generators \(\alpha A\) and \(\Delta B^l a,\Delta B^l A\)
+for \(0\le l<m\). Every generator is a multiple of \(A\).
+The progression parameters occur in the generators, whereas the
+bounds on their coefficients depend only on \(K\).
+
+\begin{lemma}\label{enlarge}
+For the sets \(P(N)\) in \eqref{boxdef} there is a finite symmetric
+\(Z\subset A\Z\), with \(|Z|\ge4\), such that
+\[
+ \log |Z|=O(d\log(2dN_0)),\qquad
+ |Z\cap(v-Z)|\ge\tfrac34|Z|\quad(v\in P(N_0)).
+\]
+\end{lemma}
+\begin{proof}
+Enlarge the coefficient bounds in steps of \(N_0\).
+At some step \(1\le n\le n_0=(100d(N_0+1))^2\) we must have
+\[
+ |P((n+1)N_0)|\le\tfrac54 |P(nN_0)|.
+\]
+Otherwise \((5/4)^{n_0}<|P((n_0+1)N_0)|\le(2(n_0+1)N_0+1)^d\),
+which is impossible. Indeed the logarithm on the left exceeds
+\(n_0/5\), while that on the right is at most \(2d\log n_0<n_0/5\).
+Take \(Z=P(nN_0)\). It contains at least \(2N_0+1\) multiples of
+the nonzero generator \(\alpha A\), and the same upper bound gives
+the asserted estimate on \(\log |Z|\). Both \(Z\) and \(v-Z\) fit in
+\(P((n+1)N_0)\), so their overlap has size at least
+\(2|Z|-5|Z|/4\). This counts distinct integers throughout, allowing
+arbitrary coincidences among their representations.
+\end{proof}
+
+This is how the size of a shift drops out of the count. For example,
+replacing a generator by a much larger integer can spread the points
+far apart, but there are still at most \((2nN_0+1)^d\) coefficient
+vectors. The overlap bound holds for the integers they represent.
+
+Use \(m\) places as before, now with digits \(z\in Z\) and pairs
+\[
+ (z-\min Z,\ \alpha ta z+z^2).
+\]
+At a shift \(\rho_{ijk}\) a collision of distinct digits is equivalent
+to \(z+z'=\rho_{ijk}-\alpha ta\). At early depth \(k=t\) this is the
+reflection \(z'=v_{ijk}-z\). By Lemma~\ref{enlarge} the number of
+outputs is at most
+\[
+ |Z|-\tfrac12(3|Z|/4-1)\le3|Z|/4 .
+\]
+At retained depths the right side of the collision equation is
+\(\alpha(k-t)a\bmod A\), nonzero since \(A\mid\Delta\) and
+\((\alpha,\Delta)=1\). The left side is a multiple of \(A\).
+Choose a new radix exceeding the digit diameter and the absolute
+retained projection differences as in \eqref{digit}. Denote the
+pairs so obtained by \((U'_\ell,V'_\ell)\). With \(D_2=|Z|^m\)
+and \(D=D_1D_2\), \eqref{e0} and Lemma~\ref{enlarge} give
+\begin{equation}\label{size}
+ \log D_1=O(K^3\log H),\qquad \log D_2=O(K^5\log H).
+\end{equation}
+Indeed \(d,m=O(K^2)\) and \(\log N_0=O(K\log H)\).
+
+\subsection{Counting the possible early vectors}
+
+Apply the construction of \eqref{crt} to \(y_0\bmod W_1\)
+and shifts \(\rho_{ijk}\), with
+\[
+ r_\ell=\beta+\Delta' U'_\ell,\qquad C'_\ell=\Delta' V'_\ell,\qquad
+ \tau_{\ell ijk}=r_\ell\rho_{ijk}-C'_\ell .
+\]
+Also take \(\Delta'\) divisible by \(\Delta\) and by every prime
+up to \(2D\). The resulting variable \(n\) lies in a class modulo
+\(W_2=W_1\prod_\ell r_\ell^2\). Put
+\[
+ y_\ell=\frac{n-C'_\ell}{r_\ell},\qquad
+ x_{\ell i}=\frac{y_\ell-C_i}{q_i},\qquad
+ m_{\ell ij}=\frac{x_{\ell i}-B_j}{d_j}.
+\]
+These are integers, positive for large \(n\), and
+\begin{equation}\label{chain}
+ m_{\ell ij}+k=\frac{x_{\ell i}+h_{jk}}{d_j}
+ =\frac{y_\ell+\rho_{ijk}}{q_i d_j}
+ =\frac{n+\tau_{\ell ijk}}{r_\ell q_i d_j}.
+\end{equation}
+Through \(H\) the quotient is coprime to all three denominators.
+At retained positions it has no row prime divisor at all, since
+each stage excluded the other primes from that stage. All the retained
+\(\tau_{\ell ijk}\) are distinct.
+
+Index the tests by \(\nu=(\ell,i)\) and set
+\[
+ I_\nu(n)=\sum_j\sigma_j\TT(m_{\ell ij}),\qquad
+ A_\nu(n)=L\sum_{k=1}^K b^{-k}\sum_j\sigma_j F(m_{\ell ij}+k).
+\]
+By \eqref{delete} and \eqref{chain}, at early depths the coefficient is
+\begin{align}
+ F(m_{\ell ij}+k)
+ &=F(x_{\ell i}+h_{jk})-G_{d_j}(y_\ell+\rho_{ijk})\notag\\
+ &\quad+J_{d_jq_i}(n+\tau_{\ell ijk})-w_{d_jq_i r_\ell}.
+ \label{four}
+\end{align}
+The \(F\) terms cancel by \eqref{balance}. The last terms are fixed.
+To determine the vector \(A(n)\) modulo one we need only the middle
+two counts modulo \(b^K\), since \(L\) is integral and \(k\le K\).
+
+Hold \(\ell,j,k\) fixed. As \(i\) varies there are at most
+\(D_1(3/4)^u\) arguments of the same \(G_{d_j}\). For the \(J\) terms
+instead hold \(i,j,k\) fixed, so \(q_i\) stays fixed as well.
+As \(\ell\) varies there are at most \(D_2(3/4)^u\) arguments of
+the same \(J_{d_jq_i}\). Each family therefore requires at most
+\(KsD(3/4)^u\) residues. Listing every assignment gives
+\begin{equation}\label{list}
+ \log|\mathcal A|\le 2K^2(\log b)sD(3/4)^u=o(D)
+\end{equation}
+because \(12^{1/4}(3/4)^{10}<1\). No independence among these
+counts is assumed. Fix the bits supplied by Lemma~\ref{bit}.
+For \emph{every} sufficiently large \(n\) in our class,
+\eqref{lower} now holds with \(a=A(n)\bmod1\).
+
+\section{How to produce a half at one position}\label{marks}
+
+The bits are now fixed. In test \(\nu=(\ell,i)\) take the position
+\(j=0,k=\kappa\) as the signal and put
+\(\tau_\nu^*=\tau_{\ell i0\kappa}\). Its sign is positive.
+Each selected divisor of \(m_{\ell i0}+\kappa\) contributes
+\(Lb^{-\kappa}\), so to produce \(1/2\) we want about
+\begin{equation}\label{target}
+                          M=\frac{b^\kappa}{2L}
+\end{equation}
+selected divisors. To produce zero we can afford a bounded number.
+
+\subsection{Why we prescribe cubes}
+
+In \eqref{delete} we wanted a prime to occur exactly once. Here we
+want to count \emph{all} selected powers of each prime we prescribe.
+For instance, making a number divisible by \(2\) and \(3\) does
+not ensure that \(12\) or \(18\) divides it. Making it divisible by
+\(2^3 3^3\) ensures divisibility by every allowed exponent supported
+on those two primes.
+
+Write \(\operatorname{supp}(a)\) for the set of prime divisors of
+\(a\). For a finite set \(V\) of primes define
+\[
+ c(S)=\#\{a\in E:\operatorname{supp}(a)=S\},\qquad
+ e(V)=\sum_{S\subseteq V}c(S).
+\]
+The weights \(c(S)\) are at most \(3,3,1\) for \(|S|=1,2,3\)
+respectively, and zero otherwise. If we mark the primes in \(V\)
+and prescribe divisibility by their cubes, their contribution to
+the count is exactly \(e(V)\). Other prime divisors may still occur.
+
+Two difficulties remain. First, we cannot insist on disjoint marks
+at different signals. If the selection consists of \(6p\) for
+infinitely many primes \(p>3\), we need \(2,3\) every time. We
+therefore allow a fixed set \(\Gamma\) of at most two primes at
+every signal. Even with all powers allowed,
+\[
+ e(\{2,3\})\le9
+ \quad\text{from}\quad 2,4,8,\quad 3,9,27,\quad 6,12,18.
+\]
+This explains both the reservation of \(\Gamma\) in Section~\ref{rows}
+and the small cost when the bit is zero.
+
+Second, a prime outside the marks can complete many selected
+divisors. For a nonempty set \(O\) of outside primes put
+\[
+ \Lambda_O(V)=\sum_{S\subseteq V}c(S\cup O).
+\]
+This counts the selected exponents whose prime divisors outside
+\(V\) are exactly \(O\), including exponents using no mark at all.
+It bounds their actual contribution even if their powers do not
+all divide the argument. For three outside primes the bound is one.
+For one or two we need a saving over \(M\).
+
+\subsection{Choosing the marks}
+
+Suppose three groups of \(t\) primes supply all \(t^3\) products
+with one prime from each. A new prime can complete at most
+\(\binom{3t}{2}\) pairs, and the smaller supports add at most
+\(3+9t\). We gain a power of \(t\). At the opposite extreme, if
+the selection consists of disjoint triples, we need three marks
+per triple but no outside prime completes a marked pair. We use
+this tradeoff in three cases.
+
+\begin{lemma}\label{witness}
+There are a set \(\Gamma\) of at most two primes and a number
+\(\delta>0\), depending only on \(E\), with the following property.
+For all sufficiently large \(M\) and every positive integer \(D\)
+we can choose sets \(V_\nu=\Gamma\cup T_\nu\), \(1\le\nu\le D\),
+of size \(O_E(M)\) such that
+\[
+                e_\nu=e(V_\nu)=M+O_E(M^{2/3}).
+\]
+The \(T_\nu\) are disjoint from \(\Gamma\) and one another and may
+avoid any prescribed finite set. Write \(T=\bigcup_\nu V_\nu\).
+There is a set \(\BB\) of primes outside \(T\), of size bounded
+by a polynomial in \(|T|\) depending only on \(E\), such that for
+all \(\nu\) and distinct primes \(x,y\) outside \(T\cup\BB\),
+\[
+ \Lambda_{\{x\}}(V_\nu)\le\lambda_1,\qquad
+ \Lambda_{\{x,y\}}(V_\nu)\le\lambda_2,\qquad
+ \lambda_1,\lambda_2\ll_E M^{1-\delta}.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices first to exceed \(M\). Keep \(\Gamma\) and successively
+remove a prime whose removal costs the least weight, stopping just
+before the weight would fall to at most \(M\). This step exists
+since \(e(\Gamma)\le9\). At the stopping point put \(t=|V|\) and
+\(e=e(V)\). Summing the costs of removal counts each exponent at
+most three times. Thus
+\[
+ 0<e-M\le\frac{3e}{t-|\Gamma|},\qquad
+ M<e\le 3t+3\binom t2+\binom t3 .
+\]
+It follows first that \(t\gg M^{1/3}\), then that \(e\le2M\) for
+large \(M\), and finally that \(e-M=O(M^{2/3})\). In each case
+trim all sets this way before forming \(T\) and \(\BB\).
+
+\paragraph{Case 1. Three large sets with all cross products.}
+Suppose there are three disjoint sets of arbitrarily large common
+size with every product of one prime from each in \(E\).
+This persists after any finite deletion by starting with larger
+sets. Take \(\Gamma=\varnothing\) and use sets of size
+\(\lfloor M^{1/3}\rfloor+1\) on each side. Their union has weight
+greater than \(M\). Repeat outside all previous choices. For
+\(u=|V_\nu|=O(M^{1/3})\) the bounds
+\[
+ \Lambda_{\{x\}}(V_\nu)\le 3+3u+\binom u2,\qquad
+ \Lambda_{\{x,y\}}(V_\nu)\le3+u
+\]
+suffice without exceptions.
+
+\paragraph{Case 2. Many primes complete the same sets.}
+Suppose Case 1 fails, and fix \(h\ge2\) for which its three sets
+of size \(h\) do not exist. Form a bipartite graph whose left
+vertices are primes and whose right vertices are \emph{both}
+singletons and unordered pairs of primes. Join \(x\) to \(S\) if
+\(x\notin S\) and \(c(S\cup\{x\})>0\). The singleton columns
+are necessary, for example, when every exponent has the form
+\(p^2q\).
+
+For Case 2 assume that this incidence graph contains \(K_{t,t}\)
+for arbitrarily large \(t\), meaning \(t\) vertices on each side
+with all cross edges.
+
+The \emph{link} of a prime \(c_0\) is the graph on other primes
+with edges \(\{y,z\}\) when \(c_0yz\in E\). If some \(c_0\) has
+arbitrarily large complete bipartite graphs in its link, take
+\(\Gamma=\{c_0\}\) and use \(c_0\) with both sides of such a graph.
+We can avoid any finite set on the two sides.
+
+Otherwise take \(\Gamma=\varnothing\). We claim that arbitrarily
+large complete bipartite graphs survive the deletion of any finite
+set \(B_0\) of primes, including every right vertex meeting \(B_0\).
+If no \(K_{t_0,t_0}\) survived, start with an arbitrarily large
+complete bipartite graph and remove \(B_0\) from the left. Once
+at least \(t_0\) vertices remain there, fewer than \(t_0\) right
+sets can avoid \(B_0\). At most \(|B_0|\) of the sets meeting
+\(B_0\) are singletons. Along a subsequence some fixed \(c_0\in B_0\)
+therefore occurs in unboundedly many right pairs. Their distinct
+other endpoints and the remaining left vertices give arbitrarily
+large complete bipartite graphs in the link of \(c_0\), a
+contradiction.
+
+Use \(t=\lfloor\sqrt M\rfloor+1\) vertices on each side in either
+construction. In the link we get \(t^2\) triples. In the incidence
+graph the right sets may overlap one another, but each union of a
+left prime and a right set contains just one chosen left prime.
+Hence the \(t^2\) unions are distinct and have positive weight.
+In either construction we use \(O(\sqrt M)\) primes and can repeat
+the choice outside the earlier private sets.
+
+Exclude each \(x\notin T\) whose link on \(T\) contains \(K_{h,h}\).
+Any fixed disjoint sides of size \(h\) can occur for at most \(h-1\)
+such \(x\), since \(h\) of them would supply the missing third set.
+Hence \(|\BB|\le(h-1)\binom{|T|}{h}^2\).
+For any remaining outside \(x\) the link on \(V_\nu\), of size
+\(u=O(\sqrt M)\), has \(O_h(u^{2-1/h})\) edges. Indeed any \(h\)
+vertices have at most \(h-1\) common neighbors, so
+\(\sum_v\binom{\deg v}h\le(h-1)\binom uh\).
+Since \(a^h\ll_h 1+\binom ah\) for nonnegative integers \(a\),
+H\"older's inequality gives \(\sum_v\deg v\ll_h u^{2-1/h}\).
+Including smaller supports, we obtain
+\[
+ \Lambda_{\{x\}}(V_\nu)\le3+3u+O_h(u^{2-1/h})\ll_h M^{1-1/(2h)},
+ \qquad \Lambda_{\{x,y\}}(V_\nu)\le3+u .
+\]
+
+\paragraph{Case 3. The incidence graph omits some \(K_{h,h}\).}
+Fix such an \(h\ge2\). Infinitely many supports of the same size
+have positive weight, since each weight is at most three.
+We can find infinitely many of these supports with a common part
+\(\Gamma\) and pairwise disjoint nonempty remainders. Indeed, choose
+disjoint supports greedily. If this process stops, their finite
+union meets every support under consideration, so some prime
+belongs to infinitely many. Restrict to those supports, set aside
+that prime and repeat. Distinct singletons are already disjoint,
+so at most two primes are set aside. Use
+\(\lfloor M\rfloor+1\) remainders per test, skipping those meeting
+any forbidden or previously used primes. Together with \(\Gamma\)
+they give weight greater than \(M\).
+
+We must use the incidence graph in both directions. Exclude each
+\(x\notin T\) adjacent to at least \(h\) nonempty right sets contained
+in \(T\). Also exclude both endpoints of each pair outside \(T\)
+adjacent to at least \(h\) primes in \(T\). The second exclusion
+controls a pair that completes many marked singletons even when
+neither endpoint completes many marked sets by itself.
+
+On either side any \(h\) vertices have at most \(h-1\) common
+neighbors. For \(t=|T|\) the union of these exclusions has size
+\[
+ |\BB|\le(h-1)\left[\binom{t+\binom t2}{h}+2\binom th\right].
+\]
+A remaining prime contributes at most three by itself and at most
+three for each of at most \(h-1\) adjacent marked sets. A remaining
+pair contributes at most three by itself and at most one per
+adjacent marked prime. Thus \(\lambda_1=3+3(h-1)\) and
+\(\lambda_2=3+(h-1)\) suffice.
+\end{proof}
+
+\subsection{Prescribing divisors at all the signals}\label{exceptions}
+
+Use the choice of \(\Gamma\) in Lemma~\ref{witness} from the outset.
+After the two changes of variable, take all \(p\in T_\nu\) larger
+than the row primes, the total number of retained positions and
+every absolute difference of retained shifts. If \(\xi_\nu=1\)
+impose \(n\equiv-\tau_\nu^*\pmod{p^3}\). Even modulo \(p\) no
+other retained position is hit. If \(\xi_\nu=0\), choose a residue
+modulo \(p\) missing every retained position and lift it to one
+class modulo \(p^3\).
+
+For \(p\in\Gamma\), both steps \(\Delta,\Delta'\) are divisible by
+\(p^3\). Thus all signal shifts are congruent to
+\(\beta\alpha h_{0\kappa}\pmod{p^3}\), and one congruence on \(n\)
+gives divisibility by \(p^3\) at every signal. All denominators
+in \eqref{chain} are coprime to the marks, so the prescribed
+divisibilities pass to the quotients.
+
+Discard any row primes from \(\BB\), since the retained quotients
+already avoid them. At each remaining \(p\in\BB\) we want to avoid
+all signal positions. We also need to limit how often \(p\) divides
+the arguments elsewhere. Choose independently and uniformly from
+the residues missing all the signals. We verify that at least half
+the residues are available.
+\begin{itemize}
+\item For \(p\le2D_1\) both \(\Delta,\Delta'\) are multiples of \(p\).
+All signals forbid the same residue.
+\item For \(2D_1<p\le2D\) the second step \(\Delta'\) is a multiple
+of \(p\). Reducing \(\tau_\nu^*\) modulo \(p\) leaves at most \(D_1\)
+possibilities, one for each \(i\).
+\item For \(p>2D\) even \(D\) forbidden residues leave more than half.
+\end{itemize}
+Thus a specified residue has probability at most \(2/p\). The middle
+range is important since \(D_2\) was unknown when we chose \(\Delta\).
+
+All these prescriptions and the row congruences are compatible.
+Their common modulus is
+\[
+ W=W_2\prod_{p\in T}p^3\prod_{p\in\BB}p .
+\]
+Since \(|T|\ll_E D(1+M)\), the polynomial bounds of
+Lemma~\ref{witness} and \eqref{size} give
+\begin{equation}\label{cost}
+ P_K=1+\log(2+sD)+\log(2+\omega(W))=O_{b,L,E}(K^5\log H).
+\end{equation}
+Only the number of primes in the modulus enters this estimate.
+The modulus itself may be much larger.
+
+\section{One sample with bounded third moments}\label{sieve}
+
+The remaining prime divisors are those outside \(W\). The number
+of selected divisors they can form grows at most cubically. We therefore need the
+third moment version of the common sample in \cite[\S6, Lemma~3]{pairs}.
+The key change is to retain the counting estimate after specifying
+residues at three primes. We give the details, since the number of
+rows can be very large and a separate sample for each row would
+not suffice.
+
+\begin{lemma}\label{sample}
+Fix \(N\ge1\) integer affine functions \(w_i(k)\) and any class
+modulo \(W\ge1\). Let \(J_X=\lceil10\log\log X\rceil\). For all
+sufficiently large \(X\), there is a nonempty subset of this class
+in \((X,2X]\) on which uniform sampling gives
+\begin{equation}\label{mom}
+ \E(1+Z_{i,k})^3\ll(k+\log(2N))^3,\qquad
+ Z_{i,k}=\#\{p:p\nmid W,\ p\mid n+w_i(k)\},
+\end{equation}
+simultaneously for \(1\le i\le N,\ 1\le k\le J_X\).
+The implied constant is absolute. The threshold for \(X\) may
+depend on all the fixed data.
+\end{lemma}
+
+\begin{proof}
+The sample will exclude small prime divisors at many depths in every
+row. At small primes there are too few residues to exclude all
+depths. At large primes the product of the moduli needed for complete
+inclusion-exclusion would be too large to control. We limit the
+depth range at the former primes and truncate inclusion-exclusion
+in successive blocks at the latter.
+
+\paragraph{The exclusions.}
+Let \(z_j=X^{2^{-j}}\). Use blocks \(z_{j+1}<p\le z_j\) from
+\(j_0=\lceil c\log(2N)\rceil\) to the last \(j_1\) with \(z_j\ge2\),
+where \(c\) is a sufficiently large absolute constant.
+Omit primes dividing \(W\). For each remaining prime of block \(j\)
+forbid the residues
+\[
+ -w_i(t)\pmod p,\qquad i\le N,\quad
+ 1\le t\le\min(j,\lfloor p/(2N)\rfloor).
+\]
+Write \(\nu_p\le\min(Nj,p/2)\) for the number of distinct forbidden
+residues. We take all survivors in the given progression as our sample.
+
+First consider the model of independent uniform residues at the
+primes involved. In a block let \(R_j\) count forbidden hits,
+\(\mu_j=\E R_j=\sum_p\nu_p/p\), and let \(P_j\) be the probability
+of no hits. Then
+\[
+ \mu_j\le4Nj,\qquad P_j=\prod_p(1-\nu_p/p)\ge e^{-2\mu_j}.
+\]
+Indeed \(\sum_{\sqrt z<p\le z}1/p\le4\) for \(z\ge2\).
+To see this, use \(\lfloor z/p\rfloor\ge z/(2p)\) in
+\(\sum_{p\le z}\lfloor z/p\rfloor\log p\le\log(\lfloor z\rfloor!)\le z\log z\).
+In particular \(P'=\prod_j P_j\ge\exp(-O(N(j_1+1)^2))=X^{-o(1)}\)
+as \(X\to\infty\) with \(N\) fixed.
+
+\paragraph{Short upper and lower bounds.}
+Let \(a_j=200N(j+1)\) and use
+\(U_j=\sum_{t=0}^{a_j}(-1)^t\binom{R_j}{t}\).
+The even and odd Bonferroni bounds give
+\[
+  U_j-B_j'\le\mathbf1_{\{R_j=0\}}\le U_j,\qquad
+  B_j'=\binom{R_j}{a_j}.
+\]
+Independence and expansion over distinct primes give
+\[
+ \E B_j'\le\frac{\mu_j^{a_j}}{a_j!}
+ \le(e\mu_j/a_j)^{a_j}\le 2^{-j-6}P_j ,
+\]
+using \(e\mu_j/a_j\le e/50\) and \(P_j\ge e^{-8Nj}\).
+For the indicator of survival in every block an upper bound is
+\(\prod_j U_j\), and a lower bound is
+\[
+ \prod_j U_j-\sum_j B_j'\prod_{l\ne j} U_l .
+\]
+Indeed telescope the difference of the two products of upper bounds
+and true indicators, using nonnegativity of the upper bounds.
+Independence across blocks and \(\sum_{j\ge j_0}2^{-j-6}<1/32\)
+give model means at most \(2P'\) for the upper bound and at least
+\(0.9P'\) for the lower bound.
+
+\paragraph{Counting in the progression.}
+Each expanded term specifies one residue at each of a set of
+distinct primes outside \(W\). Counting consecutive progression
+indices by the Chinese remainder theorem gives its model probability
+with absolute error \(O(W/X)\). Counting terms with multiplicity,
+there are at most
+\begin{equation}\label{terms}
+ O(1+j_1)\prod_{j=j_0}^{j_1}(1+Njz_j)^{a_j}
+ \le X^{1/16+o(1)}
+\end{equation}
+terms. In each block there are at most \(z_j\) primes, at most
+\(Nj\) choices per hit and at most \(a_j\) hits in a term. Choose
+\(c\) large enough that \(\sum_{j\ge j_0}a_j2^{-j}<1/16\) for
+every \(N\ge1\). This bounds the contribution of \(\log z_j\) to
+the logarithm in \eqref{terms}. The rest is \(o(\log X)\) for
+fixed \(N\), since \(j_1=O(\log\log X)\). The survival probability
+in the progression is consequently at least \(P'/2\) for large \(X\).
+
+Now prescribe one residue modulo a squarefree \(f\) coprime to \(W\)
+with at most three prime factors. For an upper bound drop the
+exclusions at the primes of \(f\). The model survival product
+increases by at most \(2^3\), and the bound for the number of terms
+is unchanged. Appending the residue modulo \(f\) multiplies each
+model term by \(1/f\) with the same \(O(W/X)\) counting error.
+Dividing by the survival lower bound gives, on our sample,
+\begin{equation}\label{three}
+ \Pr(n\equiv a\bmod f)\ll f^{-1}+X^{-2/3}.
+\end{equation}
+Indeed \(WX^{-15/16+o(1)}/P'\le X^{-2/3}\) eventually. The threshold
+is independent of the chosen \(a,f\).
+
+\paragraph{From three residues to the third moment.}
+Fix \(i,k\). No prime outside \(W\) in
+\(2Nk<p\le z_{\max(j_0,k)}\) can divide \(n+w_i(k)\).
+The possible divisors up to \(X^{1/8}\) thus have reciprocal sum
+\(O(k+\log(2N))\). Below \(2Nk\) use the harmonic sum, and above
+the excluded range use the bound four per block, including the
+blocks before \(j_0\). If \(Z'\) counts these divisors, expand
+\(\binom{Z'}t\) for \(1\le t\le3\). For each set of \(t\) primes
+we prescribe one residue modulo their product. By \eqref{three},
+\[
+ \E\binom{Z'}t\ll(k+\log(2N))^t+X^{3/8-2/3}.
+\]
+These three bounds control the cube since
+\(z^3=6\binom z3+6\binom z2+z\).
+The shifted arguments are positive and at most \(3X\) eventually,
+uniformly through \(J_X\), by affinity. They have at most eight
+prime factors greater than \(X^{1/8}\) for large \(X\).
+This proves \eqref{mom}.
+\end{proof}
+
+\section{The contradiction}\label{finish}
+
+Fix \(K\) and all choices except the exceptional residues and \(n\).
+Apply Lemma~\ref{sample} with the \(sD\) affine shifts
+\(k\mapsto\tau_{\ell ijk}\) in \eqref{chain}.
+Take \(X\) large enough for all the finitely many possible classes
+modulo \(W\), with \(J_X>H\) and \(0\le m_{\ell ij}\le3X\).
+Draw the exceptional residues first, then \(n\) uniformly from the
+corresponding sample. Thus differences in sample size do not alter
+the residue probabilities.
+
+At a given position write \(Z_*\) for the number of prime divisors
+of \(n+\tau_{\ell ijk}\) outside \(W\), and \(Y\) for the number in
+\(\BB\). Divisibility at \(p\in\BB\) depends only on the residue chosen
+there. Thus \(Y\) is a sum of independent indicators with total mean
+at most \(\sum_{p\in\BB}2/p=O(1+\log(2+|\BB|))\), by comparison
+with the harmonic sum. Its \(t\)-th binomial moment is at most
+\((\E Y)^t/t!\). Using this for \(t=1,2,3\) and applying
+\eqref{mom} conditionally gives
+\begin{equation}\label{combined}
+ \E(1+Y+Z_*)^3\ll (k+P_K)^3\qquad(k\le J_X).
+\end{equation}
+No independence of \(Y\) and \(Z_*\) is needed.
+
+\paragraph{The signal.}
+At \(j=0,k=\kappa\) the marked prime divisors of the quotient in
+\eqref{chain} form \(V_\nu\) if \(\xi_\nu=1\), and \(\Gamma\)
+otherwise. Each occurs to at least the third power. The exact
+contribution to \(F\) supported on the marks is therefore
+\[
+       e_\nu^*=\xi_\nu e_\nu+(1-\xi_\nu)e(\Gamma).
+\]
+There are no row primes or exceptional primes in the quotient.
+Group all other selected divisors by the set of their prime factors
+outside \(W\). There are at most \(Z_*\) such primes. Lemma~\ref{witness}
+applies also to the smaller set \(\Gamma\) by monotonicity, so
+\[
+ 0\le F(m_{\ell i0}+\kappa)-e_\nu^*
+ \le\lambda_1 Z_*+\lambda_2 Z_*^2+Z_*^3 .
+\]
+Set \(P=K+P_K\). By \eqref{combined} the first two moments of
+\(Z_*\) here are \(O(P)\) and \(O(P^2)\).
+Since \(Lb^{-\kappa}=1/(2M)\), the weight from the marks is
+\(1/2+O_E(M^{-1/3})\) for bit one and at most \(9/(2M)\)
+for bit zero. Hence the mean absolute error in the signal relative
+to \(\xi_\nu/2\) is
+\begin{equation}\label{signal}
+ O_{b,L,E}\!\left(M^{-1/3}
+   + b^{-\kappa}(\lambda_1 P+\lambda_2 P^2+P^3)\right).
+\end{equation}
+Each test has just one signal. In particular the factors
+\(\lambda_1,\lambda_2\) are charged once in that test.
+
+\paragraph{All other positions.}
+At any other retained position at most the two primes of \(\Gamma\)
+can recur among the marks, and no row prime divides the quotient.
+Thus \(F\ll(2+Y+Z_*)^3\). By \eqref{combined} the total contribution
+in mean absolute value is
+\[
+ \ll_{b,L} s\sum_{k>K} b^{-k}(k+P_K)^3
+ \ll_{b,L} s b^{-K}P^3 .
+\]
+For \(H<k\le J_X\) we allow every prime of \(W\), using
+\(F\ll(1+\omega(W)+Z_*)^3\). This part costs at most
+\[
+ O_{b,L}\!\left(s b^{-H}\big((1+\omega(W))^3+(H+P)^3\big)\right).
+\]
+Finally \(m_{\ell ij}\le3X\) and the logarithmic bound for \(F\)
+from Section~\ref{idea} bound the whole tail past \(J_X\) by
+\[
+ O_{b,L}\!\left(s b^{-J_X}
+    \big((1+\log X)^3+(1+J_X)^3\big)\right)=o_{X\to\infty}(1)
+\]
+for each fixed \(K\), since \(10\log 2>3\).
+
+\paragraph{Why base two suffices.}
+Write \(I_\nu=A_\nu+S_\nu+R_\nu\), where \(S_\nu\) is the weighted
+signal and \(R_\nu\) collects all other terms past depth \(K\).
+Since \(I_\nu\) is an integer,
+\[
+ \dx{A_\nu+\xi_\nu/2}\le |S_\nu-\xi_\nu/2|+|R_\nu|.
+\]
+The expectation bounds are uniform in \(\nu\), so averaging over
+the \(D\) tests introduces no factor of \(D\). Let \(X\to\infty\)
+first and then \(K=4g\to\infty\).
+
+By \eqref{cost}, \(P=O_{b,L,E}(K^5\log K)\). Since \(M\) grows
+exponentially and \(\lambda_i/M\ll_E M^{-\delta}\), the signal
+error in \eqref{signal} vanishes. The other retained terms cost
+at most a polynomial in \(K\)
+times \((12/16)^g\) by \eqref{budget}. The cost beyond \(H\) up to
+\(J_X\) is at most
+\[
+ \exp\!\big(-(\log b)K^8+O_{b,L,E}(K^5\log K)\big).
+\]
+Thus the expected average distance can be made smaller than \(1/16\).
+But \eqref{lower} and \eqref{list} give a lower bound of \(1/16\)
+for every sampled \(n\). This contradiction proves
+Theorem~\ref{main}.\hfill\(\square\)
+
+\section*{Verification}
+
+An independent Codex review of the December~11, 2026 combined
+draft checked the proofs and exposition of Theorem~\ref{main} and
+Corollary~\ref{counter} and found no gap. It reproduced the finite
+checks independently and took the cited theorems as given.
+
+From the root of the accompanying verification archive run
+\begin{verbatim}
+python3 checks/check_divisors.py
+python3 checks/check_projections.py
+python3 checks/check_mixed_signals.py
+\end{verbatim}
+The first program checks \eqref{delete} one exponent at a time,
+the worked example and the sparse case of Lemma~\ref{witness}.
+It tests \(637\,440\) individual contributions to the identity.
+On four primes it checks all \(8\,768\) support patterns whose
+incidence graphs contain no \(K_{2,2}\), with every choice of marks.
+The second checks the signed rows through depth 128 for one to
+four blocks, both reflections including dependent generators, and
+finite examples of the moment and inclusion-exclusion estimates.
+The third checks both changes of variable in \eqref{chain} with
+two common prime cubes and all sixteen bit assignments on four
+signals. Its \(4\,096\) samples include every combination of
+valuations from zero to three on three outside primes at each
+signal in turn. The archive includes the expected output.
+
+\newpage
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+
+\bibitem{cook}
+W.~Cook, \emph{Irrationality criteria for Lambert subseries},
+September 30, 2026.
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos-257-mersenne-support-subseries.pdf}{Author's manuscript}.
+
+\bibitem{erdos}
+P.~Erd\H{o}s, On the irrationality of certain series,
+\emph{Math.\ Student} \textbf{36} (1968), 222--226 (issued 1969).
+\href{https://users.renyi.hu/~p_erdos/1969-09.pdf}{Author's archive}.
+
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and
+Results in Combinatorial Number Theory}, Monographies de
+l'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{Authors' archive}.
+
+\bibitem{gt}
+B.~Green and T.~Tao, The primes contain arbitrarily long arithmetic
+progressions, \emph{Ann.\ of Math.} \textbf{167} (2008), 481--547.
+\href{https://doi.org/10.4007/annals.2008.167.481}{doi:10.4007/annals.2008.167.481}.
+
+\bibitem{ht}
+L.~Hajdu and R.~Tijdeman, Algebraic aspects of discrete tomography,
+\emph{J.\ reine angew.\ Math.} \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+
+\bibitem{jha}
+S.~K.~Jha, \emph{Rationality and periodicity for additive arithmetic
+functions}, 2026.
+\href{https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf}{Author's manuscript}.
+
+\bibitem{ringer}
+S.~Ringer, \emph{The Erd\H{o}s--Borwein constant and the digits of
+Lambert series}.
+\href{https://hexagonmath.org/2612.01141v1}{Hexagon 2612.01141v1}.
+
+\bibitem{tt}
+T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations and
+some problems on prime factors of consecutive integers}.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+
+\bibitem{powers}
+twinheterodox, \emph{Prime Lambert sums at powers of one base}.
+\href{https://hexagonmath.org/2611.01468v1}{Hexagon 2611.01468v1}.
+
+\bibitem{products}
+twinheterodox, \emph{Lambert sums over products of distinct primes}.
+\href{https://hexagonmath.org/2612.00132v1}{Hexagon 2612.00132v1}.
+
+\bibitem{classes}
+twinheterodox, \emph{Linear independence of Lambert sums for arbitrary
+disjoint sets of primes}.
+\href{https://hexagonmath.org/2612.01273v1}{Hexagon 2612.01273v1}.
+
+\bibitem{pairs}
+twinheterodox, \emph{Every infinite selection of prime pairs gives
+an irrational Lambert sum}.
+\href{https://hexagonmath.org/2612.01288v1}{Hexagon 2612.01288v1}.
+\href{https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/arbitrary-prime-pair-subseries}{Manuscript and checks}.
+
+\end{thebibliography}
+\end{document}
+

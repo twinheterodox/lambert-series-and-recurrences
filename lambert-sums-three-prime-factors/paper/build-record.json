@@ -1,0 +1,17 @@
+{
+  "date_utc": "2026-12-12",
+  "entry_point": "paper/lambert-sums-three-prime-factors.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 17,
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "resolved_internal_links": 76,
+  "distinct_https_targets": 14,
+  "sha256": {
+    "paper/lambert-sums-three-prime-factors.tex": "9465621a1a15c4bd0471454400beff1005762344177f9e3d1ba5797add434741",
+    "output/pdf/lambert-sums-three-prime-factors.pdf": "bbc8648e867e02f5ee5d11958789acf2f7b7b9182fe5e1d175877749b66ff14d",
+    "output/pdf/lambert-sums-three-prime-factors-checks.zip": "bfde06c79cdd53cbeaaf928f7cbcf5906e8beda116d642cabb1cbc3e3b21c88d"
+  }
+}
