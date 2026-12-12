@@ -6,6 +6,10 @@ The alternating sum of the reciprocal cubes of the Fibonacci numbers is irration
 
 [Read the paper (PDF)](output/pdf/alternating-lucas-cubes.pdf) · [LaTeX source](paper/alternating-lucas-cubes.tex)
 
+## Lean
+
+The [Lean 4 project](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/8228b283b4390e3ea1fb266af4693cdd777ea6a5/alternating-lucas-cubes/lean/README.md) proves Theorem 1.1, Corollary 1.2 and the Fibonacci case using Mathlib’s `Nat.fib`. It includes [independent statements](lean/Challenge.lean) and [instructions for running Comparator](lean/README.md#reproduce-the-check).
+
 ## Reproduce the finite checks
 
 From this paper’s directory, run
