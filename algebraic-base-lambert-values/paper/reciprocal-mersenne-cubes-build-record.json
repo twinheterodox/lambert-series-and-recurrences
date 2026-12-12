@@ -1,8 +1,8 @@
 {
   "source": "paper/reciprocal-mersenne-cubes.tex",
-  "source_sha256": "8f612bc972453b470538c20c2060c9e9542ab1b1bdec9aeb9ab7bd6a2cc5ab51",
+  "source_sha256": "553a8465dcaaa20f896fa7dc37cf8b91bc886931e14b43cff42fefc41915d6e9",
   "pdf": "output/pdf/reciprocal-mersenne-cubes.pdf",
-  "pdf_sha256": "e4c0293fdbe79cb37b20461cd0334c4c2e1a7d5d65753698911fecc6d003ab77",
+  "pdf_sha256": "94489a90f9ddbce7c5b67f8b63764d8dfa33e7bffb22b63277b6ba7088ae3391",
   "pages": 8,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,

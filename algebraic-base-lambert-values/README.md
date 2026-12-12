@@ -26,7 +26,7 @@ Run `python3 -B checks/check_height.py` from this paper’s directory to reprodu
 
 Postelmans and Van Assche proved that $1$, the Erdős–Borwein constant $\sum_{n\ge1}(2^n-1)^{-1}$, and the sum of the squared reciprocals are linearly independent over $\mathbb Q$. Adjoining $\sum_{n\ge1}(2^n-1)^{-3}$ raises the dimension to four. The paper proves the same four-value independence for every integer base $b\ge2$. It also proves independence over $\mathbb Q(b)$ when $b$ is an algebraic integer of modulus greater than one and every conjugate other than $b$ and $\bar b$ lies in the closed unit disk.
 
-[Read the paper (PDF)](output/pdf/reciprocal-mersenne-cubes.pdf) · [LaTeX source](paper/reciprocal-mersenne-cubes.tex) · [Verification programs and results](checks/mersenne/) · [Audit scope](review/reciprocal-mersenne-cubes-scope.json)
+[Read the paper (PDF)](output/pdf/reciprocal-mersenne-cubes.pdf) · [LaTeX source](paper/reciprocal-mersenne-cubes.tex) · [Verification programs and results](checks/mersenne/) · [Audit scope](review/reciprocal-mersenne-cubes-scope.json) · [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2d081c66ca7394fe452e827594e16539dfc3ec3a/algebraic-base-lambert-values/mersenne/lean/README.md)
 
 From this paper’s directory, install the dependencies listed below and run `python3 -B checks/verify.py mersenne` to reproduce all four programs. To build the PDF, run `python3 -B tools/build_paper.py reciprocal-mersenne-cubes`.
 
