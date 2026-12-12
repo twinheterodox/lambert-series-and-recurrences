@@ -1,0 +1,22 @@
+name: Palomar preflight for algebraic base lambert values
+
+on:
+  push:
+    branches: [palomar-preflight-lambe-61a092b]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 61a092b137d73afcfd83ae8ae8d463e883af3366
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: lambe61a092b
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"algebraic-base-lambert-values/lean","comparator_config_path":"algebraic-base-lambert-values/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
