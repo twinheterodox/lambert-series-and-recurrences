@@ -1,0 +1,22 @@
+name: Palomar preflight for prime square lambert digits
+
+on:
+  push:
+    branches: [palomar-preflight-digit-529e949]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 529e949b5678f768c842f99e5d6d0c7071282673
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: digit529e949
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"prime-square-lambert-digits/lean","comparator_config_path":"prime-square-lambert-digits/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
