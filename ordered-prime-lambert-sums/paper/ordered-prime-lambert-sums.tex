@@ -1,0 +1,843 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,xcolor}
+\definecolor{crossblue}{RGB}{24,70,146}
+\definecolor{citegreen}{RGB}{0,104,74}
+\definecolor{urlpurple}{RGB}{117,40,145}
+\usepackage[colorlinks,linkcolor=crossblue,citecolor=citegreen,
+ urlcolor=urlpurple,breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Linear independence of Lambert sums for ordered sequences of prime colors}]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Om}{\Omega}
+\title{Linear independence of Lambert sums\\for ordered sequences of prime colors}
+\author{twinheterodox\\{\small Prepared with Codex}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+Color the primes with finitely many colors, using each color infinitely
+often and allowing some primes to remain uncolored. For each nonempty
+finite sequence of colors, sum \(1/(b^n-1)\) over products \(n\) of
+distinct primes whose colors, read in increasing order of the primes,
+give that sequence. For each integer \(b\ge2\) we prove that these sums
+and \(1\) are linearly independent over \(\Q\). In particular,
+the red--blue and blue--red sums have irrational difference.
+We also prove that one may adjoin a Lambert sum with bounded nonzero
+integer weights over an infinite set of composite exponents if their
+numbers of prime factors, counted with multiplicity, are bounded
+and each prime divides only finitely many of the exponents.
+\end{abstract}
+
+\section{Which prime comes first?}
+
+Suppose \(p<q\) are primes with \(pq\equiv3\pmod4\). One prime
+is \(1\) modulo \(4\), the other \(3\) modulo \(4\). Color primes
+in the class \(1\) red and those in the class \(3\) blue. Add a term when the smaller prime is
+red and subtract it when the smaller prime is blue. Could the result
+\[
+ \underbrace{\sum_{\substack{p<q\\p\equiv1,\ q\equiv3\ (4)}}
+            \frac1{2^{pq}-1}}_{A}
+ -
+ \underbrace{\sum_{\substack{p<q\\p\equiv3,\ q\equiv1\ (4)}}
+            \frac1{2^{pq}-1}}_{B}
+\]
+be rational? Here and below \(p,q\) denote primes. The product
+\(3\cdot5\) contributes to \(B\), while \(5\cdot7\) contributes to \(A\).
+
+Our earlier theorem for disjoint sets of primes
+\cite[Theorem~1]{classes} proves that \(A+B\) is irrational. That paper
+singles out the color of the smaller prime as a separate question
+\cite[p.~2]{classes}.
+Our theorem for arbitrary selections of prime pairs
+\cite[Theorem~1]{pairs} proves that \(A\) and \(B\) are each
+irrational. These three facts still allow \(A-B\) to be rational.
+We prove that \(1,A,B\) are linearly independent over \(\Q\).
+
+\subsection{All orders and all lengths}
+
+Let \(\mathcal C\) be a finite set of colors. Give each color to an
+infinite set of primes, with these sets pairwise disjoint. Write
+\(\chi(p)\) for the color of a colored prime \(p\). For a nonempty
+word \(w=w_1\cdots w_k\) in \(\mathcal C\), put
+\[
+ L_w(b)=
+ \sum_{\substack{p_1<\cdots<p_k\\ \chi(p_i)=w_i\ (1\le i\le k)}}
+ \frac1{b^{p_1\cdots p_k}-1}.
+\]
+Only colored primes occur in the sum. A color can repeat, even though
+a prime cannot. Every word occurs infinitely often, since each next
+prime can be chosen above any given bound.
+
+\begin{theorem}\label{th:words}
+For each integer \(b\ge2\), the number \(1\) and the numbers \(L_w(b)\)
+for all nonempty finite words \(w\) are linearly independent over \(\Q\).
+\end{theorem}
+
+With two colors \(R,B\), for instance, our earlier result for products
+of two red primes and one blue prime treats the single number
+\[
+              L_{RRB}(b)+L_{RBR}(b)+L_{BRR}(b).
+\]
+Theorem~\ref{th:words} proves that
+\(L_{RRB}(b)-2L_{RBR}(b)+L_{BRR}(b)\) is irrational. It also permits
+words of different lengths in the same combination. For example,
+\(L_R(b)+L_{RB}(b)-L_{RBR}(b)\) is irrational. With the four nonzero
+residue classes modulo \(5\) as colors we obtain all \(24\) orders of
+one prime from each class, independently of one another and of \(1\).
+In particular, adding the even permutations and subtracting the odd
+ones gives an irrational number.
+
+Prescribing the number of primes of each color amounts to adding
+the sums for all distinct orders with those counts. Thus
+Theorem~\ref{th:words} includes the earlier result on arbitrary
+disjoint classes. With one color the two statements agree, and
+coloring every prime alike gives \cite[Theorem~1]{products}. We may
+even allow countably many colors, since
+each relation uses only finitely many colors and we may leave the
+rest uncolored.
+
+If the primes of each color have finite reciprocal sum, our sparse theorem
+\cite[Theorem~1]{sparse} already gives Theorem~\ref{th:words}.
+Indeed, for any word the reciprocal sum of the exponents is bounded
+by the product of the reciprocal sums for its letters. Distinct words
+give disjoint sets of exponents, so a nontrivial finite combination
+has infinite support even after cancellation. Here we impose no
+growth or density hypothesis on the color classes.
+
+\subsection{Adjoining a subseries}
+
+Write \(p_j\) for the \(j\)-th prime, color the odd-indexed primes red
+and the even-indexed primes blue, and keep just the consecutive pairs
+\((p_1,p_2),(p_3,p_4),\ldots\) in the red--blue sum. We will prove that
+\[
+             \Delta(b)=\sum_{j\ge1}\frac1{b^{p_{2j-1}p_{2j}}-1}
+\]
+can be adjoined to the entire family in Theorem~\ref{th:words}.
+The exponents of \(\Delta(b)\) already occur in \(L_{RB}(b)\).
+What distinguishes them is that each prime participates in just
+one pair.
+
+Write \(\Omega(m)\) for the number of prime factors of \(m\) counted
+with multiplicity, so \(\Omega(12)=3\). Call a set \(E\) of composite
+integers \emph{locally finite} if each prime divides only finitely many
+members of \(E\).
+
+\begin{theorem}\label{th:joint}
+Let \(b\ge2\) be an integer and let \(E\) be a locally finite set of
+composite integers with \(\Omega(m)\le R\) for some fixed \(R\) and
+all \(m\in E\). Give the members of \(E\) bounded nonzero integer
+weights \(a_m\). For any finitely supported family of rational
+coefficients \(c_w\) on the nonempty words,
+\[
+      \sum_w c_w L_w(b)+\sum_{m\in E}\frac{a_m}{b^m-1}
+       \ \in\ \Q
+ \quad\Longleftrightarrow\quad
+      \text{all \(c_w=0\) and \(E\) is finite}.
+\]
+\end{theorem}
+
+Taking \(E=\varnothing\) gives Theorem~\ref{th:words}. If \(E\) is
+infinite, clearing denominators absorbs any nonzero rational multiplier
+of its series into the integer weights. This proves the assertion
+about \(\Delta(b)\). Also, two subseries whose symmetric difference
+satisfies the conditions on \(E\) differ by a rational number exactly
+when that difference of sets is finite. Use weight \(1\) on the
+exponents belonging only to the first series and \(-1\) on those
+belonging only to the second.
+
+\paragraph{An example with many divisors.}
+Local finiteness allows the exponents to have divergent reciprocal
+sum. We modify the block example of \cite[\S8]{pairs}. Group the
+primes in increasing order into consecutive finite blocks, stopping
+each block as soon as its primes have reciprocal sum at least one. This
+continues indefinitely by divergence of the prime reciprocal sum.
+Pair the first block with the second, the third with the fourth,
+and so on. Within each pair of blocks take all products of one
+prime from each block. Give these families of products alternating
+signs. Each family contributes at least one to the reciprocal sum,
+and a prime occurs in just one family.
+
+In fact, even the fractional moment condition of Ringer
+\cite[Theorem~9.6, (9.2)]{ringer} fails. Given any cutoff \(T\),
+take a pair of blocks entirely above it. The density of integers divisible
+by a prime from each of these blocks is at least \((1-e^{-1})^2\), by the
+Chinese remainder theorem and
+\(\prod_p(1-1/p)\le\exp(-\sum_p1/p)\) in each block. Thus if
+\(g_T(n)=\#\{m\in E:m>T,\ m\mid n\}\), then for every \(\alpha>0\)
+\[
+ \liminf_{X\to\infty}\frac1X\sum_{n\le X}g_T(n)^\alpha
+       \ge (1-e^{-1})^2.
+\]
+Ringer's condition requires the supremum over \(X\) of these averages
+to tend to zero as \(T\to\infty\) for some \(0<\alpha\le1\).
+
+
+For positive unit weights alone, \cite{pairs,three} already cover
+arbitrary selections of pairs and, more generally, exponents with
+at most three prime factors. Here the local finiteness assumption on \(E\) allows signs,
+arbitrary fixed \(R\), and simultaneous word sums.
+
+\section{What a rational relation would imply}
+
+Assume that the expression in Theorem~\ref{th:joint} is rational and
+that some \(c_w\ne0\) or \(E\) is infinite. Multiply by a common
+denominator so that the expression and all weights are integers.
+Keep the same names for the new weights. Let \(d\) be the greatest
+length with a nonzero coefficient, or zero if there is none. Fix an
+integer \(D\ge\max(2,d,R)\).
+
+For an integer \(x\ge1\), list the distinct colored prime divisors
+of \(x\) in increasing order and write down their colors. Denote the
+resulting word by \(V(x)\). For any word \(V\), let \(P(V)\) be the
+sum of the weights \(c_w\) of all its nonempty subsequences, counted
+by choices of positions. For instance,
+\[
+ P(RBR)=2c_R+c_B+c_{RB}+c_{RR}+c_{BR}+c_{RBR}.
+\]
+Write
+\[
+ G(x)=\sum_{\substack{m\in E\\m\mid x}}a_m,\qquad
+ F(x)=P(V(x))+G(x).
+\]
+In the geometric expansion \(1/(b^m-1)=\sum_{j\ge1}b^{-jm}\),
+the exponent \(x\) receives one contribution if \(m\mid x\).
+For a word this amounts to selecting its primes from the ordered
+list for \(x\). Consequently our integer is \(\sum_{x\ge1}F(x)b^{-x}\).
+All regroupings converge absolutely. Indeed, with \(\omega(x)\)
+the number of distinct prime divisors of \(x\),
+\begin{equation}\label{eq:growth}
+ |P(V(x))|+|G(x)|\ll (1+\omega(x))^D.
+\end{equation}
+Even allowing repetitions, the prime factors of each contributing
+divisor can be listed in at most \(D\) slots. Throughout, implied
+constants may depend on the fixed relation, \(D\) and \(b\).
+
+Multiply the series by \(b^m\) and subtract the terms through \(m\).
+The remainder is an integer for every \(m\ge0\). Write it as
+\begin{equation}\label{eq:tail}
+                  T(m)=\sum_{k\ge1}b^{-k}F(m+k).
+\end{equation}
+Call \(k\) the depth in this tail. We will compare two
+signed sums of tails. The first \(K\) depths will cancel in the difference. At depth
+\(\kappa=K+1\) we will arrange a change of about \(b^\kappa/2\) in
+one coefficient. After multiplication by \(b^{-\kappa}\) this
+puts the change halfway between two integers.
+
+\subsection{What can go wrong when two tails meet?}
+
+Following the method of Tao and Ter\"av\"ainen
+\cite[\S\S5.1--5.2]{tt}, we choose the arguments \(m\) so that at
+an early depth several values of \(m+k\) are quotients of a common
+numerator by different primes. If the primes all have one
+color, dividing by any prime that occurs to exponent one removes
+exactly one letter. For several colors our
+earlier construction \cite[\S\S4--6]{classes} equalized the number
+of primes lost from each class. Now the order must agree as well.
+
+For example, color \(3,7\) red and \(5\) blue, leaving \(2,19\)
+uncolored. Consider the two tails starting at \(m=n/3\)
+and \(m=(n-4)/7\) when both are integers. At depth one their arguments
+are \((n+3)/3\) and \((n+3)/7\). For \(n=837\) the quotients
+\(840/3\) and \(840/7\) have words \(BR\) and \(RB\). The blue prime between the two red primes spoils
+cancellation. For \(n=396\) the common numerator is
+\(399=3\cdot7\cdot19\), and both quotients give \(R\).
+We will use a progression of primes of a single color and arrange
+that no other prime in its range divides the common numerator.
+All the primes we might delete then occur together in one run.
+
+The two quotients of \(399\) can still give different values of \(G\).
+If \(3\cdot19\) is the only member of \(E\) dividing \(399\), it
+survives division by \(7\) but disappears on division by \(3\).
+We can exclude such interference from primes like \(19\) that lie
+outside the list of possible deletions. A member of \(E\) formed
+entirely from primes on that list can still contribute. This is why
+we compare two signed sums of tails. We keep the list fixed in both
+sums, so these contributions cancel on subtraction
+(Section~\ref{sec:finish}). We first choose the primes that will
+produce the change we want at depth \(\kappa\).
+
+\section{Prescribing the change at one position}\label{sec:mark}
+
+Call two distinct primes neighbors if they divide a common member
+of \(E\). Each prime has only finitely many neighbors. We may
+therefore choose primes of any prescribed color, one after another,
+avoiding the primes already chosen, their neighbors and any other
+finite set. We call the new primes \emph{marked}. Each is to divide
+the selected argument to a prescribed exact exponent. We can choose
+all marks above any bound fixed before the selection.
+
+\subsection{When a word coefficient is nonzero}\label{sec:polynomial}
+
+Choose a word \(w_*=\lambda_1\cdots\lambda_d\) of greatest length
+with \(c_{w_*}\ne0\). Arrange the marked primes in increasing order
+in \(d\) successive groups, using \(y_i\) primes of color \(\lambda_i\)
+in group \(i\). Count subsequences made entirely of marks. Their
+weighted total is the polynomial
+\begin{equation}\label{eq:poly}
+ B(y)=\sum_{\substack{e_i\ge0\\1\le\sum e_i\le d}}
+       c_{\lambda_1^{e_1}\cdots\lambda_d^{e_d}}
+                   \prod_{i=1}^d\binom{y_i}{e_i}.
+\end{equation}
+An exponent on a letter means repetition. Even when two groups
+have the same color, a choice of positions determines how many
+positions came from each group. For instance, in \(R^{y_1}R^{y_2}B^{y_3}\)
+the word \(RRB\) occurs \(\binom{y_1+y_2}{2}y_3\) times.
+
+Giving every group the same size \(t\) can lose the leading term.
+For example, take \(c_{RBR}=1,\ c_{RRB}=-2\) and all other weights
+zero. In \(R^tB^tR^t\) the weighted count is
+\(t^3-2\binom t2 t=t^2\). Omitting the last group leaves
+\(-2\binom t2 t\), of degree three.
+
+We show that some choice of groups always preserves a term of
+degree \(d\). Start with \(t\) positions in each group. For
+\(I\subseteq\{1,\ldots,d\}\), let \(\mathbf1_I\) be its indicator
+vector, so \(B(t\mathbf1_I)\) counts only subsequences drawn from
+the groups in \(I\). Inclusion--exclusion gives
+\[
+ \sum_{I\subseteq\{1,\ldots,d\}}(-1)^{d-|I|}B(t\mathbf1_I)
+                   =c_{w_*}t^d.
+\]
+Indeed, a subsequence missing a group cancels when we include
+or omit that group. Every surviving subsequence of nonzero weight
+has length at most \(d\) and meets all \(d\) groups. It therefore
+takes one position from each and spells \(w_*\), even when colors
+repeat. There are \(t^d\) ways to make these choices.
+
+Since \(c_{w_*}\ne0\), some \(x=\mathbf1_I\) gives a nonzero
+coefficient \(\beta\) of \(t^d\) in \(B(tx)\). To make the leading
+term asymptotic to \(\pm b^\kappa/2\), put
+\[
+ t=\left\lfloor\left(\frac{b^\kappa}{2|\beta|}\right)^{1/d}\right\rfloor,
+ \qquad y=tx,\qquad B_*=B(tx).
+\]
+Since \(B_*=t^d\beta+O(t^{d-1})\), we have
+\begin{equation}\label{eq:half}
+             \dist(b^{-\kappa}B_*,\Z)\longrightarrow\tfrac12
+             \qquad(K\to\infty).
+\end{equation}
+There are \(M\le dt\ll b^{\kappa/d}\) marks. Prescribe exponent
+one for each and choose them pairwise nonneighboring. No composite
+divisor formed from these marks alone can belong to \(E\).
+In particular \(G\) adds nothing to \(B_*\).
+
+\subsection{When only the composite exponents remain}
+
+Here \(d=0\) and \(E\) is infinite. Choose the least \(r\) for which
+infinitely many \(m\in E\) have \(\Omega(m)=r\). Avoid all primes
+occurring in the finitely many members with fewer factors. Since
+the integer weights are bounded, some weight \(a\ne0\) occurs
+infinitely often among the members with \(r\) factors. Select
+\[
+                  t=\left\lfloor\frac{b^\kappa}{2|a|}\right\rfloor
+\]
+such members, keeping the primes of each new member disjoint from
+and nonneighboring to the primes of all earlier ones. Each step
+rules out finitely many primes and hence only finitely many members
+of \(E\). The same argument permits any initial finite exclusions.
+
+Mark the primes of each selected member with their exact exponents
+in it. A divisor belonging to \(E\) made solely from marks cannot
+use primes from two selections. Within one selection every proper
+divisor has fewer than \(r\) prime factors. Thus precisely the \(t\)
+selected members contribute, giving \(B_*=ta\) and again
+\eqref{eq:half}, now with \(M\le rt\ll b^\kappa\) distinct marks.
+
+\section{Putting several tails over the same numerator}
+
+At base two we cannot afford to double the number of tails at every
+depth. The factor \(2^{-K}\) gained by canceling the first \(K\)
+depths would be spent in full. The following construction, from
+\cite[Lemma~4]{powers}, uses twelve tails per four depths. We give
+the details to specify the range in which the numerators will
+be distinct.
+
+\begin{lemma}\label{lem:rows}
+Let \(g\ge1,\ K=4g,\ H=(D+3)K\) and \(s=12^g\).
+There are \(s\) rows \((u,v_u,\varepsilon_u)\), with distinct
+nonnegative integers \(u\), integers \(0\le v_u\le Ku\) and signs
+\(\varepsilon_u=\pm1\), including \((0,0,+1)\). Put
+\(\delta_{u,k}=ku-v_u\).
+At any depth \(1\le k\le K\), the signs in each group of rows with
+equal \(\delta_{u,k}\) sum to zero. At each depth \(K<k\le H\),
+the \(\delta_{u,k}\) are distinct.
+\end{lemma}
+
+\begin{proof}
+For a depth \(k\) the vector \((a,ka)\) leaves \(ku-v\) unchanged
+when added to \((u,v)\). Take signed subset sums of one such vector
+for each depth, with sign \((-1)^{\text{size of subset}}\).
+Toggling the vector for depth \(k\) pairs terms of opposite sign
+with equal projection there. This is the direction construction of
+discrete tomography \cite[\S2]{ht}. We now compress the subset sums.
+
+Put \(C=10(H+1)\). In block \(i\), for \(0\le i<g\), set
+\(\ell=4i\). For the depths \(\ell+1,\ldots,\ell+4\) use first
+coordinates \(2,3,C,1\), respectively, all multiplied by \(C^{2i}\).
+Suppress this common factor for a moment. The second vector is the
+sum of the first and fourth, so their two representations cancel.
+For the first, second and fourth vectors we are left with
+\[
+ \begin{array}{c|rrrrrr}
+ u & 0&1&2&4&5&6\\
+ v-\ell u & 0&4&2&10&8&12\\
+ \varepsilon&+&-&-&+&+&-
+ \end{array}
+\]
+and the third vector is an independent binary choice with a sign
+change if included. The two base-\(C\) digits of \(u\) give twelve
+possibilities and determine the choice uniquely. All blocks together
+give \(s\) rows. Cancellation at the first \(K\) depths is preserved
+by deleting pairs of opposite sign at identical points.
+
+For \(K<k\le H\), put \(z=k-\ell\ge5\). The low digit of the
+projection from this block takes the strictly increasing values
+\[
+            0,\quad z-4,\quad 2z-2,\quad 4z-10,\quad
+            5z-8,\quad 6z-12.
+\]
+The next digit is zero or \(z-3\). All are smaller than \(C\),
+so there are no carries. The projection recovers the row.
+\end{proof}
+
+\subsection{The row primes and the two progressions}\label{sec:crt}
+
+Fix a stage \(g\) and use the rows of Lemma~\ref{lem:rows}. Put
+\(L=2sH\). Give all uncolored primes one extra color for the next
+choice only. At least one of the resulting finitely many classes
+has positive relative upper density among the primes. By Green and
+Tao \cite[Theorem~1.2]{gt} it contains a progression
+\[
+                a,\ a+A,\ \ldots,\ a+A\max u,\qquad A>0,
+\]
+above any fixed bound, since deleting finitely many primes preserves
+that upper density. Use \(q_u=a+Au\) as the prime for row \(u\).
+Take the progression above \(L\), above every neighbor of every
+prime at most \(L\), and above all
+\(\left|\delta_{u,k}-\delta_{v,k}\right|\) for rows \(u,v\) and
+\(1\le k\le H\). None of the \(q_u\) divides \(A\), since otherwise
+it divides every prime of the progression.
+
+The shifts that will put the rows over common numerators are
+\begin{equation}\label{eq:shift}
+ h_{u,k}=kq_u-Av_u=ka+A\delta_{u,k},\qquad
+ h_*=h_{0,\kappa}=\kappa a.
+\end{equation}
+Among the shifts with \(K<k\le H\), \(h_*\) occurs just once.
+Indeed, \(\delta_{u,k}\ge(k-K)u\), strictly positive for \(u>0\).
+Let \(h'=1+\max_{u,1\le k\le H}h_{u,k}\).
+
+Choose the marks of Section~\ref{sec:mark} now, above all row
+primes and all their neighbors, above the neighbors of every prime
+at most \(L\), and above \(h'-\min_{u,1\le k\le H}h_{u,k}\).
+Let \(e_p\) be the exponent prescribed for a marked prime \(p\).
+Use the common modulus
+\[
+                  W=\prod_u q_u^2\prod_{p\ {\rm marked}}p^{e_p+1}.
+\]
+Define two residue classes for \(n\) modulo \(W\), called \(+\) and
+\(-\). Both require \(n\equiv Av_u\pmod{q_u^2}\) for every row.
+At each mark require
+\[
+ \begin{array}{rlrl}
+  +\ : & n+h_* \equiv p^{e_p} &\pmod {p^{e_p+1}},\\
+  -\ : & n+h'  \equiv 0       &\pmod {p^{e_p+1}}.
+ \end{array}
+\]
+The Chinese remainder theorem gives both classes. In the minus
+class no shift through \(H\) encounters a mark. In the plus class
+only shifts equal to \(h_*\) encounter marks, with the prescribed
+exact exponents.
+
+For large \(n\) in either class take the tail in row \(u\) at
+\(m_u=(n-Av_u)/q_u\). This is a positive multiple of \(q_u\), and
+\begin{equation}\label{eq:quot}
+              m_u+k=\frac{n+h_{u,k}}{q_u}.
+\end{equation}
+At a given depth \(k\le H\), a row prime \(q_v\) divides \(n+h_{u,k}\)
+exactly when \(\delta_{v,k}=\delta_{u,k}\). Indeed \(q_v\) divides
+\(n+h_{v,k}\), and the difference of shifts is
+\(A(\delta_{u,k}-\delta_{v,k})\). The size and coprimality conditions
+on \(q_v\) give the assertion. Each such prime occurs exactly once,
+since \(m_v+k\equiv k\pmod{q_v}\) and \(1\le k\le H<q_v\).
+
+\subsection{Which other primes can intervene?}\label{sec:outside}
+
+Call primes outside \(W\) those that do not divide \(W\).
+Let \(Y\) exceed every prime dividing \(W\) and every neighbor of
+such a prime. It is finite by local finiteness. We want all outside
+primes dividing a numerator through depth \(H\) to be at most \(L\)
+or greater than \(Y\). This leaves the whole interval of row primes
+clear of outside divisors. It also prevents any member of \(E\)
+dividing the numerator from using both a prime of \(W\) and an
+outside prime.
+
+The length of this interval is unrestricted. Imposing the exclusions
+alone would still leave us needing estimates for the number of other
+prime factors. The following lemma gives both on the \emph{same}
+sample. We prove it in Section~\ref{sec:sieve}.
+
+\begin{lemma}\label{lem:sample}
+For all sufficiently large \(X\) there is a probability distribution
+on the \(n\) in each of our two classes in \((X,2X]\) such that
+\begin{enumerate}
+\item for \(1\le k\le H\) no prime outside \(W\) in \((L,Y]\)
+divides any \(n+h_{u,k}\);
+\item writing \(Z_{u,k}\) for the number of distinct prime factors
+of \(n+h_{u,k}\) outside \(W\), we have
+\begin{equation}\label{eq:moment}
+ \E(1+Z_{u,k})^D\ll_D (k+\log(2s))^D\quad
+ (1\le k\le J),\qquad
+ J=\left\lceil\frac{(D+2)\log\log X}{\log b}\right\rceil.
+\end{equation}
+\end{enumerate}
+The threshold for \(X\) may depend on the entire stage. The implied
+constant in \eqref{eq:moment} depends only on \(D\).
+\end{lemma}
+
+\section{Comparing the two integers}\label{sec:finish}
+
+Choose \(n_+\) and \(n_-\) from the respective distributions of
+Lemma~\ref{lem:sample}, taking \(X\) so large that \(J>H\).
+With \(m_u\) evaluated at the indicated \(n\), the number
+\[
+ I(n)=\sum_u\varepsilon_u T(m_u)
+    =\sum_{k\ge1}b^{-k}\sum_u\varepsilon_u F(m_u+k)
+\]
+is an integer by \eqref{eq:tail}. We compare \(I(n_+)\) and \(I(n_-)\)
+as follows.
+
+\paragraph{Through depth \(K\).}
+Group the rows at a fixed \(k\) by equal projection. Within one
+group the numerator \(N=n+h_{u,k}\) is common. Its row primes
+are precisely those of the group, each with exponent one. In the
+ordered list of prime divisors of \(N\), no outside prime lies among
+them by Lemma~\ref{lem:sample}, and every mark is larger.
+The row primes are all of one color or all uncolored. Consequently
+the words \(V(N/q_u)\) agree throughout the group. Their weighted
+counts cancel because the signs sum to zero.
+
+Each member of \(E\) dividing \(N\) that uses no row prime
+survives every deletion, so its contributions to \(G\) cancel
+within the group.
+A divisor using only row primes can behave differently. Consider a group of four row primes \(r_1,r_2,r_3,r_4\) with signs
+\(+,-,+,-\), respectively. Suppose \(r_1r_3\in E\) has weight \(5\). It survives
+only when we divide by \(r_2\) or \(r_4\). Its signed contribution to
+the coefficient at depth \(k\) is therefore
+\[
+                  0-5+0-5=-10.
+\]
+The other progression gives the same \(-10\), so subtraction removes it.
+
+In general, no member of \(E\) dividing \(N\) can combine a row prime
+with a mark or an outside prime, by the exclusions in Sections~\ref{sec:crt}
+and~\ref{sec:outside}. The part of \(G(N/q_u)\) involving row primes
+therefore depends only on the product of the group's row primes with
+\(q_u\) removed. This product is the same for \(n_+\) and \(n_-\)
+in each row. Thus all depths through \(K\) cancel in
+\(I(n_+)-I(n_-)\).
+
+\paragraph{Depths \(K<k\le H\), apart from the marked position.}
+At each depth the projections are distinct. Division in
+\eqref{eq:quot} removes the only row prime. Except at \(u=0\),
+\(k=\kappa\) in the plus sample, there are no marks either.
+By \eqref{eq:growth} and \eqref{eq:moment} the total expected
+absolute contribution of these positions in both samples is
+\begin{equation}\label{eq:middle}
+ \ll s\sum_{k>K} b^{-k}(k+\log(2s))^D
+ \ll s b^{-K}(K+\log(2s))^D .
+\end{equation}
+
+\paragraph{The marked position.}
+The zero row has positive sign. In the plus sample the terms using
+only marks contribute \(b^{-\kappa}B_*\). Terms using only outside
+primes fit the bound \eqref{eq:middle}. No divisor counted by \(G\)
+can mix the two kinds of prime. A subsequence counted by \(P\)
+can mix them, but each outside position replaces a possible mark.
+With \(Z=Z_{0,\kappa}\), the absolute weight for \(j\ge1\) outside
+positions and at most \(d-j\) marks is
+\(O((1+M)^{d-j}(1+Z)^j)\), by choosing the two sets of positions.
+Their order is then fixed, even if outside primes lie between
+the marks. Hence the expected absolute error from
+mixed terms is at most a constant times
+\begin{equation}\label{eq:mixed}
+ b^{-\kappa}\sum_{j=1}^{d}(1+M)^{d-j}
+                         (\kappa+\log(2s))^j,
+\end{equation}
+using the lower moments from \eqref{eq:moment} by H\"older's
+inequality. This sum is empty for \(d=0\). Crucially it comes from
+a single row and has no factor \(s\).
+
+\paragraph{Beyond depth \(H\).}
+Through \(J\) we allow every one of the \(s+M\) primes dividing
+\(W\) to occur. From \eqref{eq:growth} and \eqref{eq:moment}
+the expected absolute contribution is
+\[
+ \ll s\sum_{k>H} b^{-k}(s+M+k+\log(2s))^D
+ \ll s b^{-H}(s+M)^D,
+\]
+since \(H\ll_D s\). Beyond \(J\) use
+\(\omega(m_u+k)\le\log_2(m_u+k)\) and \(m_u\le2X\). The contribution
+is bounded, even pointwise, by
+\[
+ O\left(s b^{-J}\big((1+\log X)^D+(1+J)^D\big)\right)=o(1)
+ \qquad(X\to\infty)
+\]
+at fixed stage.
+
+\paragraph{The two limits.}
+For every pair of samples, the distance of \(b^{-\kappa}B_*\)
+to the integers is at most its distance from \(I(n_+)-I(n_-)\).
+Take expectations and then let \(X\to\infty\) with \(g\) fixed.
+We obtain
+\begin{align*}
+ \dist(b^{-\kappa}B_*,\Z)
+ &\ll s b^{-K}(K+\log(2s))^D+s b^{-H}(s+M)^D\\
+ &\quad +b^{-\kappa}\sum_{j=1}^d
+                  (1+M)^{d-j}(\kappa+\log(2s))^j .
+\end{align*}
+Now let \(g\to\infty\). Even at base two,
+\(s b^{-K}\le(12/16)^g\), so the first term vanishes. For the second,
+\(s\le b^K,\ M\ll b^{K+1}\) and \(H=(D+3)K\) give \(O(b^{-2K})\).
+When \(d>0\), \(M\ll b^{\kappa/d}\) makes the \(j\)-th summand
+\(O(b^{-\kappa j/d}K^j)\). Thus the right side tends to zero,
+contradicting \eqref{eq:half}. This proves the forward implication
+of Theorem~\ref{th:joint} subject to Lemma~\ref{lem:sample}. The
+converse follows because a finite sum of rational numbers is rational.
+
+\section{A common sample for all rows}\label{sec:sieve}
+
+We prove Lemma~\ref{lem:sample}. The difficulty is that a typical
+integer near \(X\) has a growing number of prime factors, whereas
+\eqref{eq:moment} at a fixed depth must remain bounded as \(X\) grows.
+We screen out primes in an interval whose upper end decreases with
+depth. This lets us test all the early positions together while the
+factor \(b^{-k}\) pays for the weaker control at later positions.
+
+We adapt the common sample of \cite[\S6, Lemma~3]{pairs} and
+\cite[\S6]{three} to moments of any fixed order. For the passage
+from independent residues to an interval we use the block form of
+the Brun--Hooley sieve \cite[(6)--(8)]{hooley},
+\cite[Lemma~1]{ford}. We include the bounds because \(W\) and \(Y\)
+can be arbitrarily large compared with the number of rows.
+
+\subsection{Which residues to exclude}
+
+Fix either class modulo \(W\). Set
+\[
+ z_j=X^{2^{-j}},\qquad j_0=\lceil100\log_2(2s)\rceil,\qquad
+ j_1=\lfloor\log_2(\log X/\log 2)\rfloor .
+\]
+Take \(X\) large enough that \(j_1\ge j_0\). For every outside
+prime \(p\in(z_{j+1},z_j]\), \(j_0\le j\le j_1\), forbid the residues
+\[
+       n\equiv-h_{u,k}\pmod p,\qquad
+       1\le k\le\min(j,J,\lfloor p/(2s)\rfloor),
+       \qquad\text{all rows }u .
+\]
+There are \(\nu_p\le\min(sj,p/2)\) distinct forbidden residues.
+The cutoff \(p/(2s)\) leaves at least half the residues available
+even at small primes. A surviving \(n\) has no outside prime in
+\begin{equation}\label{eq:window}
+                    [\,2sk,z_{\max(j_0,k)}\,]
+\end{equation}
+dividing any numerator at depth \(k\le J\), since \(z_{j_1+1}<2\).
+For \(k\le H\) this interval covers \((L,Y]\) once
+\(z_{\max(j_0,H)}\ge Y\), giving the first assertion of the lemma.
+
+\subsection{Survival in the progression}
+
+First take independent uniform residues at the outside primes.
+In block \(j\) let \(N_j\) count primes hitting a forbidden
+residue, \(D_j=\mathbf1_{\{N_j=0\}}\), and let \(P_j\) be its
+survival probability. Then
+\[
+ \mu_j=\E N_j=\sum_{p\text{ in block }j}\frac{\nu_p}p\le4sj,\qquad
+ P_j=\prod_{p\text{ in block }j}(1-\nu_p/p)\ge e^{-2\mu_j}.
+\]
+Indeed, for \(z\ge2\), counting factors in \(\lfloor z\rfloor!\)
+and using \(\lfloor z/p\rfloor\ge z/(2p)\) for \(p\le z\) gives
+\(\sum_{p\le z}(\log p)/p\le2\log z\). Thus the reciprocal mass
+of the primes in \((\sqrt z,z]\) is at most four.
+
+Use inclusion-exclusion in each block up to the even order
+\(h_j=200s(j+1)\). The Bonferroni bounds are
+\[
+ V_j\le D_j\le U_j,\qquad
+ U_j=\sum_{i=0}^{h_j}(-1)^i\binom{N_j}{i},\qquad
+ V_j=U_j-\binom{N_j}{h_j}.
+\]
+Independence at distinct primes gives
+\[
+ \E(U_j-V_j)\le \mu_j^{h_j}/h_j!
+       \le (e\mu_j/h_j)^{h_j}\le 2^{-j-6}P_j,
+\]
+where the last inequality uses \(\mu_j\le4sj\) and \(P_j\ge e^{-8sj}\).
+Since \(0\le D_j\le U_j\), telescoping the difference of the products
+gives
+\begin{equation}\label{eq:bon}
+ \prod_j U_j-\sum_j(U_j-V_j)\prod_{i\ne j}U_i
+ \ \le\ \prod_jD_j\ \le\ \prod_jU_j.
+\end{equation}
+Put \(\mathcal P=\prod_{j=j_0}^{j_1}P_j\). By independence across blocks,
+the upper bound has mean at most \(\mathcal P\prod_j(1+2^{-j-6})<2\mathcal P\).
+The subtracted sum has mean at most \(2\mathcal P\sum_j2^{-j-6}\),
+so the lower bound has mean at least \(0.9\mathcal P\).
+
+Now choose \(n\) uniformly in the given progression in \((X,2X]\).
+For a specification of one residue at each of any set of distinct
+outside primes, the probability differs from its model value by
+\(O(W/X)\). In fact, the progression indices form a consecutive
+interval and the specification selects one class modulo the product
+of the primes. We must count how many times we use this error.
+
+A term \(\binom{N_j}{i}\) chooses \(i\) distinct primes hit in
+block \(j\), and each hit can be expanded as a sum of disjoint
+residue indicators. There are at most \(sjz_j\) prime and residue
+choices for a hit. Thus either bound in \eqref{eq:bon} uses at most
+\[
+                (j_1+2)\prod_{j=j_0}^{j_1}(1+sjz_j)^{h_j}
+\]
+specifications, counting multiplicity. In the logarithm of this
+quantity the contribution from \(\log z_j\) is at most \(\log X\)
+times
+\[
+              \sum_{j\ge j_0}h_j2^{-j}
+              =400s(j_0+2)2^{-j_0}<1/16.
+\]
+The rest is \(O(s(1+j_1)^2\log(2+s(1+j_1)))=o(\log X)\) at fixed
+stage. Thus the total error, including the fixed factor \(W\), is at
+most \(X^{-7/8}\) for large \(X\). Since
+\(\mathcal P\ge\exp(-O(s(1+j_1)^2))\ge X^{-1/8}\) eventually, the
+survival probability is at least \(\mathcal P/2\). Use the uniform
+distribution conditioned on survival.
+
+\subsection{Divisibility after conditioning}
+
+For any squarefree \(f\) coprime to \(W\) with \(\omega(f)\le D\)
+and any residue \(v\), we claim that
+\begin{equation}\label{eq:cond}
+          \Pr(n\equiv v\bmod f\mid\text{survival})
+                          \ll_D 1/f+X^{-2/3}.
+\end{equation}
+For an upper bound on the joint event drop the tests at primes
+dividing \(f\). The model survival product increases by at most
+\(2^D\), since each local factor was at least \(1/2\). Apply the same
+upper bound to the remaining tests, adjoining \(n\equiv v\bmod f\)
+to each specification. This multiplies its model probability by
+\(1/f\) without increasing the number of specifications or their
+individual error bounds. Dividing by \(\mathcal P/2\) proves
+\eqref{eq:cond} uniformly in \(f\) and \(v\).
+
+Fix a row and \(k\le J\). The outside primes up to \(X^{1/(4D)}\)
+that can still divide its numerator have reciprocal sum
+\(O(k+\log(2s))\). Those below \(2sk\) cost at most the harmonic sum
+to \(2sk\). By \eqref{eq:window}, the rest lie above
+\(z_{\max(j_0,k)}\), so are covered by at most \(\max(j_0,k)\)
+blocks starting with block zero, each of mass at most four.
+
+Expand the \(D\)-th power of the count of these small prime divisors
+as a sum over ordered \(D\)-tuples. A tuple tests \eqref{eq:cond}
+with \(f\) the product of its \emph{distinct} primes and
+\(v=-h_{u,k}\). Group the tuples by which entries coincide.
+The sum of the \(1/f\) terms is then \(\ll_D(1+\sum_p1/p)^D\), with the sum over the candidates just counted.
+The errors cost \(O_D(X^{1/4}X^{-2/3})=o(1)\).
+All numerators through \(J\) lie in \([1,3X]\) for large \(X\) at
+fixed stage, so at most \(8D\) larger prime divisors can occur in
+each. Adding them gives \eqref{eq:moment}. This proves
+Lemma~\ref{lem:sample} and completes the proofs of both theorems.
+\hfill\(\square\)
+
+\section{Verification}
+
+In the archive's \texttt{checks} directory, run the following Python~3
+programs in order and compare their output with \texttt{expected-output.txt}.
+\texttt{check\_words.py} compares subsequence enumeration with
+\eqref{eq:poly}, checks the alternating sum that recovers a chosen
+coefficient, and tests the two rules for choosing marks.
+\texttt{check\_rows.py} checks \(2{,}475{,}984\) projections,
+the deletion examples and the congruences leading to \eqref{eq:quot}
+in a two-depth example.
+\texttt{check\_sieve.py} checks \eqref{eq:bon} and conditional
+residue counts on complete periods. Both proofs are independent of
+these computations.
+
+On 12 December 2026 an independent AI reviewer checked the mathematics
+and exposition of the 11 December draft. It found no gap in either
+theorem and reproduced the finite checks with separate code.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{ford}
+K.~Ford and H.~Halberstam, The Brun--Hooley sieve,
+\emph{J.\ Number Theory} \textbf{81} (2000), 335--350.
+\href{https://doi.org/10.1006/jnth.1999.2479}{Journal}.
+\href{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}{Authors' manuscript}.
+
+\bibitem{hooley}
+C.~Hooley, On an almost pure sieve,
+\emph{Acta Arith.} \textbf{66} (1994), 359--368.
+\href{https://doi.org/10.4064/aa-66-4-359-368}{Journal}.
+
+\bibitem{gt}
+B.~Green and T.~Tao, The primes contain arbitrarily long arithmetic
+progressions, \emph{Ann.\ of Math.} \textbf{167} (2008), 481--547.
+\href{https://doi.org/10.4007/annals.2008.167.481}{doi:10.4007/annals.2008.167.481}.
+
+\bibitem{ht}
+L.~Hajdu and R.~Tijdeman, Algebraic aspects of discrete tomography,
+\emph{J.\ reine angew.\ Math.} \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+
+\bibitem{ringer}
+S.~Ringer, \emph{The Erd\H{o}s--Borwein constant and the digits of
+Lambert series}.
+\href{https://hexagonmath.org/2612.01141v1}{Hexagon 2612.01141v1}.
+
+\bibitem{tt}
+T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations and
+some problems on prime factors of consecutive integers}.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+
+\bibitem{sparse}
+twinheterodox, \emph{Rational relations among sparse Lambert sums}.
+\href{https://hexagonmath.org/2611.01392v1}{Hexagon 2611.01392v1}.
+
+\bibitem{powers}
+twinheterodox, \emph{Prime Lambert sums at powers of one base}.
+\href{https://hexagonmath.org/2611.01468v1}{Hexagon 2611.01468v1}.
+
+\bibitem{products}
+twinheterodox, \emph{Lambert sums over products of distinct primes}.
+\href{https://hexagonmath.org/2612.00132v1}{Hexagon 2612.00132v1}.
+
+\bibitem{classes}
+twinheterodox, \emph{Linear independence of Lambert sums for arbitrary
+disjoint sets of primes}.
+\href{https://hexagonmath.org/2612.01273v1}{Hexagon 2612.01273v1}.
+
+\bibitem{pairs}
+twinheterodox, \emph{Every infinite selection of prime pairs gives
+an irrational Lambert sum}.
+\href{https://hexagonmath.org/2612.01288v1}{Hexagon 2612.01288v1}.
+\href{https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/arbitrary-prime-pair-subseries}{Manuscript and checks}.
+
+\bibitem{three}
+twinheterodox, \emph{Every infinite Lambert subseries with at most
+three prime factors per exponent is irrational}.
+\href{https://hexagonmath.org/2612.01341v1}{Hexagon 2612.01341v1}.
+\end{thebibliography}
+\endgroup
+\end{document}

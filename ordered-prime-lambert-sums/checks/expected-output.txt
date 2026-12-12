@@ -1,0 +1,6 @@
+Words: 9330 group sizes and color patterns, 62 coefficient recoveries.
+Marks: 16 composite selections and 72 nonneighboring prime selections.
+Rows: 2475984 projections at 1 to 4 blocks. Ordered deletion and signed comparison passed.
+Congruences: 80 positions across two progressions, including both mark exponents.
+35,937 pointwise tests of the three-block bounds.
+168 exact conditional residue probabilities in three complete periods.
