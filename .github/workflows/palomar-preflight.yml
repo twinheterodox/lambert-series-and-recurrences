@@ -1,0 +1,22 @@
+name: Palomar preflight for weighted even lucas reciprocals
+
+on:
+  push:
+    branches: [palomar-preflight-wluca-f6baa1c]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: f6baa1c6125ae7a29bb9af216c3e97a76a045421
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: wlucaf6baa1c
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"weighted-even-lucas-reciprocals/lean","comparator_config_path":"weighted-even-lucas-reciprocals/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
