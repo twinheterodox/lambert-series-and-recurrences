@@ -1,0 +1,22 @@
+name: Palomar preflight for sparse lambert sums
+
+on:
+  push:
+    branches: [palomar-preflight-spars-5fee0df]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 5fee0df03c2a46fbe759681c16775bdda3b6707e
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: spars5fee0df
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"sparse-lambert-sums/lean","comparator_config_path":"sparse-lambert-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
