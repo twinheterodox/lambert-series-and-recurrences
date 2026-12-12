@@ -25,7 +25,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Lambert series at algebraic bases
 
-- [The weight-three Lambert sum at the golden ratio is irrational](algebraic-base-lambert-values/output/pdf/algebraic-base-lambert-values.pdf) · [Source and checks](algebraic-base-lambert-values/)
+- [The weight-three Lambert sum at the golden ratio is irrational](algebraic-base-lambert-values/output/pdf/algebraic-base-lambert-values.pdf) · [Source and checks](algebraic-base-lambert-values/) · [Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/61a092b137d73afcfd83ae8ae8d463e883af3366/algebraic-base-lambert-values/lean/README.md)
 - [A height criterion for irrational weight-three Lambert sums](algebraic-base-lambert-values/output/pdf/lambert-height.pdf) · [Source](algebraic-base-lambert-values/paper/lambert-height.tex)
 - [The sum of the reciprocal Mersenne cubes is irrational](algebraic-base-lambert-values/output/pdf/reciprocal-mersenne-cubes.pdf) · [Source and checks](algebraic-base-lambert-values/checks/mersenne/)
 

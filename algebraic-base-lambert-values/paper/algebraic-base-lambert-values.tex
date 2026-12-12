@@ -550,6 +550,15 @@ the initial 18 November 2026 manuscript and found no gap in either
 theorem. The uniform disk estimate in Section~\ref{sec:disk} follows
 the proof supplied in that audit.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/61a092b137d73afcfd83ae8ae8d463e883af3366/algebraic-base-lambert-values/lean/README.md}{Lean~4 formalization} proves Theorems~\ref{thm:gold}
+and~\ref{thm:main}, including the exclusion from \(\Q(\sqrt5)\).
+It adapts the denominator argument of~\cite{Uplift} and uses the
+sufficient cost coefficient \(107/192<11/18\). For the norm argument,
+it bounds the auxiliary polynomials on a circle of fixed radius
+\(r>1\) chosen sufficiently close to one. This gives the required
+bound at all conjugates in the closed unit disk.
+
 \small
 \begin{thebibliography}{10}
 \setlength{\itemsep}{1pt}

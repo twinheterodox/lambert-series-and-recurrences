@@ -10,6 +10,10 @@ At the Gaussian integer $1+i$, every partial sum has rational real and imaginary
 
 [Read the paper (PDF)](output/pdf/algebraic-base-lambert-values.pdf) · [LaTeX source](paper/algebraic-base-lambert-values.tex)
 
+## Lean formalization
+
+The [pinned Lean project](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/61a092b137d73afcfd83ae8ae8d463e883af3366/algebraic-base-lambert-values/lean/README.md) proves Theorems 1.1 and 1.2. The [independent statements](lean/LambertAlgebraicChallenge.lean) include the quadratic-field exclusion and irrationality at the golden ratio. See the [proof guide](lean/README.md#proof-guide) and [verification instructions](lean/README.md#verification).
+
 ## Companion paper on the height of the base
 
 *A height criterion for irrational weight-three Lambert sums* proves that $Z(b)$ lies outside $\mathbb Q(b)$ when $\log M(b)<(352\pi^2/2889)\,r\log|b|$. Here $M(b)$ is the Mahler measure and $r$ is one for a real base and two for a nonreal base. The criterion gives $Z(3+\sqrt3)\notin\mathbb Q(\sqrt3)$ even though $3-\sqrt3$ also exceeds one. For a nonintegral example, it applies to the larger root of $2x^2-mx+1$ for every integer $m\ge129$.
