@@ -1,8 +1,8 @@
 {
   "source": "paper/weighted-even-lucas-reciprocals.tex",
-  "source_sha256": "ea7ca0f46695f5eabd0ca1df4b1144a2989938439d255bb6499cc7ee101bd75f",
+  "source_sha256": "2f45c5fd4d90e30d520231e9398003a4323f5b94aab07e0904405984d193b73c",
   "pdf": "output/pdf/weighted-even-lucas-reciprocals.pdf",
-  "pdf_sha256": "7fe4196fe7f527844c8e0cf6b37193fde66853c385e24c2749f737cc934fabd4",
+  "pdf_sha256": "5019b55b67c2ad6c395af8f468c23d114b250af89bce3308b51ab64762b993fc",
   "pages": 8,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,

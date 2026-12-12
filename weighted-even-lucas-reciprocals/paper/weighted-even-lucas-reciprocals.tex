@@ -420,7 +420,6 @@ Lemma~\ref{lem:disk} bounds its contribution to the logarithmic norm by
 Since \(b>1\) and \(\delta>0\), the right-hand side tends to minus infinity.
 \end{proof}
 
-\clearpage
 \appendix
 \section{The cyclotomic factors and the power of the base}\label{sec:exponents}
 For clarity, here is the normalization behind \eqref{eq:normalized}.
@@ -495,7 +494,14 @@ taking the cited cyclotomic estimates as inputs. A separate AI model
 audited that draft for exposition, and a collaborating model checked the
 algebraic-base extension in this revision.
 
-\clearpage
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/f6baa1c6125ae7a29bb9af216c3e97a76a045421/weighted-even-lucas-reciprocals/lean/README.md}{Lean~4 formalization}
+proves Theorem~\ref{thm:bases} and Corollary~\ref{cor:lucas} for every
+positive integer stride. It adapts the cyclotomic argument of~\cite{uplift}
+with the sufficient coefficient \(115552/99225\), leaving the positive
+margin \(7/6-115552/99225=421/198450\). For the conjugate estimate it
+uses the maximum modulus principle at fixed radii above one.
+
 \small
 \begin{thebibliography}{10}
 \setlength{\itemsep}{2pt}
