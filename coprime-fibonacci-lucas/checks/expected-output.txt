@@ -1,0 +1,8 @@
+505 exact weighted Fibonacci and Lucas identities.
+309,375 comparisons for 625 assignments on 9, 25, 7 and 11.
+6,400 four-series terms and 1,966 residue permutations.
+729 coefficient vectors for six powers of the base.
+652,338 offset divisibility comparisons for periods 1 through 16.
+1,566 prescribed vectors recovered at bases two and three.
+35,937 pointwise tests of the three-block bounds.
+168 exact conditional residue probabilities in three complete periods.

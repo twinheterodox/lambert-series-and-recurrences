@@ -16,6 +16,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Lucas sequences, Fibonacci numbers and odd-index sums
 
+- [Linear independence of reciprocal Fibonacci and Lucas sums over pairwise coprime indices](coprime-fibonacci-lucas/output/pdf/coprime-fibonacci-lucas.pdf) · [Source and checks](coprime-fibonacci-lucas/README.md)
 - [Higher weighted Lucas sums and even q-beta values](weighted-even-lucas-reciprocals/output/pdf/higher-weight-lucas-sums.pdf) · [Source and checks](weighted-even-lucas-reciprocals/)
 - [A weighted reciprocal Lucas sum lies outside ℚ(√5)](weighted-even-lucas-reciprocals/output/pdf/weighted-even-lucas-reciprocals.pdf) · [Source and checks](weighted-even-lucas-reciprocals/)
 - [The alternating sum of reciprocal Fibonacci cubes is irrational](alternating-lucas-cubes/output/pdf/alternating-lucas-cubes.pdf) · [Source and checks](alternating-lucas-cubes/)

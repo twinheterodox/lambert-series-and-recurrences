@@ -1,0 +1,840 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,xcolor}
+\definecolor{crossblue}{RGB}{24,70,146}
+\definecolor{citegreen}{RGB}{0,104,74}
+\definecolor{urlpurple}{RGB}{117,40,145}
+\usepackage[colorlinks,linkcolor=crossblue,citecolor=citegreen,
+ urlcolor=urlpurple,breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Linear independence of reciprocal Fibonacci and Lucas sums over pairwise coprime indices}]{hyperref}
+\urlstyle{same}
+\setlength{\emergencystretch}{1.3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ph}{\varphi}
+\newcommand{\F}{\Q(\sqrt5)}
+\title{Linear independence of reciprocal Fibonacci\\
+and Lucas sums over pairwise coprime indices}
+\author{twinheterodox\\{\small Prepared with Codex}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+We prove that for every infinite set \(S\) of pairwise coprime positive integers,
+the sums of \(1/F_n\) and \(1/L_n\) over \(n\in S\), together with \(1\),
+are linearly independent over \(\F\). This removes the hypothesis
+\(\sum_{n\in S}1/n<\infty\) of Duverney, Suzuki and Tachiya and in
+particular settles the case of all primes. We also prove that two
+sums formed by choosing \(1/F_n\) or \(1/L_n\) at each index differ by
+a number outside \(\F\) whenever the choices disagree infinitely often.
+For real and complex bases \(\alpha\) of Pisot type, we prove a general
+criterion for Lambert sums over \(S\). If each index carries a periodic
+coefficient sequence from a fixed finite list over \(\Q(\alpha)\), the
+sum lies in \(\Q(\alpha)\) exactly when all but finitely many indices
+carry the zero sequence.
+\end{abstract}
+
+\section{Can the two sums cancel?}
+
+Let \(F_n\) and \(L_n\) be the Fibonacci and Lucas numbers. Both sequences
+satisfy \(x_{n+2}=x_{n+1}+x_n\), with initial values
+\((F_0,F_1)=(0,1)\) and \((L_0,L_1)=(2,1)\).
+Consider the two sums over the primes
+\[
+ A=\sum_p\frac1{F_p}=1+\frac12+\frac15+\frac1{13}+\cdots,\qquad
+ B=\sum_p\frac1{L_p}=\frac13+\frac14+\frac1{11}+\frac1{29}+\cdots .
+\]
+Could \(A-B\) be rational? Ringer \cite[Corollary~9.18]{ringer} proved that
+each sum lies outside \(\F\) and is normal in base
+\(\ph=(1+\sqrt5)/2\). Knowing this about each sum separately
+does not decide the question. We prove the following joint result.
+
+\begin{theorem}\label{main}
+For every infinite set \(S\) of pairwise coprime positive integers,
+the three numbers
+\[
+  1,\qquad \sum_{n\in S}\frac1{F_n},\qquad \sum_{n\in S}\frac1{L_n}
+\]
+are linearly independent over \(\F\).
+\end{theorem}
+
+In particular, \(A-B\) is irrational. In fact \(A-tB\) lies outside
+\(\F\) for every \(t\in\F\).
+
+Duverney, Suzuki and Tachiya \cite[Corollary~1.2 and Example~1.3]{dst}
+proved Theorem~\ref{main} for odd indices with \(\sum_{n\in S}1/n<\infty\).
+Pairwise coprimality allows at most one even index, which adds only a rational term to each sum. Their theorem covers prime squares. For the primes themselves
+\(\sum_p1/p\) diverges, and they noted that neither \(A\) nor \(B\) was then known to be irrational.
+
+If \(\sum_{n\in S}1/n\) diverges, the primes in \(S\) already account
+for the divergence. Indeed, the composite members \(n\) have distinct
+least prime factors \(p(n)\), and \(n\ge p(n)^2\). Hence
+\[
+ \sum_{\substack{n\in S\\n\ \mathrm{composite}}}\frac1n
+ \le \sum_p\frac1{p^2}<\infty .
+\]
+Ringer \cite[Corollary~9.18, last sentence]{ringer} allows us to add
+indices of finite reciprocal sum to the primes in \(S\). Thus the two
+earlier results place each sum separately outside \(\F\) for every
+\(S\) in Theorem~\ref{main}. In the divergent case we now rule out
+cancellation between them.
+
+\subsection{Changing the choice at infinitely many indices}
+
+At each prime \(p\) choose either \(1/F_p\) or \(1/L_p\) and add
+the chosen terms. Any finite number of changes alters the sum by a rational
+number. We prove the converse, even if some changes increase individual
+terms and others decrease them. We allow a finite list of coefficient
+pairs so that we can handle all cancellations at once.
+
+\begin{theorem}\label{weights}
+Let \(S\) be a set of pairwise coprime positive integers. For each
+\(n\in S\) choose \((u_n,v_n)\) from a fixed finite subset of
+\(\F^2\). Then
+\[
+ \sum_{n\in S}\left(\frac{u_n}{F_n}+\frac{v_n}{L_n}\right)\in\F
+ \quad\Longleftrightarrow\quad
+ (u_n,v_n)=(0,0)\ \text{for all but finitely many }n\in S .
+\]
+\end{theorem}
+
+For the difference of two choices the three possible pairs are
+\((0,0),(1,-1),(-1,1)\). Thus on any such \(S\), infinite disagreement
+gives a difference outside \(\F\). Taking a constant pair gives
+Theorem~\ref{main}. The finiteness of the list matters. Bounded rational
+coefficients alone would allow \((u_n,v_n)=(F_n/L_n,-1)\),
+which makes every term zero.
+
+For example, Theorem~\ref{main} gives an irrational difference on the mixed set
+\[
+ S=\{p:p\equiv1\pmod4\}\ \cup\ \{p^2:p\equiv3\pmod4\},
+ \qquad p\ \text{prime}.
+\]
+The reciprocals of the primes \(1\bmod4\) alone have divergent
+sum by Dirichlet's theorem on primes in arithmetic progressions. All the indices are \(1\bmod4\), so the conclusion
+does not require both odd residue classes to occur.
+
+There is also a simultaneous conclusion. For any family of infinite
+subsets of \(S\) with pairwise finite intersections, take both reciprocal
+sums on each subset. All these numbers together with \(1\) are linearly
+independent over \(\F\). Indeed, in a finite relation add the pairs of
+coefficients at each index. These totals take only finitely many values.
+Each participating subset has infinitely many indices in none of the
+other participating subsets, so Theorem~\ref{weights} forces its own
+pair to vanish.
+
+\subsection{Why use several blocks of coefficients?}
+
+The classical starting point is to expand the reciprocals as geometric
+series. The coefficient of \(\ph^{-k}\) then depends on the members of
+\(S\) dividing \(k\). Erd\H{o}s \cite[pp.~223--225]{erdos} prescribed
+divisor counts at consecutive integers by congruences. Duverney,
+Suzuki and Tachiya \cite[\S\S2--3]{dst} distinguished the divisors
+by their residues modulo four. In both proofs convergence of
+\(\sum_{n\in S}1/n\) helps keep unwanted divisors out of the block.
+
+For the integer-base Lambert sum \(\sum_{n\in S}1/(b^n-1)\),
+Erd\H{o}s \cite[p.~226]{erdos} suggested that under pairwise
+coprimality Brun's sieve might prove irrationality assuming only
+\(\sum_{n\in S,\,n<x}1/n=o(\log\log x)\). He singled out the set of
+all primes as a case he could not handle. Tao and Ter\"av\"ainen
+later proved irrationality in that case for \(b=2\) \cite[Theorem~1.3]{tt}.
+
+We let the unwanted divisors in and count them. Suppose an index is
+coprime to \(3\), and \(3\mid N\). That index divides \(N/3+j\)
+exactly when it divides \(N+3j\). Thus the list of divisors for a block
+starting at \(N\) also tells us about a shorter block starting at
+\(N/3\). We use many such divisions. Each gives us room to prescribe
+a new count, while we only have to record the unwanted counts once.
+If the sum belonged to the field, two algebraic remainders per block
+would suffice to recover all the prescribed counts from that record.
+We will show that there are too many possible prescriptions for this
+to happen.
+
+\section{Periodic coefficients and reciprocal sums}\label{applications}
+
+The roots of \(x^2-x-1\) are \(\ph\) and \(-\ph^{-1}\).
+For odd \(n\), put \(z=\ph^{-n}\). Binet's formulas give
+\(\sqrt5 F_n=z^{-1}+z\) and \(L_n=z^{-1}-z\), so
+\begin{equation}\label{binet}
+ \frac{u}{F_n}+\frac{v}{L_n}
+ =\frac{\sqrt5\,u z}{1+z^2}+\frac{v z}{1-z^2}
+ =\frac{(v+\sqrt5\,u)z+(v-\sqrt5\,u)z^3}{1-z^4}.
+\end{equation}
+In the power series the first four coefficients repeat with period four. Even
+if the coefficient of \(z\) vanishes, the coefficient of \(z^3\)
+survives unless \(u=v=0\). This is the expansion behind
+\cite[(1.5) and Corollary~1.2]{dst} and \cite[Appendix~F.12]{ringer}.
+It suggests allowing any fixed period. For instance, the numerator
+\(z+2z^2\) over \(1-z^3\) gives the repeating coefficients
+\(1,2,0,1,2,0,\ldots\).
+
+\begin{theorem}\label{period}
+Let \(\alpha\) be an algebraic integer with \(|\alpha|>1\) whose
+conjugates other than \(\alpha\) and \(\bar\alpha\) all have modulus
+less than one. Put \(K=\Q(\alpha)\). Fix a positive integer \(q\)
+and a finite set of polynomials in \(K[z]\) of degree at most \(q\)
+with zero constant term. For each member \(n\) of a pairwise coprime
+set \(S\) of positive integers choose a polynomial \(P_n\) from this set.
+Then
+\begin{equation}\label{criterion}
+ \sum_{n\in S}\frac{P_n(\alpha^{-n})}{1-\alpha^{-qn}}\in K
+ \quad\Longleftrightarrow\quad
+ P_n=0\ \text{for all but finitely many }n\in S .
+\end{equation}
+\end{theorem}
+
+The base condition is that of Duverney, Suzuki and Tachiya
+\cite[Theorem~1.1]{dst}. For real \(\alpha>1\) it says that
+\(\alpha\) is a Pisot number. Integer bases \(b\ge2\) and the golden
+ratio are examples. The series in \eqref{criterion} converges
+absolutely, since its terms are \(O(|\alpha|^{-n})\).
+For \(\alpha=\ph\) and \(q=4\), use the numerator in \eqref{binet}
+and discard the possible even index, whose term is in \(\F\).
+This proves Theorem~\ref{weights} from Theorem~\ref{period}.
+
+\subsection{The two Lucas sequences}
+
+We obtain the same result for the full family of recurrences in
+\cite[Corollary~1.2]{dst}. Let \(\alpha,K\) be as in
+Theorem~\ref{period}, take \(\delta\in\{1,-1\}\) and put
+\(\beta=\delta/\alpha\). Define
+\[
+ U_n=\frac{\alpha^n-\beta^n}{\alpha-\beta},
+ \qquad V_n=\alpha^n+\beta^n.
+\]
+\begin{corollary}\label{lucas}
+Theorem~\ref{weights} holds with \(F_n,L_n,\F\) replaced by
+\(U_n,V_n,K\), respectively. In particular, for infinite \(S\),
+the two reciprocal sums and \(1\) are linearly independent over \(K\).
+\end{corollary}
+\begin{proof}
+The denominators are nonzero since \(|\beta|<1<|\alpha|\).
+For odd \(n\), put \(z=\alpha^{-n}\) and \(a=(\alpha-\beta)u\).
+Then
+\[
+ \frac{u}{U_n}+\frac{v}{V_n}
+ =\frac{az}{1-\delta z^2}+\frac{vz}{1+\delta z^2}
+ =\frac{(a+v)z+\delta(a-v)z^3}{1-z^4}.
+\]
+The numerator vanishes identically only for \(u=v=0\).
+Apply Theorem~\ref{period} and restore any even index.
+\end{proof}
+
+\subsection{The four divisor series}
+
+We can also remove the reciprocal summability hypothesis from
+the four-series theorem that Duverney, Suzuki and Tachiya used to
+obtain the Lucas case. For an infinite pairwise coprime set \(S\) of
+odd positive integers write
+\[
+ a_c(k)=\#\{n\in S:n\mid k,\ n\equiv c\pmod4\}\qquad(c=1,3).
+\]
+Following \cite[(1.2)--(1.3)]{dst}, for \(j=1,2,3,4\) put
+\[
+ f_j(z)=\sum_{k\equiv j\ (4)}a_1(k)z^k
+        +\sum_{k\equiv j+2\ (4)}a_3(k)z^k ,
+\]
+where \(k\) runs over positive integers.
+\begin{corollary}\label{four}
+For \(\alpha,K\) as in Theorem~\ref{period}, the five numbers
+\(1,f_1(\alpha^{-1}),f_2(\alpha^{-1}),f_3(\alpha^{-1}),f_4(\alpha^{-1})\)
+are linearly independent over \(K\).
+\end{corollary}
+\begin{proof}
+Read the subscripts of \(\lambda_1,\ldots,\lambda_4\in K\) modulo
+four. In \(\sum_j\lambda_j f_j\), the divisor \(n\in S\) contributes
+to the coefficient at \(k=ni\) the weight
+\(\lambda_{ni-(n-1)}\). For \(n\equiv1\pmod4\) this is
+\(\lambda_i\), and for \(n\equiv3\pmod4\) it is
+\(\lambda_{3i-2}\). In either case, as \(i\) runs from \(1\) to \(4\)
+we see all four coefficients in some order. Take these as the
+coefficients of \(z,\ldots,z^4\) in \(P_n\). If any \(\lambda_j\)
+is nonzero, every \(P_n\) is nonzero, so Theorem~\ref{period}
+excludes a value in \(K\).
+\end{proof}
+
+\subsection{Lambert sums at powers of one base}
+
+For \(S\) as in Theorem~\ref{main} put \(L_S(y)=\sum_{n\in S}(y^n-1)^{-1}\)
+for \(|y|>1\). In particular, \(L_S(2)\) is irrational by
+Theorem~\ref{period} with \(P_n(z)=z\) and \(q=1\).
+For the set of all primes this is the theorem of Tao and Ter\"av\"ainen
+\cite[Theorem~1.3]{tt}. Jha \cite[Theorem~1.1]{jha} treats arbitrary
+bounded integer weights on prime powers at an integer base.
+Our earlier criterion for periodic weights on primes
+\cite[Theorems~1 and~3]{powers} covers several powers of an integer
+base. Theorem~\ref{period} extends that criterion to the present
+algebraic bases and pairwise coprime indices.
+
+\begin{corollary}\label{powers}
+For \(\alpha,K\) as in Theorem~\ref{period}, the numbers
+\(1,L_S(\alpha),L_S(\alpha^2),L_S(\alpha^3),\ldots\)
+are linearly independent over \(K\).
+\end{corollary}
+\begin{proof}
+For a finite nonempty set of powers \(d\) take \(q\) to be their
+least common multiple. A combination with coefficients \(\lambda_d\)
+uses at each index the same polynomial
+\[
+ P(z)=\sum_d\lambda_d\sum_{i=1}^{q/d}z^{di},
+\]
+since dividing the inner sum by \(1-z^q\) gives \(z^d/(1-z^d)\).
+For the least \(d\) with \(\lambda_d\ne0\) the coefficient of \(z^d\)
+is exactly \(\lambda_d\). Apply Theorem~\ref{period}.
+\end{proof}
+
+\section{How to recover prescribed counts}\label{recovery}
+
+We now prove Theorem~\ref{period}. A finite sum in \eqref{criterion}
+belongs to \(K\). Suppose, towards a contradiction, that the sum
+belongs to \(K\) and infinitely many \(P_n\) are nonzero. We may
+remove \(1\) and every index sharing a prime factor with \(q\).
+There are only finitely many such indices by pairwise coprimality.
+
+\subsection{From a cofactor to an exponent}
+
+Let \(x\) denote the sum after these removals. Multiply \(x\) and
+the polynomials by one positive integer so that \(x\) and all
+polynomial coefficients lie in \(\Z[\alpha]\). This is possible
+since there are only finitely many coefficients and
+\(1,\alpha,\ldots,\alpha^{[K:\Q]-1}\) form a basis of \(K\) over \(\Q\).
+
+Write \(P_n(z)=\sum_{i=1}^q c_{n,i}z^i\), extending \(i\mapsto c_{n,i}\)
+periodically. When \(n\mid k\), expansion of the denominator gives
+the contribution \(c_{n,k/n}\) at exponent \(k\).
+For example, if \(q=4\) and \(n\equiv3\bmod4\), then
+\(k/n\equiv3k\bmod4\). In general \(n\) is invertible modulo \(q\),
+so there is a unique \(q\)-periodic function \(w_n\) satisfying
+\(w_n(ni)=c_{n,i}\). We have
+\begin{equation}\label{coeff}
+ x=\sum_{k\ge1}a(k)\alpha^{-k},\qquad
+ a(k)=\sum_{\substack{n\in S\\ n\mid k}}w_n(k).
+\end{equation}
+Each \(w_n\) is determined by \(P_n\) and \(n\bmod q\), so the
+set \(\W\) of these functions is finite. Since \(w_n\) vanishes
+identically exactly when \(P_n=0\), some nonzero \(w\in\W\)
+occurs for infinitely many indices.
+Fix such a function and one \(r\in\{1,\ldots,q\}\) with \(w(r)\ne0\).
+
+At each embedding \(\sigma:K\to\mathbb C\),
+\begin{equation}\label{log}
+ |\sigma a(k)|\ll \log(2k).
+\end{equation}
+Indeed each contributing index supplies a distinct prime divisor of \(k\),
+and the weights are bounded at every embedding. This also justifies
+the rearrangement in \eqref{coeff}. Constants in the rest of the proof
+may depend on the fixed base, \(x\), period and list of weights.
+
+\subsection{What two remainders tell us}
+
+For \(m\ge1\) set
+\[
+ T_m=\alpha^m x-\sum_{k=1}^m a(k)\alpha^{m-k}\in\Z[\alpha].
+\]
+Knowing the remainders at the two ends of a block gives the exact value
+\begin{equation}\label{block}
+ \alpha^\ell T_m-T_{m+\ell}
+   =\sum_{j=1}^{\ell}\alpha^{\ell-j}a(m+j).
+\end{equation}
+We will keep these remainders small at every embedding. This limits
+how many different block values we can see, since \(T_m\) then has
+bounded integer coordinates in the power basis.
+
+Here is how two blocks can reveal two counts. Take \(q=4\) and
+\(w(1)=1,\ w(3)=-1\). Use a block of length \(100\) after \(N\)
+and one of length \(33\) after \(N/3\), with \(12\mid N\).
+Suppose we arrange for \(t_1\) indices with weight \(w\) to divide
+\(N+25\), and \(t_3\) others to divide \(N+15\). Take these indices
+larger than \(100\) and coprime to \(3\). Each appears only once in
+the first block. In the second block only the latter group appears,
+since \(3\mid15\) and \(3\nmid25\).
+
+After we subtract the contributions of all other indices,
+the two right sides of \eqref{block} are
+\[
+ \begin{array}{c|l}
+ \text{start}&\text{remaining value}\\ \hline
+ N     & \alpha^{75}t_1-\alpha^{85}t_3\\
+ N/3   & \alpha^{28}t_3 .
+ \end{array}
+\]
+The sign changes because the offset \(15\) becomes \(5\), and both
+starts are multiples of four. We can recover \(t_3\) first, then
+\(t_1\). We never have to read off individual coefficients from a
+sum of powers of \(\alpha\).
+
+Why can a large count in the middle of a block leave both remainders
+small? At the given value of \(\alpha\) the remainder is a forward tail.
+At a conjugate of modulus less than one the defining finite sum
+gives geometrically decreasing weights as we go backwards from \(m\).
+\begin{align}
+ T_m&=\sum_{j\ge1}a(m+j)\alpha^{-j},\label{forward}\\
+ \sigma T_m&=(\sigma\alpha)^m\sigma x-
+   \sum_{j=0}^{m-1}\sigma(a(m-j))(\sigma\alpha)^j
+       && (|\sigma\alpha|<1).\label{backward}
+\end{align}
+If \(\alpha\) is nonreal, the embedding sending it to \(\bar\alpha\)
+takes \(T_m\) to its complex conjugate. Thus \eqref{forward} already
+bounds its modulus there. As in \cite[\S3]{dst}, we need control
+at all embeddings. Here we use it to count possible values of \(T_m\).
+
+\subsection{A position for each divisor}
+
+Take a large integer \(D\) and put \(H=D^2\).
+We will choose \(N\) divisible by all positive integers up to \(D\).
+For selected divisors \(d\le D\) we use the block
+\[
+ N/d+j,\qquad 1\le j\le\ell_d=\lfloor H/d\rfloor.
+\]
+We need an offset \(h_d=dj_d\) with \(j_d\equiv r\bmod q\)
+so that the weight at \(j_d\) is nonzero. It should stay well inside
+the block to have little effect on the two remainders. We also want
+to control which other blocks see this offset.
+
+Multiplying \(r\) repeatedly by \(b=q+1\) preserves its residue
+modulo \(q\) and introduces only prime factors of \(b\). We can therefore
+use positions of the form \(rb^i\) and keep them coprime to all
+our block divisors by excluding only those \(d\) that share a
+prime factor with \(rb\). Put
+\[
+ \D=\{1\le d\le D:\gcd(d,rb)=1\},\qquad
+ j_d=\max\{rb^i:i\ge0,\ rb^i\le H/(2d)\},\qquad h_d=dj_d .
+\]
+Here \(i\) runs over integers. For large \(D\), \(H/(2d)\ge D/2\ge r\).
+Maximality and coprimality give
+\begin{equation}\label{offset}
+ \frac{H}{2b}<h_d\le\frac H2,\qquad
+ d\mid h_e\quad\Longleftrightarrow\quad d\mid e
+ \qquad(d,e\in\D).
+\end{equation}
+Indeed \(d\) is coprime to \(j_e\). In particular, equal offsets
+would give mutual divisibility, so all the offsets are distinct.
+Even restricting to \(d\equiv1\bmod rb\) shows that
+\(\sum_{d\in\D}1/d\gg\log D\).
+
+\subsection{Prescribing divisors by congruences}\label{crt}
+
+We will arrange for \(t_e\) indices with function \(w\) to divide
+\(N+h_e\). The farther \(h_e\) lies from the ends of the block,
+the larger we can allow \(t_e\) to be. To quantify this, let
+\[
+ \rho=\max\bigl(\{|\alpha|^{-1}\}\cup
+       \{|\sigma\alpha|:|\sigma\alpha|<1\}\bigr)<1,\qquad
+ \eta=-\log\rho .
+\]
+At distance \(j\) from an endpoint the factor in the relevant
+remainder will be at most \(\rho^j\). We prescribe a vector of integers
+\begin{equation}\label{choices}
+   0\le t_e\le M_e=\left\lfloor\exp\left(\frac{\eta H}{8be}\right)\right\rfloor,
+   \qquad e\in\D .
+\end{equation}
+The exponent is a quarter of the decay exponent at distance \(H/(2be)\).
+
+Here is the gain from overlapping the blocks. Choosing \(t_e\) gives us
+\(\log_2(M_e+1)\) bits, of order \(H/e\). Since
+\(\sum_{e\in\D}1/e\gg\log D\), we can prescribe on the order of
+\(H\log D\) bits in all. Yet the blocks share just \(H\) positions
+at which we must record unwanted divisors. We will show in
+Section~\ref{counting} that their counts take only \(O(H\log\log H)\)
+bits to record, and the two remainders per block cost only
+\(O(D\log H)\) more. Since \(H=D^2\), both costs are \(o(H\log D)\).
+
+A divisor we prescribe in the middle could reappear just
+outside the block, where it would have a large effect on a remainder.
+We therefore control divisibility up to \(H\) places on either
+side of every endpoint. Multiplying the positions by \(d\) brings all
+those offsets into the single interval
+\[
+ I=[-DH,H+DH]\cap\Z,\qquad B=|I|.
+\]
+Let \(\B\) consist of every member of \(S\) having a prime factor
+at most \(B\). At most \(B\) members qualify. An index with a small
+factor can itself be arbitrarily large. Include the \emph{whole}
+index in the modulus
+\[
+ Q=q\,\operatorname{lcm}(1,\ldots,D)\prod_{n\in\B}n .
+\]
+Thus \(N\equiv0\bmod Q\) makes every \(N/d\) a multiple of \(q\)
+and of every \(n\in\B\), even if \(d\) shares a factor with \(n\).
+
+For each \(e\in\D\), mark a group of \(M_e\) indices outside \(\B\)
+with function \(w\). Choose the groups disjointly and fix them for
+all vectors. Write \(\R\) for the remaining unmarked indices outside
+\(\B\). All indices outside \(\B\) are coprime to \(Q\).
+For each vector impose \(N\equiv0\bmod Q\) and, in group \(e\), impose
+\[
+ \begin{array}{ll}
+ N\equiv-h_e\pmod n & \text{for the first }t_e\text{ marked indices }n,\\
+ N\equiv-(\max I+1)\pmod n & \text{for the rest of that group}.
+ \end{array}
+\]
+By the Chinese remainder theorem we have a progression modulo
+\(W=Q\prod_{n\ {\rm marked}}n\). Each mark exceeds \(B\), so within
+\(I\) it divides \(N+h\) only at its prescribed offset, if that offset
+is in \(I\). The size of \(W\) is unrestricted. Every member of
+\(\R\) is coprime to \(W\).
+
+\subsection{One record for all the blocks}\label{triangular}
+
+For \(1\le h\le H\) record the counts
+\[
+ R_{h,u}=\#\{n\in\R:n\mid N+h,\ w_n=u\}
+ \qquad (u\in\W).
+\]
+In the block after \(N/d\) all weights are evaluated at \(j\bmod q\).
+For \(n\in\B\) the divisibility test is \(n\mid j\).
+For every other \(n\) the test is \(n\mid N+dj\), since \(\gcd(n,d)=1\).
+Consequently
+\begin{equation}\label{split}
+ a(N/d+j)=
+ \sum_{\substack{n\in\B\\ n\mid j}}w_n(j)
+ +\sum_{u\in\W}u(j)R_{dj,u}
+ +\sum_{\substack{e\in\D\\h_e=dj}}w(j)t_e .
+\end{equation}
+The first term is fixed before the vector is chosen. For the second,
+\(dj\le H\), so the same array works for every \(d\).
+
+From \(T_{N/d},T_{N/d+\ell_d}\) and this array we can now compute
+\eqref{block} and subtract the first two contributions in
+\eqref{split}. By \eqref{offset} the result is
+\begin{equation}\label{recover}
+ \sum_{\substack{e\in\D\\ d\mid e}}
+      \alpha^{\ell_d-h_e/d}w(h_e/d)t_e .
+\end{equation}
+In decreasing order of \(d\), every term with \(e>d\) is already
+known. The multiplier of \(t_d\) is
+\(\alpha^{\ell_d-j_d}w(r)\ne0\). Thus the array and the ordered
+remainders determine the entire vector, even if we are never told
+which \(N\) produced them.
+
+\section{How few records suffice}\label{counting}
+
+For each vector we need just one \(N\) in its progression with
+a small record. A single estimate for prime divisors outside \(W\)
+will bound both the total in the array and the size of the remainders.
+
+\subsection{A common sample}
+
+Write \(\omega_W(y)=\#\{p\text{ prime}:p\mid y,\ p\nmid W\}\) for
+\(y\ge1\). As the progression grows longer the mean of this count
+can grow too. We choose a subset on which it stays small at many
+shifts, with \(k\) measuring distance from a block endpoint.
+
+\begin{lemma}\label{sample}
+Fix a residue class modulo \(W\), integer affine functions
+\(g_1,\ldots,g_s\) with \(s\ge1\), and a constant \(A>0\).
+Put \(J=\lceil A\log\log X\rceil\).
+For all sufficiently large \(X\) there is a nonempty subset of the
+class in \((X,2X]\) on which a uniformly chosen \(N\) satisfies
+\begin{equation}\label{mean}
+ \E\,\omega_W(N+g_i(k))\ll k+\log(2s)
+ \quad (1\le i\le s,\ 1\le k\le J).
+\end{equation}
+The implied constant is absolute. The threshold for \(X\) may
+depend on all the fixed data.
+\end{lemma}
+
+This is the first moment form of our earlier estimate for prime pairs
+\cite[\S6, Lemma~3]{pairs}. There the depth was \(10\log\log X\).
+Here \(\rho\) can be arbitrarily close to one, so we allow any fixed
+multiple. We give the proof in Appendix~\ref{sieve}.
+
+Fix \(D\), the groups of marks and a vector, hence also its progression.
+Choose \(A>2/\eta\). In Lemma~\ref{sample} use \(s=H+4|\D|\) functions,
+one for each position and two for each endpoint.
+\[
+ \begin{array}{ll}
+ g(k)=h & (1\le h\le H),\\
+ g(k)=dE+dk,\ \ g(k)=dE-d(k-1) & (d\in\D,\ E\in\{0,\ell_d\}).
+ \end{array}
+\]
+Indeed, for \(m=N/d+E\), multiplying \(m+k\) or \(m-(k-1)\)
+by \(d\) gives \(N+g(k)\) for the corresponding function.
+Starting at \(k=1\) includes the coefficient at \(m\) in
+\eqref{backward}.
+Take \(X\) so large that \(H<J<m\le3X\) at every endpoint.
+There is no upper limit on \(X\).
+
+Each member of \(\R\) dividing \(N+h\) supplies a prime divisor
+outside \(W\), distinct from those supplied by all the others.
+Using the constant functions at \(k=1\) gives
+\begin{equation}\label{interior}
+ \E\sum_{h,u}R_{h,u}\le\sum_{h=1}^H\E\,\omega_W(N+h)
+ \ll H\log(2H).
+\end{equation}
+Prime counts suffice for this estimate. In \eqref{split} we still
+record the numbers of \emph{whole indices} dividing \(N+h\).
+
+\subsection{The two directions at an endpoint}
+
+Recall the forward tail \eqref{forward} and the finite backward
+sum \eqref{backward} for the two kinds of embeddings.
+The initial term in \eqref{backward} is bounded. The coefficients in
+both sums carry factors of modulus at most \(\rho^j\).
+Keep the first \(J\) terms of each sum, beginning at \(j=1\) forwards
+and at \(j=0\) backwards. The omitted terms together contribute
+\[
+ \ll\sum_{j\ge J}\rho^j\bigl(\log(6X)+j+1\bigr)
+ \ll \rho^J\bigl(\log(6X)+J+1\bigr)=o(1)
+\]
+by \eqref{log} and the choice of \(A\). A fixed cutoff at \(H\)
+would leave an uncontrolled factor of \(\log X\).
+
+We bound the first \(J\) terms in three parts.
+For \(\R\), each index dividing the position also divides that
+position multiplied by \(d\). Apply \eqref{mean} to the two functions
+for this endpoint, with \(k=j\) forwards and \(k=j+1\) backwards.
+The expected absolute contribution is at most a constant times
+\[
+ \sum_{j\ge0}\rho^j(j+1+\log(2s))\ll 1+\log(2s).
+\]
+For \(\B\), summing the geometric weights costs \(O(B)\) by
+\(|\B|\le B\).
+
+For the marks, first take \(j\le H\). Then \(d(E\pm j)\in I\),
+so a hit by group \(e\) requires \(d(E\pm j)=h_e\).
+By \eqref{offset} this forces \(d\mid e\). From the left endpoint
+the distance is \(h_e/d>H/(2bd)\). From the right it is
+\(\ell_d-h_e/d\ge H/(2d)-1\). In either case the cost of the
+group at this one position is
+\[
+ \ll M_e\,\rho^{H/(2bd)-1}
+ \le \exp\left(\eta+\frac{\eta H}{8be}-\frac{\eta H}{2bd}\right)
+ \le \exp(\eta),
+\]
+since \(e\ge d\). There are at most \(D\) groups. For \(j>H\)
+even counting every mark at every position costs only
+\(O(D\exp(\eta H/(8b))\rho^H)=O(1)\).
+
+\subsection{Counting the possibilities}
+
+Summing the bounds over the \(2|\D|\) endpoints and the fixed number
+of embeddings gives \(\E\sum_{m,\sigma}|\sigma T_m|\ll D(1+B+D+\log(2s))\).
+By Markov's inequality each of this sum and the count in
+\eqref{interior} exceeds four times its mean with probability at most
+\(1/4\). Thus we can bound both at the same \(N\). Since \(B=O(DH)\)
+and \(D^2=H\), we obtain
+\begin{equation}\label{record}
+ \sum_{h,u}R_{h,u}\ll H\log(2H),\qquad
+ \max_{m,\sigma}|\sigma T_m|\ll H^2 .
+\end{equation}
+The bounds are independent of the size of \(W\). This is what
+allows the indices in the marked groups to grow arbitrarily fast.
+
+There are \(a=H|\W|\) nonnegative integer entries in the array.
+If their sum is at most \(L=\lfloor C H\log(2H)\rfloor\), then
+by adding one entry for the unused allowance we get at most
+\[
+ \binom{L+a}{a}\le \left(\frac{\mathrm e(L+a)}a\right)^a
+ =\exp\bigl(O(H\log\log(3H))\bigr)
+\]
+possibilities. Each remainder has only \(H^{O(1)}\) possibilities.
+Indeed, the vector of its images at the embeddings is obtained from
+its integer coordinates in the power basis by the fixed Vandermonde
+matrix on the distinct conjugates of \(\alpha\). Applying the inverse
+to \eqref{record} bounds every coordinate by \(O(H^2)\).
+Thus the logarithm of the number of possible records is at most
+\[
+ O\bigl(H\log\log(3H)+D\log H\bigr)=o(H\log D).
+\]
+On the other hand, the logarithm of the number of vectors in
+\eqref{choices} is at least
+\[
+ \sum_{e\in\D}\log(M_e+1)
+ \ \ge\ \frac{\eta H}{8b}\sum_{e\in\D}\frac1e
+ \ \gg\ H\log D .
+\]
+Every vector admits a record by \eqref{record}. No two vectors can
+share one by \eqref{recover}. This contradiction for large \(D\)
+proves Theorem~\ref{period}. \hfill\(\square\)
+
+\appendix
+\section{A sample for many shifts}\label{sieve}
+
+\begin{proof}[Proof of Lemma~\ref{sample}]
+We use the block sieve of Hooley \cite[(6)--(8)]{hooley} in the
+form of Ford and Halberstam \cite[Lemma~1]{ford}, with the
+depth-dependent exclusions from \cite[\S6]{pairs}.
+A large prime can exclude divisibility at many positions. A small
+prime might have all its residues used up even at the first position
+of each of the \(s\) rows. We limit the exclusions to half the
+residues at each prime. We can also afford to leave more prime
+factors at greater depths since the right side of \eqref{mean}
+grows with \(k\).
+
+\paragraph{Which divisors to exclude.}
+Put \(z_j=X^{2^{-j}}\) for \(j\ge0\) and let \(j_1\) be the last
+index with \(z_j\ge2\). Each block \(z_{j+1}<p\le z_j\) has
+\(\sum 1/p\le4\). Indeed
+\(\sum_{p\le z}\lfloor z/p\rfloor\log p\le\log(\lfloor z\rfloor!)\le z\log z\),
+and for \(\sqrt z<p\le z\) we have
+\(\lfloor z/p\rfloor\ge z/(2p)\) and \(\log p>(\log z)/2\).
+
+Use blocks \(j_0\le j\le j_1\), where
+\(j_0=\lceil C_0\log(2s)\rceil\) for a sufficiently large absolute
+\(C_0\). For each prime \(p\nmid W\) in block \(j\) forbid
+\[
+ N\equiv-g_i(t)\pmod p,\qquad
+ 1\le i\le s,\quad 1\le t\le \min(j,\lfloor p/(2s)\rfloor).
+\]
+There are \(\nu_p\le\min(sj,p/2)\) distinct forbidden residues.
+Our sample consists of the integers in the given progression in
+\((X,2X]\) avoiding all these residues.
+
+\paragraph{Counting survivors.}
+First choose residues independently and uniformly at the block
+primes outside \(W\). In block \(j\) the number \(Y_j\) of primes
+giving a forbidden hit has mean \(\mu_j=\sum_p\nu_p/p\le4sj\).
+The probability of no hit is
+\(v_j=\prod_p(1-\nu_p/p)\ge\exp(-2\mu_j)\).
+Thus
+\[
+ v=\prod_j v_j\ge\exp(-O(s(j_1+1)^2))=X^{-o(1)}
+\]
+since \(s\) is fixed and \(j_1=O(\log\log X)\).
+
+To transfer this estimate to an interval we need short
+inclusion-exclusion sums. In block \(j\) use the even truncation
+\(a_j=200s(j+1)\) and put
+\[
+ U_j=\sum_{t=0}^{a_j}(-1)^t\binom{Y_j}t,\qquad
+ B_j=\binom{Y_j}{a_j}.
+\]
+The Bonferroni inequalities give
+\(U_j-B_j\le\mathbf1_{\{Y_j=0\}}\le U_j\).
+In the independent model,
+\[
+ \E B_j\le\frac{\mu_j^{a_j}}{a_j!}
+ \le(\mathrm e\mu_j/a_j)^{a_j}\le 2^{-j-6}v_j ,
+\]
+by \(\mathrm e\mu_j/a_j\le\mathrm e/50\) and \(v_j\ge e^{-8sj}\).
+Replacing one block indicator at a time by its nonnegative upper
+bound shows that the full survival indicator lies between
+\[
+ \prod_j U_j-\sum_j B_j\prod_{i\ne j}U_i
+ \qquad\text{and}\qquad \prod_j U_j .
+\]
+By independence of the blocks the upper mean is at most \(v\prod_j(1+2^{-j-6})\le 2v\).
+The loss in the lower bound is at most \(2v\sum_{j\ge1}2^{-j-6}\),
+so the lower mean is at least \(0.9v\).
+
+\paragraph{Transfer to the progression.}
+Each term after expansion specifies a residue at each of several
+distinct primes with product \(P\) coprime to \(W\). The probability
+of that specification on the progression before sieving is
+\(1/P+O(W/X)\) by the Chinese remainder theorem. In block \(j\)
+we choose at most \(a_j\) primes, each with at most \(sj\) residues.
+Choose \(C_0\) so that \(\sum_{j\ge j_0}a_j2^{-j}<1/8\). Counting
+terms with multiplicity in either bound gives at most
+\[
+ (j_1+2)\prod_{j=j_0}^{j_1}(1+sjz_j)^{a_j}
+ \le X^{1/8+o(1)} .
+\]
+In fact the factors \(z_j^{a_j}\) cost at most \(X^{1/8}\)
+and the logarithm of the remaining product is
+\(O_s((j_1+1)^2\log(j_1+2))\). The total error is at most
+\(X^{-3/4}\) for sufficiently large \(X\) with \(W,s\) fixed.
+The survival probability is therefore at least \(v/2\).
+
+For any prime \(p\nmid W\), omit the exclusions at \(p\) in the
+upper bound and require one residue modulo \(p\). The model
+survival product increases by at most a factor of two, and the
+specified residue costs \(1/p\). The transfer error is unchanged
+in order, since the extra prime and residue are fixed in each term.
+Dividing by the lower bound for survival gives, uniformly in \(p,c\),
+\[
+ \Pr_{\rm sample}(N\equiv c\bmod p)\ll 1/p+X^{-1/2}.
+\]
+
+\paragraph{Recovering the mean.}
+At depth \(k\), no prime outside \(W\) between \(2sk\) and
+\(z_{\max(j_0,k)}\), inclusive, can divide \(N+g_i(k)\). For the
+remaining candidates up to \(X^{1/4}\), the sum of \(1/p\) is
+\(O(k+\log(2s))\). Below \(2sk\) use the harmonic sum, and above
+\(z_{\max(j_0,k)}\) use at most \(\max(j_0,k)\) blocks of mass at
+most four each. This also works when the latter cutoff is below two.
+Summing the \(X^{-1/2}\) terms costs \(O(X^{-1/4})\).
+Finally \(1\le N+g_i(k)\le3X\) for all the required \(k\) once
+\(X\) is large, since the functions are fixed and affine.
+Five prime divisors above \(X^{1/4}\) would have product
+greater than \(3X\) for large \(X\). This proves \eqref{mean}.
+\end{proof}
+
+\section*{Verification}
+
+All three programs are in the \texttt{checks/} directory of the
+accompanying verification archive. They illustrate finite steps
+of the proof. The program \texttt{check\_expansions.py} tests
+\eqref{binet} in \(\Z[\ph]\) and the permutations in
+Corollary~\ref{four}. The program \texttt{check\_recovery.py}
+checks \eqref{offset} and recovers prescribed counts from blocks
+with composite indices using \eqref{split}--\eqref{recover}.
+The program \texttt{check\_sieve.py} compares the two block
+bounds in Appendix~\ref{sieve} with exact finite counts.
+
+On 11 December 2026 an independent AI audit of the first draft
+reviewed the mathematics and exposition and found no gap. It reproduced
+the finite checks and tested recovery for 783 vectors at each
+of the bases \(-2\), \(\ph\) and \(1+i\).
+
+\begin{thebibliography}{9}
+\bibitem{dst}
+D.~Duverney, Y.~Suzuki and Y.~Tachiya, Linear independence results
+for sums of reciprocals of Fibonacci and Lucas numbers,
+\emph{Acta Math.\ Hungar.} \textbf{162} (2020), 375--392.
+\href{https://doi.org/10.1007/s10474-020-01060-3}{Journal}.
+Numbering follows \href{https://arxiv.org/abs/1908.07290v1}{arXiv:1908.07290v1}.
+
+\bibitem{erdos}
+P.~Erd\H{o}s, On the irrationality of certain series,
+\emph{Math.\ Student} \textbf{36} (1968), 222--226 (issued 1969).
+\href{https://users.renyi.hu/~p_erdos/1969-09.pdf}{Author's archive}.
+
+\bibitem{ford}
+K.~Ford and H.~Halberstam, The Brun--Hooley sieve,
+\emph{J.\ Number Theory} \textbf{81} (2000), 335--350.
+\href{https://doi.org/10.1006/jnth.1999.2479}{Journal}.
+\href{https://ford126.web.illinois.edu/wwwpapers/hooleysieve.pdf}{Authors' manuscript}.
+
+\bibitem{hooley}
+C.~Hooley, On an almost pure sieve,
+\emph{Acta Arith.} \textbf{66} (1994), 359--368.
+\href{https://doi.org/10.4064/aa-66-4-359-368}{Journal}.
+
+\bibitem{jha}
+S.~K.~Jha, \emph{Rationality and periodicity for additive arithmetic
+functions}, 2026.
+\href{https://github.com/ramanujamath/additive-functions-rationality-periodicity/blob/main/paper/main.pdf}{Author's manuscript}.
+
+\bibitem{ringer}
+S.~Ringer, \emph{The Erd\H{o}s--Borwein constant and the digits
+of Lambert series}.
+\href{https://hexagonmath.org/2612.01141v1}{Hexagon 2612.01141v1}.
+
+\bibitem{tt}
+T.~Tao and J.~Ter\"av\"ainen, \emph{Quantitative correlations and
+some problems on prime factors of consecutive integers}.
+\href{https://arxiv.org/abs/2512.01739v2}{arXiv:2512.01739v2}.
+
+\bibitem{powers}
+twinheterodox, \emph{Prime Lambert sums at powers of one base}.
+\href{https://hexagonmath.org/2611.01468v1}{Hexagon 2611.01468v1}.
+
+\bibitem{pairs}
+twinheterodox, \emph{Every infinite selection of prime pairs gives
+an irrational Lambert sum}.
+\href{https://hexagonmath.org/2612.01288v1}{Hexagon 2612.01288v1}.
+\end{thebibliography}
+\end{document}
