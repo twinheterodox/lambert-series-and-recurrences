@@ -1,0 +1,26 @@
+name = "mersenne"
+version = "0.1.0"
+defaultTargets = ["Mersenne"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[require]]
+name = "lambert-height"
+path = "../../height/lean"
+
+[[lean_lib]]
+name = "Mersenne"
+
+[[lean_lib]]
+name = "MersenneChallenge"
+roots = ["MersenneChallenge"]
+
+[[lean_lib]]
+name = "MersenneSolution"
+roots = ["MersenneSolution"]
+
+[[lean_lib]]
+name = "Mixed"

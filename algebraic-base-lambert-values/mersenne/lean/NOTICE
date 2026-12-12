@@ -1,0 +1,13 @@
+The sum of the reciprocal Mersenne cubes is irrational
+twinheterodox
+
+The Mixed directory adapts modules of QZeta3 by Fikreab Solomon Admasu,
+distributed under the Apache License, Version 2.0.
+
+https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/lean
+
+The adaptation uses the Lean 4.36 port in ../../lean. It replaces the
+square weight by a quadratic with coefficients in the integer polynomial
+ring and adjusts the specialization and local regularity arguments.
+Mersenne extends the neighboring LambertAlgebraic determinant and norm
+proofs and imports the LambertHeight cyclotomic bound.

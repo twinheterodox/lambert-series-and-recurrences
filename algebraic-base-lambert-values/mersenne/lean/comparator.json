@@ -1,0 +1,15 @@
+{
+  "challenge_module": "MersenneChallenge",
+  "solution_module": "MersenneSolution",
+  "theorem_names": [
+    "Mersenne.independent",
+    "Mersenne.irrational_cubes",
+    "Mersenne.field_independent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
