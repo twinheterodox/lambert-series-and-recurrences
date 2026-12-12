@@ -1,8 +1,8 @@
 {
   "source": "paper/lambert-height.tex",
-  "source_sha256": "203fc851b1aa5f91e136ae7de9652f314d86912754c6ffd6aa9cdc7b19606fd3",
+  "source_sha256": "382ed9dc2a6519e02c15f6e705a6f6a55739a02788b55dc02ffc150f9d2ff870",
   "pdf": "output/pdf/lambert-height.pdf",
-  "pdf_sha256": "3d39d28eb82a846fd10aa7d8c56cda7b31ae91adce2b50f3583fd6cb72253cc0",
+  "pdf_sha256": "42b4125b7d99d97e9e21e3f3dcb342d4c3b8a210d92f66ebc751aa8123f8113e",
   "pages": 5,
   "latex_engine": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "unresolved_references": false,

@@ -339,6 +339,15 @@ A collaborating AI model reviewed the mathematics and exposition of the
 initial 18 November 2026 draft, taking Proposition~\ref{prop:inputs}
 as a cited input. A separate AI model audited that draft for exposition.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/fbfba2c6d9bd64af753f317c4c4e76535b284960/algebraic-base-lambert-values/height/lean/README.md}{Lean~4 formalization}
+proves Theorem~\ref{thm:height}, Corollary~1.2 and the example
+\(2x^2-mx+1\) for every \(m\ge129\). It takes an integer polynomial
+irreducible over \(\Q\) as input, so one may use the primitive minimal
+polynomial. For Lemma~\ref{lem:degree} the proof needs only a degree
+bound. It uses the asymptotic estimates from
+Proposition~\ref{prop:inputs} in the form needed for the height criterion.
+
 \small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{1pt}

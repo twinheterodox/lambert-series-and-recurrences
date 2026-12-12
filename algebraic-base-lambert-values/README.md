@@ -18,7 +18,7 @@ The [pinned Lean project](https://github.com/twinheterodox/lambert-series-and-re
 
 *A height criterion for irrational weight-three Lambert sums* proves that $Z(b)$ lies outside $\mathbb Q(b)$ when $\log M(b)<(352\pi^2/2889)\,r\log|b|$. Here $M(b)$ is the Mahler measure and $r$ is one for a real base and two for a nonreal base. The criterion gives $Z(3+\sqrt3)\notin\mathbb Q(\sqrt3)$ even though $3-\sqrt3$ also exceeds one. For a nonintegral example, it applies to the larger root of $2x^2-mx+1$ for every integer $m\ge129$.
 
-[Read the companion (PDF)](output/pdf/lambert-height.pdf) · [LaTeX source](paper/lambert-height.tex)
+[Read the companion (PDF)](output/pdf/lambert-height.pdf) · [LaTeX source](paper/lambert-height.tex) · [Lean proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/fbfba2c6d9bd64af753f317c4c4e76535b284960/algebraic-base-lambert-values/height/lean/README.md)
 
 Run `python3 -B checks/check_height.py` from this paper’s directory to reproduce the two height ratios, the exact comparisons in Corollary 1.2, the pole-moment identity, and the leading coefficients in Lemma 4.1 for sizes 1 through 4. [Expected results](checks/height-results.json) · [Review scope](review/lambert-height-scope.json)
 
