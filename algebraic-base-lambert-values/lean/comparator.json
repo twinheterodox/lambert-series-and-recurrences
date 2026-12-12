@@ -1,0 +1,15 @@
+{
+  "challenge_module": "LambertAlgebraicChallenge",
+  "solution_module": "LambertAlgebraicSolution",
+  "theorem_names": [
+    "LambertAlgebraic.exclusion",
+    "LambertAlgebraic.golden_exclusion",
+    "LambertAlgebraic.golden_irrational"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

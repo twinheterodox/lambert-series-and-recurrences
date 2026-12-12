@@ -1,0 +1,22 @@
+name = "algebraic-base-lambert-values"
+version = "0.1.0"
+defaultTargets = ["LambertAlgebraic"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "QZeta3"
+
+[[lean_lib]]
+name = "LambertAlgebraic"
+
+[[lean_lib]]
+name = "LambertAlgebraicChallenge"
+roots = ["LambertAlgebraicChallenge"]
+
+[[lean_lib]]
+name = "LambertAlgebraicSolution"
+roots = ["LambertAlgebraicSolution"]

@@ -1,0 +1,16 @@
+The weight-three Lambert sum at the golden ratio is irrational
+twinheterodox
+
+The QZeta3 directory adapts material from QZeta3, the Lean formalization
+of irrationality of zeta_{1/p}(3) by Fikreab Solomon Admasu, distributed
+under the Apache License, Version 2.0.
+
+https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/lean
+
+The selected modules were ported to Lean 4.36.0 with public imports,
+exposed declarations and proof adjustments. QZeta3/Integral.lean contains
+the arithmetic argument needed here. The complex basis, cyclotomic
+estimates and kernel construction in LambertAlgebraic adapt arguments
+from AnalyticDeterminant, CyclotomicBounds, DenominatorSieve and
+NonvanishingAlgebra. The extension to algebraic bases includes the
+closed-disk bound, nonvanishing argument and algebraic norm comparison.
