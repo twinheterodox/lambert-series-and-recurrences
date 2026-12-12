@@ -1,0 +1,94 @@
+version: v0.4
+project:
+  name: The alternating sum of reciprocal Fibonacci cubes is irrational
+  description: Alternating reciprocal cubes of admissible first-kind Lucas sequences have
+    irrational sum, including every positive stride with alternating signs on the subsequence.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11B39
+sources:
+- title: The alternating sum of reciprocal Fibonacci cubes is irrational
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.00613v1
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+- title: The sum of the reciprocal cubes of the Fibonacci numbers is irrational
+  authors:
+  - Shawn Krisman
+  id: https://hexagonmath.org/2611.00473v1
+  type: paper
+  relationship: background
+  note: The unsigned Lucas determinant and norm argument are adapted to signed units.
+- title: Irrationality of the Lambert-series value ζ_{1/p}(3)
+  authors:
+  - uplift-universal-inc
+  id: https://github.com/uplift-universal-inc/qzeta_3-irrationality/tree/d12d56f8059a5cdc277e8dde301e3e43d8dc3aeb/paper/main.pdf
+  type: paper
+  relationship: background
+  note: Supplies the moment determinant and cyclotomic denominator method.
+related_formalizations:
+- id: https://github.com/telaviv/lucas-zeta3-irrationality/tree/daf7bd64b7b9c08c35d9e65e00d221a439770797
+  relationship: adapts
+  note: Ported LucasU and adapted the small-unit estimates and conjugate norm bound.
+status:
+  scope: Theorem 1.1, Corollary 1.2 and the Fibonacci specialization. The three independent
+    statement templates in Challenge contain placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.2-Astra max
+    tool_setup: Developed the mathematical argument and drafted the paper under human
+      direction. See the original provenance statement at https://hexagonmath.org/2611.00613v1#provenance
+  - method: agent
+    models: []
+    framework: OpenAI Codex
+    tool_setup: Local proof development with Lean, Mathlib and Comparator.
+  spend_usd: not tracked
+  notes: The first entry covers the mathematical work reported in the paper. The second
+    covers the subsequent Lean formalization.
+fidelity:
+  divergences: Divided differences yield the conjugate estimate. The sufficient denominator
+    coefficient 121/100 is weaker than the manuscript's 4393/3675. The formalization proves
+    the irrationality statements.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib are pinned to 4.36.0. The statement of the Fibonacci case uses
+    Mathlib's Nat.fib directly.
+alignment:
+  namespace: AlternatingLucas
+  statements:
+  - source: Theorem 1.1
+    lean: AlternatingLucas.alternating_cubes
+    module: Solution
+    status: proved
+  - source: Corollary 1.2
+    lean: AlternatingLucas.alternating_strides
+    module: Solution
+    status: proved
+  - source: Fibonacci specialization of Theorem 1.1
+    lean: AlternatingLucas.fibonacci_cubes
+    module: Solution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. The signed-unit proof adapts
+  Shawn Krisman's Apache-2.0 LucasU project at https://github.com/telaviv/lucas-zeta3-irrationality/tree/daf7bd64b7b9c08c35d9e65e00d221a439770797.
+  See NOTICE for the earlier sources.

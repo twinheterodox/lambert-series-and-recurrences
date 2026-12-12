@@ -1,0 +1,31 @@
+name = "alternating-lucas-cubes"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["AlternatingLucas"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+linter.style.header = false
+weak.linter.style.longLine = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "LucasU"
+
+[[lean_lib]]
+name = "AlternatingLucas"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
