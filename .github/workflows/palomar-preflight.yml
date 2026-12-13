@@ -1,0 +1,22 @@
+name: Palomar preflight for lambert sums three prime factors
+
+on:
+  push:
+    branches: [palomar-preflight-lth45-7021f28]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 7021f289c8e7dff64c317edfbe730eed20e80258
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: lth457021f28
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"lambert-sums-three-prime-factors/lean","comparator_config_path":"lambert-sums-three-prime-factors/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
