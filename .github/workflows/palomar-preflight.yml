@@ -1,0 +1,22 @@
+name: Palomar preflight for prime products by class
+
+on:
+  push:
+    branches: [palomar-preflight-prcls-a3980c5]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: a3980c54d90aa5ecbadd0b9b4ede93a7948caa50
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: prclsa3980c5
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"prime-products-by-class/lean","comparator_config_path":"prime-products-by-class/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
