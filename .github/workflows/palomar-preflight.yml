@@ -1,0 +1,22 @@
+name: Palomar preflight for signed fibonacci squares
+
+on:
+  push:
+    branches: [palomar-preflight-sfibs-02614f0]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 02614f03ee7c00d5e6852d99ef08d565fa11b074
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: sfibs02614f0
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"signed-fibonacci-squares/lean","comparator_config_path":"signed-fibonacci-squares/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
