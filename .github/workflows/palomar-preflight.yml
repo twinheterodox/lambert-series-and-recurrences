@@ -1,0 +1,22 @@
+name: Palomar preflight for arbitrary prime classes
+
+on:
+  push:
+    branches: [palomar-preflight-dpr43-2fe2f3b]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 2fe2f3bbf8fb0dc4627d80cccdae0ad93e3fbe54
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: dpr432fe2f3b
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"arbitrary-prime-classes/lean","comparator_config_path":"arbitrary-prime-classes/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
