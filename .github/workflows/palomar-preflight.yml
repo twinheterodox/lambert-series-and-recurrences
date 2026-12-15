@@ -1,0 +1,22 @@
+name: Palomar preflight for sparse mersenne shifts
+
+on:
+  push:
+    branches: [palomar-preflight-msden-7e4fd79]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 7e4fd79013e218093afe0a58bb638663346cea91
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: msden7e4fd79
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"sparse-mersenne-shifts/lean","comparator_config_path":"sparse-mersenne-shifts/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
