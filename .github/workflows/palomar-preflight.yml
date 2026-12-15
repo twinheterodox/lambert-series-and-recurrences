@@ -1,0 +1,22 @@
+name: Palomar preflight for signed semiprime lambert sums
+
+on:
+  push:
+    branches: [palomar-preflight-sigpr-4655d2d]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 4655d2dc1a0f61168bd2d9f5da94ec4a9834ff4c
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: sigpr4655d2d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"signed-semiprime-lambert-sums/lean","comparator_config_path":"signed-semiprime-lambert-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
