@@ -1,0 +1,22 @@
+name: Palomar preflight for coprime fibonacci lucas
+
+on:
+  push:
+    branches: [palomar-preflight-chain-00c263f]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 00c263ff11582d777c3cfa222ecdbfcd77471b2c
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain00c263f
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"coprime-fibonacci-lucas/lean","comparator_config_path":"coprime-fibonacci-lucas/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
