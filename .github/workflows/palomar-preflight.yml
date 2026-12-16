@@ -1,0 +1,22 @@
+name: Palomar preflight for prime lambert sums
+
+on:
+  push:
+    branches: [palomar-preflight-chain-9421977]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 942197783ca52f84e91619179c66c7b5156cd452
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain9421977
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"prime-lambert-sums/lean","comparator_config_path":"prime-lambert-sums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
