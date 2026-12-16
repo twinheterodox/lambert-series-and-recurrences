@@ -1,8 +1,9 @@
 version: v0.4
 project:
-  name: Signed rows and mark isolation for ordered prime colors
-  description: Lean constructs twelve signed rows per four depths and proves cancellation and separation
-    for any number of blocks. It isolates the top mark coefficient by inclusion and exclusion.
+  name: Linear independence of Lambert sums for ordered sequences of prime colors
+  description: Lean proves linear independence for ordered prime colors and the rationality criterion
+    for signed subseries. It includes the consecutive pairs, the residue class examples and the
+    lower bound for fractional moments in Section 1.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -53,10 +54,19 @@ sources:
   type: paper
   relationship: background
   note: Earlier bounded-factor construction for comparison.
+- title: Linear independence of reciprocal Fibonacci and Lucas sums over pairwise coprime indices
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01343v1
+  type: paper
+  relationship: background
+  note: The proof imports CoprimeSums.Bands and CoprimeSums.Density from the companion project
+    in this repository for the sieve estimates.
 status:
-  scope: Selected results only. 5 targets. Lean constructs twelve signed rows per four depths and
-    proves cancellation and separation for any number of blocks. It isolates the top mark coefficient
-    by inclusion and exclusion. Proof placeholders occur only in the independent Challenge.
+  scope: Twenty-eight targets. Lean proves linear independence for ordered prime colors and the
+    rationality criterion for signed subseries. It includes the consecutive pairs, the residue
+    class examples and the lower bound for fractional moments in Section 1. Only the independent
+    Challenge uses placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -70,24 +80,28 @@ automation:
     models:
     - GPT-6.2-Astra max
     tool_setup: Under human direction, developed the mathematical argument and prepared the manuscript
-      and checks. OpenAI models via the API developed the ordering argument and checked special cases.
-      See https://hexagonmath.org/2612.01396v1#provenance
+      and checks. OpenAI models via the API developed the ordering argument and checked special
+      cases. See https://hexagonmath.org/2612.01396v1#provenance
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Codex developed the Lean proofs and a separate statement file, tested them on
+      remote Linux workers, checked the axioms and ran Comparator with Lean, con-ron and nanoda.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers the
-    subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
 fidelity:
-  divergences: The polynomial identity takes a finite monomial expansion in the binomial basis with
-    bounded total degree. The conversion from words to that expansion, the prime sampling and tail
-    estimates and the resulting independence theorems remain outside the proof.
+  divergences: The empty list represents 1 in the independent family. A partial coloring is defined
+    on all natural numbers and read only at primes. The weighted support is the set of nonzero
+    coefficients. The proof works with arbitrary color types by restricting each relation to finitely
+    many colors. It synchronizes short subsequence counts in blocks of primes and uses a direct
+    sieve. These replace the prime configuration and sample arguments of the manuscript. The bound
+    on the lower limit means that every strictly smaller real bound holds eventually. Literature
+    comparisons and individual numerical checks are outside the target list.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Lean and Mathlib 4.36.0. Independent statement file and axiom checks for every listed
+    target. Codex assisted with review of the correspondence between Lean and the paper.
 alignment:
   namespace: PrimeWords
   statements:
@@ -111,4 +125,98 @@ alignment:
     lean: PrimeWords.isolate
     module: PrimeWordsSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+  - source: Section 2, absolutely convergent expansion by divisor sums
+    lean: PrimeWords.expansion
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.1, Lambert value indexed by a word
+    lean: PrimeWords.ordered_formula
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 2, the divisor coefficient counts ordered subsequences
+    lean: PrimeWords.layer_digits
+    module: PrimeWordsSolution
+    status: proved
+  - source: Theorem 2, rationality with an extra weighted series
+    lean: PrimeWords.joint_rationality
+    module: PrimeWordsSolution
+    status: proved
+  - source: Theorem 1, linear independence including the constant
+    lean: PrimeWords.independent
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, adjoining the weighted series for infinite support
+    lean: PrimeWords.adjoin
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.1, differences of distinct nonempty words
+    lean: PrimeWords.different_orders
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1, interchanging two different colors
+    lean: PrimeWords.red_blue
+    module: PrimeWordsSolution
+    status: proved
+  - source: Theorem 2, the case of the signed extra series alone
+    lean: PrimeWords.signed_criterion
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, rationality of the difference of two subseries
+    lean: PrimeWords.difference_criterion
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, adjoining the sum on consecutive prime pairs
+    lean: PrimeWords.consecutive_adjoin
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.1, irrationality of a nonzero linear combination
+    lean: PrimeWords.nontrivial
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1, the difference for the two odd classes modulo four at base two
+    lean: PrimeWords.modulo_four
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.1, words in reduced residue classes including all orders modulo five
+    lean: PrimeWords.arithmetic_words
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, minimality of each block endpoint
+    lean: PrimeWords.Example.first
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, reciprocal mass of every block
+    lean: PrimeWords.Example.mass
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, existence of the next endpoint
+    lean: PrimeWords.Example.available
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, alternating signs on successive families
+    lean: PrimeWords.Example.alternate
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, the support is the union of the product sets
+    lean: PrimeWords.Example.active
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, local finiteness and the bounds on factors and weights
+    lean: PrimeWords.Example.sparse
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, divergence of the reciprocal sum
+    lean: PrimeWords.Example.divergent
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, independence after adjoining the block series
+    lean: PrimeWords.Example.with_family
+    module: PrimeWordsSolution
+    status: proved
+  - source: Section 1.2, uniform lower bound for the fractional moments
+    lean: PrimeWords.Example.fractional
+    module: PrimeWordsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. The proof imports CoprimeSums.Bands
+  and CoprimeSums.Density from the companion project in this repository for the sieve estimates.
+  https://github.com/twinheterodox/lambert-series-and-recurrences/tree/1225930fbccabca3005df7cb5f97e5fee29147c2/coprime-fibonacci-lucas/lean/CoprimeSums

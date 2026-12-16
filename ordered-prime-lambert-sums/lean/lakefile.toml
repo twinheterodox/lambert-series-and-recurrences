@@ -13,6 +13,9 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.36.0"
 
+[[require]]
+name = "coprime-fibonacci-lucas"
+path = "../../coprime-fibonacci-lucas/lean"
 
 [[lean_lib]]
 name = "PrimeWords"
