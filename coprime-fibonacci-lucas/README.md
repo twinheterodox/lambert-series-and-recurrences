@@ -26,11 +26,9 @@ Theorem 2 allows arbitrary pairs of coefficients from a fixed finite list. Theor
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/1e019c3381b1f054b9c7ae6f252a5a23f32f6b24/coprime-fibonacci-lucas/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/1225930fbccabca3005df7cb5f97e5fee29147c2/coprime-fibonacci-lucas/lean/README.md) · [Current project](lean/README.md)
 
-Lean derives the weighted criterion and joint independence over the quadratic field from the period-four case of Theorem 3. It also verifies recovery from triangular divisor records.
-
-The input periodicInput includes convergence and the finite-support criterion on the odd indices at the golden ratio. The sampling, growth and counting estimates establishing Theorem 3 and the construction of the divisor records remain outside the proof.
+Lean proves Theorems 1–3 and Corollaries 4–6, including the periodic criterion for complex bases. It also proves the choice and simultaneous independence results in Section 1.
 
 ## Reproduction
 

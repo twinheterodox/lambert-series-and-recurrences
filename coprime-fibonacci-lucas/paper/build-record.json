@@ -1,5 +1,5 @@
 {
-  "date_utc": "2026-12-15",
+  "date_utc": "2026-12-16",
   "entry_point": "paper/coprime-fibonacci-lucas.tex",
   "build": "python3 tools/build_paper.py",
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
@@ -10,8 +10,8 @@
   "resolved_internal_links": 73,
   "distinct_https_targets": 12,
   "sha256": {
-    "paper/coprime-fibonacci-lucas.tex": "eeba0af819bbb5b911a15c5bb11cb1d6e7e8f42789194c50075acd0d12a564b4",
-    "output/pdf/coprime-fibonacci-lucas.pdf": "6b9cc1f87d5567c1a86d96591b799e5bedb0fd79e8a6aed55ca8f8646dd79332",
+    "paper/coprime-fibonacci-lucas.tex": "f05e234abc89c622a2c950a176dc1200308b3f01e497cc99d14b5205fd373a04",
+    "output/pdf/coprime-fibonacci-lucas.pdf": "cde381c8387eff833e52cb81de3c656082bb2794971fd5eeafcc024879d3bcf4",
     "output/pdf/coprime-fibonacci-lucas-checks.zip": "02547f8aa3fb7085098c879e78a2813c56a3c1acaf3bcda9d1bdf94c1b01cdd1"
   }
 }
