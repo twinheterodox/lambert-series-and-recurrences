@@ -1,8 +1,9 @@
 version: v0.4
 project:
-  name: Coprime Fibonacci and Lucas sums from periodic coefficients
-  description: Lean derives the weighted criterion and joint independence over the quadratic field
-    from the period-four case of Theorem 3. It also verifies recovery from triangular divisor records.
+  name: Linear independence of reciprocal Fibonacci and Lucas sums over pairwise coprime indices
+  description: Lean proves Theorems 1–3 and Corollaries 4–6, including the periodic criterion
+    for complex bases. It also proves the choice and simultaneous independence results in Section
+    1.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -48,9 +49,10 @@ sources:
   relationship: background
   note: Earlier prime-indexed construction.
 status:
-  scope: Selected results only. 7 targets. Lean derives the weighted criterion and joint independence
-    over the quadratic field from the period-four case of Theorem 3. It also verifies recovery from
-    triangular divisor records. Proof placeholders occur only in the independent Challenge.
+  scope: Twenty-four targets. Lean proves Theorems 1–3 and Corollaries 4–6, including the periodic
+    criterion for complex bases. It also proves the choice and simultaneous independence results
+    in Section 1. The period-four criterion is proved at the golden ratio. The proof uses a single
+    number field and its complex embeddings. Only the separate Challenge uses placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -69,48 +71,123 @@ automation:
   - method: agent
     models: []
     framework: OpenAI Codex
-    tool_setup: Separate local Lean 4.36.0 and Mathlib proof development. Checked the declarations,
-      audited the axioms and replayed the proofs with Comparator.
+    tool_setup: Codex developed the Lean proofs, tested them on remote Linux workers, checked
+      the axioms and ran Comparator with Lean, con-ron and nanoda. The formalization proves the
+      counting and sampling estimates independently of the earlier mathematical work.
   spend_usd: not tracked
-  notes: The first entry covers the mathematical work reported in the paper. The second covers the
-    subsequent Lean formalization.
+  notes: The first entry covers the mathematical work reported in the paper. The second covers
+    the subsequent Lean formalization.
 fidelity:
-  divergences: The input periodicInput includes convergence and the finite-support criterion on the
-    odd indices at the golden ratio. The sampling, growth and counting estimates establishing Theorem
-    3 and the construction of the divisor records remain outside the proof.
+  divergences: A residue table indexed by i modulo q stores the coefficients of degrees 1 through
+    q, with the coefficient of degree q in cell zero. Sequences are extended off the index set.
+    The proof uses direct sampling of coprime divisors, a discrepancy bound for a truncated sieve,
+    dyadic lower bounds and a mesh for integral conjugates. These replace the paper’s auxiliary
+    prime-factor sample lemma and asymptotic estimates. Lean proves the criterion and applications
+    by this route. The illustrative examples and literature comparisons are outside the target
+    list.
 review:
   status: self-assessed
-  notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of
-    the proof library.
+  notes: Lean and Mathlib 4.36.0. Independent statement file and axiom checks for every listed
+    target. Review of correspondence between the paper and Lean was assisted by Codex.
 alignment:
   namespace: CoprimeSums
   statements:
-  - source: Section 2, Lucas recurrence and closed formula
+  - source: Section 2, Lucas closed formula
     lean: CoprimeSums.lucas_formula
     module: CoprimeSumsSolution
     status: proved
-  - source: Section 2, period-four expansion at odd indices
+  - source: Section 2, expansion at odd indices
     lean: CoprimeSums.binet
     module: CoprimeSumsSolution
     status: proved
-  - source: Section 2, at most one even index
+  - source: Section 1, at most one even index
     lean: CoprimeSums.even_exception
     module: CoprimeSumsSolution
     status: proved
-  - source: Theorem 2 from the period-four input
+  - source: Theorem 2, weighted membership and summability
     lean: CoprimeSums.weighted_criterion
     module: CoprimeSumsSolution
     status: proved
-  - source: Theorem 1 from the period-four input
+  - source: Theorem 1, joint linear independence over the quadratic field
     lean: CoprimeSums.independence
     module: CoprimeSumsSolution
     status: proved
-  - source: Section 3, uniqueness from divisor rows with nonzero diagonal
+  - source: Section 3, the triangular divisor argument
     lean: CoprimeSums.recover
     module: CoprimeSumsSolution
     status: proved
-  - source: Sections 3 and 4, cardinality comparison from separating counts and records
+  - source: Sections 3 and 4, distinct choices need distinct records
     lean: CoprimeSums.record_bound
     module: CoprimeSumsSolution
     status: proved
-acknowledgements: Prepared with Codex using Lean and Mathlib.
+  - source: Section 1, convergence for an arbitrary sequence of choices
+    lean: CoprimeSums.choice_sum
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Abstract and Section 1, the exact finite-disagreement criterion
+    lean: CoprimeSums.choices
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 1, simultaneous independence on subsets with finite pairwise intersections
+    lean: CoprimeSums.simultaneous
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 2, Theorem 3 at the golden ratio with period four
+    lean: CoprimeSums.golden_input
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Theorem 3, periodic criterion in a number field at the specified embedding
+    lean: CoprimeSums.periodic
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Theorem 3, the embedding condition on the field generated by the base
+    lean: CoprimeSums.generated
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Theorem 3, convergence and the equivalence in the generated field
+    lean: CoprimeSums.fieldCriterion
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 4, nonvanishing of both Lucas sequences at positive indices
+    lean: CoprimeSums.seq_nonzero
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 4, weighted sums for the two Lucas sequences
+    lean: CoprimeSums.lucas_weights
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 4, independence for the two Lucas sequences
+    lean: CoprimeSums.lucas_independent
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 5, independence of one and the four series
+    lean: CoprimeSums.four_independent
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 6, independence for every finite selection of powers
+    lean: CoprimeSums.powers_independent
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 2, irrationality of the Lambert sum at two
+    lean: CoprimeSums.at_two
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Section 1, finitely many switches give a rational difference
+    lean: CoprimeSums.rational_changes
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Theorem 1 specialized to all primes
+    lean: CoprimeSums.prime_independence
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 5, convergence of the four series
+    lean: CoprimeSums.generating_summable
+    module: CoprimeSumsSolution
+    status: proved
+  - source: Corollary 6, convergence at every positive power
+    lean: CoprimeSums.powers_summable
+    module: CoprimeSumsSolution
+    status: proved
+acknowledgements: Prepared with Codex using Lean and Mathlib. The reciprocal band estimate in
+  Bands.lean adapts the factorial argument from PrimeMass.lean in the companion project, generalized
+  here from primes to pairwise coprime integers. https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c59132e66e927c7ff1f9212ff48e9878950023d9/prime-lambert-sums-at-powers/lean/PrimePowersLambert/PrimeMass.lean
