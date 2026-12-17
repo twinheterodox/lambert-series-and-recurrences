@@ -1,0 +1,22 @@
+name: Palomar preflight for lambert-sums-over-power-classes
+
+on:
+  push:
+    branches: [palomar-preflight-chain-22b0a00]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 22b0a0035954e473ee26e74afac42827c4ba9fe9
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain22b0a00
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"lambert-sums-over-power-classes/lean","comparator_config_path":"lambert-sums-over-power-classes/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
