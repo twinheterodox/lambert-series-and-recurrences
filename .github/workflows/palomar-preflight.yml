@@ -1,0 +1,22 @@
+name: Palomar preflight for reciprocal-mass
+
+on:
+  push:
+    branches: [palomar-preflight-chain-8b4f784]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 8b4f784a1eb93c2dd57edaf1a9309e0db9540f5d
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain8b4f784
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"reciprocal-mass/lean","comparator_config_path":"reciprocal-mass/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
