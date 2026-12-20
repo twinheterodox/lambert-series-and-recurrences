@@ -1,0 +1,22 @@
+name: Palomar preflight for fixed-mersenne-shifts
+
+on:
+  push:
+    branches: [palomar-preflight-chain-22fbfbf]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 22fbfbf133fcac6521ddde7a02a71f009a8c8c0b
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain22fbfbf
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"fixed-mersenne-shifts/lean","comparator_config_path":"fixed-mersenne-shifts/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
