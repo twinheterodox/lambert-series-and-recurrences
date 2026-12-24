@@ -26,7 +26,7 @@ with bounded nonzero integer weights. Here $E$ is any infinite set of composite 
 
 ## Lean
 
-[Statements and proofs](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/89b8cff3f3bc6cd16284258af9ade927773bab7d/ordered-prime-lambert-sums/lean/README.md) · [Current project](lean/README.md)
 
 Comparator verified the linear independence of $1$ and all the word sums (Theorem 1) and the joint rationality criterion for a word combination and a signed series (Theorem 2). The 28 statements include the consecutive pairs, the residue class examples and the fractional moment bound in Section 1.
 

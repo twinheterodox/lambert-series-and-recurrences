@@ -10,8 +10,8 @@
   "resolved_internal_links": 58,
   "distinct_https_targets": 15,
   "sha256": {
-    "paper/ordered-prime-lambert-sums.tex": "9e19a85e58f0b64d268398e0c2db6446fd930eda9fe6d4a4a84290207d1ff711",
-    "output/pdf/ordered-prime-lambert-sums.pdf": "f352b8719d80811410574e009b618faf4d578836b71e1623971dd3b5c99b43e6",
+    "paper/ordered-prime-lambert-sums.tex": "4d5500e9e289bbffaf46671fb85cd5b19903e3974ff76e3a8a9faec14bca62a6",
+    "output/pdf/ordered-prime-lambert-sums.pdf": "d99bc9adeb21a8a40c02f0cbec0ecc0d757989a52eaf96f645eec5675b67220f",
     "output/pdf/ordered-prime-lambert-sums-checks.zip": "e509627f30083b549948a3dd7ab2625ccfdf754b736458c2919dd1009ab272cd"
   }
 }
