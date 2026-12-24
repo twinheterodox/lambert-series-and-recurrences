@@ -68,6 +68,15 @@ sources:
   type: paper
   relationship: background
   note: Transitive dependency for sieve estimates through the ordered prime colors project.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/ccb6f0e7ae511351a5a24dac88c8b9b85c39e50a/ordered-prime-lambert-sums/lean
+  relationship: builds-on
+  note: SignedPairs imports PrimeWords for the Lambert expansion, the sieve, the locally
+    finite composite case and the construction of prime blocks.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean
+  relationship: builds-on
+  note: SignedPairs uses CoprimeSums through PrimeWords, which imports CoprimeSums.Bands
+    and CoprimeSums.Density for prime interval bounds and sieve estimates.
 status:
   scope: Eighteen targets. Lean proves the bounded integer criterion for primes and semiprimes,
     including prime squares. It proves both corollaries and checks why the quadratic-residue example
