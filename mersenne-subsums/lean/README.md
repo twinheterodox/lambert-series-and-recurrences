@@ -2,7 +2,7 @@
 
 [Paper on Hexagon](https://hexagonmath.org/2612.03199v1) · [Statements](RareRepeatsChallenge.lean) · [Proofs](RareRepeats.lean) · [Scope and credits](formalization.yaml)
 
-Lean proves the interval lemma and both lower bounds on common lists. With a prime number theorem error bound it constructs representations of every sufficiently small positive real using separated repeats. With the additional inputs of Erdős on irrationality and Ringer on thin series, it proves the sparse binary and divergence results and constructs disjoint Liouville pairs at the stated rational distances.
+Lean proves the interval lemma and both lower bounds on common lists. The construction with separated repeats assumes a prime number theorem error bound. The sparse binary and divergence results and the existence of disjoint Liouville pairs assume that bound and a dyadic approximation estimate for irrational thin subsums.
 
 ## Constructions
 
@@ -18,21 +18,27 @@ A possible repeat and a possible binary digit both lead to a finite test of the 
 
 ## Literature hypotheses
 
-The repeat result uses only the first input. The continuum and signed results use all three.
+The repeat result uses only the first input. The continuum and signed results use both.
 
 PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log x)² ≤ εx for all sufficiently large real x.
 
 T. Trudgian, [Updating the error term in the prime number theorem](https://arxiv.org/pdf/1401.2689v2), Theorem 1 on page 3, taking the asymptotic consequence.
 
+DyadicEstimate. If the reciprocals of the selected positive indices have finite sum and the Mersenne subsum y is irrational, then |y − p·2^(−h)| > 2^(−2h) for every integer p and all sufficiently large h.
+
+S. Ringer, [The Erdős–Borwein constant and the digits of Lambert series](https://hexagonmath.org/2612.01141v1), Proposition 9.5(i), base two, Boolean coefficients and η = 1 for irrational subsums.
+
+For the first input the exponential decay in the square root of log x dominates every fixed power of log x. The index zero contributes zero and is absent from all counts.
+
+## Two inputs proved here
+
 The full sum W = ∑_{n ≥ 1} 1/(2ⁿ − 1) is irrational.
 
 P. Erdős, [On arithmetical properties of Lambert series](https://www.renyi.hu/~p_erdos/1948-04.pdf), J. Indian Math. Soc. 12 (1948), theorem on page 63 at t = 2.
 
-ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational Mersenne subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)| > 2^(−2h) for every integer p and all sufficiently large h.
+[FullSum](RareRepeats/FullSum.lean) proves irrationality by applying the [coloring lemma](RareRepeats/LambertVariation/Common.lean) to the constant sequence 1. If the sum were rational, then for any sufficiently large prime p the lemma with ε = 1 would give an index n for which the sum over unitary divisors of p is odd. Those divisors are 1 and p. The two coefficients at n and np add to 2.
 
-S. Ringer, [The Erdős–Borwein constant and the digits of Lambert series](https://hexagonmath.org/2612.01141v1), Proposition 9.5(i), base two, Boolean coefficients and η = 1, including the rational consequence.
-
-For the first input the exponential decay in the square root of log x dominates every fixed power of log x. In the last input an odd clearing denominator is equivalent to an odd reduced denominator. Integers already have denominator one. The index zero contributes zero and is absent from all counts.
+[Thin](RareRepeats/Thin.lean) applies the [sparse Lambert series criterion](RareRepeats/SparseLambert/Rational.lean) to the indicator of the selected indices. When their reciprocal sum converges, rationality forces finite support. The sum is then a finite prefix with an odd clearing denominator, since every positive-index denominator is odd. This supplies the rational case of `ThinObstruction`. The irrational case is exactly `DyadicEstimate`.
 
 ## Unconditional results
 
@@ -50,7 +56,7 @@ Consider dyadics strictly between $R_n+(9/16)4^{-n}$ and $R_n+(10/16)4^{-n}$. Fo
 
 The stronger quantitative mass estimate, larger repeat targets, the prescribed grid formula and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences are outside this selection.
 
-The early argument adapts propagation and record lemmas from [Sparse Mersenne shifts](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/MersenneShifts). The sieve adapts estimates from [Variation](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation). Both are by twinheterodox and the adaptations compile here.
+The early argument adapts propagation and record lemmas from [Sparse Mersenne shifts](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/MersenneShifts). The sieve adapts estimates from [Variation](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation). The proof of the coloring lemma uses 70 modules from Variation. The 17 modules for the sparse criterion come from [FixedShifts](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/22fbfbf133fcac6521ddde7a02a71f009a8c8c0b/fixed-mersenne-shifts/lean/FixedShifts/SparseLambert), adapted there from [SparseLambert](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert). All these projects are by twinheterodox. The two imported module sets compile here with only local import paths changed.
 
 ## Reproduce the checks
 

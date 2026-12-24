@@ -87,11 +87,9 @@ def SparseDigits (L : ℕ → Prop) (x : ℝ) :=
 
 def Thin (a : ℕ → Bool) := Summable (fun i : ℕ => if a i then 1/(i:ℝ) else 0)
 
-def ThinObstruction :=
-  ∀ a : ℕ → Bool, Thin a →
-  (Rational (subsum a) → OddDen (subsum a)) ∧
-  (Irrational (subsum a) → ∀ᶠ i : ℕ in atTop,
-    ∀ p : ℤ, q (2*i) < |subsum a - (p:ℝ)*q i|)
+def DyadicEstimate :=
+  ∀ a : ℕ → Bool, Thin a → Irrational (subsum a) → ∀ᶠ i : ℕ in atTop,
+    ∀ p : ℤ, q (2*i) < |subsum a - (p:ℝ)*q i|
 
 def Endless (b : ℕ → Bool) := ∀ l, ∃ i, l < i ∧ b i = true
 
@@ -124,12 +122,12 @@ theorem common_repeats (hp : PrimeEstimate) :
     ∃ L, Quadratic L ∧ Repeats L := by
   sorry
 
-theorem listed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction) :
+theorem listed (hp : PrimeEstimate) (dy : DyadicEstimate) :
     Continuum Nat.Prime ∧ Continuum IsSquare ∧
     (∃ L, Quadratic L ∧ Continuum L ∧ Repeats L) := by
   sorry
 
-theorem signed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction)
+theorem signed (hp : PrimeEstimate) (dy : DyadicEstimate)
     (x : ℚ) (hx : 0 < x) (hl : (x:ℝ) < W) (hd : Even x.den) :
     ∃ a b, Apart a b ∧ Endless a ∧ Endless b ∧ Liouville (subsum a) ∧ Liouville (subsum b) ∧
       (x:ℝ) = subsum a - subsum b := by

@@ -1,5 +1,7 @@
 module
 
+public import RareRepeats.FullSum
+public import RareRepeats.Thin
 public import RareRepeats.DyadicWalk
 
 @[expose] public section
@@ -47,11 +49,13 @@ theorem ordinary {L : ℕ → Prop} (hp : PrimeEstimate) (hw : Irrational W)
   rw [←(v c).binary_eq (hc c),←(v c').binary_eq (hc c')]
   exact heq
 
-theorem listed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction) :
+theorem listed (hp : PrimeEstimate) (dy : DyadicEstimate) :
     Continuum Nat.Prime ∧ Continuum IsSquare ∧
     (∃ L, Quadratic L ∧ Continuum L ∧ Repeats L) :=
-  ⟨ordinary hp hw ho (ready_prime hp),ordinary hp hw ho ready_square,
-    common,list_size,ordinary hp hw ho (ready_common hp),representations hp (ready_common hp)⟩
+  ⟨ordinary hp fullSum (obstruction dy) (ready_prime hp),
+    ordinary hp fullSum (obstruction dy) ready_square,
+    common,list_size,ordinary hp fullSum (obstruction dy) (ready_common hp),
+    representations hp (ready_common hp)⟩
 
 end RareRepeats
 

@@ -1,11 +1,10 @@
 version: v0.4
 project:
   name: Sparse binary digits and rare repetitions in Mersenne subsums
-  description: Lean proves the interval lemma and both lower bounds on common lists. With a prime number
-    theorem error bound it constructs representations of every sufficiently small positive real using
-    separated repeats. With the additional inputs of Erdős on irrationality and Ringer on thin series,
-    it proves the sparse binary and divergence results and constructs disjoint Liouville pairs at the
-    stated rational distances.
+  description: Lean proves the interval lemma and both lower bounds on common lists. The construction
+    with separated repeats assumes a prime number theorem error bound. The sparse binary and divergence
+    results and the existence of disjoint Liouville pairs assume that bound and a dyadic approximation
+    estimate for irrational thin subsums.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -67,25 +66,38 @@ sources:
   id: https://www.renyi.hu/~p_erdos/1948-04.pdf
   type: paper
   relationship: background
-  note: J. Indian Math. Soc. 12 (1948), theorem on page 63 at t = 2. The full sum W = ∑_{n ≥ 1} 1/(2ⁿ
-    − 1) is irrational.
+  note: Theorem on page 63 at t = 2. FullSum proves irrationality of the ordinary Lambert series here.
 - title: The Erdős–Borwein constant and the digits of Lambert series
   authors:
   - S. Ringer
   id: https://hexagonmath.org/2612.01141v1
   type: paper
   relationship: background
-  note: Proposition 9.5(i), base two, Boolean coefficients and η = 1, including the rational consequence.
-    ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational Mersenne
-    subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)| > 2^(−2h)
-    for every integer p and all sufficiently large h.
+  note: Proposition 9.5(i), base two, Boolean coefficients and η = 1 for irrational subsums. DyadicEstimate.
+    If the reciprocals of the selected positive indices have finite sum and the Mersenne subsum y is irrational,
+    then |y − p·2^(−h)| > 2^(−2h) for every integer p and all sufficiently large h.
+- title: Variation of the coefficients of a rational Lambert sum
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.03007v1
+  type: paper
+  relationship: background
+  license: CC-BY-4.0
+  note: The coloring lemma for Boolean coefficients gives irrationality of the full series by specialization
+    to constant coefficients.
+- title: Rational relations among sparse Lambert sums
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2611.01392v1
+  type: paper
+  relationship: background
+  note: The sparse Lambert sum criterion proves that a rational thin subsum has finite support.
 status:
-  scope: Lean proves the interval lemma and both lower bounds on common lists. With a prime number theorem
-    error bound it constructs representations of every sufficiently small positive real using separated
-    repeats. With the additional inputs of Erdős on irrationality and Ringer on thin series, it proves
-    the sparse binary and divergence results and constructs disjoint Liouville pairs at the stated rational
-    distances. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid formula
-    and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences
+  scope: Lean proves the interval lemma and both lower bounds on common lists. The construction with separated
+    repeats assumes a prime number theorem error bound. The sparse binary and divergence results and the
+    existence of disjoint Liouville pairs assume that bound and a dyadic approximation estimate for irrational
+    thin subsums. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid
+    formula and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences
     are outside this selection. Only the separate Challenge uses statement placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -117,7 +129,8 @@ automation:
     framework: OpenAI Codex
     tool_setup: Developed these Lean proofs from the cited manuscript with Mathlib. Ran the strict build,
       target axiom audit, Comparator and independent replay with Lean, con-ron and nanoda. The guide identifies
-      the added literature inputs and the adaptations from work on sparse Mersenne shifts and variation.
+      the reused proofs. FullSum specializes the coloring lemma to constant coefficients. Thin applies
+      the sparse rationality criterion to Boolean coefficients.
   spend_usd: not tracked
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
@@ -167,10 +180,9 @@ alignment:
     hypotheses:
     - PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log
       x)² ≤ εx for all sufficiently large real x.
-    - The full sum W = ∑_{n ≥ 1} 1/(2ⁿ − 1) is irrational.
-    - ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational
-      Mersenne subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)|
-      > 2^(−2h) for every integer p and all sufficiently large h.
+    - DyadicEstimate. If the reciprocals of the selected positive indices have finite sum and the Mersenne
+      subsum y is irrational, then |y − p·2^(−h)| > 2^(−2h) for every integer p and all sufficiently large
+      h.
   - source: Theorem 5, existence. For every rational x of even reduced denominator with 0 < x < W there
       are disjoint infinite selections whose sums are Liouville numbers and whose first sum minus the
       second equals x.
@@ -180,8 +192,21 @@ alignment:
     hypotheses:
     - PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log
       x)² ≤ εx for all sufficiently large real x.
-    - The full sum W = ∑_{n ≥ 1} 1/(2ⁿ − 1) is irrational.
-    - ThinObstruction. If the reciprocals of the selected positive indices have finite sum, a rational
-      Mersenne subsum has odd reduced denominator. An irrational such subsum y satisfies |y − p·2^(−h)|
-      > 2^(−2h) for every integer p and all sufficiently large h.
+    - DyadicEstimate. If the reciprocals of the selected positive indices have finite sum and the Mersenne
+      subsum y is irrational, then |y − p·2^(−h)| > 2^(−2h) for every integer p and all sufficiently large
+      h.
 acknowledgements: Prepared with Codex using Lean and Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation
+  relationship: adapts
+  note: The 70 modules imported by Common include the proof of the coloring lemma. Only the local import
+    paths change. The sieve also adapts estimates from this project.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/8325e9fe93c86865a27f9044797193641685acb6/sparse-mersenne-shifts/lean/MersenneShifts
+  relationship: adapts
+  note: Propagation and record lemmas for the early argument.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/22fbfbf133fcac6521ddde7a02a71f009a8c8c0b/fixed-mersenne-shifts/lean/FixedShifts/SparseLambert
+  relationship: adapts
+  note: Seventeen modules for the sparse rationality criterion, with local import paths changed.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/b61826511db4708f5494c2aab2b1e928a757b65d/sparse-lambert-sums/lean/SparseLambert
+  relationship: adapts
+  note: Original sparse Lambert sum proof, via the FixedShifts adaptation.

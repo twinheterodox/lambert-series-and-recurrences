@@ -1,5 +1,7 @@
 module
 
+public import RareRepeats.FullSum
+public import RareRepeats.Thin
 public import RareRepeats.SignTail
 
 @[expose] public section
@@ -10,7 +12,7 @@ open scoped Classical
 
 open Trial Filter
 
-theorem signed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction)
+theorem signed (hp : PrimeEstimate) (dy : DyadicEstimate)
     (x : ℚ) (hx : 0 < x) (hl : (x:ℝ) < W) (hd : Even x.den) :
     ∃ a b, Apart a b ∧ Endless a ∧ Endless b ∧ Liouville (subsum a) ∧ Liouville (subsum b) ∧
       (x:ℝ) = subsum a - subsum b := by
@@ -25,7 +27,7 @@ theorem signed (hp : PrimeEstimate) (hw : Irrational W) (ho : ThinObstruction)
   obtain ⟨a,b,hab,he⟩ := initial_signs ha n
   have hr := (EvenDen.of_rat x hd).sub ((odd_prefix a n).add (odd_prefix b n).neg)
   rw [←sub_eq_add_neg] at hr
-  obtain ⟨u,v,huv,hz',ht,hu',hv'⟩ := signed_tail hw ho hs hr he
+  obtain ⟨u,v,huv,hz',ht,hu',hv'⟩ := signed_tail fullSum (obstruction dy) hs hr he
   have ha' := splice_sum a u (fun i hi => (hz' i hi).1)
   have hb' := splice_sum b v (fun i hi => (hz' i hi).2)
   have hm : Liouville (subsum (splice n a u)) := by
