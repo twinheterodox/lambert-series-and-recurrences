@@ -4,13 +4,17 @@
 
 Lean proves Theorems 1–3 and Corollaries 4–6, including the periodic criterion for complex bases. It also proves the choice and simultaneous independence results in Section 1.
 
+The paper uses positive indices. The weighted and choice statements in Lean also allow a pairwise coprime set containing zero. Such a set is contained in {0, 1}, since gcd(0, n) = n. Lean assigns the reciprocal of F₀ the value zero and that of L₀ the value 1/2. These finite cases contribute only field elements and leave the positive-index results unchanged.
+
+The [earlier proof](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/1e019c3381b1f054b9c7ae6f252a5a23f32f6b24/coprime-fibonacci-lucas/lean) assumed the period-four criterion. The current proof establishes the full periodic criterion in Theorem 3. It samples coprime divisors directly, constructs the records and proves its own growth and counting estimates.
+
 ## How the proof works
 
 For an index set of pairwise coprime positive integers, a periodic sequence of weights supplies a term for every multiple of each index. [Rows](CoprimeSums/Rows.lean) justifies the exchange of sums. [Index](CoprimeSums/Index.lean) reindexes an active weight by the exponent modulo the period. Slot zero stores the coefficient of degree `q`. The other slots store the coefficients of degrees 1 through `q − 1`. Fill unused coordinates and indices outside the set with zeros.
 
 Assume the sum belongs to the field and clear denominators. [Draw](CoprimeSums/Draw.lean) supplies a progression sample and [Supply](CoprimeSums/Supply.lean) assigns marks by congruences. [Readback](CoprimeSums/Readback.lean) recovers their counts from common divisor data and two remainders per row. [Place](CoprimeSums/Place.lean) bounds these remainders at all embeddings, and [Mesh](CoprimeSums/Mesh.lean) counts possibilities using Kronecker’s theorem. [Counting](CoprimeSums/Counting.lean) proves that the possible records cannot distinguish all choices.
 
-The sample counts coprime divisors directly. This avoids a separate proof of the auxiliary prime-factor mean estimate in the paper. The argument covers general complex bases since the expanding conjugate gives the conjugate tail. [Gold](CoprimeSums/Gold.lean) proves the period-four result at the golden ratio. In particular, `weighted_criterion` and `independence` no longer require an assumed periodic criterion.
+The sample counts coprime divisors directly. This avoids a separate proof of the auxiliary prime-factor mean estimate in the paper. The argument covers general complex bases since the expanding conjugate gives the conjugate tail. [Gold](CoprimeSums/Gold.lean) proves the period-four result at the golden ratio. The theorems `weighted_criterion` and `independence` use this proved instance.
 
 ## Statements and proofs
 

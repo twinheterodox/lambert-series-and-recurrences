@@ -30,6 +30,8 @@ Theorem 2 allows arbitrary pairs of coefficients from a fixed finite list. Theor
 
 Lean proves Theorems 1–3 and Corollaries 4–6, including the periodic criterion for complex bases. It also proves the choice and simultaneous independence results in Section 1.
 
+The [earlier proof](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/1e019c3381b1f054b9c7ae6f252a5a23f32f6b24/coprime-fibonacci-lucas/lean) assumed the period-four criterion. The current proof establishes the full periodic criterion in Theorem 3. It samples coprime divisors directly, constructs the records and proves its own growth and counting estimates.
+
 ## Reproduction
 
 From this directory, run the following command with Python 3.9 or later and a TeX installation including pdfLaTeX, the AMS packages, geometry, microtype, xcolor and hyperref.
