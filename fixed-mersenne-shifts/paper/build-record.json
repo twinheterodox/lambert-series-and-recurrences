@@ -12,9 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/fixed-mersenne-shifts.tex": "edc7fade484c790c988eb5c525d973c2f8331a193e96fcc65eee5aabc8261dc1",
-    "output/pdf/fixed-mersenne-shifts.pdf": "21edf4cdf4da31d2be07a361cf65b203139ec0125fa1f5d0d0a26ce2e366ad40",
+    "paper/fixed-mersenne-shifts.tex": "f46121a72655d528f098021ddcaa7f330cf19c287d20ef683bea1c7c76b6ed82",
+    "output/pdf/fixed-mersenne-shifts.pdf": "a4a8c10ddb4946e646f6b562b7f4cedea707f076c60e25dd015277250e1692c4",
     "output/pdf/fixed-mersenne-shifts-checks.zip": "6ccda9d79611af127969338e27eae5d6e930d21befc857aec87d81d5b6960a0e"
   },
-  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22fbfbf133fcac6521ddde7a02a71f009a8c8c0b/fixed-mersenne-shifts/lean/README.md"
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3216d45d4ade0de13c8993eb3018f637e94fd2d8/fixed-mersenne-shifts/lean/README.md"
 }

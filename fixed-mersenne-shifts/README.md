@@ -7,9 +7,9 @@ Prepared with Codex
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/22fbfbf133fcac6521ddde7a02a71f009a8c8c0b/fixed-mersenne-shifts/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3216d45d4ade0de13c8993eb3018f637e94fd2d8/fixed-mersenne-shifts/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves uniqueness, unbounded delay, the almost-everywhere assertion and the restoration criterion. For the two sparse constructions and the polynomial greedy bound, the only extra hypothesis is Erdős’s theorem that the full ordinary Lambert sum is irrational. The [guide](lean/README.md) gives the exact eight statements and explains which parts of the paper remain outside Lean.
+Lean proves all eight selected results as stated. They include a single sparse pattern for all positive rationals, a logarithmic bound for finite lists, the polynomial bound for ordinary greedy search, the strict gap, uniqueness, unbounded delay, almost-everywhere infinite representation and the restoration criterion. The [guide](lean/README.md) gives the exact statements and exclusions.
 
 Choose which denominators $2^d-1$ to decrease by one. Hand the resulting list to someone else, who names a positive rational $x$. Can the list be chosen so that, after enough halvings, their number is a sum of infinitely many distinct reciprocals on it?
 
