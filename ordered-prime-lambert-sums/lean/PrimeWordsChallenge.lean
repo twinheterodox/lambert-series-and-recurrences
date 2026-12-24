@@ -95,7 +95,7 @@ theorem expansion (hb : 2 ≤ b) (h : ∀ m, |f m| ≤ C) :
 def ordered (χ : ℕ → Option α) (b : ℕ) (x : List α) :=
   lambert b (layerWeight χ x)
 
-theorem ordered_formula (χ : ℕ → Option α) (b : ℕ) (x : List α) :
+theorem ordered_formula (hb : 2 ≤ b) (χ : ℕ → Option α) (x : List α) :
     ordered χ b x =
       ∑' m : ℕ, if layer χ x m then 1 / ((b:ℝ)^m-1) else 0 := by
   sorry

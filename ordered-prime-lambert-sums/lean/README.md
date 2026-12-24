@@ -2,7 +2,9 @@
 
 [Paper](../output/pdf/ordered-prime-lambert-sums.pdf) · [Hexagon 2612.01396v1](https://hexagonmath.org/2612.01396v1) · [Statements](PrimeWordsChallenge.lean) · [Proof modules](PrimeWords/) · [Metadata](formalization.yaml)
 
-Lean proves linear independence for ordered prime colors and the rationality criterion for signed subseries. It includes the consecutive pairs, the residue class examples and the lower bound for fractional moments in Section 1.
+Comparator verified all 28 statements, including [linear independence of the word family with 1](PrimeWords/Independence.lean) and [joint rationality with a signed series](PrimeWords/JointValues.lean). The applications include consecutive prime pairs, residue classes and the fractional moment bound in Section 1.
+
+The [14 December proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/e55fc6afba19da174595af851ea7f69f2c30e57e/ordered-prime-lambert-sums/lean/README.md) covered the signed rows and inclusion–exclusion. The [16 December proof](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/ccb6f0e7ae511351a5a24dac88c8b9b85c39e50a/ordered-prime-lambert-sums/lean/README.md) established both main theorems. In the present proof, [ordered_hasSum](PrimeWords/Rational.lean) uses the hypothesis $b \ge 2$ to prove convergence. The formula `ordered_formula` follows by taking the sum.
 
 ## What the statements mean
 
@@ -26,7 +28,7 @@ The proof treats any color type by keeping just the finitely many colors in a pr
 | [`compressed`](PrimeWords/Rows.lean) | Section 4, compressed construction with 12^g rows up to any depth cap |
 | [`isolate`](PrimeWords/Rows.lean) | Section 3, inclusion and exclusion for a binomial expansion |
 | [`expansion`](PrimeWords/Expansion.lean) | Section 2, absolutely convergent expansion by divisor sums |
-| [`ordered_formula`](PrimeWords/Rational.lean) | Section 1.1, Lambert value indexed by a word |
+| [`ordered_formula`](PrimeWords/Rational.lean) | Section 1.1, Lambert value indexed by a word for $b \ge 2$ |
 | [`layer_digits`](PrimeWords/Layers.lean) | Section 2, the divisor coefficient counts ordered subsequences |
 | [`joint_rationality`](PrimeWords/JointValues.lean) | Theorem 2, rationality with an extra weighted series |
 | [`independent`](PrimeWords/Independence.lean) | Theorem 1, linear independence including the constant |
@@ -49,7 +51,7 @@ The proof treats any color type by keeping just the finitely many colors in a pr
 | [`Example.with_family`](PrimeWords/Families.lean) | Section 1.2, independence after adjoining the block series |
 | [`Example.fractional`](PrimeWords/Lower.lean) | Section 1.2, uniform lower bound for the fractional moments |
 
-The proof imports CoprimeSums.Bands and CoprimeSums.Density from the companion project in this repository for the sieve estimates. See the [pinned source](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/1225930fbccabca3005df7cb5f97e5fee29147c2/coprime-fibonacci-lucas/lean/CoprimeSums). Clone the repository with both projects so Lake can resolve the relative dependency.
+The proof imports CoprimeSums.Bands and CoprimeSums.Density from the companion project in this repository for the sieve estimates. See the [pinned source](https://github.com/twinheterodox/lambert-series-and-recurrences/tree/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean/CoprimeSums). Clone the repository with both projects so Lake can resolve the relative dependency.
 
 ## Reproduce the checks
 

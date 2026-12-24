@@ -31,7 +31,7 @@ theorem trim_rich (D : Finset α) (hc : Rich χ) : Rich (trim D χ) := by
   intro a
   simpa only [trim_some] using hc a.val
 
-theorem trim_value (D : Finset α) (χ : ℕ → Option α) (b : ℕ) (x : List ↥D) :
+theorem trim_value (hb : 2 ≤ b) (D : Finset α) (χ : ℕ → Option α) (x : List ↥D) :
     ordered (trim D χ) b x = ordered χ b (x.map Subtype.val) := by
   have he (l : List ℕ) (u : List ↥D) :
       l.map (trim D χ) = u.map some ↔ l.map χ = (u.map Subtype.val).map some := by
@@ -42,7 +42,7 @@ theorem trim_value (D : Finset α) (χ : ℕ → Option α) (b : ℕ) (x : List 
       | nil => simp
       | cons a u =>
         simp only [List.map_cons,List.cons.injEq,trim_some,ih u]
-  rw [ordered_formula,ordered_formula]
+  rw [ordered_formula hb,ordered_formula hb]
   exact tsum_congr fun m => by
     have h : layer (trim D χ) x m ↔ layer χ (x.map Subtype.val) m :=
       and_congr_right fun _ => he _ _
@@ -82,7 +82,7 @@ theorem joint_rationality (hb : 2 ≤ b) (hc : Rich χ) (hf : Sparse f R C)
   rw [sum_image hi] at ht
   have hs (x) (hx : x ∈ I) :
       (q ((V x).map Subtype.val):ℝ)*ordered (trim D χ) b (V x) =
-        (q x:ℝ)*ordered χ b x := by rw [trim_value,hv _ hx]
+        (q x:ℝ)*ordered χ b x := by rw [trim_value hb,hv _ hx]
   rw [sum_congr rfl hs,forall_mem_image] at ht
   rw [ht]
   exact and_congr_left' (forall_congr' fun x => forall_congr' fun hx => by rw [hv _ hx])

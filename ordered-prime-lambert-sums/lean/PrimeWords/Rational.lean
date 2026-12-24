@@ -15,12 +15,19 @@ def ordered (χ : ℕ → Option α) (b : ℕ) (x : List α) :=
 
 open scoped Classical
 
-theorem ordered_formula (χ : ℕ → Option α) (b : ℕ) (x : List α) :
-    ordered χ b x =
-      ∑' m : ℕ, if layer χ x m then 1 / ((b:ℝ)^m-1) else 0 := by
-  apply tsum_congr
+theorem ordered_hasSum (hb : 2 ≤ b) (χ : ℕ → Option α) (x : List α) :
+    HasSum (fun m : ℕ => if layer χ x m then 1 / ((b:ℝ)^m-1) else 0)
+      (ordered χ b x) := by
+  have hl (m) : |layerWeight χ x m| ≤ (↑(1:ℕ):ℤ) := by
+    unfold layerWeight; split <;> simp
+  apply (expansion hb hl).1.hasSum.congr_fun
   intro m
   by_cases h : layer χ x m <;> simp [layerWeight,h]
+
+theorem ordered_formula (hb : 2 ≤ b) (χ : ℕ → Option α) (x : List α) :
+    ordered χ b x =
+      ∑' m : ℕ, if layer χ x m then 1 / ((b:ℝ)^m-1) else 0 := by
+  exact (ordered_hasSum hb χ x).tsum_eq.symm
 
 theorem ordered_sum [DecidableEq α] (hb : 2 ≤ b) (χ : ℕ → Option α) (x : List α) :
     HasSum (fun i : ℕ => (hits (word χ (i+1).primeFactors) x:ℝ) / (b:ℝ)^(i+1))

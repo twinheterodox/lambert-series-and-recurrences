@@ -45,8 +45,10 @@ sources:
   - twinheterodox
   id: https://hexagonmath.org/2612.01288v1
   type: paper
-  relationship: background
-  note: Predecessor for prime pairs and the comparison of tails.
+  relationship: adapts
+  note: Section 6 supplies the common sample for the tail comparison. Section 1.2 of the
+    present paper adapts the block example of Section 8. It pairs consecutive blocks,
+    takes one prime from each block in a pair and alternates the signs across pairs.
 - title: Every infinite Lambert subseries with at most three prime factors per exponent is irrational
   authors:
   - twinheterodox
@@ -62,10 +64,35 @@ sources:
   relationship: background
   note: The proof imports CoprimeSums.Bands and CoprimeSums.Density from the companion project
     in this repository for the sieve estimates.
+- title: Linear independence of Lambert sums for arbitrary disjoint sets of primes
+  authors:
+  - twinheterodox
+  id: https://hexagonmath.org/2612.01273v1
+  type: paper
+  relationship: adapts
+  note: Sections 4–6 match counts of removed primes by color. Here the argument tracks the order
+    of the colors by matching counts of short subsequences.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean
+  relationship: builds-on
+  note: PrimeWords.Scale imports CoprimeSums.Bands for bounds on reciprocal sums over
+    prime intervals. PrimeWords.Model imports CoprimeSums.Density for the sieve estimates.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/2fe2f3bbf8fb0dc4627d80cccdae0ad93e3fbe54/arbitrary-prime-classes/lean
+  relationship: independent
+  note: Each sum with prescribed color counts in DisjointPrimes is the sum over all
+    distinct words with those counts. Theorem 1 separates those orders. The proofs
+    here do not import DisjointPrimes.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/0fd2445ef8180e8152adb0bb13585691c89b1bd5/arbitrary-prime-pair-subseries/lean
+  relationship: independent
+  note: PrimePairs proves irrationality for any infinite selection of distinct prime
+    pairs, even if a prime has infinitely many partners. For locally finite selections,
+    Theorem 2 also permits bounded nonzero integer weights and proves independence
+    with the entire word family. The proofs here do not import PrimePairs.
 status:
-  scope: Twenty-eight targets. Lean proves linear independence for ordered prime colors and the
-    rationality criterion for signed subseries. It includes the consecutive pairs, the residue
-    class examples and the lower bound for fractional moments in Section 1. Only the independent
+  scope: Comparator verified 28 targets including word-family independence with 1
+    (Theorem 1) and joint rationality with a signed subseries (Theorem 2). The targets
+    include consecutive pairs, residue classes and the fractional moment bound in Section 1.
+    The formula for each word requires an integer base of at least two. Only the independent
     Challenge uses placeholders.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -102,6 +129,9 @@ review:
   status: self-assessed
   notes: Lean and Mathlib 4.36.0. Independent statement file and axiom checks for every listed
     target. Codex assisted with review of the correspondence between Lean and the paper.
+    The manuscript's account of the 16 December proof includes both theorems. The earlier
+    account of the 14 December proof covered the row construction and inclusion-exclusion.
+    This revision proves convergence in ordered_hasSum before deducing ordered_formula.
 alignment:
   namespace: PrimeWords
   statements:
@@ -129,7 +159,7 @@ alignment:
     lean: PrimeWords.expansion
     module: PrimeWordsSolution
     status: proved
-  - source: Section 1.1, Lambert value indexed by a word
+  - source: Section 1.1, Lambert value indexed by a word for b ≥ 2
     lean: PrimeWords.ordered_formula
     module: PrimeWordsSolution
     status: proved
@@ -219,4 +249,4 @@ alignment:
     status: proved
 acknowledgements: Prepared with Codex using Lean and Mathlib. The proof imports CoprimeSums.Bands
   and CoprimeSums.Density from the companion project in this repository for the sieve estimates.
-  https://github.com/twinheterodox/lambert-series-and-recurrences/tree/1225930fbccabca3005df7cb5f97e5fee29147c2/coprime-fibonacci-lucas/lean/CoprimeSums
+  https://github.com/twinheterodox/lambert-series-and-recurrences/tree/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean/CoprimeSums
