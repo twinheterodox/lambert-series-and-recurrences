@@ -12,9 +12,9 @@
     "check.py"
   ],
   "sha256": {
-    "paper/mersenne-subsums.tex": "9843562f2cb5629f7c9c6b233d0f6218a53b196fa5cdc29c02905182af626a25",
-    "output/pdf/mersenne-subsums.pdf": "741cc54f72bf66e69461b7f70774a784dbf57b11ad848f7313b2d30365ad4ccc",
+    "paper/mersenne-subsums.tex": "f4d4d7ad204f0a484bee0b14de21f819ac065c8ef3730da88146d2697ed264f6",
+    "output/pdf/mersenne-subsums.pdf": "89c68277bca2904365e820d64c39542559185ea3006802943beadd0f92209c3d",
     "output/pdf/mersenne-subsums-checks.zip": "20c69894d41c4b8d5d0d61ee3039489b48fb9df35aaed4f8390d5ec442c14736"
   },
-  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/bb62a90b7311e0a8bec220b1afbbb2f4f49c9aac/mersenne-subsums/lean/README.md"
+  "lean": "https://github.com/twinheterodox/lambert-series-and-recurrences/blob/888777b035cee3a509ff8fe3de3f420415b86faf/mersenne-subsums/lean/README.md"
 }

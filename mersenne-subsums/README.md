@@ -40,9 +40,9 @@ This includes eventually periodic digits, taking $\ell$ equal to a period, and t
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/bb62a90b7311e0a8bec220b1afbbb2f4f49c9aac/mersenne-subsums/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/888777b035cee3a509ff8fe3de3f420415b86faf/mersenne-subsums/lean/README.md) · [Current project](lean/README.md)
 
-Lean proves the interval lemma and both lower bounds on common lists. With a prime number theorem error bound it constructs representations of every sufficiently small positive real using separated repeats. With the additional inputs of Erdős on irrationality and Ringer on thin series, it proves the sparse binary and divergence results and constructs disjoint Liouville pairs at the stated rational distances. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid formula and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences are outside this selection.
+Lean proves the interval lemma and both lower bounds on common lists. The construction with separated repeats assumes a prime number theorem error bound. The sparse binary and divergence results and the existence of disjoint Liouville pairs assume that bound and a dyadic approximation estimate for irrational thin subsums. Lean proves the irrationality of the full sum and the odd denominator assertion for rational thin subsums. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid formula and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences are outside this selection.
 
 ## Reproduce the files
 
