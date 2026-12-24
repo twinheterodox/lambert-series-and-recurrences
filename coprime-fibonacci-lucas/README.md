@@ -26,7 +26,7 @@ Theorem 2 allows arbitrary pairs of coefficients from a fixed finite list. Theor
 
 ## Lean
 
-[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean/README.md) · [Current project](lean/README.md)
+[Verified targets and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5903a1a339a2c2df83197d0f8350c9298220a1df/coprime-fibonacci-lucas/lean/README.md) · [Current project](lean/README.md)
 
 Lean proves Theorems 1–3 and Corollaries 4–6, including the periodic criterion for complex bases. It also proves the choice and simultaneous independence results in Section 1.
 
