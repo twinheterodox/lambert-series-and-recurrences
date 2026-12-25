@@ -40,7 +40,7 @@ This includes eventually periodic digits, taking $\ell$ equal to a period, and t
 
 ## Lean
 
-[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/888777b035cee3a509ff8fe3de3f420415b86faf/mersenne-subsums/lean/README.md) · [Current project](lean/README.md)
+[Verified statements and proof sources](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/47a98feb45b3f909fb648ba20d17be7cf9c71971/mersenne-subsums/lean/README.md) · [Current project](lean/README.md)
 
 Lean proves the interval lemma and both lower bounds on common lists under the following hypotheses. Fix η > 0. Assume every sufficiently small positive dyadic has a representation with at most two copies of each term. There is one cutoff H for all these representations. Each repeated index i ≥ H belongs to E and every later repeat j satisfies j > i^(1+η). The selected binary digit conclusions are the count and eventual location of the ones. The eventual inequalities k_{i+1} > 1.05 k_i and k_{i+2} > k_i^(1+δ) for their successive positions in Theorem 1 are outside this selection. The construction with separated repeats assumes a prime number theorem error bound. The sparse binary and divergence results and the existence of disjoint Liouville pairs assume that bound and a dyadic approximation estimate for irrational thin subsums. Lean proves the irrationality of the full sum and the odd denominator assertion for rational thin subsums. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid formula and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences are outside this selection.
 
