@@ -6,7 +6,7 @@ Lean proves the interval lemma and both lower bounds on common lists. The constr
 
 ## Constructions
 
-- `listed` — Theorem 1 and the divergence consequence of Proposition 2. After any finite initial decisions, continuum many distinct Liouville sums have O(log log X) binary ones through X. All sufficiently late ones can be required to lie among primes, among squares or on one fixed list as in the repeat result. The selected exponents in each sum have divergent reciprocal sum. The same fixed list works for both constructions.
+- `listed` — The count and eventual locations of binary ones in Theorem 1 and the divergence consequence of Proposition 2. After any finite initial decisions, continuum many distinct Liouville sums have O(log log X) binary ones through X. All sufficiently late ones can be required to lie among primes, among squares or on one fixed list as in the repeat result. The selected exponents in each sum have divergent reciprocal sum. The same fixed list works for both constructions. The selected binary digit conclusions are the count and eventual location of the ones. The eventual inequalities k_{i+1} > 1.05 k_i and k_{i+2} > k_i^(1+δ) for their successive positions in Theorem 1 are outside this selection.
 - `common_repeats` — Theorem 3, small targets. One list with O((log X)²) entries through X and one δ > 0 suffice to write every sufficiently small positive real as an infinite Mersenne subsum with a second copy allowed only on the list. Repeats i < j satisfy j > i^(1+δ) and each representation uses O(log log X) repeats through X.
 - `signed` — Theorem 5, existence. For every rational x of even reduced denominator with 0 < x < W there are disjoint infinite selections whose sums are Liouville numbers and whose first sum minus the second equals x.
 
@@ -43,6 +43,9 @@ P. Erdős, [On arithmetical properties of Lambert series](https://www.renyi.hu/~
 ## Unconditional results
 
 - `RareRepeats.hole` — Every closed interval of length 0 < s ≤ 1 contains a closed interval of length s²/8192 at distance at least s²/8192 from any one prescribed translate of the ordinary subsum set. Lemma 11.
+
+**Shared hypotheses for both bounds (Theorem 4).** Fix η > 0. Assume every sufficiently small positive dyadic has a representation with at most two copies of each term. There is one cutoff H for all these representations. Each repeated index i ≥ H belongs to E and every later repeat j satisfies j > i^(1+η).
+
 - `RareRepeats.local_bound` — For every δ > 0 and all sufficiently large integers n, E contains at least η log₂ n − 1 − δ positions in (n, 2n]. Theorem 4, first inequality.
 - `RareRepeats.total_bound` — For all sufficiently large real X, E contains at least (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions in [1, X]. Theorem 4, second inequality.
 

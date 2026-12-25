@@ -1,10 +1,12 @@
 version: v0.4
 project:
   name: Sparse binary digits and rare repetitions in Mersenne subsums
-  description: Lean proves the interval lemma and both lower bounds on common lists. The construction
-    with separated repeats assumes a prime number theorem error bound. The sparse binary and divergence
-    results and the existence of disjoint Liouville pairs assume that bound and a dyadic approximation
-    estimate for irrational thin subsums.
+  description: Both lower bounds apply under these hypotheses. Fix η > 0. Assume every sufficiently small
+    positive dyadic has a representation with at most two copies of each term. There is one cutoff H for
+    all these representations. Each repeated index i ≥ H belongs to E and every later repeat j satisfies
+    j > i^(1+η). The construction of separated repeats assumes a prime number theorem estimate. The count
+    and locations of binary ones, divergence and disjoint Liouville pairs also use a dyadic approximation
+    estimate. The two stronger inequalities between successive binary positions are outside the selection.
   authors:
   - twinheterodox
   license: Apache-2.0
@@ -98,7 +100,12 @@ status:
     existence of disjoint Liouville pairs assume that bound and a dyadic approximation estimate for irrational
     thin subsums. The stronger quantitative mass estimate, larger repeat targets, the prescribed grid
     formula and exponent, higher powers, and the multiplicity and avoidance refinements for signed differences
-    are outside this selection. Only the separate Challenge uses statement placeholders.
+    are outside this selection. Only the separate Challenge uses statement placeholders. Fix η > 0. Assume
+    every sufficiently small positive dyadic has a representation with at most two copies of each term.
+    There is one cutoff H for all these representations. Each repeated index i ≥ H belongs to E and every
+    later repeat j satisfies j > i^(1+η). The selected binary digit conclusions are the count and eventual
+    location of the ones. The eventual inequalities k_{i+1} > 1.05 k_i and k_{i+2} > k_i^(1+δ) for their
+    successive positions in Theorem 1 are outside this selection.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -140,6 +147,11 @@ fidelity:
     of 2^i times the sum. The common list uses dyadic cells and selects a prime if available. The stronger
     quantitative mass estimate, larger repeat targets, the prescribed grid formula and exponent, higher
     powers, and the multiplicity and avoidance refinements for signed differences are outside this selection.
+    Fix η > 0. Assume every sufficiently small positive dyadic has a representation with at most two copies
+    of each term. There is one cutoff H for all these representations. Each repeated index i ≥ H belongs
+    to E and every later repeat j satisfies j > i^(1+η). The selected binary digit conclusions are the
+    count and eventual location of the ones. The eventual inequalities k_{i+1} > 1.05 k_i and k_{i+2}
+    > k_i^(1+δ) for their successive positions in Theorem 1 are outside this selection.
 review:
   status: self-assessed
   notes: Lean and Mathlib are pinned to 4.36.0. The Challenge states the results independently of the
@@ -151,11 +163,18 @@ alignment:
     lean: RareRepeats.hole
     module: RareRepeatsSolution
     status: proved
-  - source: Theorem 4, first inequality
+  - source: Theorem 4, first inequality. Fix η > 0. Assume every sufficiently small positive dyadic has
+      a representation with at most two copies of each term. There is one cutoff H for all these representations.
+      Each repeated index i ≥ H belongs to E and every later repeat j satisfies j > i^(1+η). For every
+      δ > 0 and all sufficiently large integers n, E contains at least η log₂ n − 1 − δ positions in (n,
+      2n].
     lean: RareRepeats.local_bound
     module: RareRepeatsSolution
     status: proved
-  - source: Theorem 4, second inequality
+  - source: Theorem 4, second inequality. Fix η > 0. Assume every sufficiently small positive dyadic has
+      a representation with at most two copies of each term. There is one cutoff H for all these representations.
+      Each repeated index i ≥ H belongs to E and every later repeat j satisfies j > i^(1+η). For all sufficiently
+      large real X, E contains at least (η/2)(log₂ X)² − (3 + 3η/2) log₂ X positions in [1, X].
     lean: RareRepeats.total_bound
     module: RareRepeatsSolution
     status: proved
@@ -169,11 +188,14 @@ alignment:
     hypotheses:
     - PrimeEstimate. For θ(x) the sum of log p over primes p ≤ x, every ε > 0 satisfies |θ(x) − x| (log
       x)² ≤ εx for all sufficiently large real x.
-  - source: Theorem 1 and the divergence consequence of Proposition 2. After any finite initial decisions,
-      continuum many distinct Liouville sums have O(log log X) binary ones through X. All sufficiently
-      late ones can be required to lie among primes, among squares or on one fixed list as in the repeat
-      result. The selected exponents in each sum have divergent reciprocal sum. The same fixed list works
-      for both constructions.
+  - source: The count and eventual locations of binary ones in Theorem 1 and the divergence consequence
+      of Proposition 2. After any finite initial decisions, continuum many distinct Liouville sums have
+      O(log log X) binary ones through X. All sufficiently late ones can be required to lie among primes,
+      among squares or on one fixed list as in the repeat result. The selected exponents in each sum have
+      divergent reciprocal sum. The same fixed list works for both constructions. The selected binary
+      digit conclusions are the count and eventual location of the ones. The eventual inequalities k_{i+1}
+      > 1.05 k_i and k_{i+2} > k_i^(1+δ) for their successive positions in Theorem 1 are outside this
+      selection.
     lean: RareRepeats.listed
     module: RareRepeatsSolution
     status: conditional
