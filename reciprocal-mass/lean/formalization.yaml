@@ -27,6 +27,13 @@ sources:
   license: CC-BY-4.0
   note: Theorem 1, the polynomial-mass consequence following Theorem 2, Section 2.1 and the indicated
     cases of Corollary 3. The independent AI reviewer proposed the composite example in Section 2.1.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/00c263ff11582d777c3cfa222ecdbfcd77471b2c/coprime-fibonacci-lucas/lean/CoprimeSums
+  relationship: builds-on
+  note: Sample adapts the progression counts from CoprimeSums.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/ccb6f0e7ae511351a5a24dac88c8b9b85c39e50a/ordered-prime-lambert-sums/lean/PrimeWords
+  relationship: builds-on
+  note: Expansion adapts the series expansion and tail bounds from PrimeWords.
 status:
   scope: Lean proves the reciprocal mass bound, a localized bound for polynomial mass, the dilation criterion
     at lower normalized mass zero, the fresh-prime consequence and the composite example including counting,

@@ -47,6 +47,14 @@ sources:
     one coordinate each, let 0 ≤ g ≤ v be edge weights. If every subproduct of the doubled v edges has
     mean within η of one and the product of the g edges has mean at most η, there are deletion sets covering
     every tuple with deleted g mass at most ε on each edge.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/8b4f784a1eb93c2dd57edaf1a9309e0db9540f5d/reciprocal-mass/lean/ReciprocalMass
+  relationship: builds-on
+  note: Expansion, Sample and Allowed adapt the series expansions, progression counts and reciprocal sum
+    estimate from Reciprocal mass.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/blob/e8cccdc506d3cc83f84038ac1bdb0da6571eea96/arbitrary-prime-pair-subseries/lean/PrimePairs/Digits.lean
+  relationship: builds-on
+  note: Strings adapts digit packing and image counting from PrimePairs.Digits.
 status:
   scope: Lean proves the prime coloring in the abstract and the Boolean covering and odd face results.
     It derives all three variation bounds in the abstract from the relative hypergraph removal lemma of

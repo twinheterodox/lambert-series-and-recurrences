@@ -35,6 +35,13 @@ sources:
     integers N and F, any finite set of distinct primitive Dirichlet characters of conductors at most
     F and any complex coefficients u, the sum over the characters of the squared absolute values of ∑_{n=1}^N
     u(n)χ(n) is at most C(N + F²) ∑_{n=1}^N |u(n)|².
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/8b4f784a1eb93c2dd57edaf1a9309e0db9540f5d/reciprocal-mass/lean/ReciprocalMass
+  relationship: builds-on
+  note: The proofs adapt support counts and congruences from Reciprocal mass.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation
+  relationship: builds-on
+  note: The proofs adapt sampling and sieve estimates from Variation.
 status:
   scope: Lean proves the two explicit relations directly. Assuming the multiplicative large sieve, it
     proves color independence, the criteria for both signs and sparse changes, the polynomial search and
