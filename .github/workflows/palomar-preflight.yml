@@ -1,0 +1,22 @@
+name: Palomar preflight for mersenne-subsums
+
+on:
+  push:
+    branches: [palomar-preflight-chain-47a98fe]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 47a98feb45b3f909fb648ba20d17be7cf9c71971
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain47a98fe
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"mersenne-subsums/lean","comparator_config_path":"mersenne-subsums/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
