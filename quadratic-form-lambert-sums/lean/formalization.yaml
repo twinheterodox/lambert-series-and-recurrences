@@ -86,6 +86,10 @@ sources:
   type: paper
   relationship: background
   note: corrected version, Proposition 2.1, p. 3. Used for Ramification.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/c3cce3de7ada839b8d48dcb43e2a7a24dfda5ab0/lambert-sums-over-power-classes/lean/PowerClasses
+  relationship: adapts
+  note: FormPrimes/Power adapts the polynomial prime search and its dependencies from PowerClasses.
 status:
   scope: Lean proves the prime multiplier lemma. Under explicit literature hypotheses it establishes exact
     cancellation, eventual cancellation after sparse edits, positive prime density for every pattern and
@@ -118,7 +122,8 @@ automation:
   notes: The first entry covers the mathematical work reported in the paper. The second covers the subsequent
     Lean formalization.
 fidelity:
-  divergences: Lemma 3 retains its stated hypotheses. A test stores the modulus minus one. Theorem 1 uses
+  divergences: Lemma 3 follows by restricting to positive n and p. Lean permits all integers n and
+    integer primes p of either sign. A negative p reverses the sign of a nonzero represented value. A test stores the modulus minus one. Theorem 1 uses
     arbitrary finite index sets and a splitting filter. A subpower edit bound for every exponent absorbs
     the implied constant by halving the exponent. Independence with 1 is stated by requiring all nonconstant
     coefficients to vanish whenever the combination is rational. For Theorem 8 inertia groups separate

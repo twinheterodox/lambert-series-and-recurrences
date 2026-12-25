@@ -6,7 +6,7 @@ Lean proves the prime multiplier lemma. Under explicit literature hypotheses it 
 
 ## Results
 
-- `prime_invariance` — Lemma 3 is proved as stated. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv² be a prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence includes primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes.
+- `prime_invariance` — Lemma 3 is the positive-value case of this result. Lean allows any integer n and an integer prime p of either sign. A negative p reverses the sign of n when n is nonzero. For Q(x,y) = ax² + cxy + dy² and Δ = c² − 4ad, let p = u² − Δv² be an integer prime that does not divide 2Δ. Then Q represents n if and only if it represents pn. The equivalence includes primitive representations and, when u ≡ 1 and v ≡ 0 modulo m, any prescribed pair of residue classes.
 - `cancellation` — Theorem 1. At any integer base b ≥ 2 a finite rational combination of selection sums at positive powers of b is rational exactly when the weights cancel at every positive exponent over b. The value must then be zero.
 - `edited` — Theorem 1 with edits. Allow independent changes at Xᵒ⁽¹⁾ exponents through X in each selection. Rationality is equivalent to vanishing of the edited weights at all sufficiently large exponents.
 - `squarefree_independence` — Theorem 7, squarefree family. The sums over values of x² + ky² for all positive squarefree integers k and all positive powers of b are linearly independent over the rationals together with 1, even after independent subpower changes.
