@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-26",
+  "entry_point": "paper/typical-mersenne-shifts.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 12,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/typical-mersenne-shifts.tex": "f9845599454cfd4aa7a4e556d1ebc565ce298b6a4ca5f35b360c68edc5d299e5",
+    "output/pdf/typical-mersenne-shifts.pdf": "a317da7e9da5573124ed4e56cbfe2633e06df540478a60cfd5e4da50dd15e5e0",
+    "output/pdf/typical-mersenne-shifts-checks.zip": "950a55cd919099d8409c3999c78ba43983eebd3e34d83a94bc46dcf23a3caa4f"
+  }
+}

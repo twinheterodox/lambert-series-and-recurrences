@@ -1,0 +1,13 @@
+Gap enclosures and strict separations: 648
+The second-digit gap at t = 9/8 contains 1/3.
+Table row m = 10 verified at 10 decimal places.
+Table row m = 11 verified at 10 decimal places.
+Table row m = 12 verified at 10 decimal places.
+Disjoint failure intervals for m = 10, 11, 12: 126
+Disjoint failure intervals for m = 18, 19, 20: 126
+Disjoint failure intervals for m = 26, 27, 28: 126
+Endpoint roots enclosed: 756
+Odd label counts and partial sums through k = 16 agree.
+Single and tail probability constants: 18/35 24/35
+Limiting conditional mass at 3/2: 35/48
+Limiting probability of first failure at offset zero: 3/4
