@@ -1,0 +1,9 @@
+58 intervals cover first failures 33 through 1355712646745076480
+1353 factorizations, 2627 full-order witnesses
+222 required ones before folding into the word
+period 100003: 31 zeros, 223 ones, 99749 free
+29 centers, 130 numerators, 2 signs, 256 steps
+prefix 101: 128 centers, 160 numerators, 2 signs, 256 steps
+510 prefixes through length 8, 4080 endpoint and phase checks
+96 planted gaps detected, 1819 definite and 7045 uncertain states
+All checks passed.

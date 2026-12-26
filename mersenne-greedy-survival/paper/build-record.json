@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-26",
+  "entry_point": "paper/mersenne-greedy-survival.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 17,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/mersenne-greedy-survival.tex": "0d07fcea6dadfe7b649b5eafae55741e3ec3eaa951be38d54775696acad57138",
+    "output/pdf/mersenne-greedy-survival.pdf": "c27d144ec4f39b54cbf91af7d12c0894f442b0385c92d60b1f02760e1e3ddb88",
+    "output/pdf/mersenne-greedy-survival-checks.zip": "e8749267f5095e4b778fa3c8b72674ac85d062867c2e46294d477b3decdac98f"
+  }
+}

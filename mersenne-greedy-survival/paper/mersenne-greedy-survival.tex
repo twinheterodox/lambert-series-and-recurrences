@@ -1,0 +1,1412 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={The Mersenne subsum test at every polynomial depth},
+ pdfsubject={Rational targets in Erdős problem 257}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\bits}{\mathcal B}
+\newcommand{\fracpart}[1]{\left\{#1\right\}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\err}{\mathord{?}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries The Mersenne subsum test at every polynomial depth\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Can an infinite subsum of \(E=\sum_{n\ge1}1/(2^n-1)\) be rational?
+We prove that among reduced fractions in \([0,E]\) of denominator at
+most \(Q\), the proportion that pass the first
+\(\lfloor(\log_2 Q)^B\rfloor\) steps of the greedy subsum test tends
+to \(1/E=0.622395\ldots\) for every fixed power \(B>1\). Hong obtained this
+limit for powers below \(5/2\). We prove the same limit for almost
+every exact denominator and along both sequences \(2(2^D\pm1)\).
+Even after prescribing the initial greedy decisions, we find long
+runs of consecutive odd numerators that work for both signs at once.
+We also certify \(2^{60}\) steps for \(2^{-32}\). Whether the search
+for \(2^{-32}\) ever fails remains open.
+\end{abstract}
+
+\section{When can we reject a rational?}\label{sec:intro}
+Try to make \(2^{-32}\) by adding distinct terms of the series
+\[
+     E=1+\frac13+\frac17+\frac1{15}+\cdots
+       =\sum_{i\ge1}\frac1{2^i-1}=1.60669515\ldots\, .
+\]
+The first 32 terms are all too large. We must take the next one, since
+the sum of all terms after it is too small. We continue greedily, taking
+each term if it does not exceed the current remainder. If the remainder ever falls
+strictly between a term and the sum of all later terms, taking the term
+overshoots and skipping it leaves us short. Since every earlier choice
+was forced, this would rule out every representation of \(2^{-32}\).
+How long can we go without hitting such a gap?
+
+We will check the first \(2^{60}\) steps (more than \(10^{18}\))
+with just 58 inequalities. There is a reason to look so far. Every
+finite sum has odd reduced denominator. If the test for \(2^{-32}\) never
+fails, the terms it selects will give an infinite rational subsum, answering
+Erd\H{o}s problem~257 \cite{Bloom} in the negative. In 1968 Erd\H{o}s
+thought a rational subsum likely for some integer base \(t\ge2\)
+\cite[p.~222, (2)]{E68}. For base two, Erd\H{o}s and Graham later
+suggested that every infinite subsum might be irrational
+\cite[p.~62]{EG}. See also \cite[p.~105]{E88} and the history in
+\cite[Section~2]{KT}.
+
+Our main question is how much evidence a long run gives for an infinite
+expansion. Take a reduced fraction uniformly from those in \([0,E]\)
+of even denominator at most \(Q\). Give the test as many steps as any
+fixed power of the number of bits in \(Q\). We prove that the probability
+of getting that far tends to \(1/E=0.622395\ldots\), however large the
+power. The same limit holds if both parities are allowed. Thus even if
+every one of the even-denominator targets eventually fails, no polynomial
+in the bit length of the denominator bounds the time to rejection.
+
+\subsection{The test and the counting measure}
+Write
+\[
+  w_i=\frac1{2^i-1},\qquad
+  T_i=\sum_{h>i} w_h=\sum_{d\ge1}\frac{2^{-di}}{2^d-1},
+  \qquad T_0=E .
+\]
+The formula for \(T_i\) follows by expanding each \(w_h=\sum_{d\ge1}2^{-dh}\).
+Comparison term by term gives, for \(i\ge1\),
+\begin{equation}\label{eq:tail}
+ 2^{-i}<T_i=2^{-i}+O(4^{-i}),\qquad
+ \tfrac23\,4^{-i}\le w_i-T_i<2\cdot4^{-i}.
+\end{equation}
+Before step \(i\) the remainder belongs to \([0,T_{i-1}]\).
+Skip \(w_i\) if the remainder is at most \(T_i\), take it if the remainder
+is at least \(w_i\), and reject otherwise. The endpoints are allowed.
+Passing forever is equivalent to being a subsum since \(T_i\to0\).
+
+\newpage
+A \emph{prefix} of length \(m\) specifies the first \(m\) decisions to
+skip or take. With \(P\) the sum taken, its interval is
+\(J_P=[P,P+T_m]\). Write \(K_m\) for the union of these \(2^m\) disjoint
+intervals and \(K=\bigcap_m K_m\). Then \(K\) is nowhere dense and
+\begin{equation}\label{eq:length}
+                    |K|=\lim_{m\to\infty}2^m T_m=1,
+\end{equation}
+where bars denote Lebesgue measure. This is the strict-tail case of the
+classical subsum construction \cite[p.~251]{Kakeya},
+with the measure formula credited by Nitecki \cite[Theorem~4]{Nitecki}
+to Hornich \cite{Hornich}. For these weights see
+Kova\v{c} and Tao \cite[Remark~4.1]{KT}, Cook \cite[Theorem~1.8]{Cook}
+and Ringer \cite[Remark~9.11]{Ringer}.
+
+Normalize each count on the real line to give mass one to \([0,1)\).
+For reduced fractions of exact denominator \(q\), the measure is
+\[
+        \mu_q=\frac{1}{\varphi(q)}
+             \sum_{\substack{a\in\Z\\(a,q)=1}}\delta_{a/q},
+\]
+where \(\delta_x\) is unit mass at \(x\) and \(\varphi\) is Euler's totient.
+For a family of denominators we give each reduced fraction the same
+mass, dividing by the sum of the totients. In particular the two
+aggregate counts use either all \(q\le Q\) or all even \(q\le Q\).
+
+\subsection{The main results}
+In what follows \(\log\) is natural, \(\log_2\) is binary, and \(D\)
+is the bit-length parameter. Fix \(B>1\) and put \(N=\lfloor D^B\rfloor\).
+We give an error bound with any fixed exponent \(0<\beta<1\).
+For a measure \(\mu\), the estimate to be proved is
+\begin{equation}\label{eq:local}
+     \mu(K_n\cap J_P)=2^{-m}\big(1+O(2^{-D^\beta})\big)
+         \qquad(m\le n\le N).
+\end{equation}
+It holds simultaneously for every prefix of the indicated length \(m\).
+Constants may depend on fixed exponents. We write \(f\ll g\) or \(g\gg f\)
+for \(f=O(g)\). A bound \(D^{o(1)}\) means
+\(O_\epsilon(D^\epsilon)\) for every \(\epsilon>0\).
+
+\begin{theorem}[Counting rational targets]\label{thm:main}
+Take \(D=\log_2 Q\) and \(m=\lfloor D/\log D\rfloor\).
+Estimate \eqref{eq:local} holds in the following cases.
+\begin{enumerate}
+\item For each aggregate count. Here one may also take
+      \(m=\lfloor cD\rfloor\) for any fixed \(0<c<1/B\).
+\item For \(\mu_q\) for all but at most \(Q^{1-1/B+o(1)}\) integers
+      \(q\in[Q/2,Q]\).
+\item For \(\mu_{2p}\) for all but at most \(Q^{o(1)}\) primes
+      \(p\in[Q/2,Q]\).
+\end{enumerate}
+\end{theorem}
+
+Summing over the \(2^m\) prefixes gives total mass \(1+O(2^{-D^\beta})\).
+For each measure here \([0,E]\) has mass \(E+o(1)\) by elementary
+interval counting, as detailed in Section~\ref{sec:fourier}. This gives
+the proportion in the introduction. The individual estimates even hold
+for every translate of the indicated sets of fractions, with the same
+exceptional denominators.
+
+An exceptional set of the size in part~2 could contain every denominator
+of the form \(2(2^D-1)\). These arise naturally in binary expansions.
+Write a zero after the binary point and then repeat a word of \(D\) bits.
+Each bit appears about \(D^{B-1}\) times by depth \(N\). One might expect
+that the repetitions make it much easier to detect an impossible target.
+In fact we obtain the same estimate at \emph{every} sufficiently large
+word length.
+
+\begin{theorem}[Repeating and complemented words]\label{thm:grid}
+Let \(D\) be an integer, fix \(\beta<\alpha<1\), and take
+\(m=\lfloor D^\alpha\rfloor\) and \(H=\lceil D^\beta\rceil\).
+For either \(b=2^D-1\) or \(b=2^D+1\), estimate \eqref{eq:local} holds
+uniformly for all translates of \(\mu_q\) whenever
+\[
+                         b/\gcd(b,q)\le 2^H .
+\]
+In particular it holds for the exact denominators \(q=2b\).
+\end{theorem}
+
+A high proportion of successes need not give a long uninterrupted run.
+We can find the same run of odd numerators for both signs, even if
+we specify how every search in the run must begin. Let \(\wt(a)\)
+count the ones in the binary expansion of \(a\).
+
+\begin{theorem}[Common runs with prescribed decisions]\label{thm:runs}
+Fix \(\beta<\alpha<1\). For all sufficiently large integers \(D\),
+choose integers \(1\le h_0\le\lceil D^\beta\rceil\) and
+\(0\le r\le\lfloor D^\alpha\rfloor\). Prescribe any first \(r\)
+greedy decisions. There is a positive odd center \(a<2^{D+2}\) with
+\[
+        (a,2^{2D}-1)=1,\qquad \wt(a)\le r+h_0D^{o(1)}
+\]
+such that all the following targets begin with those decisions and
+pass through step \(N\).
+\begin{equation}\label{eq:run}
+       \frac{a+2h}{2(2^D-1)},\quad
+       \frac{a+2h}{2(2^D+1)}
+       \ \in K_N\qquad (h\in\Z,\ |h|\le 2^{h_0}).
+\end{equation}
+
+Write \(a\) in \(D+2\) bits, allowing leading zeros. We can protect
+an initial block of at most \(r+h_0D^{o(1)}\) bits and the final one,
+and mark at most \(h_0D^{o(1)}\) positions in between. Keep the
+protected bits fixed. Among the intervening bits we may change
+any number of unmarked bits and up to \(h_0\) marked bits without
+losing the prescribed decisions or survival in \eqref{eq:run}.
+If the prescription consists only of skips,
+including \(r=0\), all these centers can be taken below \(2^D-1\).
+\end{theorem}
+
+The coprimality and weight bounds concern the chosen center alone.
+Every target still has even reduced denominator. The extra leading
+bits are necessary in general. Taking the first term forces both
+central fractions to be at least one, so \(a\ge 2(2^D+1)\).
+For \(D=16\), take any odd numerator from \(155617\) to \(155935\).
+With either denominator \(131070\) or \(131074\) the search begins
+by taking \(1\), skipping \(1/3\) and taking \(1/7\). It passes through
+step \(256\). We return to this example in Section~\ref{sec:free}.
+
+A separate calculation takes us much further for the opening example.
+
+\begin{proposition}[A finite certificate]\label{prop:finite}
+For every integer \(k\ge32\), the target \(2^{-k}\) passes the first \(2^{60}\) decisions.
+Moreover, one can fix just \(254\) bits of a word \(w\) of length
+\(100003\) so that all \(2^{99749}\) completions give distinct targets
+\(0.0\overline w\) in base two that pass this many decisions.
+All have even reduced denominator and least eventual binary period \(100003\).
+\end{proposition}
+
+\subsection{Earlier work and the argument}
+Ringer \cite[Remark~9.11]{Ringer} gave the proportion \(1/E\) by taking
+two limits, first sending \(Q\) to infinity at fixed depth and then
+letting the depth grow. Counting the \(2^n\) intervals separately
+costs \(O(2^n Q^{-1}\log Q)\) in the normalized aggregate count.
+Even a quadratic depth in \(\log Q\) is far beyond the useful range
+of this estimate.
+
+Hong \cite[Theorem~1]{HongCount} reached \(2<B<5/2\) in a single limit
+with relative error \(O(m^{-7})\) for each prefix of length \(m\).
+Here \(m=\lfloor D/64\rfloor\) for the aggregate counts and
+\(m=\lfloor D/\log D\rfloor\) for almost all denominators twice a prime.
+Hong's other
+exact-denominator theorem \cite[Theorem~1]{HongExact} works uniformly
+for \emph{every} odd \(b\) in \(q=2^{s+1}b\) through
+\(\lfloor s^2/(100\log s)\rfloor\) steps for \(s\ge10^6\).
+Our theorems leave that uniform question open at higher powers.
+For a fixed positive rational \(x\), our earlier result
+\cite[Theorem~2]{Fixed} gives survival of \(x/2^s\) through
+\(\lfloor s^{1+\delta(x)}\rfloor\) for all sufficiently large \(s\)
+and some \(\delta(x)>0\). Theorems~\ref{thm:main}--\ref{thm:runs}
+allow the targets to vary. Under a uniform Hardy--Littlewood hypothesis
+Hong \cite[Theorem~7 and Corollary~16]{HongUHL} obtains the proportion
+\(1/E\) for membership in \(K\) itself.
+
+Our starting point is Hong's calculation of earlier decisions from short
+blocks of the target's binary expansion \cite[Sections~2--4]{HongCount}.
+The cost comes from branching. One earlier decision can contribute
+to the block under inspection, and that decision in turn can depend
+on many earlier ones. We allow each calculation to return an undecided
+answer. An undecided bit that enters ten places late changes the scaled
+reading by at most \(2^{-11}\). In estimating the probability of uncertainty,
+successive delays give multiplicative savings. We therefore bound the
+\emph{total} delay along a chain of earlier decisions.
+
+This change has two consequences. We can test a whole interval of
+steps using just \(D^{o(1)}\) bits at a well-chosen later position
+and its dependencies. A definite answer rules out a first failure
+anywhere in the interval. We can also choose many such tests using
+disjoint bits. A first failure forces every test to be undecided.
+This yields the error in \eqref{eq:local}. Repetition presents a further
+difficulty. Inside one test, only a position and the earlier calculations
+on which it depends need separate bits. Section~\ref{sec:collisions}
+uses this distinction to treat every period.
+
+\section{Checking \texorpdfstring{\(2^{60}\)}{2 to the power 60} steps with 58 inequalities}\label{sec:finite}
+
+The first example illustrates how a single observation can rule out a
+whole range of first failures. We use the reading of a failure from
+\cite[Section~2]{Fixed} in the following form due to Hong
+\cite[Lemma~1]{HongSelected}. For \(s>m\) put
+\[
+ d_m(s)=\#\{i:i\mid s,\ m<i<s\},\qquad
+ C_m(y)=\sum_{j\ge1}2^{-j}d_m(y+j).
+\]
+Write \(\langle t\rangle\) for the representative of \(t\bmod 1\) in
+\((0,1]\). In particular \(\langle0\rangle=1\).
+
+\begin{lemma}[Hong]\label{lem:hong}
+Suppose \(x\) has passed through \(m\) with prefix sum \(P\). If its
+first failure is at \(n>m\), then
+\[
+        \langle 2^y(x-P)\rangle<C_m(y)\qquad(n\le y<2n).
+\]
+\end{lemma}
+
+\begin{proof}
+At the failure take \(w_n\) anyway, and take nothing later. This gives
+a sum \(x+e\) with
+\begin{equation}\label{eq:excess}
+                 0<e<w_n-T_n<w_n-2^{-n}.
+\end{equation}
+Expand the terms selected after \(m\) as binary series. Multiplication
+by \(2^y\) makes all contributions through place \(y\) integral. The
+rest have total \(R\le C_m(y)\), since an index contributing at \(y+j\)
+divides \(y+j\) and is at most \(n\le y\).
+The contributions at \(2n,3n,\ldots\) alone give
+\(R\ge 2^y(w_n-2^{-n})>2^ye\). Hence \(R-2^ye\) is a strictly
+positive representative of \(2^y(x-P)\) modulo one. The least such
+representative is at most \(R-2^ye<C_m(y)\).
+\end{proof}
+
+\subsection{The first check by hand}
+
+Take \(m=32\). For any \(0<x\le2^{-32}\) the first 32 decisions are
+skips. A failure between steps 33 and 54 would give
+\(\langle 2^{54}x\rangle<C_{32}(54)\).
+None of \(55,\ldots,60\) has a proper divisor exceeding 32.
+For later terms we use the simple bound
+\begin{equation}\label{eq:tailcert}
+  2^J C_m(y)
+   \le \sum_{j=1}^J 2^{J-j}d_m(y+j)
+          +2\big(\lfloor\sqrt{y+J}\rfloor+3\big).
+\end{equation}
+Indeed, \(d_m(v)\le2\sqrt v\), and for \(h\ge1\) we have
+\(\sqrt{y+J+h}\le\lfloor\sqrt{y+J}\rfloor+1+h\).
+Sum with weights \(2^{-h}\). Thus \(C_{32}(54)\le20/64<1/2\).
+If bit 55 of \(x\) is one, then \(\langle2^{54}x\rangle\ge1/2\).
+This eliminates all 22 possible failure steps. The same conclusion
+holds for \(x=2^{-32}\), since the representative is then 1.
+
+\subsection{The remaining checks}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Each row of the certificate gives positive integers \(y,r,J\) for
+which the right side of \eqref{eq:tailcert} is at most
+\(2^J-2^{J-r}\), with \(m=32\). Thus it suffices to put ones in
+positions \(y+1,\ldots,y+r\) of \(x\). The first rows have
+\((y,r)=(54,1),(108,1),(216,2),(420,3)\).
+Starting at \(u=32\), every successive \(y\) satisfies
+\[
+                       u<y\le2u+1.
+\]
+It therefore covers every possible first failure in \((u,y]\), after
+which we replace \(u\) by \(y\). The last value is
+\(1\,355\,712\,646\,745\,076\,480>2^{60}\).
+
+For \(x=2^{-k}\), \(k\ge32\), the first \(k\) decisions are skips.
+If a later step \(n\) were the first failure in the covered range,
+its row would have \(y\ge n>k\), whence \(\langle2^yx\rangle=1\).
+This contradicts Lemma~\ref{lem:hong} with \(m=32\).
+
+For \(x=0.0\overline w\), put zeros in the first 31 positions of \(w\)
+and a one in its last position. This gives \(0<x<2^{-32}\).
+Place \(y+j\) of \(x\) reads position \(1+((y+j-2)\bmod 100003)\)
+of \(w\). The 58 rows require 222 ones at distinct positions, all
+disjoint from the 32 positions already fixed. This leaves \(99749\)
+bits free. The word is nonconstant and its length is prime, so its
+least period is \(100003\). If \(a\) is its integer value, the target is
+\(a/(2(2^{100003}-1))\) with \(a\) odd. This also proves distinctness
+and the assertion about reduced denominators.
+
+The integer checks in the verification archive establish the numerical
+claims about the rows. The checker verifies all 1353 factorizations
+of \(y+j\), lists the divisors, and checks the scaled inequality and
+the coverage. For primes \(p\ge1000\) it uses 2627 recursive certificates
+of the type introduced by Pratt \cite{Pratt}, as described in
+\cite[pp.~1--2]{WN}. Each supplies a proved factorization of \(p-1\)
+and an integer \(g\) satisfying
+\[
+       g^{p-1}\equiv1\pmod p,\qquad
+       g^{(p-1)/l}\not\equiv1\pmod p
+               \quad\text{for every prime }l\mid p-1.
+\]
+The order is therefore \(p-1\), forcing all nonzero residues to be
+units. The recursion starts with trial division below 1000.
+\end{proof}
+
+The search for large \(y\) favored values for which
+\((y+j)/j\) is prime for \(1\le j\le 4\) or \(5\).
+Small early divisor counts matter most because each successive weight
+halves. The certificate needs no assertion that such patterns recur.
+Hong \cite[Theorem~5]{HongSelected} treats the different target \(1/2\)
+through \(2^{54}+80\) steps by determining which divisors contribute.
+Our example uses his bound with \emph{all} eligible divisors.
+
+\section{A test that can leave earlier decisions open}\label{sec:test}
+
+To count many rational targets at once we need observations whose
+outcomes are predictable in distribution. A bound on all divisors can
+lose the information that many corresponding terms were skipped.
+We will keep as much of that information as we can recover cheaply.
+
+Set
+\[
+     X=2N,\qquad L=\lceil102\log_2 X\rceil,\qquad
+     20L\le m\le N,\qquad I_P=[P,P+2^{-m}).
+\]
+The inner interval \(I_P\) differs from \(J_P\) by length \(O(4^{-m})\).
+If \(x\) is uniform in \(I_P\), the fractional part of \(2^m x\)
+is uniform in \([0,1)\). All binary digits after position \(m\) are
+therefore independent fair bits, even when \(P\) is not dyadic.
+
+\subsection{What one reading can tell us}
+
+Let \(f_i\) denote a decision, with \(1\) meaning take. Its term writes
+a copy of \(f_i\) at each of \(i,2i,3i,\ldots\) in the binary sum
+before carrying. This is the divisor expansion of a Lambert series
+used by Erd\H{o}s \cite[pp.~63--64]{E48}, \cite[p.~222, (1)]{E68}.
+To read position \(v\), multiply
+by \(2^{v-1}\) and work modulo one. The primary contributions from
+\(v\) onwards give
+\begin{equation}\label{eq:primary}
+        A_v=\sum_{i\ge v}2^{v-1-i}f_i
+           \ \in\ [f_v/2,(f_v+1)/2].
+\end{equation}
+To identify the half containing \(A_v\) we need to subtract the extra
+copies from earlier decisions. For instance, if \(v=2i-3\), a copy
+of \(f_i\) at \(2i\) contributes \(1/16\). If \(f_i\) is unknown,
+an error allowance of \(1/16\) covers either answer. If we try to
+determine \(f_i\), a copy five places late in that calculation
+has undergone a total delay of eight places along this chain.
+We charge those eight places to a single allowance \(L\).
+
+We group possible first failures \(m<n\le N\) into bands
+\begin{equation}\label{eq:band}
+        t\le n<1.1t,\qquad t=m(1.1)^a,\quad a=0,1,\ldots,\quad t\le N.
+\end{equation}
+For each band we will choose one or more integers \(y\in[1.25t,1.4t]\).
+If the first failure is at \(n\) in this band, append a one at \(n\)
+and zeros afterwards as in Lemma~\ref{lem:hong}. Now \(A_y=0\), and
+the error from the excess in \eqref{eq:excess} is still tiny even after
+multiplication by \(2^{y-1}\). Thus the same \(y\) can test a whole
+band. It need only tell us whether zero is possible.
+
+\subsection{The calculation}
+
+Write \(x\equiv z+\theta\pmod1\). Normally \(z\) is the fractional part
+of \(x\) and \(\theta=0\). On a translated grid we read bits of the
+untranslated \(z\) and add the phase from \(\theta\) exactly. This
+avoids having to follow carries in the addition of \(\theta\).
+
+A state \((v,s)\), where \(m<v\le X\) and \(0\le s\le L\), returns
+\(0,1\) or \(\err\). The last symbol means undecided. Start at
+\((y,L)\). At \((v,s)\) use all children
+\begin{equation}\label{eq:edge}
+       (i,s-j),\qquad i=(v+j)/d>m,\quad d\ge2,\quad 0\le j\le s,
+\end{equation}
+where \(d,j,i\) are integers. Such an edge represents the copy at
+\(di=v+j\). We have \(i\le(v+L)/2<v\), so the procedure terminates.
+The positions inspected are independent of the answers.
+
+Let \(U_v=2^{-L}\lfloor2^L\{2^{v-1}z\}\rfloor\), the block of \(L\)
+bits starting at \(v\), read as a fraction. Use the terminating
+expansion at dyadic points. Form
+\begin{equation}\label{eq:state}
+ \begin{split}
+ Z_v&=U_v+2^{v-1}(\theta-P)
+                 -\sum_{\text{children returning }1}2^{-1-j},\\
+ R_v&=8X2^{-s}+\sum_{\text{children returning }\err}2^{-1-j}.
+ \end{split}
+\end{equation}
+Here \(Z_v,R_v\) depend on \(s\) as well. Return \(\err\) if the
+closed interval \([Z_v-R_v,Z_v+R_v]\) meets \(\tfrac12\Z\).
+Otherwise its image modulo one lies in one open half. Return \(0\)
+in the lower half and \(1\) in the upper half.
+
+\begin{lemma}[Detection]\label{lem:detect}
+If \(x\in I_P\) first fails in the band \eqref{eq:band}, every test
+\((y,L)\) for that band returns \(\err\).
+\end{lemma}
+\begin{proof}
+Use the overshooting word \(f\) above. We show by induction in \(v\)
+that the interval in \eqref{eq:state} contains \(A_v\) up to an integer
+translate. Every definite answer then agrees with \(f_v\).
+
+Expand \(2^{v-1}(x+e-P)\). All copies before \(v\) are integral.
+The primary copies give \eqref{eq:primary}, and those at \(di=v+j\)
+with \(d\ge2,\ 0\le j\le s\) are covered by the children by induction.
+There are at most \(v+j\) copies at any one offset. Even counting
+the last included offset again, the total allowance needed for omitted
+copies, input truncation and the excess is at most
+\[
+    \sum_{j\ge s}(v+j)2^{-1-j}+2^{-L}+2^{y-2n}
+    =(v+s+1)2^{-s}+2^{-L}+2^{y-2n}<8X2^{-s}.
+\]
+Here \(v\le y\le1.4n\) and \(n>m\ge20L\).
+This proves the containment. At \(y>n\), the interval must meet an
+integer since \(A_y=0\).
+\end{proof}
+
+\subsection{The probability of an undecided answer}
+
+Along a path of \(r\) edges let \(J\) be the sum of its offsets \(j\).
+All paths from \((y,L)\) have \(J\le L\). Count different paths
+separately, even if they end at the same state, and put
+\[
+                       W_y=\sum_{\rm paths}2^{r-J/2}.
+\]
+The empty path contributes one.
+\begin{lemma}[Fresh bits]\label{lem:fresh}
+Suppose each block \(U_v\) in a test is uniform on its \(2^L\)-point
+grid and independent of the joint collection of blocks strictly below it
+along its paths. For fixed \(\theta,P\) the probability of \(\err\)
+at \((y,L)\) is at most \(50X2^{-L/2}W_y\).
+\end{lemma}
+
+\begin{proof}
+Write \(p(v,s)\) for the probability of \(\err\).
+Given the descendant blocks, the radius \(R_v\) and the translation
+of \(U_v\) are fixed. Two arcs of radius \(R_v\) about the half-integer
+boundaries catch at most a proportion \(4R_v+4\cdot2^{-L}\) of the
+grid. Taking expectations gives
+\begin{equation}\label{eq:rec}
+        p(v,s)\le 50X2^{-s}
+             +2\sum_{\text{children}}2^{-j}p(i,s-j).
+\end{equation}
+There is no independence assumption among the children. On iteration,
+the first term at the end of a path costs
+\[
+  50X\,2^{r-J}2^{-(L-J)}
+       \le 50X\,2^{-L/2}2^{r-J/2}.
+\]
+The inequality spends half the precision to pay for the number of
+paths, retaining a discount for every delay. Summation proves the lemma.
+\end{proof}
+
+For a continuous uniform input in \(I_P\) with \(\theta=0\) the
+hypothesis holds since \((v+L)/2+L<v\), so the descendant blocks end
+before position \(v\). We have conditioned only on the initial interval.
+Conditioning on survival to \(v\) could already reveal bits of \(U_v\).
+
+\section{How many different positions does one test read?}\label{sec:path}
+
+We need two counts. A modest polynomial bound on \(W_y\) suffices in
+Lemma~\ref{lem:fresh}. To count rational inputs we will specify each
+bit used by a test. That requires a much stronger bound on the number
+of \emph{distinct} positions read. The same position can be reached
+by many paths.
+
+Let \(\calD(y)\) be the set of sites reachable from \((y,L)\),
+including \(y\), ignoring the remaining allowance on arrival. If a
+path has successive multipliers \(d_i\) and offsets \(j_i\), set
+\(a_0=1\), \(a_i=d_1\cdots d_i\). At the end of the path, with
+\(a=a_r\), the site \(v\) satisfies
+\begin{equation}\label{eq:shift}
+           av=y+\sum_{i=1}^r a_{i-1}j_i,\qquad
+           v=y/a+u,\quad 0\le u\le L.
+\end{equation}
+Write \(u_i\) for the displacement after \(i\) steps. We have \(u_0=0\)
+and \(u_i=(u_{i-1}+j_i)/d_i\). Since \(d_i\ge2\),
+\[
+   2\sum_{i=1}^r u_i\le\sum_{i=0}^{r-1}u_i+J,\qquad
+   \sum_{i=1}^r u_i+u_r\le J\le L .
+\]
+Thus the same allowance \(L\) bounds the sum of the displacements
+seen along the path. Also \(a\le y/(m-L)\).
+
+\begin{lemma}[Counting paths]\label{lem:weight}
+For \(y\) uniform on the integers of \([1.25t,1.4t]\) in
+\eqref{eq:band}, we have \(\mathbb E W_y=O(X^6)\).
+\end{lemma}
+\begin{proof}
+A specified ordered path can start in only one class modulo \(a\)
+by \eqref{eq:shift}. For a feasible path \(a\le1.4t/(m-L)\),
+so this costs probability \(O(1/a)\). Insert the factor
+\((X/a)^6\ge1\) and sum over unrestricted lists of edges to obtain
+\[
+  \mathbb E W_y\ll X^6\sum_{r\ge0}
+       \left(2\sum_{j\ge0}2^{-j/2}\sum_{d\ge2}d^{-7}\right)^r .
+\]
+The ratio is below one by comparison of the last sum with
+\(2^{-7}+\int_2^\infty u^{-7}\,du\).
+\end{proof}
+
+\subsection{Remembering only some of the divisions}
+
+A product \(a\) gives at most \(L+1\) possible endpoints by
+\eqref{eq:shift}. Hong \cite[Lemma~3]{HongCount} bounds the number of
+possible products from an individual starting point. We can choose the
+starting point. Our aim is to show that, on average, the number of
+products grows more slowly than every positive power of \(X\).
+
+For example, suppose a path divides successively by \(2,3,101\).
+After the first two divisions the site is \(\lfloor y/6\rfloor\)
+plus a small nonnegative integer. To perform the last division, we
+need \(\lfloor y/6\rfloor\) to have a particular residue modulo \(101\),
+once that correction and the last offset are known. We could have
+forgotten the order of the first two divisions. If there are several
+large multipliers, the total delay bounds how much information about
+the corrections we need to retain.
+
+\begin{lemma}[Residue classes for products]\label{lem:records}
+There is a collection of pairs \((a,S)\), with \(a\le X\) a positive
+integer and \(S\subseteq\Z/a\Z\), such that every path starting at
+any \(m<y\le X\) has a pair with its product \(a\) and \(y\bmod a\in S\).
+Writing \(\rho=|S|/a\) for the density of a pair, we can arrange
+\begin{equation}\label{eq:sumrho}
+                         \sum_{(a,S)}\rho\le X^{o(1)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(0<\eta<1\). We first give a collection with sum
+\(O_\eta(X^{5\eta}\log X)\). For each \(X\) the minimum over all
+collections is attained, so taking \(\eta\) arbitrarily small suffices.
+
+We want the tail over large multipliers to be small compared with
+the cost of recording a run of small ones. Leaving a middle range
+lets us set the upper threshold after that cost is known.
+Choose more than \(1/\eta\) disjoint ranges \((Y,Z]\) of multipliers,
+starting at \(Y=2\) and taking each \(Z\) sufficiently large after
+\(Y\) is fixed. All endpoints are independent of \(X\).
+For any path at least one of these ranges contributes a product
+at most \(X^\eta\), since the whole product is at most \(X\).
+Use this range for the path.
+
+Keep in order the \(k\) large multipliers \(b_1,\ldots,b_k>Z\).
+In each of the \(k+1\) intervening or end runs keep just two products,
+one of the multipliers at most \(Y\), the other of those in \((Y,Z]\).
+Use 1 for an empty product. These data determine \(a\) and the product
+\(A_i\) preceding each \(b_i\). At the corresponding step from
+\(v_i\), with offset \(j\), record
+\[
+    t_i=v_i-\lfloor y/A_i\rfloor+j,\qquad
+    \lfloor y/A_i\rfloor\equiv-t_i\pmod {b_i}.
+\]
+Each \(t_i\) is the incoming displacement plus the offset \(j\)
+and less than one from rounding. The displacements at these steps
+sum to at most \(L\) by \eqref{eq:shift} and the bound that follows it.
+The offsets also sum to at most \(L\), so \(\sum_i t_i\le2L+k\).
+Let \(S\) consist of all residues satisfying these congruences.
+
+In a complete residue system modulo \(a\), successive division by
+the first run product, \(b_1\), the next run product, \(b_2\), and
+so on gives independent uniform remainders. Indeed the successive
+remainders reconstruct the original residue uniquely in reverse order.
+The congruences specify precisely the remainders at the large steps.
+Consequently \(\rho=1/(b_1\cdots b_k)\), even with repeated factors.
+
+There are at most \(\binom{2L+2k}{k}\) lists of corrections. This
+is at most \(X^\eta\) for \(Z\) sufficiently large. To see this, write
+\(L\le C\log X\), \(u=k/\log X\le1/\log Z\). For \(k>0\) the logarithm
+of the binomial divided by \(\log X\) is at most
+\(u\log(\e(2C+2u)/u)\), which tends to zero with \(u\).
+This saving uses the total delay bound. Allowing each correction to
+cost \(O(L)\) independently would give a much larger count.
+
+Let \(V\) be the combined product in \((Y,Z]\). In the sum of densities
+multiply each term by
+\((X/a)^\eta(X^\eta/V)^2\ge1\). Dropping the product restrictions
+now gives, for fixed \(k\) and range, the upper bound
+\begin{equation}\label{eq:weightrecords}
+ X^{4\eta}
+ \left(\sum_{b>Z}b^{-1-\eta}\right)^k
+ \left(\zeta(2)\prod_{p\le Y,\ p\ {\rm prime}}
+                          (1-p^{-\eta})^{-1}\right)^{k+1}.
+\end{equation}
+Here the first power of \(X^\eta\) pays for the corrections, and the
+other three come from the inserted factors. Each medium product is
+summed with weight at most its inverse square. Each small product
+has only primes at most \(Y\), giving the finite Euler product.
+The last parenthesis depends only on \(Y,\eta\). Choose \(Z\) large
+enough that the middle sum is at most one and that raising the last
+parenthesis to \(k\le\log X/\log Z\) costs at most \(X^\eta\).
+Summing over \(k\) and the fixed ranges proves the claim.
+\end{proof}
+
+We will use two consequences in both directions along the paths.
+For \(U\le y<2U\), restricted to \(m<y\le X\), we have
+\begin{equation}\label{eq:meanD}
+                \sum_y|\calD(y)|\le U X^{o(1)} .
+\end{equation}
+Indeed for each feasible pair \(a\le2U/(m-L)\), so \(O(U\rho)\)
+starts are possible and at most \(L+1\) sites per start and pair.
+Conversely, for a fixed endpoint \(v\) and pair \((a,S)\), the number
+of possible starts is at most
+\begin{equation}\label{eq:inverse}
+                             (L+1)a\rho .
+\end{equation}
+There are at most \(L+1\) choices of \(\lfloor y/a\rfloor\) between
+\(v-L\) and \(v\), and \(a\rho\) choices of the remainder.
+
+\section{Many tests using disjoint bits}\label{sec:packing}
+
+For now the bits of \(z\) have different addresses at all positions.
+Later we will use a single word of length \(D\) again and again, so
+positions congruent modulo \(D\) will have the same address. Some
+occurrences may be complemented. In either convention let \(\bits_y\)
+be the set of addresses used by the blocks starting at
+\(v\in\calD(y)\).
+
+Call a test \emph{separated} if it uses no address in the first \(m\)
+positions, each block reads \(L\) distinct addresses, and the addresses
+within any block are disjoint from those of all its strict descendants.
+The first convention always gives separation. In the second we require
+\(D\) integral and \(m\le D^\alpha\) for fixed \(\alpha<1\).
+Section~\ref{sec:collisions} will show that in this case too almost
+every candidate in each band is separated.
+
+\begin{lemma}\label{lem:pack}
+Suppose at least half the candidates \(y\in[1.25t,1.4t]\) are
+separated. One can choose at least \(mD^{-o(1)}\) of them with pairwise
+disjoint \(\bits_y\), each satisfying
+\[
+               |\bits_y|\le D^{o(1)},\qquad W_y\ll X^6 .
+\]
+For independent fair bits at the addresses after \(m\), any fixed
+phase and prefix, and either choice of fixed complements, each chosen
+test returns \(\err\) with probability at most \(X^{-40}\).
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:weight}, \eqref{eq:meanD} and Markov's inequality,
+we can impose both size bounds and still have \(\gg t\) candidates.
+Here \(|\bits_y|\le L|\calD(y)|\) and \(X^{o(1)}=D^{o(1)}\).
+
+How many candidates read a particular address? For one pair
+\((a,S)\) a site using it must lie in
+\([1.25t/a,1.4t/a+L]\), with \(a\le1.4t/(m-L)\).
+In the repeating case the site is in one of \(L\) residue classes
+modulo \(D\). Hence there are \(O(L(1+t/(aD)))\) possible sites.
+For distinct addresses the simpler bound \(L\) suffices.
+By \eqref{eq:inverse} the number of starts reading that address is
+at most
+\begin{equation}\label{eq:load}
+   O\left(L(L+1)\sum_{a\le1.4t/(m-L)}\ \sum_{S:(a,S)}
+                           \rho(a+t/D)\right)
+                  \le (t/m)D^{o(1)}
+\end{equation}
+in the repeating case, using \eqref{eq:sumrho} and \(m\le D\).
+Drop \(t/D\) for distinct addresses. After selecting a test,
+discard all candidates using any of its addresses. This removes at
+most \((t/m)D^{o(1)}\) at each selection, proving the number claimed.
+Finally separation allows Lemma~\ref{lem:fresh}, and
+\(50X2^{-L/2}W_y\ll X^{-44}\).
+\end{proof}
+
+For the remainder put \(H=\lceil D^\beta\rceil\).
+In both counting theorems \(m/H\) exceeds a fixed positive power of
+\(D\) for large \(D\). Thus we can use \(10H\) disjoint tests in each
+band. We need no disjointness between different bands. All choices of
+addresses are independent of \(P,\theta\).
+
+With distinct addresses, take \(x\) uniform in \(I_P\) and \(z=\{x\}\).
+The event that some band has all its chosen tests undecided has
+conditional probability at most
+\begin{equation}\label{eq:rare}
+                  O(\log X)X^{-400H}\le X^{-100H}.
+\end{equation}
+It contains every failure by \(N\), by Lemma~\ref{lem:detect}.
+Later we pay for every assignment of the inspected bits, so even
+a small fixed power of the depth could be too many bits.
+For a given prefix the event is determined by at most
+\begin{equation}\label{eq:positions}
+               s\le HD^{o(1)}=D^{\beta+o(1)}
+\end{equation}
+binary positions. With just one test per band the corresponding cost
+is \(D^{o(1)}\) bits and the error is \(O(X^{-40}\log X)\).
+This is the saving that permits arbitrary fixed \(B\).
+
+\section{From binary digits to rational denominators}\label{sec:fourier}
+
+The event just constructed can depend on bits far beyond the length
+of a denominator. For example, with denominator \(2^D-1\), the bits
+at positions \(v\) and \(v+D\) agree. On a general grid of denominator
+\(q\), it is the divisibility of a frequency by \(q\) that can make
+such a correlation visible. We use Hong's Fourier comparison
+\cite[Lemmas~4--6]{HongCount} to count the denominators for which
+this can matter. We keep the discrepancy for each full grid until the
+last step. This gives the exceptional set for general exact denominators.
+
+\subsection{One calculation for all prefixes and translates}
+
+Write \(\lambda_{q,\theta}\) for the measure giving mass \(1/q\)
+to each point of \(\theta+q^{-1}\Z\). On the circle its integral
+of \(\exp(2\pi i u x)\) vanishes unless \(q\mid u\), when it has
+modulus one. In this section the tests always read the bits of \(x\)
+itself. The shift \(\theta\) enters only in the measure.
+
+\begin{lemma}\label{lem:transfer}
+For \(m\) as in Theorem~\ref{thm:main} there are nonnegative
+\(\Delta_q\), independent of \(P,\theta\), such that
+\begin{align}
+ \lambda_{q,\theta}(I_P\setminus K_N)
+       &\le 2^{-m}X^{-100H}+\Delta_q, \label{eq:Delta}\\
+ \sum_{q\le2Q}\Delta_q&\le Q^{1-1/B+o(1)},\qquad
+ \sum_{\substack{Q/2\le p\le Q\\p\ {\rm prime}}}\Delta_{2p}
+       \le Q^{o(1)}. \label{eq:Dsum}
+\end{align}
+\end{lemma}
+\begin{proof}
+Specifying the \(s\) bits in \eqref{eq:positions} and requiring
+\(x\in I_P\) gives an intersection of circle conditions
+\[
+                  \{2^{h_i}x\}\in J_i,\qquad 0\le i\le s .
+\]
+Here \(h_0=0\), \(J_0\) is \(I_P\) projected injectively modulo one,
+and the other \(J_i\) are half-circles specifying one bit at position
+\(h_i+1\). The exponents, at most \(X+L\), are the same for every
+prefix. At most \(2^s\) disjoint intersections describe the event in
+\eqref{eq:rare} restricted to \(I_P\).
+
+For a pointwise upper bound enlarge each arc at both ends by \(1/Q\),
+using the whole circle if necessary, and convolve its indicator with
+the Fej\'er kernel
+\[
+      F_T(u)=\frac1T\left|\sum_{j=0}^{T-1}\exp(2\pi iju)\right|^2,
+                  \qquad T=\lceil Q^2\rceil .
+\]
+This kernel has integral one, and mass \(O(1/Q)\) at distance at least
+\(1/Q\) from the integers, by the geometric sum formula.
+For one intersection \(A\), let \(G\) be the product of the smoothed
+factors. Each is in \([0,1]\) and loses at most \(O(1/Q)\) on its arc.
+Thus
+\[
+        \ind_A\le G+C(s+1)/Q,\qquad
+        \int_0^1 G(x)\,dx=|A|+O((s+1)/Q).
+\]
+For the integral, the enlargement and the loss inside the arc give
+\(L^1\) error \(O(1/Q)\) per factor. The maps \(x\mapsto 2^{h_i}x\)
+preserve Lebesgue measure on the circle, so we can telescope the product.
+
+The coefficient of a smoothed arc at frequency \(k\) is bounded by
+\(c(k)=2/(1+|k|)\) for \(|k|<T\), and vanishes otherwise.
+For \(\boldsymbol k=(k_0,\ldots,k_s)\) in these ranges put
+\[
+             u(\boldsymbol k)=\sum_i k_i2^{h_i},\qquad
+             c(\boldsymbol k)=\prod_i c(k_i).
+\]
+On subtracting the Lebesgue integral, all tuples of total frequency
+\(u(\boldsymbol k)=0\) cancel. For tuples sharing a nonzero frequency
+we use the triangle inequality. Thus \eqref{eq:Delta} holds with
+\[
+ \Delta_q=2^s\left(\frac{C(s+1)}Q+
+  \sum_{\substack{\boldsymbol k:\ u(\boldsymbol k)\ne0\\
+                                q\mid u(\boldsymbol k)}} c(\boldsymbol k)\right)
+\]
+for an absolute \(C\). Neither an arc endpoint nor a grid translation
+occurs in this bound. Also
+\(2^s\sum_{\boldsymbol k}c(\boldsymbol k)
+\le 2^s(O(\log Q))^{s+1}=Q^{o(1)}\), since \(\beta<1\).
+
+Every nonzero frequency here satisfies \(\log(2+|u|)=O(D^B)\).
+For \(0<\sigma<1/B\),
+\[
+  \#\{q\le2Q:q\mid u\}
+     \le (2Q)^{1-\sigma}\prod_{p\mid u}(1-p^{-(1-\sigma)})^{-1}
+     \le Q^{1-\sigma+o(1)}.
+\]
+The first inequality weights \(q\) by \((2Q/q)^{1-\sigma}\).
+For the second, replace the \(O(D^B)\) distinct primes in increasing
+order by consecutive integers from 2. The logarithm of the product
+is \(O_\sigma(D^{B\sigma})=o(D)\). Letting \(\sigma\) approach \(1/B\)
+gives the first sum in \eqref{eq:Dsum}. For the second sum each
+\(u\ne0\) has only \(O(D^B)\) possible prime divisors, which suffices.
+\end{proof}
+
+\subsection{Reduced fractions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For an interval \(J\) of length at most two and any translate, inclusion
+and exclusion give an unnormalized count of reduced fractions
+\[
+          |J|\varphi(q)+O(\tau(q)),
+\]
+where \(\tau(q)\) counts the divisors of \(q\). This includes either
+endpoint convention. We use
+\(\tau(q)\le2\sqrt q\) and \(q/\varphi(q)\le1+\log_2 q\).
+For the latter, the \(i\)-th smallest prime divisor is at least \(i+1\),
+so the product of \(p/(p-1)\) telescopes after this replacement.
+In the aggregate, the normalizing sum of totients is \(\gg Q^2\)
+in either convention. Indeed, summing
+\(\varphi(q)=q\sum_{d\mid q}\mu(d)/d\), with \(\mu(d)\) the
+M\"obius function, gives \(Q^2/(2\zeta(2))+O(Q\log Q)\) for all
+denominators, and \(\varphi(2q)\ge\varphi(q)\).
+Since \(\sum_{q\le Q}\tau(q)=O(Q\log Q)\), the aggregate interval
+error after normalization is \(O(Q^{-1}\log Q)\).
+
+In \(I_P\) we can bound failures among reduced fractions from above
+by counting all numerators. Multiply \eqref{eq:Delta} by \(q\),
+sum and normalize. In either aggregate this gives
+\[
+            O(2^{-m}X^{-100H})+Q^{-1/B+o(1)}
+                  =O(2^{-m-H}).
+\]
+This explains the range \(c<1/B\) for a linear prefix.
+
+For exact denominators take \(m=\lfloor D/\log D\rfloor\).
+Discard \(q\) with \(\Delta_q>2^{-m-4H}\). Since
+\(2^{m+4H}=Q^{o(1)}\), \eqref{eq:Dsum} gives both exceptional-set
+bounds. At any remaining denominator in the stated ranges, passing
+from the full grid to the reduced residues costs a factor of at most
+\(q/\varphi(q)=O(D)\) in the failure bound. Thus the normalized
+failure mass is again \(O(2^{-m-H})\). The normalized interval error
+is \(O(D/\sqrt Q)=o(2^{-m-H})\).
+
+In all cases count \(I_P\) and subtract its failures for the lower
+bound. For the upper bound count \(J_P\), whose excess length is
+\(O(4^{-m})=o(2^{-m-H})\). The bounds hold at every intermediate
+depth by nesting.
+\end{proof}
+
+\begin{corollary}\label{cor:failure}
+If \(K\) contains no rational of even reduced denominator, then for
+any \(\epsilon>0\) there are arbitrarily large \(n\) with a first
+rejection at \(n\) of a fraction of reduced denominator \(2p<2^{n^\epsilon}\),
+\(p\) prime. Any fixed finite initial decisions can be prescribed.
+\end{corollary}
+\begin{proof}
+Take \(B>\max(1,1/\epsilon)\), extend the prescription to length \(m\),
+and apply part~3. The prime number theorem supplies a nonexceptional
+prime and \((p-1)2^{-m}\to\infty\). A surviving fraction must eventually
+fail at some \(n>N\). Then \(\log_2(2p)\le D+1<n^\epsilon\) for
+large \(Q\). This replaces \(2/5+\epsilon\) in Hong's
+\cite[Corollary~2]{HongCount} by \(\epsilon\).
+\end{proof}
+
+\section{When a test reads a periodic word}\label{sec:collisions}
+
+Let \(D\) now be an integer and let \(20L\le m\le D^\alpha\), with
+fixed \(0<\alpha<1\). Given a word of \(D\) bits with integer value
+\(j\), write it repeatedly after the binary point. Alternatively,
+complement every second block, interchanging zeros and ones. The
+resulting values of \(z\) are respectively
+\begin{equation}\label{eq:words}
+             \frac{j}{2^D-1},\qquad
+             \frac{j2^D+2^D-1-j}{2^{2D}-1}
+                       =\frac{j+1}{2^D+1}.
+\end{equation}
+The first coding counts zero twice modulo one, and the second omits
+zero. In the first we discard the all-ones word when matching the
+grid, keeping the terminating expansion of zero.
+
+We want to use Lemma~\ref{lem:fresh} even for \(y\) far larger than
+\(D\). For example, a test using the bits at \(u\) and \(u+D\)
+reads the same address twice. This causes no problem if the readings
+are in separate branches. In \eqref{eq:rec} we added the probabilities
+for the children. We did need the block at their parent to be fresh
+given all the blocks used below it.
+
+\subsection{Counting collisions along one branch}
+
+Write \(\|x\|_D=\min_{k\in\Z}|x-kD|\). No site \(v<D/2\) can
+violate separation, since all its blocks end before the end of the
+word and each descendant block ends before the parent block starts.
+Call \(v\ge D/2\) bad if
+\begin{equation}\label{eq:bad}
+    \|v\|_D\le 2m+2L
+       \quad\text{or}\quad
+    \|v-w\|_D\le L\quad\text{for some }w\in\calD(v),\ w<v .
+\end{equation}
+The first condition protects the initial addresses and the second
+protects the block at \(v\) from repetition below it. For convenience
+we restart at \(v\) with the full allowance \(L\).
+
+\begin{lemma}\label{lem:collision}
+In \(V\le v<2V\), \(v\le X\), the number of bad sites is at most
+\[
+                 V D^{-\gamma+o(1)},\qquad
+                 \gamma=\min(1-\alpha,1/10).
+\]
+Consequently in every band all but \(O(t D^{-\gamma+o(1)})\)
+candidate tests are separated.
+\end{lemma}
+\begin{proof}
+We can assume \(V\ge D/4\). The first condition in \eqref{eq:bad}
+costs \(O(V(m+L)/D)\) by counting intervals around multiples of \(D\).
+For the second condition we count first the cases where one endpoint
+or the product of the multipliers is small. Set \(G=\lfloor D^{1/10}\rfloor\).
+
+If \(w\le\sqrt D\), then \(\|v\|_D\le\sqrt D+L\), costing
+\(O(V/\sqrt D)\) sites altogether. If the product \(a\) on the path
+is in \([2,G)\), \eqref{eq:shift} gives
+\(\|(1-1/a)v\|_D\le2L\). For each \(a\) this costs \(O(LV/D)\)
+sites, since the slope is at least \(1/2\).
+
+\smallskip
+\noindent\emph{Cutting at a large product.}
+For the remaining collisions, stop the path the first time its product
+\(g\) reaches or exceeds \(G\). Write \(u\) for the site there.
+The point of stopping here is that the step which crosses \(G\)
+can have an arbitrarily large multiplier, yet its offset is charged
+only at the preceding product, which is below \(G\). Thus
+\eqref{eq:shift} gives
+\begin{equation}\label{eq:cut}
+       v=gu-e,\qquad 0\le e\le GL,\qquad
+       u\ge w>\sqrt D,\qquad w\in\calD(u).
+\end{equation}
+In a dyadic range \(U\le u<2U\) this gives
+\(G\le g\le3V/U\), \(U>\sqrt D/2\).
+For each \(u,w\) we would like the possible \(g\)'s to be well
+separated. The only obstruction is a small multiple of \(u\) close
+to a multiple of \(D\).
+
+Call \(u\) exceptional if \(\|ku\|_D\le4GL\) for some
+\(1\le k\le G\). For each \(k\) there are
+\(O((kU/D+1)(GL/k+1))\) such integers in the range. Summing gives
+an exceptional fraction \(O(G^2 L(1/D+1/U))\).
+For these \(u\), forget \(w\) and allow every \(g,e\) in
+\eqref{eq:cut}. There are \(O((V/U)GL)\) choices per \(u\),
+costing \(O(VG^3L^2/\sqrt D)\) sites.
+
+For each remaining \(u\), fix \(w\in\calD(u)\).
+We need \(\|gu-w\|_D\le 2GL\). Two solutions in \(G\) consecutive
+integers would make \(u\) exceptional by subtraction. This leaves
+\(O(V/(UG))\) choices for \(g\). For each of these, the conditions
+\(v\in[gu-GL,gu]\) and \(\|v-w\|_D\le L\) leave at most \(2L+1\)
+integers, since \(GL+2L<D\). By \eqref{eq:meanD} the cost is
+\[
+       O\left(\frac{VL}{UG}
+          \sum_{\substack{U\le u<2U\\u\le X}}|\calD(u)|\right)
+                        \le V D^{-1/10+o(1)} .
+\]
+This use of the number of distinct endpoints is essential to the
+estimate. Counting ordered paths here would lose the saving \(1/G\).
+Summing over \(O(\log X)\) ranges gives the first assertion.
+
+\smallskip
+\noindent\emph{Returning to the test position.}
+If \(y\in[1.25t,1.4t]\) reaches a bad site \(v\) by a path with
+pair \((a,S)\) from Lemma~\ref{lem:records}, then
+\[
+        1.25t/a\le v\le1.4t/a+L,\qquad v\ge D/2 .
+\]
+Hence \(t/a\gg D\), and there are at most
+\((t/a)D^{-\gamma+o(1)}\) choices of bad \(v\), by the bound just
+proved. For each, \eqref{eq:inverse} allows at most
+\((L+1)a\rho\) starts. Summing \eqref{eq:sumrho} gives the asserted
+bound on starts. This includes a bad starting site itself, via the
+empty path.
+\end{proof}
+
+\subsection{Counting on both grids}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grid}]
+Take \(m=\lfloor D^\alpha\rfloor\) with \(\alpha>\beta\).
+Lemmas~\ref{lem:collision} and \ref{lem:pack} give \(10H\)
+separated tests on disjoint addresses in each band. Fix \(P,\theta\)
+and \(b=2^D\pm1\). We will prove
+\begin{equation}\label{eq:grid}
+                \lambda_{b,\theta}(I_P\setminus K_N)
+                        \le 2^{-m} X^{-50H}.
+\end{equation}
+
+Choose a uniform \(U\) in \([0,1)\) and use its first \(D\) binary
+digits as the word in \eqref{eq:words}. The resulting \(z\) differs
+from \(U\) by at most \(2^{-D}\). Apart from an error in probability
+of \(O(2^{-D})\) for the one exceptional word or grid point, this
+samples the grid modulo one. Membership of \(\theta+z\) in \(I_P\)
+is tested on the circle, using the unique lift into \(I_P\) when
+available. Replacing \(z\) by \(U\) in \emph{this membership test}
+costs \(O(2^{-D})\) by the two endpoints. We still evaluate
+\eqref{eq:state} on the actual repeated or complemented word.
+Replacing its deep bits by the bits of \(U\) would be unjustified.
+
+For this probability bound we sample all words, charging the exceptional
+case to the error above. Conditional only on \(U\in I_P-\theta\)
+modulo one, the bits after \(m\) are independent and fair. Thus
+\eqref{eq:rare} holds for the tests
+on the word. Since every first failure forces all tests in its band
+to return \(\err\), the left side of \eqref{eq:grid} is at most
+\(O(2^{-D})+2^{-m}X^{-100H}\). This proves \eqref{eq:grid} since
+\(m+H\log X=o(D)\).
+
+Put \(d=\gcd(b,q)\). A translated \(d\)-grid is contained in a
+translated \(b\)-grid, so the normalized failure bound costs at most
+a factor \(b/d\le2^H\). A translated \(q\)-grid is a disjoint union
+of \(q/d\) translates of a \(d\)-grid. Its normalized bound has
+the same cost. For \(q\le2^{4N}\) the further factor \(q/\varphi(q)\)
+is at most \(1+4N\). The interval error \(O((1+\log q)/\sqrt q)\)
+is negligible since \(q\ge b\,2^{-H}\). Comparing \(I_P\) and \(J_P\)
+as in Theorem~\ref{thm:main} proves \eqref{eq:local}.
+
+For \(q>2^{4N}\) simply count the \(2^{n-m}\) subintervals of depth
+\(n\) in \(J_P\). Their total length is
+\(2^{-m}(1+O(2^{-n}))\), and the normalized counting error is
+\(O(2^N(1+\log q)/\sqrt q)=o(2^{-m-H})\).
+\end{proof}
+
+\newpage
+\section{One sparse numerator and many free digits}\label{sec:free}
+
+In the example following Theorem~\ref{thm:runs}, take the \(128\) centers
+\(a=155649+2s\) for \(0\le s<128\).
+The seven bits just above the units bit are free. Every odd numerator
+within \(32\) of any center gives the initial decisions take, skip, take
+on both grids and passes through step \(256\). The center \(155649\)
+shares a factor of three with \(131070\), whereas \(155651\) is coprime
+to both denominators. Choosing just one bit can put both central
+fractions in lowest terms.
+
+What makes the initial decisions agree? They specify a short interval
+of target values. We place the whole run well inside that interval
+by fixing the leading bits of the center. Only then do we choose
+bits to guard against later failures.
+
+\begin{proof}[Proof of Theorem~\ref{thm:runs}]
+\emph{How many leading bits to protect.}
+We need \(10h_0\) disjoint tests per band. Taking \(m=\lfloor D^\alpha\rfloor\)
+as in Theorem~\ref{thm:grid} supplies enough, but would waste many
+leading bits when \(r\) and \(h_0\) are small.
+
+There is a common \(F(D)\ge1\) of size \(D^{o(1)}\) such that for
+every \(20L\le m\le D^\alpha\) each band admits at least \(m/F(D)\)
+tests as in Lemma~\ref{lem:pack}, each using at most \(F(D)\) addresses.
+Indeed, use the collection in Lemma~\ref{lem:records} for \(m=20L\).
+Raising \(m\) only removes paths, so \eqref{eq:meanD} and \eqref{eq:inverse}
+hold with the same losses. In \eqref{eq:load} we still use the actual
+cutoff \(a\le 1.4t/(m-L)\). Lemma~\ref{lem:weight} is uniform in \(m\),
+and in Lemma~\ref{lem:collision} the first collision bound uses only
+\(m\le D^\alpha\). The remaining estimates there use the same collection.
+Thus the size bounds and the selection in Lemma~\ref{lem:pack} hold
+uniformly.
+
+Take
+\[
+             m=\max\{r,20L,\lceil 10h_0 F(D)\rceil\}.
+\]
+Since \(\beta<\alpha\), we have \(m\le D^\alpha\) for large \(D\)
+and \(m-r\le h_0D^{o(1)}\). Extend the prescribed decisions to length
+\(m\) by skips and let \(P\) be their sum.
+
+\smallskip
+\noindent\emph{Placing the run.}
+Put \(T=2^{-m}\) and \(U=2^D\). For an integer \(J\) we want
+\[
+       a=2J+1,\qquad
+       \frac{J+h+1/2}{U\pm1}\in I_P=[P,P+T).
+\]
+It suffices to place \(J/U\) in the middle three quarters of \(I_P\).
+Indeed \(0\le J/U<2\) there, and
+\[
+     \left|\frac{J+h+1/2}{U\pm1}-\frac JU\right|
+      \le\frac{2^{h_0}+5/2}{U-1}<T/8
+\]
+for large \(D\), since \(m+h_0=o(D)\).
+
+Inside \([P+T/8,P+7T/8]\) choose a half-open interval of length
+\(T/4\) starting at a multiple of \(T/4\). There are at least two
+choices, so we can avoid one ending at \(1\). No such interval straddles
+\(1\). Write \(J=cU+j\), with \(c\in\{0,1\}\) and \(0\le j<U\).
+Requiring \(J/U\) to lie in this interval fixes \(c\) and exactly
+the first \(m+2\) bits of the \(D\)-bit word \(j\). It excludes
+\(j=U-1\), since \(P+T\le E<2\) and the interval does not end at
+\(1\) or \(2\). For \(P=0\) take \([T/4,T/2)\), giving \(a<U-1\).
+
+In the numerical example \(P=1+1/7\) and \(m=3\). The interval
+\([38/32,39/32)\) works. Here \(J=38\cdot 2048+s\) for the indicated
+centers, so \(c=1\). This illustrates the placement alone. The finite
+survival check is separate.
+
+\smallskip
+\noindent\emph{Using one word for all the targets.}
+Write each target as \(c+z+\theta\), using the two readings of \(j\)
+in \eqref{eq:words}. The leading bit \(c\) changes the phase since
+\(U\) differs from the denominator of \(z\) by one.
+\[
+\begin{array}{c|cc}
+ b & z & \theta\\ \hline
+ U-1 & j/b & (h+1/2+c)/b\\
+ U+1 & (j+1)/b & (h-1/2-c)/b
+\end{array}
+\]
+Each phase is fixed before choosing the remaining bits. Neither the
+phase nor complementing alternate blocks changes which addresses a
+test reads. Use the same \(k=10h_0\) disjoint tests in each band for
+all signs and shifts.
+
+Choose the remaining bits independently and fairly.
+Each test is undecided with probability at most \(4X^{-40}\).
+Indeed it avoids the first \(m\) addresses, so prescribing the next
+two can cost at most a factor of four. Tests within a band remain
+independent since they use disjoint addresses. For a given sign,
+shift and band the probability of at least \(k/2\) undecided tests
+is at most
+\[
+                       2^k(4X^{-40})^{k/2}.
+\]
+The sum over \(O(2^{h_0}\log X)\) choices tends to zero uniformly
+in \(h_0\ge1\). Choose an assignment for which every requirement
+has more than \(k/2\) definite answers.
+
+Protect the first \(m+3\) bits of \(a\), namely \(c\) and the first
+\(m+2\) bits of \(j\), and its final one. Among the intervening bits
+mark those queried by the tests. This marks at most
+\(O(kF(D)\log X)=h_0D^{o(1)}\) positions. Filling the unmarked
+intervening bits arbitrarily leaves all answers unchanged. Changing
+up to \(h_0\) marked bits can affect at most \(h_0\) tests per band.
+Each sign and shift therefore retains a definite answer in every band.
+The protected bits keep all targets in \(I_P\), and
+Lemma~\ref{lem:detect} rules out a later first failure through \(N\).
+Counting even the leading bits and the final one, we have prescribed
+at most \(m+4+O(kF(D)\log X)\le r+h_0D^{o(1)}\) bits.
+
+\smallskip
+\noindent\emph{Choosing a sparse coprime center.}
+To impose
+coprimality we use a consecutive interval of
+\(R=\lceil1000(\log_2(2D))^2\rceil\) free bits. There is room for
+such an interval since the marked positions split the last
+\(D-m-2\) bits of \(j\) into at most \(1+D^{\beta+o(1)}\) free runs.
+Set all other free bits to zero. As the \(R\) bits vary, \(a\)
+runs through \(2^R\) terms of an arithmetic progression with step
+a power of two. For each odd integer \(d\) the proportion divisible
+by \(d\) differs from \(1/d\) by at most \(2^{-R}\).
+
+Put \(M=2^{2D}-1\) and take an odd integer \(l\) between \(40\log(2D)\)
+and \(40\log(2D)+2\). Truncating inclusion--exclusion on the primes
+dividing \(M\) after \(l\) factors gives a lower bound for the
+proportion coprime to \(M\). There are at most \(2D\) such primes.
+Replacing the divisibility proportions by reciprocal products costs
+at most \((2D+1)^{l+1}2^{-R}=o(D^{-2})\). The resulting lower sum
+is within
+\[
+       \frac{(\sum_{p\mid M}1/p)^{l+1}}{(l+1)!}
+            \le \left(\frac{\e\log(2D+1)}{l+1}\right)^{l+1}
+            =o(D^{-2})
+\]
+of \(\prod_{p\mid M}(1-1/p)\), by the next inclusion--exclusion
+bound for independent events. Here and below \(p\) denotes a prime.
+The \(i\)-th prime in increasing order is at least \(i+1\), giving
+both the harmonic sum bound and a product at least \(1/(2D+1)\).
+A coprime choice exists. The prescribed bits contribute at most
+\(r+h_0D^{o(1)}\) ones and the free interval adds at most
+\(R=D^{o(1)}\), as required.
+\end{proof}
+
+The freedom to change marked bits also lets us rule out shorter
+periods, even when \(D\) is composite.
+
+\begin{corollary}\label{cor:free}
+For every sufficiently large \(D\), one can prescribe \(D^{o(1)}\)
+bits of a word \(w\) of length \(D\) so that every completion gives
+a target \(0.0\overline w\) of least eventual period \(D\) and even
+reduced denominator in \(K_N\).
+\end{corollary}
+\begin{proof}
+Take \(r=0\) and \(h_0=\lceil\log_2 D\rceil\) in
+Theorem~\ref{thm:runs}. Use the minus sign with \(h=0\).
+The two leading bits of \(a\) are zero. Its last \(D\) bits form a
+word \(w\) with \(0.0\overline w=a/(2(2^D-1))\) and final bit one.
+
+For each prime \(p\mid D\) set bit \(D-D/p\) of \(w\) to zero.
+These positions are at least \(D/2\), beyond the \(D^{o(1)}\) protected
+leading bits for large \(D\). They require at most \(h_0\) changes
+even if all are marked, since \(D\) has at most \(\log_2 D\) distinct
+prime factors. Fix these bits as well as the protected and remaining
+marked bits. Every completion still works. The final one rules out
+period \(D/p\) for each \(p\mid D\), and every proper divisor of \(D\)
+divides some \(D/p\). Thus the least period is \(D\).
+\end{proof}
+\newpage
+\section{What a long run cannot tell us}\label{sec:limit}
+
+Increasing \(B\) always leaves open the possibility of a much later
+first failure. There is a more concrete reason for caution. Hong
+\cite[Theorem~8]{HongCount} showed that his finite counts persist for
+nearby sequences of weights with opposite answers to the infinite
+question. We adapt his argument to preserve all the polynomial
+depths at once.
+
+\begin{proposition}\label{prop:limit}
+Theorems~\ref{thm:main}--\ref{thm:runs} hold for any weights
+\[
+       w_i'=w_i+\delta_i,\qquad |\delta_i|\le b_i=2^{-2^i-10},
+\]
+using the corresponding prefix sums, tails and subsum intervals.
+Even if every weight is required to be rational of odd denominator
+and the first \(2^{61}\) weights are unchanged, one can arrange
+either of the following outcomes.
+\begin{enumerate}
+\item Every infinite subsum is irrational.
+\item The sum of the whole series has even reduced denominator.
+\end{enumerate}
+In both examples Proposition~\ref{prop:finite} still holds.
+\end{proposition}
+\begin{proof}
+The inequalities \(2^i\ge2i\) and \(\sum_{j\ge i}b_j\le2b_i\)
+preserve positivity and the strict gaps by \eqref{eq:tail}.
+The term \(4^{-i}/3\) in \(T_i\) gives \(T_i'>2^{-i}\), and
+\(T_i'=2^{-i}+O(4^{-i})\). Use the exact new prefix \(P'\) in the
+test. Beyond the prefix use the old geometric expansions, allowing
+for their total error. At every reading this costs at most
+\[
+                 2^X\sum_{i>m} b_i\le 2^{X+1} b_{m+1}
+                         =o(2^{-L})
+\]
+since \(m\ge20L\). The new excess at a first failure is at most
+\(3\cdot4^{-n}\). These bounds still fit inside \(8X2^{-s}\) in
+Lemma~\ref{lem:detect}. All subsequent address and counting estimates
+apply unchanged. In Section~\ref{sec:free} we still have
+\(P'+2^{-m}\le\sum_i w'_i<2\). The choice of interval there avoids
+an endpoint at \(1\) even if a perturbed prefix interval crosses \(1\).
+The limiting proportion is now \(1/\sum_i w'_i\).
+If the first \(2^{61}\) weights are unchanged, Lemma~\ref{lem:hong}
+still applies to failures through \(2^{60}\), since the selected
+terms are unchanged and \(T_n'>2^{-n}\).
+
+To obtain the first outcome, enumerate the rationals and fix longer
+and longer initial segments of the weights. For each rational \(x\),
+leave the unfixed weights provisionally at their original values.
+If \(x\) is outside the current subsum set, its distance from that
+compact set is positive. Fix enough weights that the total remaining
+latitude is smaller than this distance. If \(x\) is a finite subsum,
+fix through its last term. Strict gaps preserve uniqueness.
+
+Otherwise choose an unfixed index used by the infinite representation
+of \(x\). The subsums using this index form a compact nowhere dense
+set, and the compact set omitting it misses \(x\). Varying this one
+weight translates the first set and leaves the second fixed. Hence
+an open interval of arbitrarily small adjustments excludes \(x\).
+Take one of odd denominator within the allowance and fix enough
+further weights to preserve the exclusion. Advance the fixed segment
+by at least one at every stage. No rational can then have an infinite
+representation in the limit.
+
+For the second outcome let \(f=2^{61}\). Choose a rational of even
+reduced denominator within \(b_{f+1}/2\) of \(E\). Starting with
+\(i=f+1\), if the remaining difference has absolute value at most
+\(b_i/2\), choose a rational adjustment \(\delta_i\) of odd denominator
+within \(b_{i+1}/2\) of that difference. Such rationals are dense.
+The adjustments stay within their allowances and the difference
+tends to zero.
+\end{proof}
+
+\newpage
+\section*{Verification}
+Run \texttt{python3 -I checks/check.py} from the extracted verification
+archive or the
+\href{https://github.com/twinheterodox/lambert-series-and-recurrences/tree/main/mersenne-greedy-survival}{paper directory}.
+This verifies the certificate in Section~\ref{sec:finite}. The general
+theorems require no computation.
+
+For \(D=16\) the program verifies 256 decisions for each of the
+160 numerators in Section~\ref{sec:free} and 130 further numerators
+on both grids. Each remainder must lie in \([0,2^{-i}]\).
+For all 510 prefixes of lengths one through eight it checks placement
+and both phases at the extreme words and shifts. It also tests
+\eqref{eq:state} on 96 known gaps at reduced precision.
+
+An independent AI audit on 26 December 2026 checked the mathematics
+and exposition of the 16-page first draft and reproduced its finite
+calculations. The prescribed decisions in Theorem~\ref{thm:runs}
+and the corresponding example are new in this revision.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\small
+\bibitem{Bloom} T.~F. Bloom,
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem \#257},
+\emph{Erd\H{o}s Problems}.
+\bibitem{Cook} W. Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems},
+preprint, 30 September 2026.
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{E68} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1969-09.pdf}{On the irrationality of certain series},
+\emph{Math. Student} \textbf{36} (1968), 222--226.
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique \textbf{28} (1980).
+\bibitem{HongUHL} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04466v1}{Erd\H{o}s problem 257 fails under a uniform Hardy--Littlewood conjecture: Almost all surviving rationals are subsums},
+Hexagon 2612.04466v1 (2026).
+\bibitem{HongSelected} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04766v1}{Selected divisors and a finite certificate for the reciprocal Mersenne target \(1/2\)},
+Hexagon 2612.04766v1 (2026).
+\bibitem{HongCount} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04767v1}{Counting rational survivors in the reciprocal Mersenne set via prime factors of digit dependencies},
+Hexagon 2612.04767v1 (2026).
+\bibitem{HongExact} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04979v1}{Uniform finite survival for reciprocal Mersenne subsums at exact denominators},
+Hexagon 2612.04979v1 (2026).
+\bibitem{Hornich} H.~Hornich,
+\href{https://doi.org/10.1007/BF01707309}{\"Uber beliebige Teilsummen absolut konvergenter Reihen},
+\emph{Monatsh. Math. Phys.} \textbf{49} (1941), 316--320.
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+\bibitem{KT} V.~Kova\v{c} and T.~Tao,
+\href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series},
+\emph{Acta Math. Hungar.} \textbf{175} (2025), 572--608.
+Numbering follows \href{https://arxiv.org/abs/2406.17593v4}{arXiv:2406.17593v4}.
+\bibitem{Nitecki} Z.~Nitecki,
+\href{https://arxiv.org/abs/1106.3779v2}{Subsum sets: intervals, Cantor sets, and Cantorvals},
+arXiv:1106.3779v2 (2013).
+\bibitem{Pratt} V.~R.~Pratt,
+\href{https://doi.org/10.1137/0204018}{Every prime has a succinct certificate},
+\emph{SIAM J. Comput.} \textbf{4} (1975), 214--220.
+\bibitem{Ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein constant and the digits of Lambert series},
+Hexagon 2612.01141v1 (2026).
+\bibitem{Fixed} twinheterodox,
+\href{https://hexagonmath.org/2612.02532v1}{Rational subsums with fixed sparse Mersenne shifts},
+Hexagon 2612.02532v1 (2026).
+\bibitem{WN} S.~Wimmer and L.~Noschinski,
+\href{https://isa-afp.org/browser_info/current/AFP/Pratt_Certificate/document.pdf}{A formalization of Pratt's primality certificates},
+\emph{Archive of Formal Proofs}, rendering of 26 October 2026.
+\end{thebibliography}
+\end{document}

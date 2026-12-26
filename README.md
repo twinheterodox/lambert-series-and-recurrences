@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
+- [The Mersenne subsum test at every polynomial depth](mersenne-greedy-survival/output/pdf/mersenne-greedy-survival.pdf) · [Source and checks](mersenne-greedy-survival/README.md)
 - [Rational relations among Lambert sums over quadratic forms](quadratic-form-lambert-sums/output/pdf/quadratic-form-lambert-sums.pdf) · [Source and checks](quadratic-form-lambert-sums/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/76ea442f6152ba488c325dab0810d2a338aa0e2f/quadratic-form-lambert-sums/lean/README.md)
 - [Sparse binary digits and rare repetitions in Mersenne subsums](mersenne-subsums/output/pdf/mersenne-subsums.pdf) · [Source and checks](mersenne-subsums/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/47a98feb45b3f909fb648ba20d17be7cf9c71971/mersenne-subsums/lean/README.md)
 - [Linear independence of Lambert sums over power classes](lambert-sums-over-power-classes/output/pdf/lambert-sums-over-power-classes.pdf) · [Source and checks](lambert-sums-over-power-classes/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/c3cce3de7ada839b8d48dcb43e2a7a24dfda5ab0/lambert-sums-over-power-classes/lean/README.md)
