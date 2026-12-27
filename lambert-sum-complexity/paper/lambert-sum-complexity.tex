@@ -1,0 +1,1523 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Prime patterns in rational Lambert sums},
+ pdfsubject={Signed coefficients and simultaneous patterns of selected divisors}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\M}{\mathcal M}
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries Prime patterns in rational Lambert sums\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+
+\begin{abstract}
+Color the primes in any way with finitely many colors. To decide whether
+an integer \(d\) belongs to a set \(A\), list the colors and multiplicities of
+its prime factors in order of increasing prime and apply any fixed rule
+to that list. We prove that every infinite set \(A\) chosen this way gives
+an irrational sum \(\sum_{d\in A} 1/(b^d-1)\) for every integer \(b\ge2\).
+
+Fix a positive integer \(a\) and ask \(m\) yes-or-no questions about
+the same \(k\) primes \(a<p_1<\cdots<p_k\). Each question specifies
+which primes to multiply together and asks whether \(a\) times their
+product belongs to \(A\). With \(q\) colors, the colors of the \(k\)
+primes determine all \(m\) answers, giving at most \(q^k\) answer patterns.
+
+Now let \(A\) be any infinite set of positive integers. We prove that
+if the Lambert sum \(\sum_{d\in A} 1/(b^d-1)\) is rational, then for
+every sufficiently large \(k\) we can fix \(a\) and \(m\) questions,
+each using the same number of primes, for which \emph{all \(2^m\) answer
+patterns occur} as we vary the primes above any prescribed bound.
+The number \(m\) of questions can grow faster than any fixed power of
+\(k\). We obtain \(m\ge\exp(\theta(\log k)^{3/2})\) for any fixed
+\(0<\theta<\sqrt{2/\log 2}\). We also prove rank bounds that survive
+changes to many entries of a single membership table.
+
+For each \(r\ge1\), let \(L_r\) be the sum of \(1/(b^d-1)\) over all
+\(d\) with exactly \(r\) distinct prime factors, of arbitrary multiplicities.
+By extending Hong's prime-factor theorem to bounded signed integer
+coefficients, we prove that \(1,L_1,L_2,\ldots\) are linearly independent
+over~\(\Q\).
+\end{abstract}
+
+\section{Choosing products of the same primes}
+
+Suppose a rule for choosing integers is based entirely on the
+multiplicities in their prime factorizations. It might choose every
+product of an even number of distinct primes and then make arbitrary
+decisions about every possible list of multiplicities containing a
+repeat. If it chooses infinitely many integers, can the corresponding
+terms \(1/(2^d-1)\) have a rational sum?
+
+The answer is no. Take three large primes \(p<q<r\) and a fixed
+multiplier \(a<p\).
+The numbers \(apq,apr,aqr\) have the same prime multiplicities.
+A rule of this kind gives three identical answers. Our test asks if
+one can vary the primes to get every list of yes and no answers on a
+fixed family of products. We prove that rationality would force this
+freedom on families larger than any polynomial in the number of primes.
+The family may involve larger subsets and need contain only
+some of the subsets of that size.
+
+Throughout let \(b\ge2\) be an integer, and write
+\[
+ S_b(f)=\sum_{d\ge1}\frac{f(d)}{b^d-1}=\sum_{n\ge1}b^{-n}F(n),
+                   \qquad F(n)=\sum_{d\mid n} f(d).
+\]
+The equality follows by absolute convergence for bounded \(f\).
+A selection \(A\) has \(f=\ind_A\). Write \(\omega,\Omega\) for the
+numbers of prime factors counted without and with multiplicity,
+respectively, and \(\tau\) for the divisor function. Logs without a
+subscript are natural. Set
+\[
+        c_*=\sqrt{2/\log 2},\qquad
+        B_\theta(k)=\lceil\exp(\theta(\log k)^{3/2})\rceil .
+\]
+
+\begin{theorem}\label{patterns}
+Suppose \(A\) is infinite and \(S_b(\ind_A)\in\Q\).
+Fix \(0<\theta<c_*\) and \(\epsilon>0\). For every sufficiently large
+integer \(k\) there exist \(1\le a\le k^{2+\epsilon}\),
+\(h+\Omega(a)\le k\), and a family \(\mathcal I\) of
+\(B_\theta(k)\) different subsets of \(\{1,\ldots,h\}\), all of one
+size, such that every word in \(\{0,1\}^{\mathcal I}\) occurs as
+\[
+              \left(\ind_A\left(a\prod_{i\in I}p_i\right)
+                                          \right)_{I\in\mathcal I}
+\]
+for some primes \(Z<p_1<\cdots<p_h\), however large \(Z\) is.
+\end{theorem}
+
+The primes can depend on the word. The same tuple has to give all
+its answers simultaneously. Taking the all-ones word shows that
+\(\max_{\Omega(n)\le k}F(n)\ge B_\theta(k)\). But this count alone
+would also be large for the rule choosing every integer.
+Theorem~\ref{patterns} forces the availability of every mixture of
+inclusions and omissions.
+
+In fact, color the primes with any fixed number \(l\) of colors.
+Decide membership of each integer by \emph{any} rule on the list of
+colors and multiplicities of its distinct primes in increasing order.
+Every infinite selection so obtained has irrational sum. Indeed take
+\(Z>a\) in Theorem~\ref{patterns}. The colors of the \(h\) primes
+determine the entire word, giving at most \(l^h\le l^k\) possibilities
+when \(2^{B_\theta(k)}\) are required. With one color this answers
+the opening question.
+
+When each color occurs on infinitely many primes,
+\cite[Theorem~1]{ordered} gives linear independence over \(\Q\),
+together with \(1\), of the squarefree sums for distinct nonempty
+color words. Here the rule for a single selection can use words of
+unbounded length, allow repeated prime factors and use colors that
+occur only finitely often.
+
+\begin{theorem}\label{matrix}
+Under the hypotheses of Theorem~\ref{patterns}, for all sufficiently large \(k\)
+there are \(a\le k^{2+\epsilon}\) and \(r_1,r_2\ge0\) with the
+following property. On primes above any bound there are coprime
+squarefree \(D_1,D_2\), with \(\Omega(aD_1D_2)\le k\), such that
+\[
+        \big(\ind_A(ade)\big)_{
+           d\mid D_1,\ \Omega(d)=r_1\ ;\ e\mid D_2,\ \Omega(e)=r_2}
+\]
+has complex rank greater than \(B_{\theta/2}(k)\) even after arbitrary
+changes to at most \(B_\theta(k)\) entries.
+\end{theorem}
+
+This time the lower bound concerns one fixed table. A rank-one term
+is a function of \(d\) times a function of \(e\).
+Proposition~\ref{ranksprop} lets each term divide the primes differently
+between its two factors, and even allows additional products of
+functions of smaller groups of primes.
+
+\subsection{Cancellation and the size of the support}
+
+Erd\H{o}s asked whether every infinite selection gives an irrational
+sum in base two \cite[p.~105]{erdos}. Hong \cite[Theorem~1]{hong}
+proved that a rational example requires selected indices with a growing
+number of distinct prime factors. He also located such indices between
+two bounds, with control over their large prime factors.
+Can a signed sum evade this restriction by cancellation? The answer
+matters even for two disjoint selections. Knowing that their sums are
+irrational leaves open whether their difference is rational.
+Theorem~\ref{signed} retains Hong's conclusion for bounded integer
+coefficients of either sign.
+
+Here rational sums do exist, even with value zero. The M\"obius
+function \(\mu\) gives \(F=\ind_{\{1\}}\), so \(S_b(\mu)=1/b\).
+Consequently
+\[
+ S_b\big(b\mu-(b-1)\ind_{\{1\}}\big)
+     =b\cdot\frac1b-(b-1)\cdot\frac1{b-1}=0.
+\]
+The coefficients in this example equal \(-b\) at every prime.
+
+\begin{theorem}\label{signed}
+Let \(f:\N\to\Z\) be bounded with infinite support and \(S_b(f)\in\Q\).
+Fix \(\gamma>0\) and \(\tfrac12(\log 2)\gamma^2<\beta<1\).
+As \(X\to\infty\), take any integer \(K\to\infty\) with
+\(K\le\log\log X\), and set
+\[
+ s=\lfloor\gamma\sqrt{\log K}\rfloor,\qquad
+ U=\exp(K^\beta),\qquad Z=X^{1/U}.
+\]
+For every sufficiently large \(X\) and any set \(\calB\) of at most
+\(Z\) primes there is \(d\le3X\) with \(f(d)\ne0\) such that
+\[
+ s<\omega(d)\le\Omega(d)\le U,\qquad
+ d=cu,\qquad c\le X^{1/U^2},\qquad u>1
+\]
+where \(u\) is squarefree with every prime factor above \(Z\) and
+outside \(\calB\).
+\end{theorem}
+
+In particular, taking \(K=\lfloor\log\log X\rfloor\) and then
+\(\gamma\uparrow c_*\) gives
+\[
+ \limsup_{\substack{d\to\infty\\f(d)\ne0}}
+          \frac{\omega(d)}{\sqrt{\log\log\log d}}\ge c_* .
+\]
+Indeed \(d>Z\to\infty\) and \(d\le3X\). The theorem gives no
+lower bound comparable to \(X\) for the position of the witness.
+
+\begin{corollary}\label{layers}
+Let the \(E_i\) be pairwise disjoint infinite sets of positive integers.
+Suppose \(\omega\) is bounded on each \(E_i\), with a bound that may
+depend on \(i\). Then \(1\) and the sums \(S_b(\ind_{E_i})\) are
+linearly independent over \(\Q\). In particular, this holds for
+\[
+       L_r=\sum_{\omega(d)=r}\frac{1}{b^d-1},
+       \qquad r=1,2,3,\ldots .
+\]
+\end{corollary}
+
+\begin{proof}
+Clearing denominators in a nontrivial relation would make \(S_b(f)\)
+rational for \(f=\sum_{i\in I}c_i\ind_{E_i}\), where \(I\) is finite
+and nonempty and every \(c_i\) is a nonzero integer.
+By disjointness the support contains an entire infinite \(E_i\).
+Yet \(\omega\) is bounded on the finite union involved, contradicting
+Theorem~\ref{signed}.
+\end{proof}
+
+The exponents in \(L_1\) are the prime powers. Those in \(L_2\) are
+the numbers \(p^u q^v\) with \(p<q\) prime and \(u,v\ge1\).
+Distinct color words give disjoint sets of squarefree exponents,
+so the corollary recovers the ordered-color conclusion whenever
+each word occurs infinitely often. If only \(2\) is red and every
+odd prime is blue, the word red--blue gives all \(2p\) with \(p\)
+an odd prime, whereas red alone gives just \(2\).
+
+More generally, if two selections have infinite symmetric difference
+and their sums differ by a rational number, Theorem~\ref{signed}
+applies to the difference of their indicators. The two sums themselves
+cannot coincide. At the first differing index \(n\), the term outweighs
+the entire subsequent tail \cite[Remark~4.1]{kovactao}, since
+\[
+   \sum_{j\ge1}\frac{1}{b^{n+j}-1}
+   <\frac{1}{b^n-1}\sum_{j\ge1} b^{-j}
+   \le \frac{1}{b^n-1}.
+\]
+
+\subsection{The argument}
+
+Choose a positive integer \(Q\) with \(QS_b(f)\in\Z\). Each cut
+\(m\ge0\) gives an integer
+\begin{equation}\label{tail}
+ C(m)=Q\sum_{j\ge1} b^{-j} F(m+j)
+       =b^m QS_b(f)-Q\sum_{n\le m} b^{m-n}F(n).
+\end{equation}
+Call \(F(m+1),F(m+2),\ldots\) the row at \(m\). By \eqref{tail},
+its first \(K\) entries determine the tail of \(C(m)\) after \(K\)
+terms modulo one. If that tail lies in one of two disjoint
+intervals inside \([0,1)\), we can tell which one from the first
+\(K\) entries. This gives one bit per row. We arrange that every word
+of \(N\) bits can be sent on \(N\) rows.
+
+At each early depth many rows come from the same integer
+by deleting one prime from each of several lists. They therefore
+read the same table of selected divisors. Counting the possible tables
+will prove Theorems~\ref{patterns} and~\ref{matrix}.
+
+This uses Hong's construction of rows that coincide at early depths
+and separate later \cite[Sections~3--4]{hong}. Tao and Ter\"av\"ainen
+\cite[Sections~5.1--5.2]{tt} combine shifted and dilated tails for
+the prime sum. The divisor removal and reflections of
+\cite[Sections~2 and~4]{three} handle more factors. Hong iterates
+the construction.
+His proof needs many
+coincidences. Here we also need an upper bound on the number of primes
+involved in any one coincidence. We balance the number of reflections
+of each early shift and use prime progressions to make each deletion
+cost one prime. We can then count all the messages at once.
+
+For signed \(f\), a large supply of nonzero coefficients need not give
+a large count. We change several groups of primes together and take
+a mixed difference. The key is to ensure that an unknown cofactor
+left by the sieve cannot change this difference. This will let us
+use Hong's determinant argument with no restriction on the denominator
+or sign of \(S_b(f)\).
+
+\section{The sieve and a supply of nonzero coefficients}\label{sieves}
+
+\subsection{The estimates used below}
+
+The use of congruences to control consecutive divisor counts goes back
+to Erd\H{o}s \cite[pp.~63--65]{lambert}. For simultaneous progressions
+we use Hong's quantitative sieve \cite[Lemma~3]{hong}, which builds
+on the progression estimates of \cite[Lemmas~5--6]{variation}.
+We record the precise input, including how to use unequal slopes.
+
+Let the scale be \(P\), with \(1\le N\le(\log P)^{1/10}\) rows,
+\(J=\lceil100\log\log P\rceil\) and
+\(z_j=P^{\delta/(Nj^4)}\) for \(1\le j\le J\), where
+\(\delta=1/200000\). Take an interval of at least \(P^{0.98}\)
+consecutive values of an integer parameter \(v\).
+At depth \(j\le J\) in each row exclude one class modulo each prime
+in \((2Nj,z_j]\) when needed. For a prime lying between successive
+cutoffs \(z_{l+1}<p\le z_l\), at most \(\min(Nl,p/2)\) classes are
+excluded. This holds also below \(z_J\) with \(l\ge J\), using the
+further bands of the cited lemma. Part (i) gives a surviving proportion
+\(P^{-o(1)}\) and, on the uniform surviving sample, probability
+\begin{equation}\label{res}
+            \ll 2^{\omega(d)}/d+P^{-3/4}
+\end{equation}
+for any one residue modulo \(d\).
+
+Consider positive affine forms \(y=y_i(j)\le3P\) through depth
+\(\sqrt P\), of positive slopes \(W_i\) with the same prime support.
+At depths \(j\le J\) exclude divisibility by primes in the indicated
+range outside that support. Put \(g=(y,W_i)\), which is constant as
+\(v\) varies. The bounds we use are
+\begin{equation}\label{mean}
+ \E\tau(y/g)\ll(\log P)^2,\qquad
+ \E\tau(y/g)\ll N^4 j^{10}\tau(g)^2\quad(j\le J),
+\end{equation}
+with the last factor dropped when \((y/g,W_i)=1\) throughout.
+For a common slope these are part (ii) of the cited lemma.
+To see that the proof still applies, \(y/g\) is a primitive affine
+form, so divisibility by \(d\) costs at most one class. Pair divisors
+and apply \eqref{res} through \(\sqrt{3P}\), with total additive error
+\(O(P^{-1/4})\). The unrestricted bound follows by
+\(2^{\omega(d)}\le\tau(d)\). For the second bound, each permitted prime
+costs \(1+2/(p-1)\le(1-1/p)^{-2}\). Those through \(2Nj\) together
+cost at most \((2Nj)^2\) by including all integers in the last product.
+Those above \(z_j\) through \(\sqrt{3P}\) cost \(O((Nj^4)^2)\)
+by Mertens' product estimate \cite{mertens}. A prime of the slope still dividing the
+quotient divides \(g\) and costs at most three, hence these cost at most
+\(\tau(g)^2\). This argument uses the common residue bound separately
+for each form.
+
+\subsection{Finding a coefficient when signs can cancel}
+
+\begin{lemma}\label{witness}
+Under the hypotheses of Theorem~\ref{signed} there are fixed
+\(R_*,t_0,\eta>0\) such that at every sufficiently large scale \(M\),
+outside any list of at most \(M^{\eta/3}\) primes, there are at least
+\(M^{\eta/4}\) pairwise disjoint nonempty sets \(V\) of at most \(t_0\)
+primes above \(M^\eta\) satisfying
+\[
+       a\prod_{p\in V}p\le 3M,\qquad
+       f\Big(a\prod_{p\in V}p\Big)\ne0
+\]
+with a common positive integer \(a\le R_*\).
+\end{lemma}
+
+\begin{proof}
+For positive selections Hong \cite[Lemma~4]{hong} compares a shifted
+tail with the initial one. To force a nonzero difference here, we
+instead change one prime power, as in Ringer
+\cite[Appendix~F.11.1]{ringer} and \cite[Section~3.2]{mass}.
+See also Cook's prime-power differences \cite[Lemma~6.57]{cook}.
+We put the two starts on a single progression so their other small
+prime valuations agree with high probability.
+
+Let \(B=\sup |f|\), and let \(L\) be a period of \(b^m S_b(f)\)
+modulo one for all sufficiently large \(m\). If \(L\mid u\), then
+\((C(m+u)-C(m))/Q\) is an integer for those \(m\).
+Fix \(j_0\) such that \(Bb^{-j_0}<1/4\). We will choose a fixed
+\(R>j_0\) large in terms of \(B,b,L,j_0\), before choosing the
+following index \(d\).
+
+Some support index has an exact prime power \(p^k>(4RL+1)^2\),
+since bounded prime powers give only finitely many integers. Take
+\(d\) least in the support with this exact valuation at \(p\). Then
+\[
+                         F(d)-F(d/p)=f(d)\ne0 .
+\]
+Indeed every other contributing divisor with valuation \(k\)
+would be smaller. Take \(W\) the least common multiple of \(L\),
+the product of primes through \(4R\), and all
+\(\ell^{v_\ell(d)+1}\) for primes \(\ell\mid d\).
+At each \(\ell\mid W,\ \ell\ne p\), impose
+\[
+ m+j_0\equiv\ell^{v_\ell(d)}\pmod{\ell^{v_\ell(W)}},\qquad
+ u\equiv0\pmod{\ell^{v_\ell(W)+A}}
+\]
+for a fixed large \(A\) chosen below. For \(k\ge2\) impose
+\(m+j_0\equiv p^{k-1},\ m+u+j_0\equiv p^k\bmod p^{k+1}\).
+For \(k=1\) impose \(m\equiv0,\ m+u+j_0\equiv p\bmod p^2\).
+These prescribe one class of \(m\bmod W\) and allow a fixed
+positive \(u\) divisible by \(L\). Indeed \(p^{k-1}>4RL\)
+when \(k\ge2\), and \(p>4RL\) otherwise. At \(j_0\) the parts
+supported on \(W\) are exactly \(d/p,d\). At every other
+\(1\le j\le R\) the \(p\)-valuations agree, both \(v_p(j-j_0)\)
+when \(k\ge2\) and zero when \(k=1\).
+
+Apply the sieve with \(P=M,N=2\) to \(m+j,m+u+j\) for
+\(M<m\le3M/2\) in the stated class. All parameters except \(M\)
+are fixed, so the length and size conditions hold eventually.
+The tail bound must be independent of the size of \(d\).
+For either form \(y\) at \(j>R\), put \(h=j-j_0\). Then
+\[
+                        (y,W)\mid Lh^3(h+1)j^2 .
+\]
+Away from \(p\), a prime occurring to exponent \(e\ge1\) in \(d\)
+costs at most \(2v_\ell(h)\) in the gcd after removing extra powers
+from \(L\). When \(v_\ell(h)<e\) it gives that valuation exactly,
+and otherwise the cap \(e+1\le2e\) suffices. Primes outside \(d\)
+cost the squarefree part of \(h+1\), apart from \(L\). At the switched
+prime use \(k+1\le3(k-1)\) if \(k\ge2\), and the factor \(j^2\)
+on the first row if \(k=1\). This proves the bound.
+
+By \eqref{mean}, \(\E |F(y)|\ll_{B,L}(1+j)^{28}\) through \(J\)
+for \(j>R\). Above \(J\) through \(\sqrt M\) we may pay
+\(O_B(\tau(W)(\log M)^2)\) since \(W\) is now fixed, and thereafter
+use \(O_B(M+j)\). Hence we can initially take \(R\) so large
+that the expected sum of the two absolute weighted tails after \(R\)
+is below \(b^{-j_0}/16\) for all sufficiently large \(M\).
+With probability at least \(7/8\) their sum is below \(b^{-j_0}/2\).
+
+For \(\ell\ne p\) dividing \(W\), the event
+\(\ell^{v_\ell(W)+A}\mid m+j\) costs \(O(\ell^{-A}+M^{-3/4})\)
+by \eqref{res}. Take \(A\) large after \(W\) so the union through
+\(R\) costs less than \(1/8\). Only \(u\) needed those extra powers,
+so the slope remains \(W\). Off this event all early \(W\)-parts
+agree between the rows except at \(j_0\), and are bounded by
+\(R_*=W^{A+1}\).
+
+Put \(\eta=\delta/(2R^4)\). All outside primes at these depths exceed
+\(M^\eta\), since \(W\) contains every prime through \(4R\).
+By \eqref{res}, summing over squares through \(3M\) costs
+\(O_R(M^{-\eta}+M^{-1/4})\). Hitting an excluded prime costs
+\(O_R(M^{\eta/3}(M^{-\eta}+M^{-3/4}))\) in total, even with twice
+the stipulated list length. Thus we can meet all the conditions.
+If only divisors supported on \(W\) contributed, the early difference
+of unscaled tails would be \(b^{-j_0}f(d)\). With the tail error it
+has absolute value strictly between zero and one, a contradiction.
+
+Some contributing divisor therefore uses a nonempty squarefree group
+of outside primes, with at most \(t_0=\lceil 2/\eta\rceil\) members.
+Repeat, excluding previously used outside primes, until there are
+\(R_*\lceil M^{\eta/4}\rceil\) groups. This costs only
+\(o(M^{\eta/3})\) additional exclusions. Pigeonholing the small part
+gives the result.
+\end{proof}
+
+\section{Balancing the early coincidences}\label{formal}
+
+A row will be a path of \(s\) choices. Each choice replaces a shift
+\(h\) by \(dh-c\). Rows with the same terminal shift at an early depth
+will read divisor sums at quotients of a common integer. At a late
+depth, a congruence for one row must leave all other rows alone.
+
+\subsection{How many reflections?}
+
+The quadratic \(x^2-Dx\) takes equal values at \(x,D-x\).
+Hong's choice \(D=2K+3-2j\) at depth \(j\) admits pairs of positive
+integers exactly through \(j=K\). We want roughly \(R\) independent
+choices of whether to reflect at \emph{every} early depth, where
+\(R\asymp\log K\) is an integer. Hong \cite[Section~3]{hong} uses
+intervals at powers of two to give a one-sided estimate. For control
+on both sides we arrange that the reflection probabilities add up to
+nearly the same number throughout the range.
+
+Put \(P=\lceil\log K\rceil\). Start at the first odd integer \(c>P^2\).
+At center \(c\) set \(l=2\lceil c/(2P)\rceil\) and use \(R\) copies of
+\[
+              I_c=[(c-l+1)/2,(c+l-1)/2]\cap\Z .
+\]
+Advance to \(c+l\) and include centers through the first above \(2K+1\).
+At a uniform choice \(x\in I_c\) the probability of \(D-x\in I_c\)
+is \(f_c(D)=(1-|D-c|/l)_+\). Widths are nondecreasing with consecutive
+ratio \(1+O(1/P)\). Between consecutive centers the two functions
+sum to \(1+O(1/P)\), by linearity and the endpoint values. At most
+one further center to the right contributes, by \(O(1/P)\), and
+earlier centers contribute zero. Below the first center the sum is
+at most \(1+O(1/P)\). For each odd \(D\) from 3 up to but excluding
+the first center add
+\(\lfloor R(1-\sum_c f_c(D))_+\rfloor\) copies of
+\(\{(D-1)/2,(D+1)/2\}\). These always reflect at that \(D\) and
+never at another odd value.
+
+There are \(O(P\log K)\) large centers by geometric growth and
+\(O(P^2)\) small ones, giving \(J_0=O((\log K)^3)\) places. Every
+choice lies in \([1,4K+2]\). For independent uniform choices the
+mean number of reflections is \(R+O(R/P+1)\) at each early depth.
+Discard strings for which, at any large center, the count in some
+subinterval differs from its mean by more than \(10R^{3/4}\).
+This costs a proportion \(O(P\log K\,R^{1/4}e^{-c_1\sqrt R})\) for
+an absolute \(c_1>0\). Indeed test initial intervals at quantiles
+spaced \(R^{-1/4}\) apart, using the attainable cut points on both
+sides of each quantile. At each cut a binomial count deviates by
+more than \(2R^{3/4}\) with probability \(O(e^{-c_1\sqrt R})\) by the
+exponential moment bound. Monotonicity fills the intervals between
+cuts, and subtracting initial counts gives the claim. At each \(D\)
+the reflecting choices form an interval at each of boundedly many
+active large centers. Thus every retained string has
+\(R+O(R^{3/4}+R/P+1)\) available reflections at every early depth.
+
+\subsection{Iterating the reflection}
+
+First take just one choice \(x\) from \(\{1,2,3,4\}\) and put \(K=2\).
+Consider the shift
+\[
+     h_x(j)=\alpha j+\Delta\big(x^2-(7-2j)x\big).
+\]
+At \(j=1\) the pairs \((1,4)\) and \((2,3)\) give equal shifts.
+At \(j=2\) only \((1,2)\) remains, and at \(j=3\) all four shifts
+are different. For instance, take \(\alpha=31,\ \Delta=5\). The
+first pair gives \(h_1(j)=41j-30\) and \(h_4(j)=71j-60\).
+Both shifts start at \(11\) when \(j=1\), then reach \(93\) and
+\(153\) at \(j=3\). In Section~\ref{labels} we will see why this
+lets two rows share information early and receive separate bits later.
+
+Fix \(\lambda=\tfrac12(\log2)\gamma^2<1\) with \(\gamma>0\) and
+\(s=\lfloor\gamma\sqrt{\log K}\rfloor\). Use Hong's formal variables
+\(\alpha_l,\Delta_l\) for \(1\le l\le s\) and sets of monomials
+\[
+       \M_0=\{1\},\qquad
+       \M_l=\alpha_l\M_{l-1}\ \cup\ \Delta_l\M_{l-1}\M_{l-1}.
+\]
+Expanding downwards from one factor, at width \(w\) choose \(u\)
+of the factors to take the second branch. The exponents of the two
+symbols are \(w-u,u\) and the next width is \(w+u\).
+The degrees are therefore at most \(2^s-1\), and
+\[
+         |\M_l|\le\prod_{a=0}^{s-1}(2^a+1)\le K^{\lambda+o(1)}.
+\]
+In lexicographic order putting the latest \(\alpha\)'s first, before
+all \(\Delta\)'s, the largest monomial in \(\M_{l-1}\) is
+\(B=\prod_{i<l}\alpha_i\).
+
+Start with \(h=j\). On entry to stage \(l\) write \(h=jB+v\) with
+\(v\) on the \(d=|\M_{l-1}|-1\) other monomials. The lower terms
+\(v\) shift the center of reflection. To keep the reflected choice
+available, we give \(Bx\) a lower part \(q\) whose partner will be
+\(-2v-q\). We trim the box of starting choices just enough to keep
+the partner in the full box.
+
+At early depths let \(A_0\) bound the coefficients of \(v\) in
+absolute value, initially one. At each place choose \(x\) as in the
+preceding subsection and an independent coefficient vector
+\(q\in[-m,m]^d\cap\Z^d\) on those other monomials. Put
+\[
+ m=\lceil(d+1)A_0(\log K)^{10}\rceil,\quad
+ W=\lceil10^5(K+2)^4(d+2)^4(m+2)^4\rceil,\quad z=Bx+q.
+\]
+Discard also strings with any \(q\) coordinate of magnitude above
+\(m-2A_0\), at cost \(O(J_0dA_0/m)\) per stage. Thus \(-2v-q\)
+is in the full box at every early input for a retained string.
+
+For a string \(i\) with places \(u=0,\ldots,J_0-1\), put
+\begin{align}
+ U_i&=2\sum_u W^u z_u,&
+ V_i&=\sum_u W^u\big((2K+3)Bz_u-z_u^2\big),\nonumber\\
+ h'&=\alpha_l h+\Delta_l(hU_i-V_i).
+                                                   \label{formalshift}
+\end{align}
+The coefficient of the new leading monomial is \(j\). Before the
+weight \(W^u\), each place in \(hU_i-V_i\) has sum of absolute
+coefficients below \(W/4\) at early depths, by the bounds
+\(K+dA_0,4K+2+dm\) for \(h,z_u\). Use \((2W)^{J_0+2}\) for the
+next \(A_0\). Its logarithm is
+\(O(J_0)(\log K+\log(d+2)+\log(2A_0))\). Thus \(\log(2m)=K^{o(1)}\)
+throughout since \(s\log(J_0+2)=o(\log K)\).
+Write \(N_l^*,N_l\) for the full and retained numbers of strings
+at stage \(l\) and \(N_*,N\) for their respective products.
+Counting at most \((4K+2)(2m+1)^d\) choices per place and summing
+the deleted fractions gives
+\begin{equation}\label{rows}
+             \log N_*\le K^{\lambda+o(1)},\qquad N/N_*\to1 .
+\end{equation}
+
+\subsection{Counting the coincidences}
+
+Distinct incoming shifts give distinct outputs by the \(\alpha_l\)
+coefficient. At a fixed early input, equality forces equality separately
+at each place by the radix bound. The difference factors there as
+\[
+            (z-z')\big(2h-(2K+3)B+z+z'\big).
+\]
+Thus we can keep the choice or reflect it by
+\((x,q)\mapsto(2K+3-2j-x,-2v-q)\). There is no fixed point by oddness.
+For some \(b_K=o(R)\), the output of each retained string has between
+\(2^{R-b_K}\) and \(2^{R+b_K}\) preimages in the full system.
+A reflection may land on a discarded string, which is why we count
+full preimages.
+
+At \(j\ge K+1\) take the largest monomial \(g\) in any difference
+\(z_u-z'_u\) and the last place where it occurs. In the factored
+differences the coefficient of \(gB\) comes only from \(g\) times
+\(B\), by multiplicativity of the order. The \(B\) coefficient in the
+second factor lies between \(r=2(j-K-1)+1\) and \((8K+5)r\).
+The coefficient of \(g\) in the first factor has magnitude at most
+\(8K+4+2m\). Thus the last contributing place dominates the earlier
+ones in the weighted sum. This proves late separation without bounding
+\(v\). The same radix argument with just the first factor separates
+the \(U_i\).
+
+At a fixed early depth group the retained paths by terminal shift,
+calling each group a fibre. Its predecessor shifts are unique at every
+stage. The fibre is a product of its lists of retained preimages, one
+list at each stage. Counting the corresponding disjoint sets of full
+paths gives
+\begin{equation}\label{fibres}
+ \#\{\text{fibres at depth }j\}\le N_*2^{-s(R-b_K)},\qquad
+               \text{each list has size at most }2^{R+b_K}.
+\end{equation}
+At one fixed early input the number of retained outputs at stage \(l\)
+is at most \(N_l^*2^{-R+b_K}\).
+
+\section{Turning the rows into integers}\label{labels}
+
+Choose a last depth \(H>K\) and an initial modulus \(W_0>H\)
+with a prescribed class \(n_0\bmod W_0\). At stage \(l\) choose
+positive \(\alpha_l\equiv1,\ \Delta_l\equiv0\bmod W_{l-1}\).
+Use pairwise coprime labels \(d_i>1\), coprime to \(\Delta_l\), and put
+\begin{equation}\label{label}
+ d_i=\alpha_l+\Delta_l U_i,\quad c_i=\Delta_l V_i,\quad
+ h'=d_i h-c_i,\quad W_l=W_{l-1}\prod_{i\ {\rm retained}}d_i^2 .
+\end{equation}
+Quantities on the right from earlier stages are already evaluated.
+Require every prime of \(d_i\) to exceed \(W_{l-1}\), the absolute
+incoming shifts through \(H\), and the absolute values of
+\begin{equation}\label{diff}
+       U_i-U_{i'},\qquad (U_i-U_{i'})h-(V_i-V_{i'}).
+\end{equation}
+Preserve all formal distinctions through \(H\), including the
+nonzero expressions in \eqref{diff}.
+
+\paragraph{Avoiding accidental equalities.}
+List the nonzero polynomials just specified and all unequal shift
+differences at each stage for full paths. At each substitution view
+each remaining polynomial in the future variables and keep one of
+its nonzero coefficient polynomials in the present pair
+\(\alpha_l,\Delta_l\). Each rules out at most its degree many values
+of \(\Delta_l\) at which it becomes identically zero in \(\alpha_l\).
+For any other step the number of excluded values of \(\alpha_l\)
+is bounded by the sum of the degrees. Thus the substitutions preserve
+all required distinctions regardless of coefficient heights.
+
+\paragraph{Prime labels when size is unrestricted.}
+For Theorems~\ref{patterns} and~\ref{matrix} each label must cost
+just one prime. Take a multiple of \(W_{l-1}\) larger than all
+forbidden positive steps. Primes congruent to one modulo this
+fixed multiple have positive relative upper density by Williams
+\cite[Theorem~1]{williams}. Indeed their reciprocal sum has a positive
+multiple of \(\log\log x\) as main term, whereas relative density zero
+would give \(o(\log\log x)\) by partial summation. After deleting any
+finite initial segment, the Green--Tao theorem \cite[Theorem~1.2]{gt}
+gives an arbitrarily long progression of these primes. Use its step
+as \(\Delta_l\) and an interior prime as \(\alpha_l\). Allow more
+than \(\max_i|U_i|\) places on either side and more interior choices
+than forbidden roots. Then every label is a distinct prime in the
+progression, as large as required. No such prime divides the step.
+
+\paragraph{Reading the rows.}
+Impose \(n_l\equiv c_i\bmod d_i^2\) for every retained label, keeping
+the old class modulo \(W_{l-1}\). Backwards on a path,
+\(n_{l-1}=(n_l-c_i)/d_i\) is in the old class.
+Writing \(h_l\) for the shift, we have
+\[
+              y_l=n_l+h_l=d_i y_{l-1}.
+\]
+The label occurs exactly, meaning \((d_i,y_{l-1})=1\).
+Indeed \(d_i\mid n_{l-1}\), and \(h_{l-1}\equiv j\bmod W_0\)
+is nonzero through \(H\) and smaller in magnitude than its primes.
+Modulo any prime of another label \(d_{i'}\), the value of \(y_l\)
+equals \(\Delta_l\) times the second expression in \eqref{diff}.
+It vanishes precisely for a coincident output, in which case \(d_{i'}\)
+too occurs exactly by its own backward formula. Later labels preserve
+all these valuations.
+
+With terminal integer \(n=n_s\), path \(\nu\), starting integer
+\(m_\nu\) and product \(D_\nu\) of its labels we have
+\begin{equation}\label{read}
+                 n+h_\nu(j)=D_\nu(m_\nu+j).
+\end{equation}
+At an early depth the left side contains exactly the labels of the
+fibre lists among all stage labels. At \(K<j\le H\) it contains just
+the path labels. All late shifts through \(H\) are distinct across
+paths and depths and avoid the early ones.
+
+Return to \(41j-30\) and \(71j-60\). Impose
+\(n\equiv30\bmod 41^2\) and \(n\equiv60\bmod 71^2\).
+The cuts are \(m_1=(n-30)/41\) and \(m_4=(n-60)/71\).
+At depth one, \(n+11=41\cdot71\,w\) with \((w,41\cdot71)=1\).
+Thus the two rows read
+\[
+        F(m_1+1)=F(71w),\qquad F(m_4+1)=F(41w).
+\]
+Both counts come from the same table of divisors of \(n+11\), each
+omitting the divisors containing one of the two primes. At depth three
+the integers are \(n+93\) and \(n+153\). A prime larger than \(71\)
+can be imposed on either one without dividing the other.
+
+\section{Prescribing a bit on every path}\label{message}
+
+Assume \(f=\ind_A\) as in Theorem~\ref{patterns}. Use
+\(R=\lceil\lambda\log_2 K\rceil\) in Section~\ref{formal}.
+We will force one count at a distant depth to be large enough to
+distinguish a bit from the rest of its tail, yet small enough to
+remain visible modulo one. Both estimates must survive multiplication
+of the intended argument by a cofactor from the sieve.
+
+\subsection{Finding an interval of slow growth}
+
+By Lemma~\ref{witness} one fixed \(a_0\) occurs with arbitrarily many
+disjoint groups of arbitrarily large primes, each giving a selected
+index after multiplication by \(a_0\). Consider
+\[
+  V(t)=\lim_{z\to\infty}\max\{F(a_0D):\Omega(D)\le t,\
+                          p\mid D\Rightarrow p>z\}.
+\]
+The maximum stabilizes because it is integer valued, nonincreasing
+in \(z\), and at most \(\tau(a_0)2^t\). Taking unions of the groups
+shows \(V(t)\to\infty\). Put
+\(P_0=\lceil100\log_2(NK)\rceil=o(K)\) by \eqref{rows}.
+Choose \(t\) arbitrarily large with
+\[
+                 V(t)>b^{2K},\qquad V(t+P_0)\le b^{K/10}V(t).
+\]
+Otherwise iteration with step \(P_0\) would exceed the exponential
+upper bound. Put
+\[
+ L=\lfloor\log_b V(t)\rfloor+\lfloor K/2\rfloor+O_{a_0}(1),
+                  \qquad H=(t+N+K+2)^4 ,
+\]
+adjusting \(L\) so that \(L+1\equiv a_0\bmod a_0\operatorname{rad}(a_0)\).
+Here \(\operatorname{rad}\) is the product of distinct prime factors.
+We have \(K<L<H\).
+
+Choose \(W_0\) with all primes through \(4NH+2a_0\), each to a
+power exceeding \(2H+2a_0^2+10\). At primes dividing \(a_0\)
+choose \(n_0\equiv1\) modulo that power. At each other prime take
+one of \(1,2\) avoiding \(-L\) modulo the prime. Then
+\((n_0+j,W_0)\mid(j+1)(j+2)\) at all depths. Through \(H\) the
+part \(a_j\) supported on these primes is fixed exactly, and
+\(a_L=a_0\). Use Section~\ref{labels} with prime labels beyond any
+given cutoff \(Z\), increasing it above the initial modulus as needed.
+
+\subsection{One progression for each message}
+
+For each path \(\nu\) choose a product \(D'_\nu\) attaining \(V(t)\)
+with \(\Omega(D'_\nu)\le t\). Take their prime supports pairwise
+disjoint by successively increasing the cutoff. Require all these
+primes to exceed \(W_s\), all absolute differences of terminal shifts
+through \(H\), and the stabilization thresholds for \(V(t),V(t+P_0)\).
+Repeated primes within a product are allowed.
+
+Given a word of \(N\) bits retain the class modulo \(W_s\).
+For each path marked one impose
+\[
+           n+h_\nu(L)\equiv p^e\bmod p^{e+1}
+                          \qquad(p^e\parallel D'_\nu).
+\]
+For a zero bit impose nothing. Call the resulting modulus \(W'\).
+The new primes in this modulus occur through \(H\) just at the intended
+positions, to their exact powers. At a marked position
+\(m_\nu+L=a_0D'_\nu w\), with \(w=y/(y,W')\) for
+\(y=n+h_\nu(L)\). At every other late position through \(H\) we have
+\(m_\nu+j=a_j w\) with the analogous quotient. All quotients are
+coprime to \(W'\) through \(H\).
+
+Now send the sampling scale \(X\) to infinity with everything else
+fixed. Take \(X<n\le2X\) in this progression, using the sieve of
+Section~\ref{sieves} at \(P=X\) with \(2N\) rows. In addition to the
+original \(N\) shifts use \(N\) extra rows repeating \(h_\nu(L)\)
+at every depth. This lets the distant count receive the much stronger
+depth-one estimate. The shifts are affine in \(j\) on the original
+rows. Hence all forms are in \([1,3X]\) through \(\sqrt X\) eventually,
+the starts are positive, and the interval and row bounds hold.
+
+Eventually \(J>H\). Every quotient through \(H\) has all primes
+above \(z_H=X^{\delta/(2NH^4)}\) by the sieve and \(W_0\).
+With probability tending to one they are squarefree, by summing
+\eqref{res} for squares of primes between \(z_H\) and \(\sqrt{3X}\)
+at these finitely many positions. At all early positions and at \(L\)
+we can require \(\tau(w)\le(NK)^{30}\). Indeed \eqref{mean} at depths
+through \(K\) and at synthetic depth one, followed by Markov's
+inequality and a union bound, gives failure probability \(o(1)\)
+as \(K\to\infty\) for sufficiently large \(X\).
+On this event \(\Omega(w)\le P_0\) at these positions. Thus
+\[
+                     V(t)\le F(m_\nu+L)\le V(t+P_0)
+\]
+on marked rows, by positivity and the stabilized upper bound.
+
+\subsection{The remaining terms}
+
+Omit just the marked terms at \(L\). For \(K<j\le H\) the remaining
+counts have expectations \(O(N^4(j+2)^{12})\) by \eqref{mean}
+and the bound on \(a_j\). Their sum over all paths with weights
+\(b^{-j}\) has mean \(b^{-K+o(K)}\) or smaller.
+At any later position \(y=n+h_\nu(j)\), the gcd \(g=(y,W')\)
+satisfies
+\[
+             \tau(g)\le (j+1)(j+2)\,3^{sN}2^{2Nt}.
+\]
+The small part obeys the same gcd bound as before, the labels use
+squares of at most \(sN\) primes, and the extra moduli use at most
+\(2Nt\) factors with multiplicity. Through \(J\) the resulting
+expectation for \(\tau(y)\) is \(O(N^4 j^{10}\tau(g)^3)\).
+The weighted total beyond \(H\) through \(J\) is at most
+\(b^{-H+o(H)}\) by the choice of \(H\). Through \(\sqrt X\) beyond
+\(J\), use the unrestricted bound in \eqref{mean} with the same gcd
+estimate. The weighted total tends to zero for fixed earlier data
+because \(J\ge100\log\log X\). Beyond \(\sqrt X\) use
+\(F(m_\nu+j)\le3X+j\).
+
+Consequently for each message there is a sample with all the preceding
+good properties and with the sum of the remaining weighted terms after \(K\) over
+all paths at most \(b^{-3K/4}\). In fact a positive proportion of the sifted
+sample works by Markov's inequality. A marked term by itself lies in
+\[
+           [b^{-K/2-O_{a_0}(1)},\ b^{-2K/5+O_{a_0}(1)}].
+\]
+The two ranges of tails, after multiplication by \(Q\), are disjoint
+inside \([0,1)\) for large \(K\). By \eqref{tail}, the early vector
+\((F(m_\nu+j))_{\nu,\,1\le j\le K}\) determines the word.
+It therefore takes at least \(2^N\) different values.
+
+\section{Counting the tables}\label{ranks}
+
+The two bounds in \eqref{fibres} serve different purposes. Counting
+paths in the full boxes saves a factor of \(2^{s(R-b_K)}\) in the
+number of tables we have to describe. We also need each list to be
+short, since every prime in a list
+occupies a position in the table. With \(R=\lceil\lambda\log_2 K\rceil\)
+the lists have at most \(K^{\lambda+o(1)}\) entries each. We take \(k\)
+slightly larger on this scale to leave room for the remaining primes.
+
+Fix \(0<\theta<c_*\) and \(\epsilon>0\). We can choose
+\(0<\lambda<\lambda'<1\) so close to one that
+\[
+ \frac2{\lambda'}<2+\epsilon,\qquad
+ c_0:=\frac{\gamma\lambda}{(\lambda')^{3/2}}>\theta,\qquad
+ \gamma=\sqrt{2\lambda/\log2}.
+\]
+Indeed \(c_0=c_*(\lambda/\lambda')^{3/2}\). For every large \(k\)
+use \(K=\lfloor k^{1/\lambda'}\rfloor\). Write
+\(L_k=(\log k)^{3/2}\). Then
+\(sR\log2=(c_0+o(1))L_k\). In a sample for any word, an early
+terminal integer at depth \(j\) has the form
+\[
+                  y=a_j D,\qquad a_j\le(K+1)(K+2),
+\]
+where \(D\) is squarefree on primes above \(Z\), coprime to \(a_j\).
+It comprises all the prime labels of this fibre and the remaining
+quotient \(w\). Consequently
+\[
+ \Omega(D)\le s\,2^{R+b_K}+P_0\le K^{\lambda+o(1)},\qquad
+              \Omega(y)\le k,\qquad a_j\le k^{2+\epsilon}.
+\]
+For each path in the fibre the early count is \(F(y/D_\nu)\).
+The crucial saving is that we describe the selection on divisors
+of \(y\) just once for the whole fibre.
+
+\subsection{Arbitrary membership patterns}
+
+For each \(a\mid a_j\), write the primes of \(D\) in increasing order
+\(p_1,\ldots,p_h\). The Boolean table
+\begin{equation}\label{boolean}
+                 I\longmapsto f\Big(a\prod_{i\in I}p_i\Big)
+                          \qquad(I\subseteq[h])
+\end{equation}
+records the selected divisors with exact small part \(a\).
+Record also \(h\) and the positions of the known labels in this order
+using \(O(k\log(2k))\) bits. These data give all the readings in the
+fibre, since a divisor contributes exactly when its subset avoids
+the path's deleted primes.
+
+Choose \(\rho\) strictly between \(\theta\) and \(c_0\). Suppose that
+for every allowed \(a,h\) the number of tables \eqref{boolean} with
+primes above \(Z\) were less than \(2^{\exp(\rho L_k)}\).
+There are at most \(k^{2+\epsilon}\) small parts per fibre and
+\eqref{fibres} bounds the number of fibres. The base-two logarithm of
+the total number of possible early vectors would be at most
+\[
+     K N_* 2^{-s(R-b_K)}\,k^{O(1)}\exp(\rho L_k)=o(N),
+\]
+contradicting Section~\ref{message}.
+
+Use the Sauer--Shelah bound \cite{sauer,shelah}. Suppose \(u\) is the
+largest number of coordinates on which a family of binary words
+of length \(n\) realizes every pattern. Its size is at most \(\sum_{i\le u}\binom ni\).
+For clarity, take the two sections at the last coordinate. Their sizes
+sum to those of their union and intersection. The union can realize
+all patterns on at most \(u\) coordinates, and the intersection at
+most \(u-1\), since both extensions occur. Induction proves the
+bound, starting with at most one word for \(u=0\).
+The sum is at most \((n+1)^u\) by padding sorted subsets.
+With \(n=2^h\), some family realizes all patterns on at least
+\(\exp(\rho L_k)/(h+1)\) coordinates. At least a fraction \(1/(h+1)\)
+have one size, enough for Theorem~\ref{patterns}. For fixed \(k\)
+only finitely many \(a,h,\mathcal I\) are possible. One choice recurs
+for arbitrarily large cutoffs, proving the stated quantifiers.
+
+\subsection{A single table resistant to changes}
+
+Partition the prime positions of \eqref{boolean} into \(s\) nonempty
+blocks. View the table as an array with one variable per block,
+the subset \(I_i\) chosen from block \(i\). We allow two kinds of
+terms, with arbitrary complex-valued functions as factors.
+\begin{itemize}
+\item A \emph{product term} is \(\prod_{i=1}^s g_i(I_i)\).
+\item A \emph{balanced term} is \(g((I_i)_{i\in C})h((I_i)_{i\notin C})\),
+where \(|C|=\lfloor s/2\rfloor\). Each term may use a different \(C\).
+\end{itemize}
+Fix a division of the blocks into halves \(U,V\) of sizes
+\(\lfloor s/2\rfloor,\lceil s/2\rceil\). Write
+\(w_U=\sum_{i\in U}|I_i|\) and \(w_V=\sum_{i\in V}|I_i|\).
+At fixed totals \(w_U=r_1,\ w_V=r_2\) we have the matrix of
+Theorem~\ref{matrix}. A balanced term with \(C=U\) has matrix rank
+at most one. A term that splits the rows and columns differently
+can have much higher rank. We will rule out even a sum that mixes
+both kinds of terms.
+
+\begin{proposition}\label{ranksprop}
+Under the hypotheses of Theorem~\ref{patterns}, for every sufficiently
+large \(k\) we can fix \(a\le k^{2+\epsilon}\), \(h+\Omega(a)\le k\),
+a partition of the \(h\) positions into \(s\) blocks, halves \(U,V\)
+and totals \(r_1,r_2\) as above. For every \(Z\) there are primes
+\(Z<p_1<\cdots<p_h\) for which the following holds on the restriction
+of \eqref{boolean} to \(w_U=r_1,\ w_V=r_2\).
+
+Even after arbitrary complex changes to at most \(B_\theta(k)\) entries,
+the restricted table is not an entrywise limit of sums of up to
+\(B_\theta(k)\) product terms \emph{plus} up to \(B_{\theta/2}(k)\)
+balanced terms. Each sum is evaluated only on the restricted table.
+\end{proposition}
+
+\begin{proof}
+Choose \(\theta<\theta'<c_0\). We first prove the assertion for a
+full table at the larger budgets given by \(\theta'\), without
+restricting either total.
+
+\paragraph{Projecting to the path readings.}
+At one fibre let the \(s\) lists have lengths \(n_1,\ldots,n_s\),
+and put \(m=\prod_l n_l\). Make each list a block and distribute
+the other primes of \(D\) among them in any fixed way. For each
+small part \(a\) sum the entries of \eqref{boolean} over subsets
+avoiding the deleted prime in each block. This gives the contribution
+of \(a\) to the \(m\) path readings. The operation is linear separately
+on the array indices. In block \(l\) its matrix has entry
+\(\ind_{\{p\notin I\}}\) in row \(p\) and column \(I\).
+Thus product terms and balanced terms project to terms of the same
+type on the much smaller lists. Changing one original entry adds
+one scalar multiple of a known zero-one array once its location
+is specified.
+
+\paragraph{Counting the projected arrays.}
+We need a count that does not bound the complex coefficients.
+The closure of the image of a polynomial map
+\(\CC^v\to\CC^m\) of degree at most \(d\) contains at most
+\(\binom{v+dmH}{v}\) points of \(\{0,\ldots,H\}^m\).
+Indeed for each such point take its indicator on the grid, a product
+of univariate Lagrange polynomials of total degree at most \(mH\).
+Their pullbacks are linearly independent, since an identity on the
+image holds on the closure, where evaluation isolates each coefficient.
+Counting monomials of degree at most \(dmH\) proves the claim.
+
+Suppose every small-part table used for every message admits such
+a mixed approximation after changes. Put \(P=B_{\theta'}(k)\) and
+\(T=B_{\theta'/2}(k)\). Pad sums with zero terms. Only finitely
+many lists of \(T\) divisions are possible at fixed \(k\), so we can
+pass to a subsequence on which the list is fixed. Only the sum has
+to converge. The divisions and the locations of the changes cost
+\(O(sT+(k+1)P)\) bits.
+
+Restoring the changed entries after projection takes at most \(P\)
+scalar parameters. Each projected product term uses at most
+\(\sum_l n_l\) parameters, and each factor in a projected balanced
+term uses at most \(2^{\lceil s/2\rceil(R+b_K)}\) by \eqref{fibres}.
+The contribution of \(a\) to the readings therefore lies in the closure of a
+polynomial image of degree at most \(s\) with
+\[
+     v\le P\Big(1+\sum_l n_l\Big)+2T\,2^{\lceil s/2\rceil(R+b_K)}
+\]
+parameters. Its entries count subsets of at most \(k\) primes,
+so we can use \(H=2^k\). By \(\binom{v+smH}{v}\le(1+smH)^v\), the
+base-two logarithm of the number of possibilities per small part,
+including the choices of divisions and changes, is at most
+\[
+                     \exp\big(((\theta'+c_0)/2+o(1))L_k\big).
+\]
+Indeed \(\log m=O(L_k)\), \(\sum n_l\le k^{O(1)}\), and
+\(\lceil s/2\rceil(R+b_K)\log 2=(c_0/2+o(1))L_k\).
+Since \((\theta'+c_0)/2<c_0\), multiplying by the polynomial number
+of small parts and by the fibre bound as before gives \(o(N)\) bits,
+a contradiction. This proves the assertion for a full table. In
+particular its complex border rank exceeds \(P\) even after \(P\)
+changes.
+
+\paragraph{Fixing two subset sizes.}
+Split the blocks of this table into \(U,V\). Suppose that every
+pair of totals admits the proposed approximation at \(\theta\).
+We want to extend each approximating sum by zero outside its pair.
+When a term uses a different division, neither factor need know
+the total on \(U\). We therefore express the restriction itself
+as a short sum of product terms.
+
+Put \(q=k+1\) and let \(\zeta\) be a primitive \(q\)th root of unity.
+Since both totals lie in \([0,k]\), summing two geometric series gives
+\[
+ \ind_{\{w_U=r_1,\,w_V=r_2\}}=
+ \frac1{q^2}\sum_{u,v=0}^{q-1}\zeta^{-ur_1-vr_2}
+      \prod_{i\in U}\zeta^{u|I_i|}\prod_{i\in V}\zeta^{v|I_i|}.
+\]
+Extend each factor arbitrarily to all inputs of its own variables.
+Multiply each approximating sum by this indicator. Each phase is
+absorbed by the factor containing its block, so every term keeps
+its type and division at a cost of at most \(q^2\) copies. The new
+sum vanishes identically outside its pair, even if its individual
+terms diverge there.
+
+Adding over at most \(q^2\) pairs gives an approximation to the full
+table with at most \(q^2 B_\theta(k)\) changes, \(q^4 B_\theta(k)\)
+product terms and \(q^4 B_{\theta/2}(k)\) balanced terms.
+All three counts fit the larger budgets since \(\log q=o(L_k)\).
+This contradicts the full-table conclusion. At fixed \(k\) there
+are only finitely many choices of \(a,h\), partition, halves and
+totals. One choice works for arbitrarily large cutoffs and hence
+for every cutoff.
+\end{proof}
+
+For Theorem~\ref{matrix}, take \(D_1,D_2\) to be the products of
+the primes in \(U,V\), respectively. A matrix of rank at most
+\(B_{\theta/2}(k)\) is a sum of that many balanced terms with
+\(C=U\). Proposition~\ref{ranksprop} rules this out after the
+allowed changes.
+
+The room to vary the primes in Theorem~\ref{patterns} is substantial.
+For example one can meet all its pattern requirements with \(a=1\)
+by enumerating, for each \(k\ge2\), all binary words on the entire
+family of \(\lfloor k/2\rfloor\)-element subsets of \([k]\), with all
+positive integer cutoffs. This family eventually has at least
+\(B_\theta(k)\) members for each fixed \(\theta\). At each step use
+fresh primes above the cutoff and include precisely the requested
+products. With \(M\) the sum of indices already selected,
+take all new primes above \(2M\). Unique factorization preserves the
+earlier decisions. The partial sum has denominator at most \(b^M\)
+and the positive remaining sum is \(O(b^{-2M})\), impossible for a
+rational limit as \(M\to\infty\). Thus the membership test alone
+cannot characterize rationality.
+
+\section{Making a signed contribution survive}\label{survive}
+
+We turn to Theorem~\ref{signed}. For a sum of nonnegative coefficients
+we used the fact that additional divisors can only increase a count.
+For a signed sum even a hundred nonzero terms can cancel.
+We shall vary several groups of primes so that the mixed difference of
+the counts is large and independent of the additional factors from
+the sieve.
+
+\subsection{Two scales with the same maximum}
+
+Suppose the conclusion fails along a sequence with excluded lists
+\(\calB\). Choose
+\[
+ \lambda=\tfrac12(\log2)\gamma^2<\beta_0<\beta_1<\beta_2<\beta_3<\beta
+\]
+and put
+\[
+ t=\lceil\exp(K^{\beta_2})\rceil,\quad L=t^5,\quad
+ Y_j=X^{1/(2L^{s-j})}\quad(0\le j\le s).
+\]
+Then \(\log Y_0/\log Z=U/(2L^s)\) grows faster than any fixed power
+of \(t\). At level \(j\) consider nonempty sets \(V\) of primes
+above \(Z\) outside \(\calB\) such that for some \(a\le R_*\)
+\[
+          a\prod_{p\in V}p\le Y_j,\qquad
+                         f\Big(a\prod_{p\in V}p\Big)\ne0.
+\]
+All have size at most \(s\), since the indices have at most
+\(U/2+O_{R_*}(1)\) prime factors with multiplicity, and
+\(R_*< X^{1/U^2}\).
+
+Let \(M_j=t^{3(s+1-j)}\). Take \(r_j\) largest such that \(M_j\)
+pairwise disjoint sets of size \(r_j\) exist at level \(j\).
+These maxima exist. Apply Lemma~\ref{witness} at \(M=\sqrt{Y_0}\),
+where \(M^{\eta/3}>Z,\ 3M\le Y_0\) and \(M^{\eta/4}>t_0 M_0\)
+eventually, then pigeonhole by size. The \(s+1\) numbers \(r_j\)
+are nondecreasing in \([1,s]\). Take \(r_j=r_{j+1}=r\) and
+write \(Y=Y_{j+1}\).
+
+For each larger size at level \(j+1\), take a maximal disjoint
+collection. Its primes meet every set of that size. Add all these
+primes to the excluded list, obtaining \(\calB'\) with at most
+\(Z+s^2 M_{j+1}\le2Z\) members. At least \(M_j-s^2 M_{j+1}\)
+of the disjoint \(r\)-sets at level \(j\) survive. Take \(t\)
+having the same least multiplier \(a\) with a nonzero coefficient,
+possible since \(M_j=t^3 M_{j+1}\). For an \(r\)-set write
+\[
+                  A(V)=\sum_{d\mid a} f\Big(d\prod_{p\in V}p\Big).
+\]
+On the chosen sets \(A(V)\ne0\) by minimality. Moreover any set
+of more than \(r\) available primes has zero coefficient at every
+multiplier through \(R_*\) for which the resulting index is at most
+\(Y\). We will use both the smaller size bound \(Y^{1/L}\) on the
+chosen products and this vanishing up to \(Y\).
+
+\subsection{The array with a controlled modulus}\label{controlled}
+
+Set \(\kappa=K+1,\ H=\lceil\exp(K^{\beta_3})\rceil\) and
+\(N_0=\lceil\exp(K^{\beta_1})\rceil\).
+Use Section~\ref{formal} with \(R=\lceil12\log_2 K\rceil\).
+By \eqref{rows}, \(\log N_*\le K^{\beta_0}\) eventually, so
+\(2^r N<N_0\). At each early input the number of outputs at stage
+\(l\) is at most \(N_l/(K+1)^8\), by the final estimate of
+Section~\ref{formal} and \(N_l^*/N_l=1+o(1)\).
+
+We need \(a\) as the exact small part at \(\kappa\), and all
+labels much smaller than \(Z\). We give the size details since the
+prime progressions of Section~\ref{labels} would give no such bound.
+Following \cite[Section~3]{hong}, take each prime \(p\le 2N_0H\)
+to the least power exceeding \(10(R_*+2)(H+1)\) in \(W_0\). Modulo
+this power put
+\[
+     n_0\equiv-\kappa+p^{v_p(a)}/e_p,\qquad
+     e_p=\begin{cases}3&p=2,\\p+1&p\mid a,\ p>2,\\2&\text{otherwise}.\end{cases}
+\]
+Division here is by a unit. With \(u=j-\kappa\), the gcd of
+\(n_0+j\) with \(W_0\) divides the nonzero integer
+\[
+          \left|(2u+1)(3u+1)\prod_{p\mid a}(p^{v_p(a)}+e_pu)\right|.
+\]
+Indeed at each prime its associated factor is congruent to
+\(e_p(n_0+j)\), and \(e_p>1\) is coprime to \(p\). Through \(H\)
+each associated factor has absolute value below the chosen prime
+power, so the small part \(a_j\) is exact and \(a_\kappa=a\).
+At all depths the gcd is at most \((2+K+j)^{O_{R_*}(1)}\).
+
+Here is a bounded specialization of \eqref{label}. Put
+\(\Lambda=\exp(\exp(K^{\beta_3}))\). At entry to a stage let
+\(A_1\ge\Lambda\) bound the previous modulus and all evaluated
+symbols, monomials, slopes and absolute shifts through \(H\).
+Initially \(\log A_1\le\exp(3K^{\beta_3})\) suffices by the size
+of \(W_0\). The sum of degrees of the polynomials to preserve in
+Section~\ref{labels} is at most
+\(O(s(HN_*)^4 2^{s+2})<\Lambda\), counting all paths, shift pairs
+and string pairs. The formal sums of absolute coefficients of
+\(U_i,V_i\) and \eqref{diff} are below \(\Lambda\) as well.
+Indeed the early coefficient bounds in Section~\ref{formal} have
+logarithms \(K^{o(1)}\), and \(h(j)=(2-j)h(1)+(j-1)h(2)\)
+costs only a further factor \(3H\). Thus the corresponding evaluated
+absolute values are at most \(\Lambda A_1^2\), since their monomials
+are products of at most two old ones.
+
+Choose \(\Delta_l\) among the first \(\lceil2\Lambda\rceil\) positive
+multiples of \(W_{l-1}\) avoiding the forbidden steps, so
+\(\Delta_l\le 3A_1^2\). Put \(B_0=A_1^{10}\), \(P=B_0^{10^8 N_l}\),
+and use \(\alpha_l=1+\Delta_l C\) with integer \(P\le C\le2P\).
+As in Hong's label sieve, exclude divisibility of
+\(d_i=1+\Delta_l(C+U_i)\) by primes through \(P^{\delta/N_l}\).
+A prime of \(\Delta_l\) needs no restriction. Every other one exceeds
+\(2N_l\), so the at most \(N_l\) classes are admissible in
+Section~\ref{sieves} at scale \(P\), since
+\(\log N_l\le K^{\beta_0}\) and \(\log\log P\ge K^{\beta_3}\).
+There are \(P^{1-o(1)}\) surviving choices, enough to avoid the
+remaining forbidden roots for \(\alpha_l\).
+The labels lie between 2 and \(P^2\), and their prime factors exceed
+\(B_0^{500}\). This meets all the bounds in Section~\ref{labels},
+gives pairwise coprimality by the differences \(U_i-U_{i'}\), and
+gives \(\Omega(d_i)\le2N_l/\delta\).
+
+Replace \(A_1\) for the next stage by
+\(P^{20(N_l+1)(1+2^s)}\), sufficient by the degree bound, the
+modulus product and the affine recursion. Each update multiplies
+\(\log A_1\) by at most \(\exp(O(K^{\beta_1}))\). Since
+\(sK^{\beta_1}=o(K^{\beta_3})\), the final modulus \(W=W_s\),
+slopes, absolute shifts through \(H\) and differences are all
+\[
+           \le\exp(\exp(4K^{\beta_3}))=X^{o(1/U^2)}
+\]
+by \(\log X\ge e^K\). In particular they are below \(Z\).
+
+\subsection{A large mixed difference}
+
+Order each chosen \(r\)-set and put its \(i\)th prime in group \(i\).
+The array \(A(p_1,\ldots,p_r)\) has \(t\) nonzero diagonal entries.
+Give every prime an independent fair sign. The expected square of
+the sum of \(A\) times the products of the signs is the sum of the
+squares of the entries by orthogonality, at least \(t\). Splitting a
+successful choice into its \(2^r\) sign rectangles gives subsets
+\(S_i\) of the groups such that
+\begin{equation}\label{rectangle}
+  \left|\sum_{p_i\in S_i,\ 1\le i\le r} A(p_1,\ldots,p_r)\right|
+                                      \ge 2^{-r}\sqrt t .
+\end{equation}
+
+We would like to switch each group between the empty set and \(S_i\).
+The alternating difference then removes terms that miss a group.
+For example with two groups the four counts enter with signs
+\(+,-,-,+\), so a term using only the first group cancels separately
+at each setting of that group. The difficulty is that the whole
+product must also stay fixed modulo \(W\). Adding a compensating factor
+can spoil the alternating difference. We use two factors with the same
+individual distributions at either setting.
+
+For each group prepare two separate lists, each with one squarefree
+representative of every unit modulo \(W\), in \([Z^C,2Z^C]\) for
+\(C=10^7\). Use disjoint prime supports above \(Z^3\) avoiding
+\(\calB'\) and the original groups. To see existence, at scale
+\(P=Z^C\) use the prescribed progression with slope \(W=Z^{o(1)}\).
+Section~\ref{sieves} with one row allows us to exclude divisibility by
+all primes through \(Z^3<P^\delta\) outside \(W\). The progression
+already avoids primes of \(W\). There are \(O(Z)\) forbidden primes
+including earlier choices, since there are \(2r\varphi(W)=Z^{o(1)}\)
+representatives, each with at most \(C\) factors. By \eqref{res}
+the remaining forbidden primes and squares of primes above \(Z^3\)
+together cost
+\(O(Z(Z^{-3}+P^{-3/4})+Z^{-3}+P^{-1/4})=o(1)\).
+This proves existence successively.
+
+For an alternative with original product of residue \(b_0\), use
+representatives in its group's two lists of residues \(u,b_0^{-1}u^{-1}\),
+where \(u\) is a uniform unit, independently across groups and settings.
+Each corrected product has residue one modulo \(W\).
+Write \(T_{i,0},T_{i,1}\) for the sets of prime factors after correcting
+\(\varnothing,S_i\), respectively. Each of the two residues is uniform
+at either setting, even though the residues in one setting are dependent.
+Thus each list contributes the same expected prime indicator at both
+settings. Independence across groups now gives
+\[
+  \E\prod_{i=1}^r
+    \big(\ind_{\{p_i\in T_{i,1}\}}-\ind_{\{p_i\in T_{i,0}\}}\big)
+     =\prod_{i=1}^r\ind_{\{p_i\in S_i\}} .
+\]
+Multiply by \(A(p_1,\ldots,p_r)\) and sum over the possible primes in
+each group. The expected mixed difference of the corrected sums equals
+the original sum in \eqref{rectangle}. Fix a realization whose absolute
+difference is at least \(2^{-r}\sqrt t\).
+
+For \(\xi\in\{0,1\}^r\) let \(B_\xi\) be the product at that setting
+and \(\sigma_\xi=(-1)^{r-|\xi|}\). Let \(\mathcal P\) be all primes
+in the fixed alternatives. A representative reused at both settings
+of its own group creates no repeated factor in a single product. We have
+\begin{equation}\label{sizepool}
+  B_\xi\equiv1\bmod W,\quad |\mathcal P|=O(rt),\qquad
+  \prod_{p\in\mathcal P}p\le Y^{t/L}(2Z^C)^{4r}<Y^{0.0001}.
+\end{equation}
+Here the original disjoint products were bounded by \(Y^{1/L}\).
+For any common squarefree \(v\) on primes above \(Z\) avoiding
+\(\calB'\cup\mathcal P\) with every \(a B_\xi v\le Y\), we obtain
+\begin{equation}\label{mixed}
+                \left|\sum_\xi \sigma_\xi F(a B_\xi v)\right|
+                                      \ge 2^{-r}\sqrt t.
+\end{equation}
+A divisor missing a group cancels. By the maximality argument at
+level \(j+1\), any remaining nonzero term must use exactly one prime
+per group and none from \(v\). Summing over the divisors of \(a\)
+gives exactly the corrected rectangular sums.
+
+\section{One common cofactor and the determinant}
+
+\subsection{Sampling a column}
+
+Use one column for each designated path \(i\). Write
+\(m_{\nu,\xi}^{(i)}\) for the cut on path \(\nu\) in trial \(\xi\)
+of this column. For the \(2^r\) trials set
+\begin{equation}\label{trial}
+ n_\xi^{(i)}=D_i a B_\xi v_i-h_i(\kappa),\qquad
+                      Y^{0.99}<v_i\le2Y^{0.99}.
+\end{equation}
+The same cofactor \(v_i\) must work for every path and trial in
+column \(i\). We suppress \(i\) while considering one column.
+We can put \(v\)
+in one unit class modulo \(W\) so that all \(n_\xi\) meet the array
+congruences. Indeed for any terminal representative \(n_*\) of
+the array class, \((n_*+h_i(\kappa))/(D_i a)\) is an integer coprime
+to \(W\) by exact occurrence of the labels and the small part.
+Take this class for \(v\) and use \eqref{sizepool}. Thus the
+designated reading is \(m_{i,\xi}+\kappa=aB_\xi v\).
+
+For each \(p\in\mathcal P\) choose also a unit class of \(v\bmod p\).
+In a trial with \(p\mid B_\xi\), it occurs only at the designated
+position through \(H\), since the shift differences are nonzero
+and smaller than \(p\). There it occurs exactly once. In any other
+trial each possible unwanted occurrence excludes one class.
+We can avoid them all since \(1+2^r NH<p\).
+Put \(W'=W\prod_{p\in\mathcal P}p\) and write \(v=v_*+W'u\).
+The interval for \(u\) has length at least \(Y^{0.98}\) by
+\eqref{sizepool} and \(W=Y^{o(1)}\).
+
+Use the sieve of Section~\ref{sieves} with \(P=Y\) and
+\(N'=2^r N\) rows, one for each path and trial. Each form
+\(y=n_\xi+h_\nu(l)\) has slope \(D_i a B_\xi W'\) in \(u\),
+with exactly the prime support of \(W'\).
+The values are positive and below \(Y\) through \(\sqrt Y\) by
+\eqref{trial}, the affine shifts with slopes \(Y^{o(1)}\) and
+\eqref{sizepool}. The starts are positive as well. We have
+\[
+ \log\log Y\ge\log\log X-O(s\log t)\ge K-o(K),
+        \qquad J=\lceil100\log\log Y\rceil\ge90K,
+        \qquad N'\le(\log Y)^{1/10}.
+\]
+For \(g=(y,D_i a B_\xi W')\), exact valuations through \(H\)
+give \((y/g,W')=1\). At depths through \(\kappa\) the quotient has
+all primes above \(z_\kappa=Y^{\delta/(N'\kappa^4)}\), since \(W_0\)
+contains the primes through \(2N'\kappa\). In particular
+\[
+            \frac{\log z_\kappa}{\log Z}
+                 \ge\frac{\delta U}{2L^s N'\kappa^4}\longrightarrow\infty .
+\]
+With probability \(1-o(1)\) all these quotients are squarefree and
+avoid \(\calB'\). By \eqref{res} the union cost is at most
+\[
+     O\big(N'\kappa(z_\kappa^{-1}+Y^{-1/4}
+                  + Z(z_\kappa^{-1}+Y^{-3/4}))\big)=o(1).
+\]
+At the designated positions the quotient is \(v\) itself. Thus
+\eqref{mixed} holds, including its size condition by \eqref{trial}.
+
+Through \(\kappa\) each such terminal value has at most
+\[
+  O_{R_*}(\log(2K))+2sN^2/\delta+O(rt)+2N'\kappa^4/\delta < U
+\]
+prime factors counted with multiplicity. These terms cover the small
+part, all labels, the inserted primes and the remaining quotient.
+Its part supported on \(W\) divides \(W\), hence is below \(X^{1/U^2}\).
+The other part is squarefree on primes above \(Z\) outside the original
+list \(\calB\). Since \(y<Y\le X\), the assumed failure of
+Theorem~\ref{signed} implies that every divisor carrying a nonzero
+coefficient and involving a prime above \(Z\) has at most \(s\)
+distinct prime factors.
+
+\subsection{Bounding the rest of the column}
+
+At any designated position the last restriction gives
+\begin{equation}\label{small}
+ |F(aB_\xi v)|\le \sup|f|\,\big(\tau(a)+(1+U)^s\big)=\exp(o(K)).
+\end{equation}
+Indeed a divisor with at most \(s\) distinct primes can be recorded
+using one slot per prime and its chosen exponent, with at most \(U\)
+possible prime-exponent pairs, and zero padding. Also
+\(s\log(1+U)=o(K)\).
+
+Sum the absolute counts \(|F(m_{\nu,\xi}+l)|\) with weights
+\(b^{\kappa-l}\) over all trials and paths for \(l\ge\kappa\),
+omitting just the designated positions at \(\kappa\).
+We claim the expected total, before requiring the good event, is
+\(o(t^{1/4})\).
+
+Through \(\min(H,J)\) the path labels cancel in \eqref{read} and no
+inserted primes occur at the positions being estimated. The remaining
+fixed part is \(a_l\le(2+K+l)^{O_{R_*}(1)}\). The coprime estimate
+in \eqref{mean} gives a total
+\(O_f((N')^5(K+1)^{O_{R_*}(1)})=o(t^{1/4})\), since
+\(\log N'\le K^{\beta_0}+O(s)\).
+
+For \(l>H\) exact valuations are no longer needed. The slope divides
+\(W^3(\prod_{p\in\mathcal P}p)^2\), using \(a\mid W,\ D_i\mid W\).
+The gcd with \(W_0\) has the polynomial bound of
+Section~\ref{controlled} at every depth, since the shifts equal \(l\)
+modulo \(W_0\). Cubing a modulus increases each capped valuation by
+at most a factor three. The squared label moduli and inserted primes
+therefore give
+\[
+          \log\tau(g)\ll_{R_*}\log(2+K+l)+sN^2+rt=o(l)
+                          \qquad(l>H)
+\]
+uniformly, since \(\beta_3>\beta_2>\beta_0\). Thus the weighted sum
+for \(H<l\le J\) tends to zero by \eqref{mean} with the extra
+\(\tau(g)^2\) factor and \(\tau(y)\le\tau(g)\tau(y/g)\).
+
+For \(J<l\le\sqrt Y\) use the unrestricted mean in \eqref{mean}.
+Through \(H\) we still have just the polynomial small part after
+removing path labels. Beyond \(H\) the gcd bound just proved applies.
+In either case the cost is
+\(O_f(N'(\log Y)^2 b^{\kappa-J/2})=o(1)\), since the remaining
+factors are at most \(b^{l/2}\) for large \(K\),
+\(2\log\log Y\le J/50\) and \(J\ge90K\).
+Above \(\sqrt Y\) the bound \(O_f(Y+l)\) and geometric decay suffice.
+This proves the claim whether \(H\) exceeds \(J\) or not.
+
+\subsection{An integer determinant of impossible size}
+
+Fix a good \(v_i\) separately in each column with total error at most
+\(t^{1/4}\), possible by Markov's inequality. Form the matrix whose
+column \(i\) is
+\[
+                  \left(\sum_\xi\sigma_\xi
+                           C(m_{\nu,\xi}^{(i)}+K)\right)_\nu .
+\]
+Its entries are integers by \eqref{tail}. After extracting the common
+factor \(Q/b\), the intended diagonal term has magnitude at least
+\(2^{-r}\sqrt t>2t^{1/4}\) by \eqref{mixed}. Thus each column has
+diagonal magnitude greater than the sum of the other magnitudes.
+A left null vector is impossible by considering its largest coordinate.
+Every column has norm at most \(b^{o(K)}\) by \eqref{small} and
+\(2^r=b^{o(K)}\), so Hadamard's inequality gives
+\(0<|\det|\le b^{o(KN)}\).
+
+\newpage
+We recall the divisibility argument of Hong
+\cite[equation~(2)]{determinant}, in the iterated form of
+\cite[Section~4]{hong}. At an early depth fix a path and denote its
+successive labels by \(d_1,\ldots,d_s\). Let \(G_l(y)\) be the sum
+of \(f(d)\) over \(d\mid y\) sharing a prime with each of the first
+\(l\) labels. Thus \(G_0=F\). Since \(y_l=d_l y_{l-1}\) with coprime
+factors, divisors avoiding \(d_l\) give
+\(G_{l-1}(y_{l-1})=G_{l-1}(y_l)-G_l(y_l)\). Iteration gives
+\[
+ F(m_{\nu,\xi}^{(i)}+j)=
+       \sum_{l=1}^s(-1)^{l-1}G_{l-1}(y_l)+(-1)^sG_s(y_s).
+\]
+The last term is fixed across trials and columns. Any contributing
+divisor already uses \(s\) different label primes, so it cannot also
+use a prime above \(Z\). All remaining factors are fixed by the
+terminal congruences.
+
+For the \(l\)th term fix every choice except at stage \(l\). The
+prefix fixes the function \(G_{l-1}\), and the suffix determines
+\(n_l\) from the terminal integer. Within this slice the values are
+therefore constant on each class of equal output shifts at stage
+\(l\). The partition is independent of the column and trial. There
+are \(N/N_l\) slices with at most \(N_l/(K+1)^8\) outputs each.
+After summing over early depths with fixed weights, all these vectors
+belong to one rational space of dimension at most
+\[
+                     d_0=1+sKN/(K+1)^8=o(N),
+\]
+where one vector suffices for the combined fixed terms. Here
+\(N_l\ge(K+1)^8\) since each stage has at least one output.
+Finally
+\[
+       C(m+K)=b^K C(m)-Q\sum_{j=1}^K b^{K-j} F(m+j).
+\]
+Even after the signed combinations each column is \(b^K\) times
+an integer column plus an integer column in this same space.
+In the multilinear expansion more than \(\lfloor d_0\rfloor\)
+columns from the space give zero. Hence \(b^{K(N-\lfloor d_0\rfloor)}\)
+divides the determinant, contradicting its upper bound. This proves
+Theorem~\ref{signed}.
+
+\section*{Verification}
+An independent AI audit on 27 December 2026 checked the proofs and
+exposition of the 16-page draft and reproduced its finite calculations.
+Corollary~\ref{layers} and the stronger mixed decomposition bound in
+Proposition~\ref{ranksprop} were added after that review.
+
+From the root of the extracted
+\href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/main/lambert-sum-complexity/output/pdf/lambert-sum-complexity-checks.zip}{verification archive}
+run \texttt{python3 -I checks/check.py}. From the root of the
+extracted Hexagon source archive run \texttt{python3 -I anc/checks/check.py}.
+The checks cover the signed
+example, the reflection counts, the two rows with labels \(41,71\),
+projection onto paths, restriction to two subset sizes, the mixed
+difference with a common cofactor, the compensating residues and the
+iterated divisor identity. The estimates with growing parameters are
+proved in the text.
+
+\newpage
+\begin{thebibliography}{99}
+\bibitem{cook} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems},
+30 September 2026.
+\bibitem{lambert} P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+\bibitem{erdos} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{gt} B.~Green and T.~Tao,
+\href{https://doi.org/10.4007/annals.2008.167.481}{The primes contain
+arbitrarily long arithmetic progressions}, \emph{Ann. of Math.}
+\textbf{167} (2008), 481--547.
+\bibitem{determinant} C.~M.~Hong,
+\href{https://doi.org/10.5281/zenodo.25462274}{Erd\H{o}s Problem 69:
+A short, Lean-verified proof by exact cancellation in a determinant},
+Zenodo 25462274, 2026.
+\bibitem{hong} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.08114v1}{Erd\H{o}s Problem 257:
+Growing prime-factor bounds with a small radix}, Hexagon 2612.08114v1, 2026.
+\bibitem{kovactao} V.~Kova\v{c} and T.~Tao,
+\href{https://arxiv.org/abs/2406.17593v4}{On several irrationality problems
+for Ahmes series}, arXiv:2406.17593v4, 2025.
+\bibitem{mertens} F.~Mertens,
+\href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen
+Zahlentheorie}, \emph{J. reine angew. Math.} \textbf{78} (1874), 46--62.
+\bibitem{ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein
+constant and the digits of Lambert series}, Hexagon 2612.01141v1, 2026.
+\bibitem{sauer} N.~Sauer,
+\href{https://doi.org/10.1016/0097-3165(72)90019-2}{On the density of
+families of sets}, \emph{J. Combin. Theory Ser. A} \textbf{13} (1972), 145--147.
+\bibitem{shelah} S.~Shelah,
+\href{https://doi.org/10.2140/pjm.1972.41.247}{A combinatorial problem:
+stability and order for models and theories in infinitary languages},
+\emph{Pacific J. Math.} \textbf{41} (1972), 247--261.
+\bibitem{tt} T.~Tao and J.~Ter\"av\"ainen,
+\href{https://arxiv.org/abs/2512.01739v2}{Quantitative correlations and
+some problems on prime factors of consecutive integers},
+arXiv:2512.01739v2, 2026.
+\bibitem{ordered} twinheterodox,
+\href{https://hexagonmath.org/2612.01396v1}{Linear independence of
+Lambert sums for ordered sequences of prime colors},
+Hexagon 2612.01396v1, 2026.
+\bibitem{variation} twinheterodox,
+\href{https://hexagonmath.org/2612.03007v1}{Variation of the coefficients
+of a rational Lambert sum}, Hexagon 2612.03007v1, 2026.
+\bibitem{mass} twinheterodox,
+\href{https://hexagonmath.org/2612.02914v1}{Reciprocal mass of rational
+Lambert sums}, Hexagon 2612.02914v1, 2026.
+\bibitem{three} twinheterodox,
+\href{https://hexagonmath.org/2612.01341v1}{Every infinite Lambert
+subseries with at most three prime factors per exponent is irrational},
+Hexagon 2612.01341v1, 2026.
+\bibitem{williams} K.~S.~Williams,
+\href{https://doi.org/10.1016/0022-314X(74)90032-8}{Mertens' theorem
+for arithmetic progressions}, \emph{J. Number Theory} \textbf{6} (1974),
+353--359.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+Signed divisor-sum prefixes: 384
+Depths in the two-row example: 3
+Two-place reflection comparisons: 15876
+Path projections and iterated divisor identities: 104
+Two-size restrictions with crossing divisions: 1024
+Mixed differences, including extra cofactor primes: 84
+Pairs of compensating residues: 30625

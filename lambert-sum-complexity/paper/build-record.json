@@ -1,0 +1,19 @@
+{
+  "edition_date_utc": "2026-12-27",
+  "entry_point": "paper/lambert-sum-complexity.tex",
+  "build": "python3 tools/build_paper.py",
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "pages": 19,
+  "author": "twinheterodox",
+  "clean_builds_byte_identical": true,
+  "clean_archive_reproduced": true,
+  "archived_checks_replayed": true,
+  "programs": [
+    "check.py"
+  ],
+  "sha256": {
+    "paper/lambert-sum-complexity.tex": "137969fcaac2fcc63aa09994dd851dcf34328465bc03d649f16b71ea788d6bec",
+    "output/pdf/lambert-sum-complexity.pdf": "81f9ad128fb76a5c1f4ef91d71aa39be0d56c22999785a638c8e97c5b487057c",
+    "output/pdf/lambert-sum-complexity-checks.zip": "c0f444d1e6681783ed999cef530fcbad25b5363e1f29108f4beb892cb7a4de27"
+  }
+}
