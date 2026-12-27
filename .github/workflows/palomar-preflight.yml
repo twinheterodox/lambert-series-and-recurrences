@@ -1,0 +1,22 @@
+name: Palomar preflight for lambert-sum-complexity
+
+on:
+  push:
+    branches: [palomar-preflight-chain-5c568cd]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 5c568cdb81166696b1eaf17caac60bd3fde92d9e
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain5c568cd
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"lambert-sum-complexity/lean","comparator_config_path":"lambert-sum-complexity/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
