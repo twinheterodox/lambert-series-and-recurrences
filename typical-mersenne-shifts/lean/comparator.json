@@ -1,0 +1,17 @@
+{
+  "challenge_module": "TypicalChallenge",
+  "solution_module": "TypicalSolution",
+  "theorem_names": [
+    "Typical.almost_every",
+    "Typical.topologically_generic",
+    "Typical.local_dimension",
+    "Typical.one_failure",
+    "Typical.later_failure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

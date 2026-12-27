@@ -1,0 +1,205 @@
+version: v0.4
+project:
+  name: Rational subsums for a typical Mersenne shift
+  description: Representations of real numbers by subsums of 1/(2ⁿ − t) with one real shift t in (0,2). The proofs
+    cover both meanings of a typical shift, all four local dimensions and both limiting constants for failure of
+    infinite representation.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J83
+  - 11J72
+  - 28A78
+  - 54E52
+sources:
+- title: Rational subsums for a typical Mersenne shift
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.08746v1
+  note: Representations of real numbers by subsums of 1/(2ⁿ − t) with one real shift t in (0,2). The proofs cover
+    both meanings of a typical shift, all four local dimensions and both limiting constants for failure of infinite
+    representation. Source TeX SHA-256 f9845599454cfd4aa7a4e556d1ebc565ce298b6a4ca5f35b360c68edc5d299e5.
+  license: CC-BY-4.0
+- title: A mass transference principle and the Duffin–Schaeffer conjecture for Hausdorff measures
+  authors:
+  - V. Beresnevich
+  - S. Velani
+  type: paper
+  relationship: background
+  location: Theorem 2.
+  id: https://doi.org/10.4007/annals.2006.164.971
+  note: Context for the measure theorem.
+- title: 'Erdős Problem #257'
+  authors:
+  - T. F. Bloom
+  type: paper
+  relationship: background
+  location: Erdős Problems.
+  id: https://www.erdosproblems.com/257
+  note: Rational subsums at t = 1.
+- title: Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems
+  authors:
+  - W. Cook
+  type: paper
+  relationship: background
+  location: Theorem 1.8 and Remark 1.10.
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  note: Comparison with the fixed parameter.
+- title: Describability via ubiquity and eutaxy in Diophantine approximation
+  authors:
+  - A. Durand
+  type: paper
+  relationship: background
+  location: Sections 5 and 6.3.
+  id: https://doi.org/10.5802/ambp.349
+  note: Countable intersections.
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Math. Student 36 (1968), p. 222.
+  id: https://www.renyi.hu/~p_erdos/1969-09.pdf
+  note: The subsum problem.
+- title: Old and new problems and results in combinatorial number theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  type: paper
+  relationship: background
+  location: Page 62, part (iii).
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=58
+  note: The problem in base two.
+- title: A unified approach to mass transference principle and large intersection property
+  authors:
+  - Y. He
+  type: paper
+  relationship: background
+  location: Theorems 2.4 and 2.5.
+  id: https://arxiv.org/abs/2402.00513v3
+  note: Related measure and intersection results.
+- title: Über beliebige Teilsummen absolut konvergenter Reihen
+  authors:
+  - H. Hornich
+  type: paper
+  relationship: background
+  location: Monatsh. Math. Phys. 49 (1941), 316–320.
+  id: https://doi.org/10.1007/BF01707309
+  note: Historical attribution via Nitecki.
+- title: How likely can a point be in different Cantor sets
+  authors:
+  - K. Jiang
+  - D. Kong
+  - W. Li
+  type: paper
+  relationship: background
+  location: Corollary 1.3 and Remark 1.4.
+  id: https://arxiv.org/abs/2102.13264v2
+  note: Changing the contraction ratio.
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  type: paper
+  relationship: background
+  location: Page 251.
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  note: Background on subsum sets.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  type: paper
+  relationship: background
+  location: Remark 4.1.
+  id: https://arxiv.org/abs/2406.17593v4
+  note: Separation for the original problem.
+- title: 'Subsum sets: intervals, Cantor sets, and Cantorvals'
+  authors:
+  - Z. Nitecki
+  type: paper
+  relationship: background
+  location: Theorem 4.
+  id: https://arxiv.org/abs/1106.3779v2
+  note: Separation and historical attribution.
+- title: Rational subsums with fixed sparse Mersenne shifts
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Theorem 1.
+  id: https://hexagonmath.org/2612.02532v1
+  note: A different shift sequence that takes two integer values.
+related_formalizations: []
+status:
+  scope: Representations of real numbers by subsums of 1/(2ⁿ − t) with one real shift t in (0,2). The proofs cover
+    both meanings of a typical shift, all four local dimensions and both limiting constants for failure of infinite
+    representation. All five selected conclusions are proved without extra hypotheses. Outside this selection are
+    the following results. The conditional distribution of the location and time of failure and the numerical examples.
+    The general gauge theorem, other bases and countable ground fields, and changes of generator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The declaration at https://hexagonmath.org/2612.08746v1 credits AI agents with most of the research,
+      mathematical proofs, computation and writing. The human contributor chose the problem and guided strategy
+      and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the Lean proofs and checked their correspondence with the paper. Scripts assembled the
+      statements from the definitions and theorem signatures and ran Comparator and kernel replay. The numerical
+      examples are separate from the Lean proofs.
+  spend_usd: not tracked
+  notes: The five statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: For the dimension lower bound Lean constructs nested intervals with a Hölder inverse for each exponent
+    below one half. This proves the dimension conclusion without a general gauge theorem. The local dimension statement
+    works in every nonempty open subset. The residual conclusion uses a dense Gδ in the real line, restricted to
+    the shift interval.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Typical
+  statements:
+  - source: Theorem 1(i)
+    lean: Typical.almost_every
+    module: Typical.Upper
+    status: proved
+  - source: Theorem 1(ii)
+    lean: Typical.topologically_generic
+    module: Typical.Generic
+    status: proved
+  - source: Theorem 1(iii)
+    lean: Typical.local_dimension
+    module: Typical.Dimension
+    status: proved
+  - source: Theorem 2, first limit
+    lean: Typical.one_failure
+    module: Typical.Constant
+    status: proved
+  - source: Theorem 2, second limit
+    lean: Typical.later_failure
+    module: Typical.Constant
+    status: proved
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The source guide identifies the related mathematical
+  work.

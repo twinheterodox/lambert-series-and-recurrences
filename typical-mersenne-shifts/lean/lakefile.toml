@@ -1,0 +1,24 @@
+name = "typical"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Typical"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "Typical"
+
+[[lean_lib]]
+name = "TypicalSolution"
+
+[[lean_lib]]
+name = "TypicalChallenge"
