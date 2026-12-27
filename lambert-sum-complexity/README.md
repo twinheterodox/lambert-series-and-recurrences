@@ -19,7 +19,7 @@ Here $\omega(d)$ counts distinct prime factors. The exponents in $L_1$ are all p
 
 ## Lean
 
-The [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/5c568cdb81166696b1eaf17caac60bd3fde92d9e/lambert-sum-complexity/lean/README.md) proves Theorems 1 and 2 and the consequence for ordered colors assuming that primes contain arithmetic progressions of every finite length with positive common difference. This input follows from [Green and Tao, Theorem 1.1](https://doi.org/10.4007/annals.2008.167.481). The signed support theorem and both independence results in Corollary 4 are proved as stated.
+The [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean/README.md) proves Theorems 1 and 2 and the consequence for ordered colors assuming that primes contain arithmetic progressions of every finite length with positive common difference. This input follows from [Green and Tao, Theorem 1.1](https://doi.org/10.4007/annals.2008.167.481). The signed support theorem and both independence results in Corollary 4 are proved as stated.
 
 The proof uses parts of [Hong’s Lean certificate](https://doi.org/10.5281/zenodo.25645461) under CC BY 4.0. See [the credits](lean/NOTICE) for the adaptations. The selection excludes Proposition 6 on mixed decompositions and tensor bounds, the limsup restatement and the examples.
 
