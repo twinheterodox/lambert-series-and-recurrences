@@ -1,0 +1,7 @@
+Ordinary binary carries: 4096
+Pool divisibility patterns: 2744
+One-sided errors: 18379
+Changing targets near one: 135
+Shifts of even blocks: 1054
+Reduced-fraction counts: 240
+Periodic carries, forward and backward: 1458

@@ -1,0 +1,1160 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Binary digits and integer carries in Mersenne subsums},
+ pdfsubject={Rational digit frequencies, valuation recurrences and the size of real tails}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{18}{22}\selectfont\bfseries Binary digits and integer carries in Mersenne subsums\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+
+\begin{abstract}
+Erd\H{o}s asked whether \(x_A=\sum_{d\in A} 1/(2^d-1)\) is irrational
+for every infinite set \(A\) of positive integers. Given any rational
+\(r\), we construct a set \(A\) for which \(x_A\) is a Liouville number,
+yet the fractional parts of \(x_A\) and \(r\) differ in only \(o(N)\)
+of their first \(N\) binary digits, using terminating expansions for
+dyadic rationals. We can do this even if membership
+in \(A\) has been prescribed up to any finite bound.
+
+Our construction also ensures that the sum of the reciprocals of the
+primes in \(A\) diverges. Before carrying, the count at binary position
+\(n\) is \(F_A(n)\), the number of divisors of \(n\) in \(A\).
+We prove that for this same \(A\), each of the \(b^h\) possible
+blocks of \(h\) consecutive counts modulo \(b\) occurs with frequency
+\(b^{-h}\), for all \(h\ge1\) and \(b\ge2\).
+
+In a random model of divisibility we sum the unread tail modulo one.
+We show that its value can be any measurable function of the cut
+that doubles modulo one when the cut advances one place.
+We prove that an integer count determined by prime valuations
+admits an exact integer carry after multiplication by some positive
+integer if and only if finitely many divisibility tests determine the
+count. This requires no moment assumption.
+
+We deduce that if \(x_B\) is rational for an infinite set \(B\), then
+for any fixed \(k\ge1\) and \(c>0\), almost every position \(m\) in the
+sense of natural density admits at least \(k\) distinct \(j>0\) with
+\(F_B(m+j)>2^{cj}\). We also construct a Liouville subsum satisfying
+the same bounds for every \(k\) and \(c\).
+\end{abstract}
+
+\section{A rational pattern of digits}
+
+Erd\H{o}s asked whether infinitely many distinct terms of the sequence
+\[
+        1,\quad \frac13,\quad\frac17,\quad\frac1{15},\quad
+        \frac1{31},\quad\ldots,\quad\frac1{2^d-1},\quad\ldots
+\]
+can add up to a rational number \cite[p.~105]{erdos}. Consider the
+target \(1/3\). Any infinite selection that includes \(1\) or \(1/3\)
+overshoots. If we omit both, the sum of all the remaining terms
+falls short, since
+\[
+ \frac17+\frac1{15}+\frac1{31}+\cdots
+ =\sum_{d\ge3}\frac{2^{-d}}{1-2^{-d}}
+ \le \frac87\sum_{d\ge3}2^{-d}=\frac27<\frac13.
+\]
+
+Now write \(1/3\) in binary. Its digits alternate forever,
+\(1/3=(0.010101\ldots)_2\). Can we match almost all of these digits
+using only \(1/7,1/15,1/31,\ldots\), even though every such sum stays
+at least \(1/21\) away from \(1/3\)? A single early digit can make
+a large difference in value. Changing the first \(1\) to a \(0\)
+gives \((0.000101\ldots)_2=1/12\), a decrease of \(1/4\).
+
+We prove that the answer is yes. We construct a single infinite
+selection whose sum is transcendental, yet the proportion of its first
+\(N\) digits after the binary point that disagree with those of \(1/3\)
+tends to zero as \(N\to\infty\).
+There are still infinitely many disagreements, since an eventually
+alternating expansion would give a rational sum.
+
+The difficulty is that we cannot choose the digits independently.
+Choosing \(1/7=2^{-3}+2^{-6}+\cdots\) puts a one in every third
+place, and choosing \(1/15\) puts a one in every fourth place.
+At the twelfth place the two ones add to give a carry into the eleventh.
+In general, if \(A\) is the set of exponents we choose, then
+\[
+ x_A=\sum_{d\in A}\frac1{2^d-1}=\sum_{n\ge1}2^{-n}F_A(n),
+ \qquad F_A(n)=\#\{d\in A:d\mid n\}.
+\]
+Thus \(F_A(n)\) counts the ones in place \(n\) before carrying.
+We prove that we can match almost every digit of \emph{any} rational,
+even if someone else chooses which of the first million terms to take.
+
+For the same selection, we can make the
+parities of the counts before carrying look like fair coin tosses.
+Each possible pattern of \(h\) consecutive parities then occurs with
+frequency \(2^{-h}\), for every \(h\ge1\).
+
+Write \(\{u\}\) for the fractional part of \(u\). We use the terminating
+expansion whenever there is a choice. After we shift the binary point
+\(m\) places to the right, the next digit of \(x\) is one exactly
+when \(\{2^m x\}\ge1/2\). If the target digit comes from a tail of
+zeros, a fractional part just below one gives the wrong digit,
+although it is close to zero modulo one. This is why we measure the
+error in \eqref{one} from one side.
+
+A Liouville number is an irrational \(x\) for which every positive
+integer \(n\) admits integers \(u,v\) with \(v>1\) and
+\(0<|x-u/v|<v^{-n}\). Such a number is transcendental.
+
+\begin{theorem}\label{digits}
+Fix \(r\in\Q\) and prescribe arbitrarily which of \(1,\ldots,D_0\)
+belong to \(A\). There is a continuation for which \(x_A\) is Liouville,
+\(\sum_{p\in A,\ p\ {\rm prime}}1/p=\infty\), and
+\begin{equation}\label{one}
+       \lim_{X\to\infty}\frac1X\sum_{m=1}^X\{2^m(x_A-r)\}=0 .
+\end{equation}
+The fractional binary digits of \(x_A\) and \(r\) agree on a set of
+natural density one. For any positive integers \(h,a,b\) and distinct
+fixed integer offsets \(t_1,\ldots,t_h\), the vector
+\[
+  (m\bmod a,\ F_A(m+t_1)\bmod b,\ldots,F_A(m+t_h)\bmod b)
+\]
+tends in distribution to the uniform law on the product of the residue
+spaces as \(X\to\infty\), with \(m\) uniform on \(1,\ldots,X\) after
+omitting the finitely many starts for which some \(m+t_i\le0\).
+\end{theorem}
+
+To see why \eqref{one} gives digit agreement, fix \(\eta>0\).
+The proportion of cuts with error at least \(\eta\) tends to zero.
+For a nondyadic rational \(r\), the orbit \(\{2^m r\}\) is finite
+and misses both digit boundaries \(0,1/2\) on the circle. Take
+\(\eta\) smaller than its distance from those boundaries. At every
+remaining cut the two digits agree. For dyadic \(r\) the target orbit
+is eventually zero, and \(\eta=1/2\) works by the choice of side.
+
+Earlier work \cite[Theorem~1]{sparse}
+gives Liouville subsums with only \(O(\log\log X)\) ones through
+position \(X\). Here the target can be any rational in the stated
+convention, and the counts before carrying have the uniform residue
+laws above. A tail of ones requires a different estimate, which
+we give in Section~\ref{ones}.
+
+\subsection{What exact rationality would require}
+
+Cut the series just after place \(m\). In units of the last place read,
+the remaining sum is
+\begin{equation}\label{tail}
+  R_A(m)=\sum_{j\ge1}2^{-j}F_A(m+j),\qquad
+  R_A(m+1)=2R_A(m)-F_A(m+1).
+\end{equation}
+Since the first \(m\) places contribute an integer to \(2^m x_A\),
+we have \(\{R_A(m)\}=\{2^m x_A\}\). The integer part
+\(C_m=\lfloor R_A(m)\rfloor\) counts the whole units carried from
+the unread tail into place \(m\). If \(d_{m+1}\) is the next output
+digit, taking integer parts in \eqref{tail} gives the usual rule
+\[
+           F_A(m+1)+C_{m+1}=2C_m+d_{m+1}.
+\]
+For the two terms \(1/7\) and \(1/15\) alone, for example,
+\(F_A(12)=2\) and \(C_{12}=0\), so \(C_{11}=1\) and \(d_{12}=0\).
+
+If \(qx_A\in\Z\) for a positive integer \(q\), the entire scaled
+remainder \(H_m=qR_A(m)\) is an integer at \emph{every} cut.
+It satisfies \(H_{m+1}=2H_m-qF_A(m+1)\). We will use this exact
+integer recurrence to force large contributions far beyond the cut.
+
+\begin{theorem}\label{huge}
+Suppose \(A\) is infinite and \(x_A\in\Q\). Fix \(c,C>0\)
+and integers \(J\ge0,\ k\ge1\). For a set of cuts \(m\) of natural
+density one, there are at least \(k\) distinct offsets \(j>J\) with
+\begin{equation}\label{big}
+                     F_A(m+j)> C\,2^{cj}.
+\end{equation}
+\end{theorem}
+
+With \(c=1\), each of these places alone contributes more than \(C\)
+whole units to the remainder. The parameters are fixed before the
+density limit. At any one ordinary cut, \(F_A(m+j)\le m+j\) allows only
+finitely many such offsets. To explain how their number could grow,
+we use a model in which all finite divisibility tests have their
+limiting frequencies.
+
+\subsection{A random integer and two kinds of convergence}
+
+Choose \(U\) uniformly modulo every positive integer, with compatible
+residues. Formally this is Haar probability on the profinite integers
+\(\widehat{\Z}\). One construction chooses independent uniform digits in
+each prime base, independently across primes, and combines residues by
+the Chinese remainder theorem. In particular
+\(\Prob(d\mid U)=1/d\). Translation by one preserves this measure and
+is ergodic. Indeed the conditional probability of an invariant event
+given any finite modulus is constant, since translation cycles through
+the residues. These finite observations generate the whole space.
+
+The count \(F_A(U)=\sum_{d\in A}\ind_{\{d\mid U\}}\) may be infinite.
+Suppose first that it is finite almost surely. We call a value
+modulo one a \emph{phase} and write \(\|u\|\) for the distance from
+\(u\) to the nearest integer. The series for \(R_A(U)\) in
+\eqref{tail} can converge on the circle \(\mathbb T=\R/\Z\) even
+when it diverges on the real line. A power of two explains how.
+The integer \(2^{100}\) contributes zero modulo one at each of the
+first hundred distances, and its remaining contributions sum to one.
+Write
+\[
+                   D(v)=\sum_{j\ge1}\|2^{-j}v\|\qquad (v\in\Z).
+\]
+Then \(D(2^a)=1\) for \(a\ge0\), \(D(v)\le |v|\), and \(D\) is
+subadditive. Stationarity gives
+\[
+ \E\sum_{j\ge1}\|2^{-j}F_A(U+j)\|=\E D(F_A(U)).
+\]
+If this expectation is finite, the series converges absolutely in
+circle distance almost surely. Its phase \(Z(U)\) satisfies
+\(Z(U+1)=2Z(U)\) modulo one by \eqref{tail}. We prove that this
+doubling rule is the only restriction on a measurable phase.
+
+\begin{theorem}\label{phase}
+Let \(Z:\widehat{\Z}\to\mathbb T\) be measurable with \(Z(U+1)=2Z(U)\)
+almost surely. Let \(E\subset\N\) satisfy \(F_E(U)<\infty\) almost surely.
+There is an infinite \(A\) disjoint from \(E\), of density zero,
+such that \(x_A\) is Liouville, \(F_A(U)<\infty\) almost surely,
+\(\E D(F_A(U))<\infty\), and
+\[
+           \sum_{j\ge1}2^{-j}F_A(U+j)=Z(U)\quad\text{in }\mathbb T
+           \quad\text{almost surely}.
+\]
+Moreover \((m,2^m x_A\bmod1)\) for \(m\) uniform through \(X\)
+converges in distribution on \(\widehat{\Z}\times\mathbb T\)
+to \((U,Z(U))\).
+\end{theorem}
+
+There are two conclusions here. The first identifies a series at a
+random cut \(U\). The second describes ordinary cuts \(m\le X\) by
+giving the limiting law of the phase together with \(m\) modulo
+every fixed integer. We cannot simply evaluate \(Z\) at ordinary
+integers, which form a set of Haar measure zero.
+
+For example, suppose the circle series for \(E\) converges absolutely
+almost surely to \(Z_E(U)\). We can prescribe \(Z=-Z_E\) in
+Theorem~\ref{phase}. Since \(A\) and \(E\) are disjoint, their counts
+add, so the circle series for \(A\cup E\) vanishes almost surely at
+the random cut. The conclusion about ordinary cuts applies to \(A\)
+alone. We give an example in Section~\ref{union} where the ordinary
+phases for the union have no limiting distribution.
+
+Theorem~\ref{digits} uses a different construction. There the prime
+members of \(A\) alone give \(F_A(U)=\infty\) almost surely.
+
+\subsection{Which counts admit integer carries?}
+
+At an ordinary cut rationality gave the integer recurrence for \(H_m\).
+We now ask when that recurrence can hold at a random cut. In base two
+the intended substitution is \(T=F_A\) and \(H=qR_A\), provided the
+real remainder exists and \(qR_A\) is integral. We allow any base
+\(b\ge2\) and any integer count \(T(U)\) determined by the prime
+valuations \(v_p(U)\). The carry \(H\) can depend on all of \(U\).
+We require no bound on its moments.
+
+The answer is that finitely many tests of the form \(d\mid U\) must
+determine \(T\). There is also a way to detect this from finite
+blocks. Iterating \eqref{rec} for \(l\) steps and reducing modulo
+\(b^l\) eliminates the initial carry. This motivates the residue
+in the third condition below.
+
+\begin{theorem}\label{rigid}
+Let \(b\ge2\) be an integer and \(T(U)\) an almost surely finite,
+integer-valued function of the valuations. The following are equivalent.
+\begin{enumerate}
+\item \(T(U)=\sum_{d\mid M}c_d\ind_{d\mid U}\) almost surely for some
+positive integer \(M\) and integers \(c_d\).
+\item For some positive integer \(q\) there is an almost surely finite
+measurable integer \(H(U)\) with
+\begin{equation}\label{rec}
+                 H(U+1)=bH(U)-qT(U+1)\quad\text{almost surely}.
+\end{equation}
+\item As \(l\to\infty\), the largest probability of any one residue of
+\(\sum_{j=1}^l b^{l-j}T(U+j)\) modulo \(b^l\) stays bounded away from zero.
+\end{enumerate}
+\end{theorem}
+
+Ringer \cite[Theorem~9.6 and Appendix~F.11.1]{ringer} transfers an
+integrality condition to the profinite integers when a positive
+fractional moment of the large-divisor tail tends to zero uniformly
+over ordinary initial intervals. His argument compares
+two inputs differing at one prime power. Here we resample one prime
+coordinate in a coupling of two random inputs. For the classification
+in Theorem~\ref{rigid} no moment hypothesis is needed. With positive
+probability the resampling alters exactly one entry in a long interval
+whenever the coordinate has a rare but genuine effect. An integer carry would have to grow exponentially
+on one side of the change. To isolate a single alteration we use
+the small-mean estimate in the quantitative Duffin--Schaeffer theorem
+of Koukoulopoulos, Maynard and Yang \cite[Theorem~2]{kmy}.
+
+Sections~\ref{blocks}--\ref{phases} construct sets with prescribed
+digits or phases. Sections~\ref{variance}--\ref{real} study the whole
+units lost on passing to the circle. We end with a Liouville subsum
+whose random phase vanishes although its real remainder at a random
+cut is infinite almost surely.
+
+\section{Building a prescribed count out of distinct exponents}\label{blocks}
+
+Suppose we could take \(K\) copies of the term \(1/(2^P-1)\).
+They would put \(K\) ones at every multiple of \(P\). We may use
+each exponent only once, so we will use distinct multiples of \(P\)
+to imitate the effect of those copies on the fractional parts
+\(\{2^m x_A\}\) at most cuts \(m\). The actual addition to \(x_A\)
+can be arbitrarily small for fixed \(P,K\). It is the shift by \(m\)
+places that makes the addition visible.
+
+Choose a finite pool of primes larger than \(P\). With each nonempty
+subset \(S\) associate the exponent \(P\prod_{p\in S}p\). Initially take
+exactly the odd-sized subsets. If \(z\) pool primes divide \(v\), these
+choices contribute \(B(v)=2^{z-1}\) at \(Pv\) for \(z>0\) and zero
+otherwise. For example, take \(P=2\) and the two primes \(3,5\).
+The initial exponents are \(6,10\). Adding \(30\) raises the count
+at \(2v\) by one precisely when \(15\mid v\). At such a place the
+count is now three, consisting of the original power of two and
+the extra unit we wanted.
+
+To make this happen frequently we replace each prime by a group.
+Say that \(v\) hits a group if at least one of its primes divides \(v\).
+Use disjoint groups \(G,I_1,\ldots,I_K\). For each \(i\), reverse the
+choice on every subset of \(G\cup I_i\) meeting both groups. The lists
+of reversals are disjoint, and each reversal has sign \((-1)^{|S|}\).
+The sum of these signs over the nonempty subsets of the primes of a
+group dividing \(v\) is \(-1\) for a hit and zero otherwise. Multiplying
+the two sums shows that the new count at \(Pv\) is exactly
+\begin{equation}\label{switch}
+ B(v)+W(v),\qquad
+ W(v)=\ind_{\{v\ \mathrm{hits}\ G\}}\sum_{i=1}^K
+                  \ind_{\{v\ \mathrm{hits}\ I_i\}}.
+\end{equation}
+All contributions vanish off the multiples of \(P\).
+
+\begin{lemma}\label{pool}
+For any \(K\ge1\), \(0<\epsilon\le1\) we can take all primes beyond
+any prescribed bound so that
+\[
+ \E|K-W(U)|\le\epsilon,\qquad
+ \sup_{Y\ge1}\frac1Y\sum_{v\le Y}
+       |W(v)-K\ind_{\{v\ \mathrm{hits}\ G\}}|\le\epsilon.
+\]
+The reciprocal sum of the pool can be made at least two and bounded
+above in terms of \(K,\epsilon\) alone.
+\end{lemma}
+\begin{proof}
+Give each group reciprocal sum between \(\log(8K/\epsilon)\) and
+\(\log(8K/\epsilon)+1\), using divergence of the sum of prime reciprocals.
+The miss probability is at most \(\epsilon/(8K)\) by independence.
+Choose the \(I_i\) first. By periodicity each of their miss frequencies
+is at most \(\epsilon/(4K)\) on every initial interval long enough.
+Start \(G\) beyond a common threshold for this assertion. Before the
+first hit of \(G\), the second error vanishes. Thereafter the sum of
+the private miss frequencies bounds it. In the probability model we
+add also \(K\) times the chance of missing \(G\), proving the first bound.
+\end{proof}
+
+The first estimate says that \(W\) usually equals \(K\) over a full
+period. The second says that on \emph{every} initial interval the
+correction \(W\) is usually either zero or \(K\). The common group
+keeps all \(K\) corrections switched off together until its first hit.
+The baseline \(B\) can still be large. We will account for it separately.
+When \(K=0\) we use just the odd subsets with pool reciprocal sum
+between two and three and put \(W=0\).
+
+\section{Matching the digits from the correct side}\label{positive}
+
+\subsection{Why add one extra unit?}
+We prove Theorem~\ref{digits}. First remove the power of two from
+the target denominator without rotating the repeating digits.
+If \(r=h/(2^t q)\) with \(q\) odd, choose \(s\) with
+\(2^t s\equiv h\bmod q\). Then \(r-s/q\) is dyadic and
+\(\{2^m r\}=\{2^m s/q\}\) for \(m\ge t\).
+We may therefore take \(r\) with odd denominator.
+
+Let \(y\) be the subsum so far. Choose \(P\) divisible by the previous
+exponents and by a period of \(2^m r\bmod 1\), and put
+\[
+       \delta=\{r-y\},\qquad C=(2^P-1)\delta\in\Z,\qquad K=C+1.
+\]
+At a cut \(m\), let \(j\in[1,P]\) be the distance to the next multiple
+of \(P\). Since \(m\equiv P-j\bmod P\), adding \(C\) there alone
+would leave an error \(-2^{-j}\delta\) modulo one. For a target of zero
+this small negative error can give the wrong next digit. The extra
+unit changes the sign and leaves
+\begin{equation}\label{plus}
+             \{2^m(y-r)+2^{-j}K\}=2^{-j}(1-\delta).
+\end{equation}
+For example, take \(y=1/3,\ r=0,\ P=2\) and an even cut \(m\).
+Then \(j=2,\ \delta=2/3\) and \(C=2\). Considering just the first
+correction, two units give \(\{1/3+2/4\}=5/6\), whose first binary
+digit is one. Three units give \(\{1/3+3/4\}=1/12\), whose first
+digit is zero.
+
+All later \(W\) contributions together are nonnegative and bounded by
+\(2^{-j}K/(2^P-1)\le 2^{1-j}\). We can always use
+\(\{u+v\}\le\{u\}+\{v\}\).
+
+We need two estimates because each new block can make the period
+enormous. Over a full period we can bring the mean error down from
+any starting value. On the way to completing that period we need
+to preserve the accuracy already achieved.
+
+For a finite subsum \(z\) let \(\beta(z)\) be the mean of
+\(\{2^m(z-r)\}\) over a period. Add the block of Lemma~\ref{pool}
+to get \(y'\). Over a common period the first value of \(W\) is
+incomplete with probability at most \(\epsilon\). Indeed each value of
+\(v=\lfloor m/P\rfloor+1\) occurs \(P\) times as we read whole
+intervals of length \(P\) starting at zero. The mean of \(2^{-j}\)
+is at most \(1/P\). Thus \eqref{plus} and the later corrections
+cost at most \(3/P\) in mean, apart from the exceptional fraction
+\(\epsilon\). Finally each nonzero \(B\) costs just one in total
+over the earlier cuts, since \(\sum_{l\ge1}\{2^{a-l}\}=1\) for \(a\ge0\).
+Equivalently, average over \(m\) first at each distance \(l\) and
+then sum over \(l\). The mean cost is at most \(1/P\). Thus
+\begin{equation}\label{period}
+                        \beta(y')\le\epsilon+4/P .
+\end{equation}
+
+\subsection{Reading a small part of a very long period}
+The estimate \eqref{period} contains no trace of the old error.
+On an initial interval the common group may never be hit, so
+here we allow the old mean to appear on the right.
+Write \(M_X(z)=X^{-1}\sum_{m=1}^X\{2^m(z-r)\}\).
+If \(P\le2X\), the same argument gives
+\begin{equation}\label{partial}
+ M_X(y')\le M_X(y)+3\epsilon+O\big(P^{-1}+(1+X)2^{-X}\big).
+\end{equation}
+When the first \(W\) is zero we retain the old error.
+A first value strictly between zero and \(K\) costs at most
+one, and occurs with frequency at most \((1+P/X)\epsilon\) by
+Lemma~\ref{pool}, since each \(v\le1+X/P\) occurs at most \(P\) times.
+A full first value gives \eqref{plus}. The mean of \(2^{-j}\) is at
+most \(1/P+1/X\). For \(B\) at distances \(l\le X\), sum first over
+the source positions \(m+l\le2X\). There are at most \(2X/P\)
+multiples and each costs at most one. The remaining \(B\) terms cost
+\(O((1+X)2^{-X})\) by the bound \(F_A(n)\le n\). This proves
+\eqref{partial} even if the first multiple is beyond distance \(X\).
+
+\subsection{One infinite selection}
+
+At stage \(i\ge1\), let \(L\) be a common multiple of the old exponents
+and the target period. Choose \(P=P_i\) a multiple of \(L\), beyond
+all previous decisions, with
+\[
+       P>i^2 L,\qquad P>(i+2)\Big(1+\sum_{\rm old}d\Big),\qquad
+       P\ge2^{i+1}.
+\]
+The first inequality lets us average the preceding period by the
+time the new block matters. The second makes the old subsum a
+Liouville approximation. The third makes \(\sum_i 1/P_i\) finite.
+Start with \(y_0\) given by the prescribed choices. At each stage add
+the block just constructed with \(y=y_{i-1}\) and \(\epsilon=2^{-i}\),
+then select also a finite set of single primes
+larger than all exponents so far, with reciprocal sum in \([1/i,2/i]\).
+Call the result \(y_i\). All unselected exponents up to the largest
+one chosen are now excluded. The prime insertions have a vanishing
+cost per stage but an infinite total reciprocal sum. The first fact
+preserves the digit pattern and the second will give the residue laws.
+
+A single prime \(p\) costs \(1/p\) in the
+periodic mean since \(2^{m\bmod p}/(2^p-1)\) sums to one over a period.
+For \(p\le2X\) the cost in the initial mean is at most \(2/p\) by
+counting whole periods and a possible fragment. All exponents above
+\(2X\) together cost \(O(2^{-X})\) by summing their real weights
+and multiplying by \(2^X\).
+
+Hence \(\beta(y_i)\le 2^{-i}+4/P_i+2/i\) by \eqref{period}.
+Take \(i\) last with
+\(P_i\le2X\). The old mean \(M_X(y_{i-1})\) differs from
+\(\beta(y_{i-1})\) by at most \(L/X\le2/i^2\). Applying
+\eqref{partial} to stage \(i\) and using the prime estimates gives
+\(M_X(x_A)=O(1/i)\), since every later exponent exceeds \(2X\).
+This proves \eqref{one} and hence digit agreement as explained after
+Theorem~\ref{digits}. A finite union of translates of the set of
+disagreements still has density zero, so the agreement holds also
+for any fixed length of consecutive digits.
+
+The denominator of \(y_i\) is at most \(2^{\sum_{d\ {\rm chosen}}d}\).
+The remaining sum is positive and at most \(4\cdot 2^{-P_{i+1}}\).
+The distinct rational prefixes have denominators tending to infinity
+and give errors smaller than every fixed inverse power, which also
+excludes a rational limit. This proves the Liouville claim.
+
+\subsection{The counts before carrying}
+
+Independence at the inserted primes shows that infinitely many divide
+\(U\) almost surely. Keeping a large finite set of these primes and using
+periodicity shows \(F_A(m)\to\infty\) in probability. For the residue
+claim fix a large stage \(s\), then let \(X\) grow with \(i\) as
+above, so eventually \(s<i\). Omit the
+composite blocks after \(s\). On the \(h\) offsets the proportion
+affected is at most \(2h\sum_{l>s}1/P_l+o(1)\), by counting multiples
+through \(2X\). Omit also the prime insertions from stage \(i\) on,
+at cost \(O(h/i)+o(1)\).
+
+The remaining vector together with \(m\bmod a\) has its full period
+law up to \(o(1)\), since a period divides \(aL\).
+For \(s\) sufficiently large the retained primes after stage \(s\)
+are coprime to the fixed earlier period and to \(a\), and exceed the
+differences of all offsets in absolute value. Each contributes a unit
+to each particular coordinate with probability \(1/p\), with these
+possibilities mutually exclusive for that prime. At a nontrivial
+character with values \(\chi_1,\ldots,\chi_h\) on the coordinate units,
+the product of the independent factors
+\[
+                 1+\frac1p\sum_{\nu=1}^h(\chi_\nu-1)
+\]
+tends to zero. The sum has strictly negative real part and the reciprocal
+sum diverges. Fourier inversion on the finite residue group gives
+uniformity independently of the old vector. Letting \(s\to\infty\)
+finishes Theorem~\ref{digits}.
+
+\subsection{What if the target ends in ones?}\label{ones}
+
+Theorem~\ref{digits} covers every eventually periodic binary string
+except those ending in ones. For a dyadic target \eqref{one} forces
+the frequency of ones to be zero. We now show separately that we can
+make the frequency of ones equal to one, keeping the finite
+prescription, the Liouville property, the divergent sum over primes
+and the residue laws of Theorem~\ref{digits}. We replace \eqref{one}
+by an estimate with a changing target.
+
+At stage \(i\) let \(\ell_i=\max(2,\lfloor\frac12\log_2 i\rfloor)\)
+and take \(r_i=1-1/(2^{\ell_i}-1)\). Its repeating word consists
+of \(\ell_i-1\) ones followed by a zero. We let the word grow slowly
+so that the stage error is small compared with the spacing of its orbit.
+Include both \(\ell_{i-1}\) and \(\ell_i\) in the common multiple
+\(L\), with \(\ell_0=\ell_1\). The full-period estimate for \(y_i\)
+against \(r_i\) is still \(2^{-i}+4/P_i+2/i\).
+
+On an incomplete period we need both targets. As before take \(i\)
+last with \(P_i\le2X\). At cut \(m\) use \(r(m)=r_{i-1}\) when the
+first \(W\) is zero and \(r(m)=r_i\) otherwise. The zero case keeps
+the old error, the full case gives \eqref{plus} for \(r_i\), and the
+intermediate case costs at most one. The other costs in
+\eqref{partial} do not depend on the target. Including the single
+primes and later stages as above gives
+\[
+ \frac1X\sum_{m\le X}\{2^m(x_A-r(m))\}
+ \le \frac1X\sum_{m\le X}\{2^m(y_{i-1}-r_{i-1})\}
+       +3\cdot 2^{-i}+O(1/P_i+1/i+(1+X)2^{-X})=O(1/i).
+\]
+Both target orbits stay at distance at least \(2^{-\ell_i-1}\)
+from the digit boundaries, since each lies on a grid of odd
+denominator at most \(2^{\ell_i}-1\) and misses zero. Thus the
+fraction of next digits that disagree with their chosen targets is
+\(O(2^{\ell_i}/i)=o(1)\). The fraction where either target has a
+zero is at most \(1/\ell_i+1/\ell_{i-1}+2/X=o(1)\).
+This proves the claim. The gap and residue arguments above use only
+the growth and prime conditions, which are unchanged.
+
+\section{Prescribing a limiting fractional part}\label{phases}
+
+We now prove Theorem~\ref{phase}. Two changes are needed. The target
+can vary with the stage, so the total cost of the blocks must be summable.
+Also, even a forbidden set \(E\) of infinite reciprocal sum is allowed
+when \(F_E(U)\) is finite almost surely.
+
+\subsection{Avoiding forbidden exponents}
+
+For \(C\ge0\) use Section~\ref{blocks} with \(K=C,\epsilon=1/2\).
+This time a small error on either side suffices. Delete every selected
+exponent in \(E\). We can arrange that the remaining block is nonempty
+and its count \(L\) satisfies
+\begin{equation}\label{charge}
+  \sup_X\frac1X\sum_{n\le X}D(L(n))\le\frac{D(C)+3}{P},\qquad
+  \E D(L(U)-C\ind_{P\mid U})\le\frac3P .
+\end{equation}
+The first bound will control the cumulative effect of later blocks
+on every ordinary sample. The second measures how well this block
+corrects the phase at a random cut.
+
+Condition on \(P\mid U\) and take pool primes larger than \(Y>P\).
+The probability that any divisor from \(E\) involving a prime above
+\(Y\) divides \(U\) tends to zero by almost sure finiteness. If \(z\)
+pool primes divide \(U\), there are at most \(2^z\) candidate divisors,
+and conditionally
+\[
+                  \E 4^z=\prod_{p\ {\rm in\ pool}}(1+3/p)
+                         \le\exp\Big(3\sum_{p\ {\rm in\ pool}}1/p\Big).
+\]
+We have an upper bound depending only on \(C\) before choosing \(Y\).
+Cauchy--Schwarz therefore makes the conditional mean number deleted
+at most \(1/8\). The singleton subsets alone had conditional mean
+at least two and survived every reversal. So some choice remains.
+The sum of the reciprocals of the deleted exponents is at most \(1/(8P)\).
+It bounds their mean count on every initial interval.
+
+On multiples \(Pv\) the baseline costs at most one. For the ordinary
+average compare \(W(v)\) with \(C\ind_{\{v\ {\rm hits}\ G\}}\),
+whose cost is at most \(D(C)\). For the conditional Haar average
+compare \(W\) directly with \(C\). When \(C=0\) both comparison
+values and \(W\) are zero. Since \(|D(u)-D(v)|\le |u-v|\),
+Lemma~\ref{pool} bounds each mean comparison error by \(1/2\).
+Allowing \(1/8\) for deletions and multiplying by the frequency
+of multiples of \(P\), at most \(1/P\), gives \eqref{charge}.
+
+\subsection{Approximating the target}
+
+Take the first digit of \(Z(U)\) in \([0,1)\). Its translates by
+\(0,1,\ldots\) give all the subsequent digits by the doubling identity.
+Approximate this first digit in probability, with error at most \(2^{-i}\),
+by a \(\{0,1\}\)-valued function of \(U\bmod l_i\). This is possible by finite cylinder
+approximation. Read the function on \(0,\ldots,l_i-1\) as a repeating
+binary word representing \(r_i\) modulo one. The all-ones word represents
+zero on the circle. Write \(2^U r_i\) for the periodic phase obtained
+using \(U\bmod l_i\). Stationarity and the binary weights give
+\(\E\|Z(U)-2^U r_i\|\le 2^{-i}\).
+
+Given the old sum \(y\), choose \(P=P_i\) as in Section~\ref{positive}
+with period \(l_i\), omitting the single prime insertions. Take
+\(C=(2^P-1)\{r_i-y\}\) and \(\rho_i(y)=\E\|2^U(y-r_i)\|\), with
+the common period understood. For \(1\le j\le P\),
+\[
+       \|2^{-j}C\|\le \|2^{P-j}(r_i-y)\|+2^{-j}.
+\]
+The sum above \(P\) costs at most one, so \(D(C)\le P\rho_i(y)+2\).
+The ideal count \(C\ind_{P\mid n}\) adds \(C/(2^P-1)\) to the subsum
+and hence corrects the phase exactly. A finite subsum has the same
+phase formula at \(U\) as at ordinary cuts by periodicity. Therefore
+the actual new sum \(y_i\) and its added count \(L_i\) satisfy
+\[
+     \rho_i(y_i)\le 3/P_i,\qquad
+     u_i:=\sup_X X^{-1}\sum_{n\le X} D(L_i(n))
+                    \le\rho_i(y)+5/P_i .
+\]
+The first estimate follows by summing the circle errors in
+\eqref{charge} over distances and using translation invariance.
+To see why the costs of all blocks are summable, compare the old
+phase first to the old target, then to \(Z\), then to the new target.
+For \(i\ge2\) this gives
+\[
+       \rho_i(y_{i-1})\le 3/P_{i-1}+2^{-(i-1)}+2^{-i}.
+\]
+Adding \(5/P_i\) and summing proves \(\sum_i u_i<\infty\).
+
+\subsection{Passing to the limit}
+
+Only finitely many blocks contribute at \(U\) almost surely, since
+\(\sum_i1/P_i<\infty\). Also \(\E D(L_i(U))\le u_i\) by periodicity.
+The sum of circle distances over all blocks and offsets is thus
+integrable. The finite phases tend in mean both to the circle series
+and to \(Z(U)\). Density zero follows by discarding finitely many finite
+blocks and bounding the upper density of the rest by \(\sum_{i>s}1/P_i\).
+The same gaps as before give the Liouville property.
+
+For ordinary \(m\le X\) the mean phase error from omitting blocks
+after \(s\), at distances \(j\le X\), is at most \(2\sum_{i>s}u_i\).
+Indeed sum first over \(n=m+j\le2X\) and allow all \(j\) at each \(n\).
+Larger distances cost \(O((1+X)2^{-X})\) by \(F_A(n)\le n\).
+For each finite collection of blocks, periodicity gives joint
+convergence of the phase and \(m\) modulo any fixed integer.
+This records the dependence of the phase on the cut without evaluating
+\(Z\) on a null set. Letting \(s\to\infty\) proves the assertion for continuous
+tests of the phase and a finite residue, which approximate all continuous
+tests on the compact product. This proves Theorem~\ref{phase}.
+
+\subsection{Cancellation at a random cut can fail at ordinary cuts}\label{union}
+
+Here is why we needed a bound uniform in \(X\) in \eqref{charge}.
+We will choose \(E\) so that its circle series has very small mean
+distance from zero, yet at the ends of certain ordinary samples a
+whole block of even exponents becomes visible. For every disjoint
+\(A\) supplied by Theorem~\ref{phase} with target \(-Z_E\), the
+ordinary phases of \(A\cup E\) will have no limiting distribution.
+
+Let \(\rho(N)\) be the probability that \(U\) has a divisor in
+\((N,2N]\). This is the natural density of a periodic event.
+Erd\H{o}s \cite[pp.~127--128]{dyadic} proved that \(\rho(N)\to0\).
+For any \(B\subseteq(N,2N]\) we have \(\E F_B(U)\le1\) and
+\(\Prob(F_B(U)>0)\le\rho(N)\). Since
+\[
+ D(v)\le\sum_{j\ge1}\min(1,2^{-j}v)
+       \le\sum_{j\ge1}2^{-j/2}\sqrt v=\frac{\sqrt v}{\sqrt2-1}
+       \qquad(v\ge0,\ v\in\Z),
+\]
+Cauchy--Schwarz gives \(\E D(F_B(U))\le\sqrt{\rho(N)}/(\sqrt2-1)\).
+
+Fix \(\epsilon=1/100\). Let \(E\) consist of the even integers in
+the intervals \((N_i,2N_i]\), \(i\ge1\). Choose each \(N_i\) even,
+more than four times its predecessor when \(i>1\), with \(N_i/2\)
+divisible by all earlier exponents in \(E\). We can make
+\(\sqrt{\rho(N_i)}/(\sqrt2-1)<\epsilon 2^{-i}\) at the same time.
+The hit probabilities are summable, so \(F_E(U)<\infty\) almost
+surely. Subadditivity and stationarity give
+\(\E\|Z_E(U)\|\le\E D(F_E(U))<\epsilon\), with the same bounds
+for every finite initial collection of blocks.
+
+Write \(D_X(y)=X^{-1}\sum_{m=1}^X\|2^m y\|\). The ordinary conclusion
+of Theorem~\ref{phase} gives \(D_X(x_A)\to\E\|Z_E(U)\|<\epsilon\).
+Put \(N=N_i\) and let \(y=y^{(i)}\) be the subsum from earlier blocks of
+\(E\). Its phases have period dividing \(N/2\), so both
+\(D_{N/2}(y)\) and \(D_{2N}(y)\) equal the corresponding Haar mean
+and are less than \(\epsilon\). For \(m\le N/2\) the remaining
+blocks of \(E\) contribute \(O(2^{-N/2})\) after the shift. Thus
+\[
+             \liminf_{X\to\infty}D_X(x_{A\cup E})\le2\epsilon .
+\]
+
+For \(N<m\le2N\) the situation changes. Keeping the first binary
+term of each new summand and extending the even indices to infinity gives
+\[
+     x_E-y=\sum_{\substack{d>N\\2\mid d}}2^{-d}+O(2^{-2N})
+          =2^{-N}/3+O(2^{-2N}).
+\]
+Indeed the discarded terms cost \(O(\sum_{d>N}2^{-2d})\) and all
+choices beyond \(2N\) cost \(O(2^{-2N})\). After shifting \(m\)
+places the main term has fractional part \(1/3\) or \(2/3\).
+The error \(O(2^{m-2N})\) has average \(O(1/N)\) on this half of
+the sample. Since \(x_{A\cup E}=x_A+x_E\), the triangle inequality gives
+\[
+ \limsup_{X\to\infty} D_X(x_{A\cup E})
+ \ge \limsup_{i\to\infty}
+ \left(\frac16-D_{2N_i}(y^{(i)})-D_{2N_i}(x_A)\right)
+ \ge \frac16-2\epsilon>2\epsilon .
+\]
+Thus even the continuous test of distance to zero has no limiting
+mean, although the random circle series of the union vanishes almost surely.
+
+\section{How often can a rare valuation event occur?}\label{variance}
+
+The rest of the paper concerns exact carries. We first need to count
+visits to an event defined by divisibility. In a short block whose
+expected number of visits is small, a visit should usually be isolated.
+The same estimate in a different range will force exceptionally large
+counts to appear beyond a typical cut.
+
+For a fixed positive integer \(r\), the integers at distance less than
+\(r\) from a point \(v\in(0,1)\) are exactly \(1-r,\ldots,r\).
+Now give each integer \(j\) its own radius \(h(U+j)\). We count how
+many of the resulting intervals cover \(v\). Because the radii are
+integers, the count is the same for every \(v\in(0,1)\).
+
+\begin{lemma}\label{kcount}
+Let \(h(U)\) be a bounded nonnegative integer function of the valuations.
+Count the integers \(j\) for which
+\[
+              1-h(U+j)\le j\le h(U+j).
+\]
+The count \(N\) has mean \(\lambda=2\E h\) and
+\(\Var N\le\lambda+C_0\lambda^{3/2}\) for an absolute constant \(C_0\).
+In particular if \(N\) counts visits to a valuation event of probability
+\(\mu\) in \(L\) consecutive positions, \(L\) even, then
+\begin{equation}\label{fac}
+           \E N(N-1)\le\lambda^2+C_0\lambda^{3/2},
+           \qquad \lambda=L\mu.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Stationarity gives the mean by summing over positive and nonpositive
+offsets. First suppose \(h\) depends on \(\gcd(U,D_0')\) only.
+We explain why a theorem on rational approximation applies here.
+Take a multiple \(D\) of \(D_0'\), a uniform residue \(m\) in
+\([0,D)\) and an independent uniform \(v\in(0,1)\).
+Then \(x=(m+v)/D\) is uniform on the unit interval. For \(n=m+j\)
+the displayed test is precisely
+\[
+                    |x-n/D|<h(n)/D.
+\]
+Reduce \(n/D=a/d\). Each reduced pair with \(d\mid D\) occurs once,
+including all integer translates. Since \(\gcd(n,D)=D/d\), the radius
+depends only on \(d\).
+
+Koukoulopoulos, Maynard and Yang \cite[Theorem~2 and the following
+remark, p.~3 of the preprint]{kmy} give the asserted
+variance bound, with exponent \(1/2\) in their error term, for the count
+of reduced pairs with \(d\le D\) and \(|x-a/d|<\psi(d)/d\),
+\(0\le\psi(d)\le1/2\). The constant is uniform down to mean zero.
+One may extend the function by \(1/2\) beyond the cutoff to meet a
+divergence hypothesis.
+
+Our required width parameter is
+\[
+                 \psi(d)=\frac{d\,h(n)}D=\frac{h(n)}{\gcd(n,D)}.
+\]
+It can exceed \(1/2\) when the gcd is small. We may enlarge \(D\)
+without changing the law of the original count, since \(m\bmod D_0'\)
+remains uniform. Take \(D=D_0'M\) with \(M\) a product of fresh
+primes above \(2\max h\). Retain just the centers with
+\(\gcd(n,M)>1\). This condition depends only on \(d\), and a single
+fresh prime in the gcd now ensures \(\psi(d)\le1/2\). Put
+\(\psi(d)=0\) on the other denominators. The omitted count is bounded
+by \(2\max h\), with mean at most \(2(\max h)\varphi(M)/M\) by uniform
+residues. This tends to zero as more primes are used. Thus the retained
+counts approximate the original count in second mean.
+
+Every bounded \(h\) as stated is approximable in probability, with the
+same bound, by functions of finitely many capped valuations, equivalently
+functions of such a gcd. Only finitely many shifts enter, so the count
+again converges in second mean. Taking \(h=(L/2)\ind_S\) and translating
+gives \eqref{fac} by subtracting the mean from the second moment.
+\end{proof}
+
+The coefficient one on \(\lambda\) in the variance estimate matters.
+It eliminates the linear term entirely in \eqref{fac}.
+
+\section{Changing a single entry in a long interval}
+
+We prove Theorem~\ref{rigid}. Suppose that resampling the upper digits
+at one prime can change \(T\), but that the opportunity for a change
+at any one site has very small probability \(\mu\).
+On a fixed interval we would almost never see it. On a much longer
+interval we risk seeing several changes whose effects cancel.
+We therefore choose a length near \(c/\mu\) for a small constant \(c\).
+The aim is a fixed positive probability of exactly one change, well
+inside the interval. Before and after it the difference of the two
+carries is multiplied by \(b\) at every step. Integrality will make
+those two long stretches incompatible with an isolated change.
+
+\subsection{Which changes should be counted?}
+
+Assume \eqref{rec}. Fix a prime power \(P=p^a\), \(a\ge1\).
+Given the valuations \(u\) away from \(p\), let \(T_e(u)\) be the value
+at \(v_p=e\). Each finite section is defined almost everywhere.
+Consider the event
+\[
+ S=\{v_p\ge a,\ T_{v_p}(u)\ne T_{a-1}(u)\},
+             \qquad \mu=\Prob(S)\le 1/P .
+\]
+Using the same comparison value at every level is useful. Take \(U,V\)
+with the same coordinates away from \(p\) and the same residue modulo
+\(p^{a-1}\), and sample their remaining \(p\)-digits independently.
+At a translated site where the shared residue is nonzero, the two
+valuations agree. At a zero residue, each input outside \(S\) gives
+exactly the comparison value. Thus a single visit in one block and
+none in the other will change exactly one entry.
+
+\subsection{Why a change can occur in just one block}
+
+Let \(N,N'\) count visits in the two blocks at offsets \(1,\ldots,L\),
+with \(8\mid L\) and \(\lambda=L\mu\le1\). We condition once for the
+whole interval, fixing all coordinates away from \(p\) and the common
+residue modulo \(p^{a-1}\). The two blocks are then independent with
+common conditional mean count \(Q\). Sites within either block can
+still be strongly dependent.
+We need to keep \(\E NN'=\E Q^2\) substantially below \(\lambda\).
+The chance of a visit at one site conditional on the shared data
+is a valuation function \(f\) at that site, bounded by \(1/p\).
+Indeed at a zero shared residue the remaining digits after translation
+are still uniform, and \(v_p\ge a\) requires one more zero digit.
+Explicitly, there the chance is
+\[
+      \sum_{e\ge a}(1-1/p)p^{-(e-a+1)}
+                         \ind_{\{T_e(u)\ne T_{a-1}(u)\}} .
+\]
+To apply Lemma~\ref{kcount} to the sum of the conditional probabilities,
+write \(pf=\int_0^1\ind_{\{pf>t\}}\,dt\). Each level set is a
+valuation event. Let \(N_t\) count visits by the first block to
+\(\{pf>t\}\) and
+\(\lambda_t=\E N_t\). Then \(pQ=\int_0^1 N_t\,dt\) and
+\(\int_0^1\lambda_t\,dt=p\lambda\). Lemma~\ref{kcount}, the triangle
+inequality in \(L^2\) and concavity of fractional powers give
+\[
+ \|Q\|_2\le\frac1p\int_0^1
+   \big(\sqrt{\lambda_t}+\sqrt{C_0}\lambda_t^{3/4}+\lambda_t\big)\,dt
+ \le\sqrt{\lambda/p}+\sqrt{C_0}\,p^{-1/4}\lambda^{3/4}+\lambda .
+\]
+Consequently \(\E NN'\le\lambda/p+O(\lambda^{5/4})\).
+
+The largest possible leading loss from simultaneous visits is
+\(\lambda/2\), at \(p=2\). Keeping the middle three quarters leaves
+room for that loss and a long margin at both ends.
+Put \(s=L/8\) and let \(N_{\rm mid}\) count first-block visits at
+offsets \(s+1,\ldots,L-s\). Its mean is \(3\lambda/4\), and pointwise
+\[
+ \ind_{\{N_{\rm mid}=N=1,\ N'=0\}}
+ \ge N_{\rm mid}-N(N-1)-NN'.
+\]
+Indeed a second visit in either block cancels at least the entire
+middle count on the right. By \eqref{fac} the desired probability
+is therefore at least
+\[
+        (3/4-1/p)\lambda-O(\lambda^{5/4})
+                      \ge\lambda/4-O(\lambda^{5/4}).
+\]
+Choose a sufficiently small absolute \(c>0\). If \(0<\mu<c/16\),
+take \(L=8\lfloor c/(8\mu)\rfloor\). Then \(c/2\le\lambda\le c\),
+so the probability is at least \(c/16\), uniformly even for \(p=2\).
+
+\subsection{Integrality on both sides of the change}
+
+Write \(D_j=H(U+j)-H(V+j)\). On the event just found, both
+\(D_s=b^sD_0\) and \(D_L=b^s D_{L-s}\) are multiples of \(b^s\).
+If the four values of \(H\) at \(U+s,V+s,U+L,V+L\) all have
+absolute value less than \(b^s/2\), these two differences have
+absolute value less than \(b^s\) and must vanish.
+The probability of any failure of these bounds is at most
+\(4\Prob(|H|\ge b^s/2)\). This uses the unconditional Haar marginals.
+We subtract this probability from the lower bound \(c/16\), without
+conditioning on the isolated change.
+But if \(D_s=0\) and the change is at \(j\), then
+\[
+                 D_L=-qb^{L-j}(T(U+j)-T(V+j))\ne0 .
+\]
+As \(P\to\infty\) through powers with positive \(\mu\), we would have
+\(s\to\infty\) and the exceptional probability would tend to zero.
+This contradicts the fixed lower bound. Almost sure finiteness of
+\(H\) was enough to make the exceptional probability tend to zero.
+
+It follows that \(\mu=0\) for every prime power beyond a common bound.
+Cap each valuation at the largest exponent whose power is within the
+bound, using zero if there is none. Resampling one coordinate with the
+cap fixed preserves \(T\) almost surely, by the event \(S\) for the
+first power above the bound. To pass to all coordinates, take two
+independent samples given the caps and replace the first sample's
+coordinates successively by the second's. Each intermediate sample has
+Haar law and the value is unchanged after each finite step. Approximate
+\(T\) in probability by an integer function of finitely many coordinates.
+Once those have been replaced the approximants agree, so the two
+values of \(T\) coincide almost surely. The finite vector of caps thus
+determines \(T\). Below a cap the test \(v_p=e\) is the difference
+of the tests \(p^e\mid U\) and \(p^{e+1}\mid U\). At the cap only one
+test is needed. Expanding products proves the first condition from the second in
+Theorem~\ref{rigid}.
+
+\subsection{Reading the carry backwards}\label{backwards}
+
+It remains to see how a periodic count gives a carry and why
+concentration on a single residue also suffices. For a table of
+period \(M\), take \(q=b^M-1\) and
+\(H=q\sum_{j\ge1}b^{-j}T(U+j)\). The geometric series gives an
+ordinary integer satisfying \eqref{rec}. After \(l\) steps of
+\eqref{rec} the initial carry is multiplied by \(b^l\). Modulo
+\(b^l\) we are left with the last \(l\) counts, each multiplied by
+\(-q\), with the newest count in the units place. Reading backwards
+from the terminal site and omitting the factor \(q\), put
+\[
+                  K(U)=-\sum_{i\ge0} b^i T(U-i)
+                    \quad\text{in }\Z_b=\varprojlim_l\Z/b^l\Z .
+\]
+This means simply that the first \(l\) terms give the residue modulo
+\(b^l\). By translation the negative of this residue has the law in
+the third condition. A periodic table gives only finitely many values
+of \(K\). In general the largest residue probabilities decrease, and
+a positive lower bound gives an atom of \(K\). Indeed, from residues
+of mass at least that bound at arbitrarily large depths, extract a
+subsequence constant modulo each fixed power. The nested limiting
+residues retain at least that mass.
+
+If \(z\) is an atom, the event \(K=z\) meets a positive translate of
+itself in positive measure, since otherwise its translates would be
+disjoint up to null sets. Iterating
+\(K(U+1)=bK(U)-T(U+1)\) through such a return of length \(l\) gives
+\((b^l-1)z\in\Z\). With \(q=b^l-1\), the positive-probability event
+\(qK\in\Z\) is forward invariant, hence has full measure by ergodicity.
+Now \(H=qK\) satisfies \eqref{rec} in ordinary integers, which embed
+injectively in \(\Z_b\). This proves Theorem~\ref{rigid}.
+
+\section{Why the real tails must be large}\label{real}
+
+We now prove Theorem~\ref{huge}. The two steps use different sampling
+laws. Rationality requires \(qR_A(m)\) to be integral at \emph{every}
+ordinary cut. We can therefore use any sampling law that transfers
+this condition to the real remainder at \(U\). We use logarithmic
+weights because they control large divisors. For the conclusion in
+natural density we will instead exhibit finite periodic tests that
+certify the required inequalities.
+
+\subsection{A finite logarithmic moment would suffice for convergence}\label{finite}
+
+Put \(h(U)=\log_2(1+F_A(U))\), allowing infinity. Suppose
+\(\E h<\infty\). Then \(\sum_{j\ge1}\Prob(h(U+j)>j/2)<\infty\).
+Indeed each summand is \(\Prob(h(U)>j/2)\) by stationarity, so the
+sum is bounded by \(2\E h\). Almost surely \(2^{-j}F_A(U+j)\)
+is eventually at most \(2^{-j/2}\) and the series \(R_A(U)\) in
+\eqref{tail} converges on the real line. We show that its law is the limit at ordinary cuts
+sampled with weights \(1/m\) through \(X\), normalized by
+\(H_X=\sum_{m\le X}1/m\).
+
+The reason for these weights is the exact identity, for \(n\le2X\),
+\[
+  \Prob\Big(\prod_{p\le2X}p^{v_p(U)}=n\Big)
+       =\frac1n\prod_{p\le2X}(1-1/p)\gg\frac1{n H_X}
+\]
+by Mertens' product theorem \cite{mertens}. The events for distinct
+\(n\) are disjoint. On the event for \(n\), all divisors of \(n\)
+divide \(U\). Thus for fixed \(j\) and \(X\ge j\), the probability at \(m+j\)
+of seeing a selected divisor larger than \(D\) is at most a constant
+depending on \(j\) times the corresponding probability at \(U\), since
+\(1/m\le(1+j)/(m+j)\). The latter tends to zero with \(D\). Finite
+divisibility tests have their usual limiting frequencies in these
+logarithmic samples by summation by parts. Truncating the divisors
+therefore gives joint convergence at any finite list of positive offsets.
+
+For \(J< j\le m\) we have the better comparison \(1/m\le2/(m+j)\).
+The chance of any \(h(m+j)>j/2\) in this range is
+\(O(\sum_{j>J}\Prob(h(U)>j/2))\), uniformly in \(X\). Otherwise these
+terms cost at most \(\sum_{j>J}2^{-j/2}\). Terms beyond \(m\) cost
+\(O((m+1)2^{-m})\), tending to zero in probability. This proves
+the claimed convergence by truncation.
+
+If \(qx_A\in\Z\), the closed set \(q^{-1}\Z\) contains every ordinary
+remainder, hence \(R_A(U)\) almost surely. Thus \(H=qR_A\) is a
+finite integer carry for \(T=F_A\) with \(b=2\), by \eqref{tail}.
+Theorem~\ref{rigid} would make \(F_A(U)\) bounded almost surely.
+But any \(k\) distinct members of \(A\) divide \(U\) simultaneously
+with probability at least \(1/M\), where \(M\) is their least common
+multiple. Hence for infinite \(A\), rationality forces \(\E h=\infty\).
+
+\subsection{From infinite mean to visits on the right}\label{visits}
+
+From here on we use only \(\E h=\infty\). Fix \(a>0\) and an
+integer \(J\ge0\). For each positive integer \(M\) use
+Lemma~\ref{kcount} with
+\[
+              h_M=\min\{M,(\lfloor h/a\rfloor-J)_+\},
+              \qquad h_M=M\ \text{if }h=\infty.
+\]
+The mean \(\lambda=2\E h_M\) of the count tends to infinity.
+By Chebyshev's inequality the probability of no visit is at most
+\(1/\lambda+C_0/\sqrt\lambda\), which tends to zero.
+Reflection \(U\mapsto -U-1\) sends an offset \(j\) to \(1-j\),
+preserving the test because \(h_M\) is unchanged by sign. It exchanges
+the positive and nonpositive offsets. Letting \(M\to\infty\), we find
+that with probability at least \(1/2\) there is
+a positive \(l\) with \(h(U+l)\ge a(l+J)\). By stationarity
+we may replace \(U\) by \(U+J\), giving some \(j>J\) with
+\(h(U+j)\ge aj\). Letting \(J\to\infty\) gives probability at least
+\(1/2\) that the limsup of \(h(U+j)/j\) is at least \(a\). This limsup
+is invariant under translation by one. Ergodicity, then all integer
+\(a\), give an infinite limsup almost surely.
+
+Take \(a>c\). For large \(j\) we have \(2^{aj}-1>C2^{cj}\), so
+\eqref{big} holds at least \(k\) times beyond \(J\) almost surely.
+Restricting both the offsets and the divisors counted
+to finite initial intervals increases the probability to one as the
+intervals grow. Each restricted test is periodic, so its probability
+is exactly its natural density on the integers. The unrestricted
+event contains every such test and therefore has natural density one.
+This proves Theorem~\ref{huge}.
+
+\subsection{A Liouville sum with the same large contributions}\label{conclusion}
+
+The proof gives a stronger test. A point is an atom of a probability
+law if the law gives that point positive mass.
+
+\begin{corollary}\label{atom}
+Let \(A\) be infinite. Suppose the phases \(2^m x_A\bmod1\), with
+\(m\) uniform on \(1,\ldots,X\), have a limiting distribution on the
+circle as \(X\to\infty\). If that distribution has an atom, the full
+conclusion of Theorem~\ref{huge} holds for \(A\).
+\end{corollary}
+
+\begin{proof}
+Suppose \(\E h<\infty\). The ordinary limiting law is also the limit
+under logarithmic sampling, by partial summation applied to each
+continuous test function. By Section~\ref{finite} this is the law of
+\(Z=R_A(U)\bmod1\). If \(Z\) has an atom \(z\), the event \(Z=z\)
+meets one of its positive translates in positive measure, as in
+Section~\ref{backwards}. For such a return of length \(l\), doubling
+gives \((2^l-1)z=0\) on the circle. Thus with \(q=2^l-1\), the event
+\(\{qZ=0\}\) has positive probability. It is forward invariant and so
+has probability one. Now \(qR_A(U)\) is an integer almost surely,
+giving exactly the contradiction in Section~\ref{finite}.
+Hence \(\E h=\infty\) and Section~\ref{visits} applies.
+\end{proof}
+
+For comparison, when \(\sum_{d\in A}1/d<\infty\), the ordinary
+limiting law exists by \cite[Theorem~3]{frequencies}. In this case
+\(\E h\le\E F_A(U)=\sum_{d\in A}1/d\). The proof above shows that
+the finite logarithmic moment alone guarantees atomlessness under
+logarithmic sampling for infinite \(A\).
+
+Take \(Z=0\) and \(E=\varnothing\) in Theorem~\ref{phase}.
+The resulting set \(A\) has density zero and \(x_A\) is Liouville.
+Its ordinary phases converge in distribution to the point mass at
+zero, so Corollary~\ref{atom} gives every large contribution required
+by Theorem~\ref{huge}. At a random cut, each count is finite almost
+surely and the circle series vanishes exactly. Yet the real series
+diverges almost surely, since Section~\ref{visits} gives
+\[
+     \limsup_{j\to\infty}\frac{\log_2(1+F_A(U+j))}{j}=\infty .
+\]
+How close is this to a rational example? For every fixed positive
+integer \(q\) and every \(\eta>0\), we have
+\[
+       \|qR_A(m)\|<\eta
+       \quad\text{on a set of ordinary cuts of natural density one}.
+\]
+Indeed the distance is at most \(q\|2^m x_A\|\), which tends to zero
+in probability under uniform sampling. Yet \(qR_A(m)\) is never an
+integer, even at a single ordinary cut, since \(2^m x_A-R_A(m)\)
+is an integer and \(x_A\) is transcendental. Erd\H{o}s's question
+remains open. A counterexample would require one infinite selection
+and one positive integer \(q\) giving exact integrality at every cut.
+
+\newpage
+\section*{Verification}
+An independent AI audit on 27 December 2026 checked the mathematics
+and exposition of the ten-page draft, including Theorems~1--4 and
+Lemmas~5--6, and reproduced its finite checks. Sections~\ref{ones},
+\ref{union} and \ref{conclusion} incorporate further arguments from
+that audit.
+
+From the root of the extracted verification archive run
+\texttt{python3 -I checks/check.py} and compare the output with
+\texttt{checks/expected-output.txt}.
+
+The program checks finite instances of the ordinary carry identity,
+the subset reversals, the sign in \eqref{plus}, the changing
+targets in Section~\ref{ones}, the even blocks in Section~\ref{union},
+the count by reduced fractions in Lemma~\ref{kcount} and the integer
+recurrence in several bases. The limiting assertions are proved in
+the text.
+
+\begin{thebibliography}{9}
+\bibitem{dyadic} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1935-04.pdf}{Note on sequences of integers no one of which is divisible by any other},
+\emph{J. London Math. Soc.} \textbf{10} (1935), 126--128.
+\bibitem{erdos} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+\bibitem{kmy} D.~Koukoulopoulos, J.~Maynard and D.~Yang,
+\href{https://doi.org/10.1215/00127094-2024-0055}{An almost sharp quantitative
+version of the Duffin--Schaeffer conjecture}, \emph{Duke Math. J.}
+\textbf{174} (2025), 2011--2065.
+\href{https://arxiv.org/abs/2404.14628v2}{Preprint, arXiv:2404.14628v2}.
+\bibitem{mertens} F.~Mertens,
+\href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen
+Zahlentheorie}, \emph{J. reine angew. Math.} \textbf{78} (1874), 46--62.
+\bibitem{ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein
+constant and the digits of Lambert series}, Hexagon 2612.01141v1, 2026.
+\bibitem{frequencies} twinheterodox,
+\href{https://hexagonmath.org/2611.01509v1}{Frequencies of digit blocks
+in sparse Lambert sums}, Hexagon 2611.01509v1, 2026.
+\bibitem{sparse} twinheterodox,
+\href{https://hexagonmath.org/2612.03199v1}{Sparse binary digits and rare
+repetitions in Mersenne subsums}, Hexagon 2612.03199v1, 2026.
+\end{thebibliography}
+\end{document}

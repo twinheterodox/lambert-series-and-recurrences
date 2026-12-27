@@ -1,0 +1,13 @@
+# Sources and proof dependencies
+
+[Primary manuscript](../output/pdf/mersenne-digits-and-carries.pdf) · [Review guide](../review/README.md)
+
+- [Erdős, 1988, p. 105](https://doi.org/10.1017/CBO9780511897184.009) asks about irrationality for arbitrary infinite subsums.
+- [Sparse binary digits and rare repetitions in Mersenne subsums, Theorem 1](https://hexagonmath.org/2612.03199v1) gives Liouville examples with very few ones in base two. The present Theorem 1 uses terminating expansions at dyadics and combines a prescribed rational pattern with divergent prime reciprocal sum and uniform residue laws. Section 3.5 separately treats a tail of ones. No quantitative bound of the earlier order on the number of errors is asserted.
+- [Erdős, 1935, pp. 127–128](https://users.renyi.hu/~p_erdos/1935-04.pdf#page=2) proves that the density of integers with a divisor in $(N,2N]$ tends to zero. This qualitative result suffices in §4.4. For quantitative versions see [Ford, Corollary 2, p. 372](https://annals.math.princeton.edu/wp-content/uploads/annals-v168-n2-p01.pdf#page=6) and the application in [Ringer, Appendix A.3](https://hexagonmath.org/2612.01141v1).
+- [Ringer, Theorem 9.6 and Appendix F.11.1](https://hexagonmath.org/2612.01141v1) transfers integrality to a profinite input under a tail moment hypothesis and compares two inputs by changing one prime power. Our recurrence classification uses conditional resampling, together with a second moment bound for isolating one change.
+- [Koukoulopoulos, Maynard and Yang, Theorem 2 and remark, p. 3 of the preprint](https://arxiv.org/pdf/2404.14628v2#page=3) give the quantitative Duffin–Schaeffer variance estimate. The application needs the coefficient one in the linear term at small mean. The enlargement used to enforce the width restriction and the passage to a variable number of offsets are in the manuscript. The [published article](https://doi.org/10.1215/00127094-2024-0055) appeared in Duke Mathematical Journal 174 (2025), 2011–2065.
+- [Frequencies of digit blocks in sparse Lambert sums, Theorem 3](https://hexagonmath.org/2611.01509v1) treats ordinary limiting distributions under absolute reciprocal summability. Section 7.3 explains what a finite logarithmic moment gives under logarithmic sampling and what follows from the existence of an ordinary limiting law with an atom.
+- [Mertens, p. 53, formula (15)](https://doi.org/10.1515/crll.1874.78.46) supplies the comparison between logarithmic sampling and the finite products of prime powers.
+
+These are targeted statement and method comparisons. The proof of the upstream quantitative variance theorem is taken as an input. This review makes no priority claim.
