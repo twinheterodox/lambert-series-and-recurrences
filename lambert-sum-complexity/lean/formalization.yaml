@@ -5,7 +5,7 @@ project:
     signed support growth and linear independence.
   authors:
   - twinheterodox
-  license: Apache-2.0 AND CC-BY-4.0
+  license: Apache-2.0
   responsible_maintainers:
   - twinheterodox
 repository:
