@@ -1,0 +1,22 @@
+name: Palomar preflight for mersenne-greedy-survival
+
+on:
+  push:
+    branches: [palomar-preflight-chain-3375a5d]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 3375a5d721b6b6e7259a9d5ef6159085fbb63e98
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain3375a5d
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"mersenne-greedy-survival/lean","comparator_config_path":"mersenne-greedy-survival/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
