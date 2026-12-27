@@ -12,8 +12,8 @@
     "check.py"
   ],
   "sha256": {
-    "paper/lambert-sum-complexity.tex": "137969fcaac2fcc63aa09994dd851dcf34328465bc03d649f16b71ea788d6bec",
-    "output/pdf/lambert-sum-complexity.pdf": "81f9ad128fb76a5c1f4ef91d71aa39be0d56c22999785a638c8e97c5b487057c",
+    "paper/lambert-sum-complexity.tex": "bed8baef591fb80385b971708d8cc0b8c1c9291471d08c509444c62fa898d78a",
+    "output/pdf/lambert-sum-complexity.pdf": "850ec6538c1c34004461986851c58a3977d47d8296ac0540231a6182a733bab0",
     "output/pdf/lambert-sum-complexity-checks.zip": "c0f444d1e6681783ed999cef530fcbad25b5363e1f29108f4beb892cb7a4de27"
   }
 }
