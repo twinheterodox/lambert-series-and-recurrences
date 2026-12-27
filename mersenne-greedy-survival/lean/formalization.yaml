@@ -1,0 +1,249 @@
+version: v0.4
+project:
+  name: The Mersenne subsum test at every polynomial depth
+  description: Survival in the greedy test for sums of distinct reciprocals of Mersenne numbers. The proofs cover
+    the limiting proportions at every fixed polynomial depth with exponent B > 1, simultaneous runs with prescribed
+    decisions and the finite certificate for dyadic targets.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11A63
+  - 11B05
+sources:
+- title: The Mersenne subsum test at every polynomial depth
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.08691v1
+  note: Survival in the greedy test for sums of distinct reciprocals of Mersenne numbers. The proofs cover the limiting
+    proportions at every fixed polynomial depth with exponent B > 1, simultaneous runs with prescribed decisions
+    and the finite certificate for dyadic targets. Source TeX SHA-256 0d07fcea6dadfe7b649b5eafae55741e3ec3eaa951be38d54775696acad57138.
+  license: CC-BY-4.0
+- title: 'Erdős Problem #257'
+  authors:
+  - T. F. Bloom
+  type: paper
+  relationship: background
+  location: Erdős Problems.
+  id: https://www.erdosproblems.com/257
+  note: The infinite rational subsum question.
+- title: Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems
+  authors:
+  - W. Cook
+  type: paper
+  relationship: background
+  location: Theorem 1.8.
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  note: Background on the subsum set.
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: J. Indian Math. Soc. 12 (1948), pp. 63–64.
+  id: https://www.renyi.hu/~p_erdos/1948-04.pdf
+  note: Divisor expansion.
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Math. Student 36 (1968), p. 222.
+  id: https://www.renyi.hu/~p_erdos/1969-09.pdf
+  note: The divisor identity and the subsum problem.
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: New Advances in Transcendence Theory (1988), p. 105.
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  note: Background on the problem.
+- title: Old and new problems and results in combinatorial number theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  type: paper
+  relationship: background
+  location: Page 62, part (iii).
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=58
+  note: The problem in base two.
+- title: 'Erdős problem 257 fails under a uniform Hardy–Littlewood conjecture: Almost all surviving rationals are
+    subsums'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  location: Theorem 7 and Corollary 16.
+  id: https://hexagonmath.org/2612.04466v1
+  note: The infinite question under a prime pattern assumption. The proofs here do not use that assumption.
+- title: Selected divisors and a finite certificate for the reciprocal Mersenne target 1/2
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  location: Lemma 1 and Theorem 5.
+  id: https://hexagonmath.org/2612.04766v1
+  note: The observation behind the finite certificate.
+- title: Counting rational survivors in the reciprocal Mersenne set via prime factors of digit dependencies
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  location: Theorem 1, Lemmas 3–6 and Theorem 8.
+  id: https://hexagonmath.org/2612.04767v1
+  note: Earlier exponent range, dependencies of the digit tests and Fourier comparison.
+- title: Uniform finite survival for reciprocal Mersenne subsums at exact denominators
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  location: Theorem 1.
+  id: https://hexagonmath.org/2612.04979v1
+  note: Other exact denominators with large powers of two.
+- title: Über beliebige Teilsummen absolut konvergenter Reihen
+  authors:
+  - H. Hornich
+  type: paper
+  relationship: background
+  location: Monatsh. Math. Phys. 49 (1941), 316–320.
+  id: https://doi.org/10.1007/BF01707309
+  note: Historical context via Nitecki.
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  type: paper
+  relationship: background
+  location: Page 251.
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  note: Background on subsum sets.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  type: paper
+  relationship: background
+  location: Section 2 and Remark 4.1.
+  id: https://arxiv.org/abs/2406.17593v4
+  note: The rational subsum problem.
+- title: 'Subsum sets: intervals, Cantor sets, and Cantorvals'
+  authors:
+  - Z. Nitecki
+  type: paper
+  relationship: background
+  location: Theorem 4.
+  id: https://arxiv.org/abs/1106.3779v2
+  note: Background on subsum sets and historical attribution.
+- title: Every prime has a succinct certificate
+  authors:
+  - V. R. Pratt
+  type: paper
+  relationship: background
+  location: SIAM J. Comput. 4 (1975), 214–220.
+  id: https://doi.org/10.1137/0204018
+  note: Recursive primality certificates for the finite part.
+- title: The Erdős–Borwein constant and the digits of Lambert series
+  authors:
+  - S. Ringer
+  type: paper
+  relationship: background
+  location: Remark 9.11.
+  id: https://hexagonmath.org/2612.01141v1
+  note: A limit taken in a different order.
+- title: Rational subsums with fixed sparse Mersenne shifts
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Section 2 and Theorem 2.
+  id: https://hexagonmath.org/2612.02532v1
+  note: Detecting a first failure from a later reading.
+- title: A formalization of Pratt's primality certificates
+  authors:
+  - S. Wimmer
+  - L. Noschinski
+  type: paper
+  relationship: background
+  location: Pages 1–2.
+  id: https://isa-afp.org/browser_info/current/AFP/Pratt_Certificate/document.pdf
+  note: Description of the primality certificates. The Lean proof uses the order criterion in Mathlib.
+related_formalizations:
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/3216d45d4ade0de13c8993eb3018f637e94fd2d8/fixed-mersenne-shifts/lean/FixedShifts
+  relationship: adapts
+  note: Basic, Failure and Expansion adapt the greedy test, control of the first overshoot and the divisor expansion
+    to this project.
+status:
+  scope: Survival in the greedy test for sums of distinct reciprocals of Mersenne numbers. The proofs cover the
+    limiting proportions at every fixed polynomial depth with exponent B > 1, simultaneous runs with prescribed
+    decisions and the finite certificate for dyadic targets. All five selected conclusions are proved without extra
+    hypotheses. Outside this selection are the following results. The quantitative error and exceptional set estimates,
+    local counts for all prefixes, general translates, twice-prime and extended denominator families. Sparse centers,
+    protection against changes of bits, the extra bound for all skips, separate corollaries, perturbations and additional
+    numerical examples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The declaration at https://hexagonmath.org/2612.08691v1 credits AI agents with most of the research,
+      mathematical proofs, computation and writing. The human contributor chose the problem and guided strategy
+      and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the Lean proofs and checked their correspondence with the paper. A script converted the
+      finite certificate to Lean declarations. Lean checks the arithmetic. Separate scripts assembled the statements
+      and ran Comparator and kernel replay.
+  spend_usd: not tracked
+  notes: The five statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: The counting proofs establish the limiting proportions. They use estimates with more slack than the
+    local estimates in the manuscript. For the runs, a simultaneous bound over shifts gives a coprime center without
+    imposing sparse digits. For the certificate Lean verifies the inequalities that rule out a first failure throughout
+    the range.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Subsum
+  statements:
+  - source: Theorem 1, aggregate limit
+    lean: Subsum.aggregate_limit
+    module: Subsum.Aggregate
+    status: proved
+  - source: Theorem 1, exact denominators
+    lean: Subsum.almost_every
+    module: Subsum.Almost
+    status: proved
+  - source: Theorem 2, two sequences
+    lean: Subsum.repeating_limit
+    module: Subsum.Repeating
+    status: proved
+  - source: Theorem 3, common run
+    lean: Subsum.common_runs
+    module: Subsum.LongRuns
+    status: proved
+  - source: Proposition 4
+    lean: Subsum.longSurvival
+    module: Subsum.Rows
+    status: proved
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. The source guide identifies the related mathematical
+  work.

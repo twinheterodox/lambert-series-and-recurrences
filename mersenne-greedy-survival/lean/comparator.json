@@ -1,0 +1,17 @@
+{
+  "challenge_module": "SubsumChallenge",
+  "solution_module": "SubsumSolution",
+  "theorem_names": [
+    "Subsum.aggregate_limit",
+    "Subsum.almost_every",
+    "Subsum.repeating_limit",
+    "Subsum.common_runs",
+    "Subsum.longSurvival"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
