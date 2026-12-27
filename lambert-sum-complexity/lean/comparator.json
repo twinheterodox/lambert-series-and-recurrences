@@ -1,0 +1,18 @@
+{
+  "challenge_module": "PatternsChallenge",
+  "solution_module": "PatternsSolution",
+  "theorem_names": [
+    "Patterns.prime_patterns",
+    "Patterns.ordered_colors",
+    "Patterns.robust_rank",
+    "Patterns.signed_growth",
+    "Patterns.disjoint_independence",
+    "Patterns.layer_independence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

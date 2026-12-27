@@ -1,0 +1,22 @@
+Prime patterns in rational Lambert sums
+Copyright 2026 twinheterodox
+
+New Lean code is licensed under Apache License 2.0 (LICENSE).
+Patterns/Expansion.lean adapts the Apache 2.0 divisor expansion by
+twinheterodox to this namespace and proof. The original file is at
+https://github.com/twinheterodox/lambert-series-and-recurrences/blob/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation/Expansion.lean
+
+The material drawn from the following certificate remains under the
+Creative Commons Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+C. M. Hong, Erdős Problem 257: Growing Prime-Factor Bounds with a Small
+Radix, Lean certificate, https://doi.org/10.5281/zenodo.25645461
+Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28
+
+We ported parts of the Lean 4.29 development to 4.36 and reorganized
+them in Sifting, Radix, Witness, Shift and Tables. Adaptations also
+include the scale and witness definitions in the challenge, bounds for
+the signed case, the affine rows, estimates on their tails, the sieve
+sample and its use for patterns. The changes and new theorems are the
+responsibility of twinheterodox.

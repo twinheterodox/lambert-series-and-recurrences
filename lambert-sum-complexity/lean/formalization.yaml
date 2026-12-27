@@ -1,0 +1,257 @@
+version: v0.4
+project:
+  name: Prime patterns in rational Lambert sums
+  description: Prime patterns and rank bounds for rational Lambert sums, irrationality for ordered color rules,
+    signed support growth and linear independence.
+  authors:
+  - twinheterodox
+  license: Apache-2.0 AND CC-BY-4.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11A25
+  - 11N36
+  - 05D05
+sources:
+- title: Prime patterns in rational Lambert sums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.09401v1
+  note: Prime patterns and rank bounds for rational Lambert sums, irrationality for ordered color rules, signed
+    support growth and linear independence. Source TeX SHA-256 137969fcaac2fcc63aa09994dd851dcf34328465bc03d649f16b71ea788d6bec.
+  license: CC-BY-4.0
+- title: Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems
+  authors:
+  - W. Cook
+  type: paper
+  relationship: background
+  location: Lemma 6.57.
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  note: Prime powers.
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Pages 63–65.
+  id: https://www.renyi.hu/~p_erdos/1948-04.pdf
+  note: Divisor-count congruences.
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Page 105.
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  note: The question on infinite selections.
+- title: The primes contain arbitrarily long arithmetic progressions
+  authors:
+  - B. Green
+  - T. Tao
+  type: paper
+  relationship: background
+  location: Theorem 1.1, p. 482, and Theorem 1.2.
+  id: https://doi.org/10.4007/annals.2008.167.481
+  note: The formalization assumes only a consequence of Theorem 1.1. PrimeProgressions. For every natural n there
+    are natural a and d with d positive such that a + d i is prime for all natural i < n.
+- title: 'Erdős Problem 69: A short, Lean-verified proof by exact cancellation in a determinant'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  location: Equation (2).
+  id: https://doi.org/10.5281/zenodo.25462274
+  note: Divisibility argument.
+- title: 'Erdős Problem 257: Growing prime-factor bounds with a small radix'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  location: Lemmas 3 and 4 and Sections 3 and 4.
+  id: https://hexagonmath.org/2612.08114v1
+  note: Sieve, prime-factor bounds, monomials and reflections. See the adapted Lean certificate below.
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  type: paper
+  relationship: background
+  location: Remark 4.1.
+  id: https://arxiv.org/abs/2406.17593v4
+  note: Strict tail bound.
+- title: Ein Beitrag zur analytischen Zahlentheorie
+  authors:
+  - F. Mertens
+  type: paper
+  relationship: background
+  location: Formulas (13)–(15).
+  id: https://doi.org/10.1515/crll.1874.78.46
+  note: Reciprocal primes and products.
+- title: The Erdős--Borwein constant and the digits of Lambert series
+  authors:
+  - S. Ringer
+  type: paper
+  relationship: background
+  location: Appendix F.11.1.
+  id: https://hexagonmath.org/2612.01141v1
+  note: Prime-power comparison.
+- title: On the density of families of sets
+  authors:
+  - N. Sauer
+  type: paper
+  relationship: background
+  location: Pages 145–147.
+  id: https://doi.org/10.1016/0097-3165(72)90019-2
+  note: Finite shattering bound, proved here.
+- title: 'A combinatorial problem: stability and order for models and theories in infinitary languages'
+  authors:
+  - S. Shelah
+  type: paper
+  relationship: background
+  location: End of Section 1.
+  id: https://doi.org/10.2140/pjm.1972.41.247
+  note: Parallel work on the counting bound.
+- title: Quantitative correlations and some problems on prime factors of consecutive integers
+  authors:
+  - T. Tao
+  - J. Teräväinen
+  type: paper
+  relationship: background
+  location: Sections 5.1 and 5.2.
+  id: https://arxiv.org/abs/2512.01739v2
+  note: Shift and dilation of tails.
+- title: Linear independence of Lambert sums for ordered sequences of prime colors
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Section 1.1 and Theorem 1.
+  id: https://hexagonmath.org/2612.01396v1
+  note: Ordered words for squarefree selections.
+- title: Variation of the coefficients of a rational Lambert sum
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Lemmas 5 and 6.
+  id: https://hexagonmath.org/2612.03007v1
+  note: Simultaneous sieve and witnesses.
+- title: Reciprocal mass of rational Lambert sums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Section 3.2.
+  id: https://hexagonmath.org/2612.02914v1
+  note: Prime powers and divisor expansion.
+- title: Every infinite Lambert subseries with at most three prime factors per exponent is irrational
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Sections 2 and 4.
+  id: https://hexagonmath.org/2612.01341v1
+  note: Reflections and removing a prime.
+- title: Mertens' theorem for arithmetic progressions
+  authors:
+  - K. S. Williams
+  type: paper
+  relationship: background
+  location: Theorem 1.
+  id: https://doi.org/10.1016/0022-314X(74)90032-8
+  note: Products over primes in a fixed progression in the paper. Lean avoids this additional input.
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.25645461
+  relationship: adapts
+  note: C. M. Hong, Erdős Problem 257, Lean certificate. CC BY 4.0. Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28.
+    Ported from 4.29 and reorganized the sieve, small radix, witness, shifts, tables and related estimates. Adapted
+    these parts to signed coefficients and patterns. See NOTICE.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/blob/25d47ed5e5d0888c54073a71532dd15c456c47c9/lambert-sum-variation/lean/LambertVariation/Expansion.lean
+  relationship: adapts
+  note: Adapted the divisor expansion for bounded integer coefficients in Patterns.Expansion.
+status:
+  scope: Prime patterns and rank bounds for rational Lambert sums, irrationality for ordered color rules, signed
+    support growth and linear independence. Theorems 1 and 2 and the ordered color consequence use a part of Green
+    and Tao’s Theorem 1.1 as an explicit hypothesis. PrimeProgressions. For every natural n there are natural a
+    and d with d positive such that a + d i is prime for all natural i < n. Theorem 3 and both independence results
+    of Corollary 4 are proved as stated. Outside this selection are the following results. The mixed decomposition
+    bound and tensor consequences of Proposition 6. The separate limsup formulation and illustrative examples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.09401v1 credits AI agents with most of the
+      research, proof development, computational verification and writing. The human contributor chose the problem
+      and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Adapted the credited proofs and developed the new proofs in Lean. Checked statements against the
+      manuscript. Scripts assembled the challenge from the definitions and theorem signatures and ran Comparator
+      and kernel replay. Finite examples were checked separately.
+  spend_usd: not tracked
+  notes: The six statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: Theorems 1 and 2 and the color rule use PrimeProgressions as a hypothesis. Dilation and translation
+    of the index inside a long progression of primes replace the use of Green and Tao’s positive density theorem
+    in a fixed residue class. The old congruence class is multiplied by a prime coprime to its modulus. The rank
+    proof treats a single split. The signed result is uniform in X ≥ exp(exp K) for every sufficiently large K.
+    Terms at exponent zero contribute zero by Lean’s division convention.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Patterns
+  statements:
+  - source: Theorem 1
+    lean: Patterns.prime_patterns
+    module: Patterns.Patterns
+    status: conditional
+    hypotheses:
+    - PrimeProgressions. For every natural n there are natural a and d with d positive such that a + d i is prime
+      for all natural i < n.
+  - source: Consequence following Theorem 1
+    lean: Patterns.ordered_colors
+    module: Patterns.Colors
+    status: conditional
+    hypotheses:
+    - PrimeProgressions. For every natural n there are natural a and d with d positive such that a + d i is prime
+      for all natural i < n.
+  - source: Theorem 2
+    lean: Patterns.robust_rank
+    module: Patterns.RankResult
+    status: conditional
+    hypotheses:
+    - PrimeProgressions. For every natural n there are natural a and d with d positive such that a + d i is prime
+      for all natural i < n.
+  - source: Theorem 3
+    lean: Patterns.signed_growth
+    module: Patterns.SignedResult
+    status: proved
+  - source: Corollary 4, general case
+    lean: Patterns.disjoint_independence
+    module: Patterns.SignedResult
+    status: proved
+  - source: Corollary 4, layers
+    lean: Patterns.layer_independence
+    module: Patterns.SignedResult
+    status: proved
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. Adapted the Lean certificate of C. M. Hong (CC
+  BY 4.0) and the divisor expansion of twinheterodox. See NOTICE and the source guide.
