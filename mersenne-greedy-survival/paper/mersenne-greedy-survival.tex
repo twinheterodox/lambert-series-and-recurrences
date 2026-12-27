@@ -1349,6 +1349,22 @@ and exposition of the 16-page first draft and reproduced its finite
 calculations. The prescribed decisions in Theorem~\ref{thm:runs}
 and the corresponding example are new in this revision.
 
+\section*{Lean}
+
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3375a5d721b6b6e7259a9d5ef6159085fbb63e98/mersenne-greedy-survival/lean/README.md}{Lean formalization} proves the limiting proportions in
+Theorem~\ref{thm:main} for all and for even denominators, and for almost
+every exact denominator. It proves the same limit for both sequences
+\(2(2^D\pm1)\) in Theorem~\ref{thm:grid}. For Theorem~\ref{thm:runs}
+it constructs a common run with the prescribed decisions and a coprime
+center. It verifies Proposition~\ref{prop:finite} for every \(k\ge32\),
+including the arithmetic of the certificate. These five results require
+no extra hypotheses.
+
+The proofs omit the quantitative local estimates, general translates,
+further denominator families, sparsity and stability of the center,
+and the sharper bound for an initial string of skips. Separate corollaries,
+perturbations and additional numerical examples lie outside this selection.
+
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
 \small

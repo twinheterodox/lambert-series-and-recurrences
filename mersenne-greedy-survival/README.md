@@ -42,6 +42,12 @@ can all follow those decisions and pass through $\lfloor D^B\rfloor$ steps, with
 
 Only $r+h_0D^{o(1)}$ of the $D+2$ bits of $a$ need to be specified. Keep the protected beginning and the final one fixed. Among the intervening bits, fill every free position arbitrarily and even change up to $h_0$ of the specified bits. The entire run still works. One choice has at most $r+h_0D^{o(1)}$ ones and gives both central fractions in lowest terms. Other choices can lose coprimality.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3375a5d721b6b6e7259a9d5ef6159085fbb63e98/mersenne-greedy-survival/lean/README.md) establishes five results without extra hypotheses. The fraction of successes tends to $1/E$ for all or even denominators up to $Q$, for almost every exact denominator and along both sequences $2(2^D\pm1)$. Lean also proves the common run with prescribed decisions and a coprime center, and checks the certificate through step $2^{60}$ for every $2^{-k}$ with $k\ge32$.
+
+The quantitative local estimates, translated and extended families, sparsity and stability of the center, the smaller center for an all-skip prefix, separate corollaries, perturbations and additional numerical examples lie outside this selection.
+
 ## Reproduce the paper
 
 From this directory, run
