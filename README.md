@@ -4,7 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
-- [Rational subsums for a typical Mersenne shift](typical-mersenne-shifts/output/pdf/typical-mersenne-shifts.pdf) · [Source and checks](typical-mersenne-shifts/README.md)
+- [Rational subsums for a typical Mersenne shift](typical-mersenne-shifts/output/pdf/typical-mersenne-shifts.pdf) · [Source and checks](typical-mersenne-shifts/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/45995fba776466e010fc395aaee04ac076e79ef3/typical-mersenne-shifts/lean/README.md)
 - [The Mersenne subsum test at every polynomial depth](mersenne-greedy-survival/output/pdf/mersenne-greedy-survival.pdf) · [Source and checks](mersenne-greedy-survival/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/3375a5d721b6b6e7259a9d5ef6159085fbb63e98/mersenne-greedy-survival/lean/README.md)
 - [Rational relations among Lambert sums over quadratic forms](quadratic-form-lambert-sums/output/pdf/quadratic-form-lambert-sums.pdf) · [Source and checks](quadratic-form-lambert-sums/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/76ea442f6152ba488c325dab0810d2a338aa0e2f/quadratic-form-lambert-sums/lean/README.md)
 - [Sparse binary digits and rare repetitions in Mersenne subsums](mersenne-subsums/output/pdf/mersenne-subsums.pdf) · [Source and checks](mersenne-subsums/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/47a98feb45b3f909fb648ba20d17be7cf9c71971/mersenne-subsums/lean/README.md)

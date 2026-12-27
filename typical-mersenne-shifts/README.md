@@ -31,6 +31,12 @@ Any one term generates $\mathbb Q(t)$, so this field always contains all the fin
 - **Theorem 3** gives an exact Hausdorff measure test. For weights $2^{-n}/(1-tb^{-n})$ with fixed $b>1$ and $0<t<b$, the dimension becomes $1/(1+\log_2 b)$.
 - **Corollary 6** makes each generic conclusion simultaneous over all transcendental shifts in $(0,2)$ algebraic over $\mathbb Q(t)$.
 
+## Lean
+
+The [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/45995fba776466e010fc395aaee04ac076e79ef3/typical-mersenne-shifts/lean/README.md) proves Theorems 1 and 2 without additional hypotheses. It establishes the almost everywhere and residual conclusions, all four local dimensions and both failure probabilities. For each $0<d<1/2$, the proof constructs a map with a Hölder continuous inverse of exponent $d$. This gives the lower bound on dimension.
+
+The general gauge theorem, other bases and ground fields, changes of generator, the conditional distribution of the first failure and numerical examples are outside this selection.
+
 ## Reproduce the draft
 
 Run these commands in this directory.
