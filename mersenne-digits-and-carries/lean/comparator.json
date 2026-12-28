@@ -1,0 +1,17 @@
+{
+  "challenge_module": "CarriesChallenge",
+  "solution_module": "CarriesSolution",
+  "theorem_names": [
+    "Carries.prescribed_digits",
+    "Carries.rational_huge",
+    "Carries.realize_phase",
+    "Carries.carry_iff_table",
+    "Carries.huge_liouville"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

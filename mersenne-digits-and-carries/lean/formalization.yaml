@@ -1,0 +1,175 @@
+version: v0.4
+project:
+  name: Binary digits and integer carries in Mersenne subsums
+  description: Binary digit agreement, uniform count residues, phase realization, carry classification and large
+    contributions in Mersenne subsums.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A63
+  - 11J72
+  - 11K16
+  - 11K65
+sources:
+- title: Binary digits and integer carries in Mersenne subsums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.09502v1
+  note: Binary digit agreement, uniform count residues, phase realization, carry classification and large contributions
+    in Mersenne subsums. Source TeX SHA-256 abeb56933239814a5a66c8f65c24535b55f5193b4a14cba2be2a57958b05f2d6.
+  license: CC-BY-4.0
+- title: Note on sequences of integers no one of which is divisible by any other
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Pages 127–128.
+  id: https://users.renyi.hu/~p_erdos/1935-04.pdf
+  note: The dyadic interval estimate in §4.4 lies outside the selection.
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  location: Page 105.
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  note: The general irrationality problem remains open.
+- title: An almost sharp quantitative version of the Duffin--Schaeffer conjecture
+  authors:
+  - D. Koukoulopoulos
+  - J. Maynard
+  - D. Yang
+  type: paper
+  relationship: background
+  location: Preprint p. 3, Theorem 2 and the following remark.
+  id: https://doi.org/10.1215/00127094-2024-0055
+  note: Carries.KMY. There is an absolute C > 0. For integers Q > 1 and L > 0 take widths with 0 ≤ 2d w(d) ≤ 1 for
+    1 ≤ d ≤ Q. Count all reduced rationals of denominator d ≤ Q at distance strictly less than w(d) from x. If the
+    count is constant on each of the L equal open subintervals partitioning (0,1) up to endpoints, its mean square
+    over these cells is at most t + C t√t + t², where t is the cell mean.
+- title: Ein Beitrag zur analytischen Zahlentheorie
+  authors:
+  - F. Mertens
+  type: paper
+  relationship: background
+  location: Page 53, (15).
+  id: https://doi.org/10.1515/crll.1874.78.46
+  note: For logarithmic sampling the Lean proof derives a sufficient estimate directly.
+- title: The Erdős--Borwein constant and the digits of Lambert series
+  authors:
+  - S. Ringer
+  type: paper
+  relationship: background
+  location: Theorem 9.6 and Appendix F.11.1.
+  id: https://hexagonmath.org/2612.01141v1
+  note: Transfer of integrality under a moment bound and a comparison at one prime power.
+- title: Frequencies of digit blocks in sparse Lambert sums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Theorem 3.
+  id: https://hexagonmath.org/2611.01509v1
+  note: Distributions under absolute reciprocal summability.
+- title: Sparse binary digits and rare repetitions in Mersenne subsums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  location: Theorem 1.
+  id: https://hexagonmath.org/2612.03199v1
+  note: Sparse digits in Liouville examples.
+related_formalizations: []
+status:
+  scope: Binary digit agreement, uniform count residues, phase realization, carry classification and large contributions
+    in Mersenne subsums. Theorem 1 for nonnegative offsets and Theorem 3 are proved without extra assumptions. Theorem
+    2, the equivalence of (1) and (2) in Theorem 4 and the example in §7.3 take a consequence of Koukoulopoulos,
+    Maynard and Yang as an explicit hypothesis. Carries.KMY. There is an absolute C > 0. For integers Q > 1 and
+    L > 0 take widths with 0 ≤ 2d w(d) ≤ 1 for 1 ≤ d ≤ Q. Count all reduced rationals of denominator d ≤ Q at distance
+    strictly less than w(d) from x. If the count is constant on each of the L equal open subintervals partitioning
+    (0,1) up to endpoints, its mean square over these cells is at most t + C t√t + t², where t is the cell mean.
+    The following are outside this selection. Negative offsets and omission of the invalid starts in Theorem 1.
+    The block residue criterion in Theorem 4 (3). The alternative dyadic expansion in §3.5, the union counterexample
+    in §4.4 and the separate atom corollary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: The preparation account at https://hexagonmath.org/2612.09502v1 credits AI agents with most of the
+      research, proof development, computational verification and writing. The human contributor chose the problem
+      and guided strategy and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: Developed the proofs in Lean. Checked statements against the manuscript. Scripts assembled the challenge
+      from the definitions and theorem signatures and ran Comparator and kernel replay. Finite examples were checked
+      separately.
+  spend_usd: not tracked
+  notes: The five statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: Theorem 1 uses distinct nonnegative offsets. This includes consecutive blocks of every length. Dyadic
+    targets have terminating digits. Theorem 4 covers the first two conditions. The second moment input is restricted
+    to counts constant on open grid cells. Lean proves the conversion to valuation events, the carry argument and
+    the logarithmic sampling bound. The example in §7.3 is proved directly without the full atom corollary.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. No independent human review of the correspondence is claimed.
+alignment:
+  namespace: Carries
+  statements:
+  - source: Theorem 1 for distinct nonnegative offsets
+    lean: Carries.prescribed_digits
+    module: Carries.First
+    status: proved
+  - source: Theorem 2
+    lean: Carries.rational_huge
+    module: Carries.Second
+    status: conditional
+    hypotheses:
+    - Carries.KMY. There is an absolute C > 0. For integers Q > 1 and L > 0 take widths with 0 ≤ 2d w(d) ≤ 1 for
+      1 ≤ d ≤ Q. Count all reduced rationals of denominator d ≤ Q at distance strictly less than w(d) from x. If
+      the count is constant on each of the L equal open subintervals partitioning (0,1) up to endpoints, its mean
+      square over these cells is at most t + C t√t + t², where t is the cell mean.
+  - source: Theorem 3
+    lean: Carries.realize_phase
+    module: Carries.Third
+    status: proved
+  - source: Theorem 4, (1) equivalent to (2)
+    lean: Carries.carry_iff_table
+    module: Carries.Fourth
+    status: conditional
+    hypotheses:
+    - Carries.KMY. There is an absolute C > 0. For integers Q > 1 and L > 0 take widths with 0 ≤ 2d w(d) ≤ 1 for
+      1 ≤ d ≤ Q. Count all reduced rationals of denominator d ≤ Q at distance strictly less than w(d) from x. If
+      the count is constant on each of the L equal open subintervals partitioning (0,1) up to endpoints, its mean
+      square over these cells is at most t + C t√t + t², where t is the cell mean.
+  - source: Section 7.3, Liouville example
+    lean: Carries.huge_liouville
+    module: Carries.IntegralCarry
+    status: conditional
+    hypotheses:
+    - Carries.KMY. There is an absolute C > 0. For integers Q > 1 and L > 0 take widths with 0 ≤ 2d w(d) ≤ 1 for
+      1 ≤ d ≤ Q. Count all reduced rationals of denominator d ≤ Q at distance strictly less than w(d) from x. If
+      the count is constant on each of the L equal open subintervals partitioning (0,1) up to endpoints, its mean
+      square over these cells is at most t + C t√t + t², where t is the cell mean.
+acknowledgements: Prepared using OpenAI Codex, Lean and Mathlib. See the proof guide for the external mathematical
+  input.
