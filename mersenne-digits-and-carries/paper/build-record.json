@@ -12,8 +12,8 @@
     "check.py"
   ],
   "sha256": {
-    "paper/mersenne-digits-and-carries.tex": "abeb56933239814a5a66c8f65c24535b55f5193b4a14cba2be2a57958b05f2d6",
-    "output/pdf/mersenne-digits-and-carries.pdf": "e13f00472e161a8c58b2dbd1196ce6845fdf2cccc7b417666ed0595c972e27dd",
+    "paper/mersenne-digits-and-carries.tex": "f42c493507d2eec3fe4998df2df28cb10ae3ef92d29b1a191a279542ec4cda53",
+    "output/pdf/mersenne-digits-and-carries.pdf": "87fab45c5e2ef9213331e1595a24d2799b712d901c5e3c0b17bc1ebf87e2e30d",
     "output/pdf/mersenne-digits-and-carries-checks.zip": "c5bfbc047f3e5da9a20b8f802d8f61bc0c959d7e62c1b4b1934f836c221e27ba"
   }
 }

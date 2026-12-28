@@ -1131,6 +1131,19 @@ the count by reduced fractions in Lemma~\ref{kcount} and the integer
 recurrence in several bases. The limiting assertions are proved in
 the text.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2651d7943fc077c828f532efdeff18499d339cd5/mersenne-digits-and-carries/lean/README.md}{Lean formalization} proves Theorem~\ref{digits}
+for distinct nonnegative offsets, including every consecutive block,
+and Theorem~\ref{phase} as stated. For Theorem~\ref{huge},
+the equivalence of (1) and (2) in Theorem~\ref{rigid} and the
+Liouville example in Section~\ref{conclusion}, Lean assumes the
+second moment bound in \cite[Theorem~2 and the following remark]{kmy}
+at $\varepsilon=1/2$ for counts constant on equal open grid cells.
+Lean proves the transfer to valuation events.
+The selection omits negative offsets, the block residue criterion,
+Sections~\ref{ones} and~\ref{union} and the separate
+Corollary~\ref{atom}.
+
 \begin{thebibliography}{9}
 \bibitem{dyadic} P.~Erd\H{o}s,
 \href{https://users.renyi.hu/~p_erdos/1935-04.pdf}{Note on sequences of integers no one of which is divisible by any other},

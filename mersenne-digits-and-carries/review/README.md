@@ -2,7 +2,7 @@
 
 An independent AI audit on 27 December 2026 reviewed the mathematics and exposition of the ten-page draft. It found no gap in Theorems 1–4 or Lemmas 5–6 and reproduced the original finite checks. It identified two errors in the surrounding discussion. The [revised manuscript](../output/pdf/mersenne-digits-and-carries.pdf) limits the cancellation assertion to the random model and distinguishes terminating dyadic expansions from a tail of ones.
 
-The audit supplied the additional arguments in §§3.5, 4.4 and 7.3. The revised proofs have been checked locally and await an independent second review. No formal verification is claimed. The [checks](../checks/README.md) cover finite examples. The [build record](../paper/build-record.json) identifies the reproducible files.
+The audit supplied the additional arguments in §§3.5, 4.4 and 7.3. The revised proofs have been checked locally and await an independent second review. The [Lean proof guide](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2651d7943fc077c828f532efdeff18499d339cd5/mersenne-digits-and-carries/lean/README.md) records five checked statements. Two require no extra hypothesis. The other three use a second moment estimate for reduced rationals. See the guide for the scope of each statement and the exclusions. The [checks](../checks/README.md) cover finite examples. The [build record](../paper/build-record.json) identifies the reproducible files.
 
 ## New arguments to check
 
