@@ -1,0 +1,1349 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,graphicx}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={How many copies are needed for a rational Lambert sum?},
+ pdfsubject={Unique infinite expansions and the least multiplicity at large integer bases}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\thm}[1]{\hyperref[#1]{Theorem~\ref*{#1}}}
+\newcommand{\lem}[1]{\hyperref[#1]{Lemma~\ref*{#1}}}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+
+\newcommand{\pr}{P^-}
+\newcommand{\ind}{\mathbf 1}
+
+\newcommand{\lcm}{\operatorname{lcm}}
+
+\begin{document}
+\begin{center}
+{\fontsize{16.6}{20}\selectfont\bfseries How many copies are needed for a rational Lambert sum?\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Erd\H{o}s Problem~257 asks whether every infinite subsum of
+\(\sum_{n\ge1}1/(2^n-1)\) is irrational. We previously proved
+that the answer is yes when 2 is replaced by any sufficiently
+large integer \(b\), even if each term may be used up to
+\(\lfloor\delta b\rfloor\) times for an absolute \(\delta>0\).
+
+With \(b\) copies, every number in an interval is representable.
+We asked whether all \(b\) are needed to make even one rational sum
+using infinitely many terms. We prove that for all sufficiently
+large \(b\), \(b-1\) copies suffice and at least \(b-C\) are
+necessary, for an absolute constant \(C\).
+
+With \(b-1\) copies, each term outweighs all available copies of
+later terms combined. Yet for every \(m\ge1\) we obtain every
+positive multiple of \(1/b^{2m+1}\) up to \(1/b^m\), uniquely.
+Dividing the spacing by \(b\) leaves exactly \(b-1\) missing values.
+For \(1/b^m\) we give a common rule for the multiplicities across
+bases. It holds for more positions than any fixed power of \(b\)
+as \(b\to\infty\), uniformly in \(m\). The binary problem remains open.
+\end{abstract}
+
+\section{What if we allow repetitions?}\label{intro}
+
+Choose infinitely many distinct terms from
+\[
+          \frac1{b-1},\qquad\frac1{b^2-1},\qquad
+          \frac1{b^3-1},\qquad\ldots
+\]
+Must their sum be irrational? For \(b=2\) this is
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem~257}
+\cite[p.~105]{E88}. Erd\H{o}s also considered arbitrary integer
+bases \(b\ge2\) \cite[p.~222, (2)]{E68}.
+In \cite[Theorem~1]{Large} we proved that for sufficiently large
+\(b\) the answer is yes, even with up to \(\lfloor\delta b\rfloor\)
+copies per term for an absolute \(\delta>0\).
+
+With \(b\) copies we can make every number in an interval.
+We ended that paper by asking whether all \(b\) are needed to
+make a rational sum using infinitely many terms \cite[\S8]{Large}.
+Here we prove that \(b-1\) suffice for all sufficiently large \(b\).
+
+Try to make \(1/b\) with this allowance. The first term is too large.
+Taking \(b-1\) copies of the second leaves \(1/b-1/(b+1)=1/(b(b+1))\).
+Take \(b-1\) copies of the third and the remainder falls to
+\[
+        \frac1{b(b+1)}-\frac1{b^2+b+1}
+                =\frac1{b(b+1)(b^2+b+1)} .
+\]
+The fourth term is now too large.
+
+Why take as many copies as we can afford? Write \(w_n=1/(b^n-1)\).
+Since \(b^{-j}<w_j\) and \(w_{n+j}<b^{-j}w_n\), we have
+\begin{equation}\label{gap}
+              b^{-n}<L_n:=(b-1)\sum_{j>n}w_j<w_n .
+\end{equation}
+Forgoing one affordable copy leaves at least \(w_n\) to be made
+from terms worth at most \(L_n\). So the greedy choice is forced.
+If it leaves more than \(L_n\), the target is impossible. We prove
+that the procedure succeeds for a whole grid of rational targets.
+
+\begin{theorem}\label{exists}
+For every sufficiently large integer \(b\) and every integer \(m\ge1\),
+each of the numbers
+\[
+        \frac{1}{b^{2m+1}},\quad\frac{2}{b^{2m+1}},\quad\ldots,\quad
+        \frac{b^{m+1}}{b^{2m+1}}=\frac{1}{b^m}
+\]
+has a unique representation as an infinite sum of the \(w_n\)
+using at most \(b-1\) copies of each. Among the positive multiples
+of \(1/b^{2m+2}\) in the same interval \((0,1/b^m]\), the only
+missing values are
+\[
+        k\left(\frac1{b^{m+1}}+\frac1{b^{2m+2}}\right),
+                       \qquad 1\le k\le b-1 .
+\]
+\end{theorem}
+
+\subsection{Could another rational be cheaper?}\label{threshold}
+
+For \(m=1\), \thm{exists} gives all \(b^2\) targets from \(1/b^3\)
+to \(1/b\) in steps of \(1/b^3\). The cutoff on \(b\) works for
+all \(m\). At \(1/b^m\) we must skip the first \(m\) terms and
+take \(b-1\) copies of the next. Could we use fewer copies by
+choosing a different rational?
+
+Let \(m(b)\) be the least integer \(M\) for which some integers
+\(0\le a_n\le M\), infinitely many nonzero, give a rational value of
+\begin{equation}\label{sum}
+                   S=\sum_{n\ge1}\frac{a_n}{b^n-1}.
+\end{equation}
+We call \(a_n\) the multiplicity or digit at position \(n\).
+With \(b\) copies the tail \(b\sum_{j>n}w_j\) exceeds
+\(b^{1-n}/(b-1)\ge w_n\). Thus the intervals from \(iw_n\) to
+\(iw_n+b\sum_{j>n}w_j\), \(0\le i\le b\), overlap.
+Keeping the remainder within the available tail gives every
+target in \([0,b\sum_{n\ge1}w_n]\), including \(1/b\), which
+requires infinitely many terms. This is the interval argument of
+Kakeya \cite[p.~251]{Kakeya}.
+
+Our earlier bounds \(b/B\le m(b)\le b\), with \(B\) absolute
+\cite[\S8]{Large}, determined the order of growth. We now locate
+\(m(b)\) to within an additive constant.
+
+\begin{theorem}\label{cost}
+There is an absolute constant \(C\) such that for every sufficiently
+large integer \(b\),
+\[
+                         b-C\le m(b)\le b-1 .
+\]
+More precisely, let \(S\) in \eqref{sum} be rational, with integer
+digits \(0\le a_n\le b\), infinitely many nonzero. For each positive
+integer \(D\) there is a reduced residue class such that for every
+sufficiently large prime \(h\) in that class, each of the conditions
+\[
+              b-C\le a_{hp^2}\le b-1,\qquad
+              1\le a_{hp^2}\le C
+\]
+holds for at least \(X\exp(-C'(\log\log X)^2)\) primes
+\(X<p<2X\) with \(p\equiv1\pmod D\), for all sufficiently
+large \(X\). Here \(C'\) is absolute. The class can depend on the
+expansion and \(D\), and the threshold for \(X\) can also depend on \(h\).
+\end{theorem}
+
+Thus the same \(h\) gives both small and nearly maximal digits.
+We give no useful numerical cutoff for \(b\). Whether \(b-2\) copies
+can suffice at arbitrarily large bases remains open.
+
+\subsection{The binary question and earlier methods}\label{background}
+
+At \(b=2\) the allowance \(b-1\) is exactly one. The original
+question is therefore whether \(m(2)=2\). Extending the upper bound
+\(m(b)\le b-1\) to base two would disprove the conjecture.
+
+A first failure of the greedy procedure gives an unusually precise
+approximation. In \cite[\S2]{Fixed} we read that approximation
+at several binary places. Hong \cite[Lemma~1, Theorem~4 and \S6]{Hong}
+isolated an interval in which a single good place rules out a proposed
+failure. He also explained how Lau's bound on the number of prime factors
+at successive integers \cite[Proposition~5.1]{Lau} gives a bounded
+weighted divisor count there. For binary expansions the size of the
+bound matters. Hong's negative answer to Problem~257
+\cite[Corollary~16]{Hong} assumes a uniform Hardy--Littlewood
+conjecture. Our argument at large bases is unconditional.
+
+The key to \thm{exists} is to choose the place immediately before
+a prime. No earlier term contributes at that prime. This buys a factor
+\(1/b\), enough to absorb an absolute constant. For \thm{cost} we
+need the opposite effect. We force many contributions just after
+one of four related places and subtract the four readings so as to
+isolate a single multiplicity.
+
+For the target \(1/b\), the first ten digits at all sufficiently large bases are
+\begin{center}
+\begin{tabular}{c|cccccccccc}
+\(n\)&1&2&3&4&5&6&7&8&9&10\\ \hline
+\(a_n\)&0&\(b-1\)&\(b-1\)&0&\(b-2\)&1&\(b-2\)&\(b-1\)&\(b-1\)&2
+\end{tabular}
+\end{center}
+\noindent
+\thm{rule} explains why the same formulae work across bases on
+prefixes longer than any fixed power of \(b\), and why they must
+eventually fail at each fixed base.
+
+\section{Reading just before a prime}\label{existsec}
+
+Write \(\tau(n)\) for the number of positive divisors of \(n\).
+Throughout, \(\log\) is natural unless the base is indicated.
+The following estimate is the only input about primes needed for
+\thm{exists}. We prove it in \sect{sieveapp}, together with the
+estimate needed for \thm{cost}.
+
+\begin{lemma}\label{prime}
+There is an absolute \(K\) such that for every integer \(n\ge2\)
+some prime \(n<p<2n\) satisfies
+\begin{equation}\label{light}
+                    \sum_{j\ge1}2^{-j}\tau(p+j)\le K .
+\end{equation}
+Given a fixed integer \(D\ge1\), for all sufficiently large \(n\)
+we may additionally require \(p\equiv1\pmod D\) and \(p>n+\sqrt n\),
+with the same \(K\).
+\end{lemma}
+
+\subsection{What a first failure would imply}
+
+Suppose \(0<x\le1/b\). The first term is skipped and \(x\le L_1\).
+If the procedure first fails at \(n\ge2\), write
+\(r=x-\sum_{d\le n}a_dw_d\) for the remainder just after the choice.
+The previous remainder was at most \((b-1)w_n+L_n\).
+Thus the last choice used fewer than \(b-1\) copies, since using
+all of them could not leave more than \(L_n\). One further copy was
+unaffordable. By \eqref{gap},
+\begin{equation}\label{failure}
+                    b^{-n}<L_n<r<w_n .
+\end{equation}
+The two outer endpoints differ by just \(b^{-2n}/(1-b^{-n})\).
+
+To use this precision, expand \(w_d=b^{-d}+b^{-2d}+\cdots\).
+A copy taken at \(d\) reappears at each multiple of \(d\).
+Multiply by \(b^y\) for \(n\le y\le2n-2\). All contributions through
+place \(y\), including \(b^{-n}\) from the remainder, become integers.
+Consequently
+\begin{equation}\label{read}
+ b^y x\equiv b^y(r-b^{-n})+
+   \sum_{d=2}^n a_d\sum_{\substack{k\ge2\\ kd>y}}b^{y-kd}
+                       \pmod 1 .
+\end{equation}
+
+\begin{center}
+\includegraphics[width=.955\linewidth]{diagram.pdf}
+\end{center}
+\noindent
+For example, if \(n=8\), a dot shows where one copy from a given
+row would reappear. Cut after place 12. The column at 13 is empty,
+so the first possible contribution to the double sum has weight
+\(b^{-2}\). At 14, only rows 2 and 7 can contribute.
+
+Take \(p\) from \lem{prime} and put \(y=p-1\). Since no
+\(2\le d\le n\) divides \(p\), the column at \(p\) is always empty. The first term on the right of \eqref{read}
+lies in \((0,1/(b^2-1))\) by \eqref{failure}. The double sum is at most
+\begin{equation}\label{gain}
+ (b-1)\sum_{j\ge1} b^{-1-j}\tau(p+j)
+         \le \frac{2K}{b}.
+\end{equation}
+Indeed \(b^{-j}\le(2/b)2^{-j}\) for \(j\ge1\).
+For all sufficiently large \(b\) we have therefore proved that
+failure forces
+\begin{equation}\label{tiny}
+                0<\{b^{p-1}x\}<C_1/b<1
+\end{equation}
+with an absolute \(C_1\), where braces denote fractional part.
+
+\subsection{What changes when we refine the grid?}\label{grid}
+
+For the endpoint \(x=1/b^m\), any first failure would have \(n>m\)
+by \eqref{gap}. Then \(b^{p-1}x\) is an integer, contradicting
+\eqref{tiny}. For a target \(a/b^y\) the same argument rules out
+a first failure after position \(y\). We only have to get that far.
+
+\begin{proof}[Proof of \thm{exists}]
+Write \(s=m+1\). Our targets are at most \(b^{-m}\), so the
+first \(m\) terms are too large. We count in units of the grid
+spacing \(b^{-y}\). At \(y=2s-1\) all repetitions of the chosen
+terms come after \(y\). At \(y=2s\) just one row can contribute
+a second time, namely row \(s\). That repetition accounts for
+every missing value.
+
+For later use, the excess of the full tail over its geometric
+approximation satisfies, for \(j\ge1\),
+\begin{equation*}
+ L_j-b^{-j}=(b-1)\sum_{d>j}\frac{b^{-2d}}{1-b^{-d}}
+   \le\frac{b^{-2j}}{(b+1)(1-b^{-j-1})}<b^{-2j-1}.
+\end{equation*}
+
+\emph{The complete grid.}
+Take \(y=2s-1=2m+1\) and \(x=a/b^y\), \(1\le a\le b^s\).
+Use the \(s\) base-\(b\) digits of \(a-1\), padded on the left
+with zeros, as the multiplicities at \(s,\ldots,y\). With
+geometric weights their sum is \((a-1)b^{-y}\), leaving one
+grid spacing to spare. Replacing \(b^{-d}\) by \(w_d\) costs
+at most \(L_m-b^{-m}<b^{-y}\).
+
+Thus the remainder at \(y\) is positive and at most \(b^{-y}<L_y\).
+This also ensures feasibility at each earlier step, since adding
+back the copies chosen at a position increases the remainder by
+at most the increase in the available tail. By \eqref{gap} these
+are the forced greedy choices. At the endpoint \(a=b^s\) the
+entire block of \(s\) digits consists of \(b-1\)'s.
+
+\emph{The finer grid.}
+Now take \(y=2s\). Write an integer \(0\le A<b^{s+1}\)
+in \(s+1\) base-\(b\) digits \(a_s,\ldots,a_{2s}\), with leading
+digit \(i=\lfloor A/b^s\rfloor\). The first repetition of row \(s\)
+adds exactly \(i\) units. All later repetitions together add less
+than one. In fact
+\[
+ b^{2s}\sum_{d=s}^{2s}a_dw_d=A+i+E,\qquad
+ 0\le E\le\frac{b-1}{b^s-1}+b^{2s}(L_s-b^{-s})
+         <\frac1{b+1}+\frac1b<1 .
+\]
+Here the first bound on the right counts row \(s\) from its
+third occurrence onwards, and the other rows start repeating
+at \(2s+2\) or later. Thus this prefix works for the numerator
+\(A+i+1\), again leaving a remainder in \((0,b^{-y}]\).
+
+As \(A\) increases from zero, the numerators start at one and
+increase by one except when the leading digit rises from \(k-1\)
+to \(k\). There they skip \(k(b^s+1)\). The list goes beyond
+\(b^{s+1}\), so this covers every required numerator except
+these \(b-1\) values.
+
+To see why the skipped values really are impossible, put
+\(z=b^{-s}+b^{-2s}\). At \(x=kz\) we cannot take \(k\) copies
+of \(w_s\), since \(w_s>z\). But
+\[
+ b^{2s}\big((k-1)w_s+L_s\big)
+   =(k-1)(b^s+1)+b^s+\frac{k-1}{b^s-1}+b^{2s}(L_s-b^{-s})
+   < k(b^s+1).
+\]
+Even \(k-1\) copies and the entire tail are insufficient.
+
+For every prefix that works, a later first failure would give
+\(p-1\ge n>y\) in \eqref{tiny}, contradicting \(b^y x\in\Z\).
+The remainders therefore tend to zero. Uniqueness follows from
+\eqref{gap}. All targets are strictly between zero and one with
+reduced denominator dividing a power of \(b\), whereas every
+finite sum has denominator coprime to \(b\).
+\end{proof}
+
+\subsection{Other targets}\label{other}
+
+The strict lower bound in \eqref{tiny} allows the fractional part
+to vanish as often as we wish in the next criterion.
+
+\begin{corollary}\label{targets}
+For all sufficiently large \(b\), a real number \(0<x\le1/b\) has
+a representation with at most \(b-1\) copies per term if every
+positive fractional part \(\{b^j x\}\), \(j\ge2\), is at least
+\(C_1/b\). The representation may be finite.
+\end{corollary}
+\begin{proof}
+A first failure would contradict \eqref{tiny}.
+\end{proof}
+
+When \(b\) is a power of two we can also start with \emph{any}
+positive rational and halve it repeatedly. A whole arithmetic
+progression of sufficiently late halvings works. The argument
+applies to other perfect powers as well.
+
+\begin{corollary}\label{powers}
+Let \(b=g^k\) be sufficiently large, with integers \(g,k\ge2\).
+For every rational \(x>0\) there is a residue class of \(M\) modulo
+a positive integer such that for every sufficiently large \(M\) in
+that class, \(x/g^M\) has a unique infinite representation as in
+\thm{exists}. The cutoff on \(b\) is absolute.
+\end{corollary}
+\begin{proof}
+The fractional parts of \(g^j x\) are eventually periodic with
+some period \(D\). If they are eventually zero, use \(D=1\).
+Otherwise some phase in their eventual cycle is at least \(1/g\),
+since a smaller positive fraction is multiplied by \(g\) without
+reduction. Choose \(-M\bmod D\) to be the index of such a phase.
+
+For large \(M\), the target \(x/g^M\) is at most \(1/b\).
+At a first failure \(n\), \eqref{failure} gives
+\(kn-M>-\log_g x\), so \(n\to\infty\) as \(M\to\infty\).
+Use the extra conditions of \lem{prime}. Then
+\(k(p-1)-M\to\infty\) and this exponent is congruent to \(-M\)
+modulo \(D\). The fractional part in \eqref{tiny} is either zero
+or at least \(1/g\ge1/\sqrt b>C_1/b\), a contradiction.
+For large \(M\) the reduced denominator has a prime factor of \(g\),
+so the representation must be infinite.
+\end{proof}
+
+\section{Isolating one multiplicity}\label{isolate}
+
+For the lower bound we do not know the rational target. We use
+its eventual period to eliminate it. Put
+\[
+          F(n)=\sum_{d\mid n}a_d,\qquad
+          T(y)=\sum_{j\ge1} b^{-j}F(y+j)\quad(y=0,1,\ldots).
+\]
+Expanding \eqref{sum} gives \(S=T(0)\). The identities
+\begin{equation}\label{carry}
+       F(n)+T(n)=bT(n-1),\qquad T(y)\equiv b^yS\pmod 1
+\end{equation}
+follow by shifting one place at a time. This is the divisor expansion
+used by Erd\H{o}s \cite[pp.~63--64]{E48}.
+
+For the rest of this section and \sect{lower}, suppose \(S\) is rational, with
+\(0\le a_n\le b\) and infinitely many \(a_n>0\).
+Replace the prescribed \(D\) of \thm{cost} by a multiple if necessary
+so that it is a period of the fractional parts in \eqref{carry}
+after a finite initial segment.
+
+\subsection{Four places}
+
+For distinct primes \(h,p\) the divisors of \(hp^2\) that do not
+divide \(hp\) are \(p^2\) and \(hp^2\). The same subtraction without
+\(h\) leaves only \(p^2\). Thus
+\[
+          F(hp^2)-F(hp)-F(p^2)+F(p)=a_{hp^2}.
+\]
+Apply the same subtraction to the tails, writing
+\begin{equation}\label{delta}
+           \Delta=T(hp^2)-T(hp)-T(p^2)+T(p).
+\end{equation}
+If \(p\equiv1\pmod D\) and \(p\) is sufficiently large, then
+\(T(hp^2-1)-T(hp-1)\) and \(T(p^2-1)-T(p-1)\) are integers.
+The first equality in \eqref{carry} now gives
+\begin{equation}\label{cong}
+                        a_{hp^2}+\Delta\in b\Z .
+\end{equation}
+
+In particular \(\Delta\) is an integer. If we can arrange
+\(1\le\Delta\le C<b\), the only possible digit is \(b-\Delta\).
+If \(-C\le\Delta\le-1\), the digit is \(-\Delta\).
+Both residues are nonzero, so allowing \(b\) copies creates no
+ambiguity. Our task is to force these two signs.
+
+The main contribution at a place \(\ell\) comes from its successor.
+For each of the four places write
+\begin{equation}\label{remainder}
+    bT(\ell)=F(\ell+1)+E(\ell),\qquad
+    0\le E(\ell)\le 4\sum_{j\ge2}2^{-j}\tau(\ell+j).
+\end{equation}
+Indeed \(b^{1-j}F(\ell+j)\le b^{2-j}\tau(\ell+j)\).
+We shall keep all four errors bounded, then make one of
+the counts \(F(hp^2+1)\), \(F(hp+1)\) larger than its competitors.
+The first has positive sign in \eqref{delta} and the second has
+negative sign. An advantage of \eqref{cong} is that we only need to
+get the sign right. Once \(b\Delta>0\), integrality gives
+\(\Delta\ge1\).
+
+\subsection{The prime estimate we will use}\label{sample}
+
+For a positive integer \(u\), let \(\Omega(u)\) count prime factors
+with multiplicity, and let \(\pr(u)\) be the least prime factor,
+with \(\Omega(1)=0\) and \(\pr(1)=\infty\).
+Write \(q^e\parallel u\) when \(q^e\mid u\) but \(q^{e+1}\nmid u\), for \(q\) prime. The next lemma controls
+the factors left over after we specify a residue class. We state it
+also for a single place to obtain \lem{prime} from the same proof.
+All implied constants are absolute unless a dependence is indicated.
+
+\begin{lemma}\label{sampling}
+Take either the single polynomial \(P(t)=t\) or the four polynomials
+\begin{equation}\label{rows}
+                    t,\quad t^2,\quad ht,\quad ht^2
+\end{equation}
+with \(h>100\) a fixed prime. Let \(W\) be divisible by all primes
+through 100 and, in the second case, by \(h\). Fix \(r\) coprime to \(W\) and put
+\[
+               g_{P,j}=\gcd(P(r)+j,W).
+\]
+Suppose that for each \(q^e\parallel W\) we have \(q^e\nmid g_{P,1}\),
+and that for some \(A\ge1\),
+\begin{equation}\label{gcond}
+                g_{P,j}\le A(j+1)^A\qquad(j\ge2)
+\end{equation}
+for each \(P\). There are absolute constants \(\rho,C'>0\), \(R\in\N\)
+and a constant \(K_A\) depending only on \(A\) with the following
+property. For all sufficiently large \(X\) there are at least
+\(X\exp(-C'(\log\log X)^2)\) primes \(X<p<2X\),
+\(p\equiv r\pmod W\), for which, simultaneously for all the indicated \(P\),
+\begin{align}
+       P(p)+1&=g_{P,1}u_P,\qquad
+         (u_P,W)=1,\quad \pr(u_P)>X^\rho,\quad\Omega(u_P)\le R,
+                                                        \label{rough}\\
+       \sum_{j\ge2}2^{-j}\tau(P(p)+j)&\le K_A .          \label{rest}
+\end{align}
+The starting point for \(X\) may depend on all the fixed data.
+\end{lemma}
+
+We defer the sieve to \sect{sieveapp}. Notice that no bound on
+\(g_{P,1}\) is needed. We will put a large product of our choosing
+there. For all other positions the same \(A\) must work however
+many primes we put into that product.
+
+\begin{proof}[Deduction of \lem{prime} from \lem{sampling}]
+Use just \(t\), take \(W\) divisible by \(4D\) and by all primes
+through 100, and use \(r=1\). Then \(g_{P,1}=2\) and
+\(g_{P,j}\mid j+1\). The first term of \eqref{light} is at most
+\(2^R\) by \eqref{rough}, since \(\tau(u)\le2^{\Omega(u)}\).
+With \(X=n\), the bound exceeds \(\sqrt n+1\) for large \(n\). For \(D=1\) we cover the finitely many remaining
+\(n\ge2\) by Bertrand's postulate \cite{Bertrand}, increasing the absolute constant
+in \eqref{light}. Each individual series is finite since
+\(\tau(p+j)\le p+j\).
+\end{proof}
+
+\section{Forcing either sign}\label{lower}
+
+\subsection{How to make a large divisor count}
+
+We need a supply of selected exponents that can be made to divide
+one integer. We use the following part of \cite[Theorem~2]{Large}.
+There are absolute positive integers \(A_0,R_0\) such that for
+some \(c_0\le A_0\) there are \(v>1\) with
+\[
+             a_{c_0v}>0,\qquad \Omega(v)\le R_0,\qquad
+                       \pr(v)\ \text{arbitrarily large}.
+\]
+In that theorem one can even take a product of a fixed number of
+distinct primes. Here the bound on their number suffices.
+This is the only result from \cite{Large} needed for the proof.
+
+One might simply take many such \(v\)'s and make \(hp^2+1\)
+divisible by all the \(c_0v\)'s. But a single competing divisor
+could contribute \(b\) copies. Using a number of \(v\)'s that
+grows with \(b\) would lose our upper bound for \(\Delta\). We
+compare all contributions with the largest multiplicity that
+recurs on the relevant products. This adapts the choice in
+\cite[Lemma~7]{Large} and the insertion of disjoint products in
+\cite[Lemma~4 and \S4]{Layers}.
+
+Let \(L\) be the least common multiple of \(1,\ldots,\max(2,A_0)\),
+and \(R_*=\max(R,R_0)\) with \(R\) from \lem{sampling}.
+Take \(M\) maximal such that for some \(c\mid L\),
+\begin{equation}\label{attain}
+       a_{cv}=M,\qquad v>1,\qquad\Omega(v)\le R_*,
+                         \qquad \pr(v)\ \text{arbitrarily large}.
+\end{equation}
+Fix a corresponding \(c\). We have \(M\ge1\). Moreover, above
+one cutoff on \(\pr(v)\),
+\begin{equation}\label{max}
+       a_{dv}\le M\qquad
+           (d\mid L,\ v>1,\ \Omega(v)\le R_*).
+\end{equation}
+Indeed there are only finitely many choices of \(d\) and of a
+larger multiplicity. Including 2 in \(L\) allows for the
+unavoidable factor 2 in each of our four successors.
+
+\subsection{Two products, one prime in common}\label{products}
+
+Let \(s\) be a positive integer, to be chosen independently of
+\(b\). Choose \(2s\) instances of \eqref{attain}, with pairwise
+coprime \(v\)'s all of whose prime factors exceed \(100+L+D\).
+This is possible by raising the cutoff after each choice. Form
+two products \(V_1,V_2\) of \(s\) such \(v\)'s each. Write \(c'=\lcm(2,c)\), so \(c'\mid L\).
+
+We will force a small positive digit by raising the count at
+\(hp+1\), and a nearly maximal digit by raising it at \(hp^2+1\).
+We keep \(h\) fixed and choose \(p\) separately for each row. The required parts of the successors supported on
+the primes of \(W\) in \lem{sampling} are
+\begin{equation}\label{table}
+\begin{array}{c|cccc}
+          &p+1&p^2+1&hp+1&hp^2+1\\ \hline
+  i=1     &2&2&c'V_1&c'\\
+  i=2     &2&2&c'&c'V_2
+\end{array}
+\end{equation}
+In row \(i\) call \(hp^i+1\) the \emph{marked} successor.
+The contributions from divisors of 2 cancel in the first pair
+of counts, and those from divisors of \(c'\) cancel in the second.
+The marked successor alone has the extra factor \(V_i\).
+
+\begin{lemma}\label{arrange}
+There is a reduced residue class such that for every sufficiently
+large prime \(h\) in it, each row of \eqref{table} can be imposed
+by a unit class \(p\bmod W\) with
+\(p\equiv1\pmod D\). The hypotheses of \lem{sampling} hold with
+one absolute \(A\), independent of \(s,V_1,V_2,D,h\).
+\end{lemma}
+
+\begin{proof}
+Start with all primes through 100 and all prime factors of \(LD\).
+At each such prime \(q\) use exponent \(e\) large enough that
+\(q^e\) contains the \(q\)-part of \(D\) and \(q^e>2L\).
+Impose \(p\equiv1\pmod{q^e}\) in both rows. Require
+\(h\equiv c-1\pmod{q^e}\) when \(q\mid c\), and
+\(h\equiv1\pmod{q^e}\) otherwise. These are units. The prescribed
+parts of the successors \(p^u+1\) are now exactly 2.
+For \(hp^u+1\) we get \(c'\), since the primes of \(c\) supply
+exactly \(c\), with an additional 2 if \(c\) is odd.
+
+At \(q^a\parallel V_k\) use modulus \(q^{a+1}\). We need to put
+a factor into \(hp^k+1\) without forcing any such factor into a
+later offset of the other polynomial. For example, taking \(p\)
+congruent to 2 when \(k=1\) would also force \(q^a\mid hp^2+2\).
+Choose \(z=2/3\) instead. Neither \(z\) nor \(1/z\) is an integer.
+With fractions interpreted by modular inversion impose
+\begin{equation}\label{lifts}
+       hz^k\equiv q^a-1,\qquad
+       p\equiv
+       \begin{cases}z&i=k,\\1&i\ne k\end{cases}
+                       \pmod {q^{a+1}} .
+\end{equation}
+By the Chinese remainder theorem the conditions on \(h\) define
+one reduced class modulo the product \(W_0\) of the prime powers
+used so far, common to both rows. It contains infinitely many
+primes by Dirichlet's theorem \cite[Theorem~4.2]{Petrow}.
+Take \emph{any} prime \(h\) in it larger than all prime factors of
+\(W_0\). Add \(p\equiv1\pmod h\) in both rows and put \(W=hW_0\).
+
+In row \(i\), each \(q^a\parallel V_i\) divides the marked
+successor exactly to exponent \(a\) by \eqref{lifts}.
+For \(p^u+1\), \(u=1,2\), the numerators to test modulo \(q\)
+are those of \(1+z^u\). For \(hp^u+1\) with \(u\ne i\), use
+\(1-z^{u-i}\). At primes of the other product \(V_k\) the
+tests use 2 and \(1-z^{-k}\).
+All the nonzero numerators here have absolute value below 100.
+The prime \(h\) divides none of the successors. This proves
+\eqref{table}, including exactness of every prescribed valuation.
+
+For \(j\ge2\), the starting primes together contribute to the
+gcd a divisor of \((j+1)(j+c-1)\), and \(h\) contributes a divisor
+of \(j(j+1)\). At \(q^a\parallel V_k\) reduce first modulo \(q^a\).
+The possible residues of \(P(p)+j\) are
+\[
+\begin{array}{c|cc}
+ &P(p)=p^u & P(p)=hp^u\\ \hline
+ i=k & j+z^u & j-z^{u-k}\\
+ i\ne k & j+1 & j-z^{-k}.
+\end{array}
+\]
+In any one entry the numerator is nonzero and of size \(O(j+1)\).
+It is the same for every prime of \(V_k\). Hence the product of the
+gcd factors through exponents \(a\) divides that numerator.
+Allowing the extra exponent at every prime costs at most its
+square in total, since \(a+1\le2a\). There are just two products,
+and \(c\le L\) is absolutely bounded. This proves \eqref{gcond}.
+\end{proof}
+
+\subsection{The size of the difference}
+
+\begin{proof}[Proof of \thm{cost}]
+Apply \lem{sampling} to either row of \eqref{table}. At each
+\(\ell=P(p)\), \eqref{rest} and \eqref{remainder} give
+\(0\le E(\ell)\le 4K_A\). Subtract \(F(2)\) at \(p+1,p^2+1\)
+and \(F(c')\) at \(hp+1,hp^2+1\). This does not change the signed
+combination. At an unmarked successor \(du_P\), where \(d=2\)
+or \(c'\), we get for large \(X\)
+\[
+            0\le F(du_P)-F(d)
+              =\sum_{e\mid d}\ \sum_{\substack{v\mid u_P\\v>1}}a_{ev}
+              \le \tau(L)2^R M .
+\]
+The bound follows from \eqref{max} and \eqref{rough}. At the
+marked successor the \(s\) distinct exponents \(cv\) used in
+\(V_i\) alone contribute \(sM\) beyond \(F(c')\). The full
+count there is at most \(b\tau(L)2^{sR_*+R}\).
+
+In \eqref{delta} the marked sign is \((-1)^i\). One unmarked
+count has the same sign, so the upper bound must allow for both.
+Each is at most \(b\tau(L)2^{sR_*+R}\). Thus
+\[
+   \big(s-3\tau(L)2^R\big)M-16K_A
+       \ \le\ (-1)^i b\Delta\
+       \le\ 2b\tau(L)2^{sR_*+R}+16K_A .
+\]
+Choose \(s>3\tau(L)2^R+16K_A\). By \lem{arrange} the constant
+\(A\) is independent of \(s\). We can thus fix \(s\) before choosing
+the products. These determine the class of \(h\). Fix any sufficiently
+large prime \(h\) in that class and let \(X\) grow.
+
+Since \(M\ge1\) and \(\Delta\) is integral, \(1\le(-1)^i\Delta\le C\)
+for an absolute \(C\). For \(b>C\), \eqref{cong} gives the required
+digit at every prime in the corresponding sample. Take the larger
+of the two starting thresholds for \(X\) in \lem{sampling}.
+This gives both counts for the same \(h\) on every subsequent
+interval. The first range forces the lower bound on \(m(b)\),
+and \thm{exists} gives the upper bound.
+\end{proof}
+
+\section{Finding the primes}\label{sieveapp}
+
+We prove \lem{sampling}. The problem is to find primes \(p\)
+on which the successors \(P(p)+1\) have few prime factors left
+after removing their fixed parts, while the divisor counts at later
+offsets remain small on average. We can spend more effort on the
+first few offsets because the weight in \eqref{rest} halves at each
+step.
+
+We use the decreasing cutoffs of \cite[Lemma~5]{Variation} and
+\cite[Appendix~A]{Large}. Compare also \cite[Lemma~3]{Layers}.
+There are two changes. Our variable must be prime, and two of our
+polynomials have degree two. We count primes to show that enough
+survive. For upper bounds on exceptional behavior among the
+survivors we can count integers instead.
+
+\subsection{The prime input}\label{bv}
+
+Write \(\pi_X(q,a)\) for the number of primes in \((X,2X)\)
+congruent to \(a\bmod q\), and \(\pi_X\) for their total number.
+We use the following form of the Bombieri--Vinogradov estimate,
+with a possible exceptional prime removed. For some absolute
+\(\gamma>0\) and each sufficiently large \(X\) there is a set
+\(\mathcal E_X\) of at most one prime, eventually disjoint from
+any given finite set, such that
+\begin{equation}\label{bvinput}
+ \sum_{\substack{q\le X^{1/3}\\ l\nmid q\ (l\in\mathcal E_X)}}
+    \max_{(a,q)=1}\left|\pi_X(q,a)-\frac{\pi_X}{\varphi(q)}\right|
+          \ll X\exp(-\gamma\sqrt{\log X}).
+\end{equation}
+Here \(\varphi\) is Euler's totient function. See Maynard
+\cite[Hypothesis~1(2) and proof of Theorem~3.2, p.~1526]{Maynard},
+in particular the error estimate immediately after (6.15).
+There \(B=1\) or \(B\) is a prime tending to infinity, which
+we omit in the latter case. Take any one of the forms \(n+h_i\)
+there with the number of forms fixed. Moving the endpoints by
+\(O(1)\) costs \(O(X^{1/3})\) in the sum. We use the stated
+exponential error because the proportion we retain can be smaller
+than every fixed inverse power of \(\log X\).
+
+\subsection{The restrictions and their cost}
+
+Take \(J=\lceil B\log\log X\rceil\), where \(B\ge1\) is a large
+absolute constant fixed at the end of the proof. Set
+\[
+        \rho_j=2^{-32}(j+1)^{-3},\qquad Z_j=X^{\rho_j}.
+\]
+Sift the primes \(p\equiv r\pmod W\), \(X<p<2X\).
+For each prime \(q\nmid W\), \(q\notin\mathcal E_X\), forbid
+all unit classes \(t\bmod q\) satisfying
+\[
+       P(t)+j\equiv0\pmod q
+       \quad\text{for some }P,\quad
+       1\le j\le J,\quad 100j<q\le Z_j.
+\]
+A single offset costs at most six classes, by the sum of the
+degrees in \eqref{rows}. Write \(\nu_q\) for the number of
+distinct forbidden classes, taking it to be zero at omitted primes.
+In particular \(\nu_q\le6q/100\). The survival probability for
+independent uniform unit residues is
+\[
+                      V=\prod_{q\nmid W}\left(1-\frac{\nu_q}{q-1}\right).
+\]
+We show that the number \(S_X\) of surviving primes satisfies
+\begin{equation}\label{mass}
+              S_X\gg \frac{VX}{\varphi(W)\log X},
+          \qquad V\ge\exp(-O(J^2)).
+\end{equation}
+All constants in the sieve bounds are independent of \(W,r,h\)
+once \(X\) is sufficiently large in terms of these parameters.
+
+Group the primes outside \(W\) into bands
+\(Z_{i+1}<q\le Z_i\) for \(1\le i<J\), and \(q\le Z_J\) for
+the last band. In band \(i\) there are at most \(6i\) forbidden
+unit classes at each prime. We shall also need the integer model
+in which the forbidden classes include zero and residues are uniform
+among \emph{all} classes. In both models the loss probability
+\(\delta_q\) at \(q\) is at most \(7i/q\) and less than \(1/2\),
+as \(q>100\). Write \(\mu_i=\sum\delta_q\) and
+\(V_i=\prod(1-\delta_q)\) within that band. By Mertens' estimates
+\cite[Theorem~2.15]{Petrow},
+\[
+ \mu_i\le100i\ (i<J),\qquad \mu_J\le100J^2,\qquad
+ V_i\ge e^{-2\mu_i}.
+\]
+Indeed for \(i<J\) the reciprocal prime sum in the band is at most
+\((\log Z_i+O(1))/\log Z_{i+1}<5\) by the estimate for
+\(\sum_{q\le Z_i}(\log q)/q\). Even \(Z_J\) tends to infinity.
+In the last band use \(\log\log X+O(1)\). This proves the estimate on \(V\).
+
+To see why the band sizes matter, truncate inclusion--exclusion
+in each band at the even order
+\[
+       k_i=10^4(i+1)\quad(i<J),\qquad k_J=10^4(J+1)^2 .
+\]
+If \(U_i\) is the resulting upper sum, \(G_i\) its last term and
+\(I_i\) the indicator of surviving that band, the Bonferroni
+inequalities give \(0\le U_i-I_i\le G_i\).
+In either independent model
+\[
+       \E G_i\le\frac{\mu_i^{k_i}}{k_i!}
+                  \le(e\mu_i/k_i)^{k_i}
+                  \le 2^{-i-6}V_i .
+\]
+Thus
+\begin{equation}\label{bonf}
+ \prod_i U_i-\sum_i G_i\prod_{s\ne i}U_s
+              \ \le\ \prod_i I_i\ \le\ \prod_i U_i .
+\end{equation}
+The left inequality follows by telescoping, using \(0\le I_i\le U_i\).
+Independence between bands puts the expected values of both
+bounding expressions between \(0.9\prod_i V_i\) and \(2\prod_i V_i\).
+These estimates still hold if any set of restrictions is dropped,
+using the new \(V_i\)'s.
+
+Each term of the expanded bounds uses a squarefree modulus
+\(d\le X^{1/32}\), since
+\[
+   \sum_{i=1}^J k_i\rho_i
+       \le\frac{10^4}{2^{32}}\left(
+             \sum_{i\ge1}\frac1{(i+1)^2}+\frac1{J+1}\right)<\frac1{32}.
+\]
+For each \(d\), the number of residue terms counted with multiplicity
+is at most
+\((J+1)\prod_i(7i)^{k_i}=\exp(O(J^2\log(2J)))\).
+For primes, use the unit model. The Chinese remainder theorem
+puts each term in one unit class modulo \(Wd\), and \(Wd\le X^{1/3}\) for large \(X\).
+Any exceptional prime is absent from \(d\) by construction and
+eventually absent from the fixed \(W\).
+The main term of the lower expression in \eqref{bonf} is therefore
+at least \(0.9V\pi_X/\varphi(W)\). The total error by \eqref{bvinput}
+is at most
+\[
+          X\exp\bigl(-\gamma\sqrt{\log X}+O(J^2\log(2J))\bigr).
+\]
+Since \(\pi_X\sim X/\log X\), this proves \eqref{mass}.
+
+\subsection{A residue bound after sifting}\label{residue}
+
+Choose \(p\) uniformly among the survivors. For any \(d\le X^{1/10}\)
+and any one class \(a\bmod Wd\) reducing to \(r\bmod W\), we claim
+\begin{equation}\label{class}
+              \Prob(p\equiv a\bmod Wd)\ll 2^{\omega(d)}/d ,
+\end{equation}
+where \(\omega\) counts distinct prime factors. The freedom to
+let \(d\) contain an exceptional prime will be useful.
+
+For the numerator count \emph{integers} in this class. In addition
+to the forbidden unit classes exclude zero at every \(q\le Z_1\)
+outside \(W\), including any exceptional prime. Primes in our
+sample avoid these zeros because \(p>X\). In the integer model
+the survival product is
+\[
+ V\prod_{\substack{q\le Z_1\\q\nmid W}}(1-1/q)
+                    \asymp \frac{VW}{\varphi(W)\log X}
+\]
+by Mertens' product estimate. Drop the conditions at primes of \(d\).
+This increases the product by at most \(2^{\omega(d)}\).
+The remaining moduli are coprime to \(Wd\), so elementary counting
+in the upper bound of \eqref{bonf} gives at most
+\[
+       O\left(\frac{X}{Wd}\,\frac{2^{\omega(d)}VW}
+                       {\varphi(W)\log X}
+                +X^{1/32+o(1)}\right)
+\]
+integers. The second term counts a rounding error of at most one
+per residue term. Dividing by \eqref{mass} proves \eqref{class},
+since even after normalization the error is \(o(X^{-1/10})\).
+
+At offset one every prime factor of
+\(u_P=(P(p)+1)/g_{P,1}\) lies above \(Z_1\), apart from a possible
+exceptional prime. Indeed the assumption on \(g_{P,1}\) makes
+\(u_P\) coprime to \(W\). If the exceptional prime is at most
+\(Z_1\), discard all \(p\) for which it divides any \(P(p)+1\).
+At most six classes modulo this prime are lost, a proportion
+\(o(1)\) by \eqref{class}. On what remains, \eqref{rough} holds
+with \(\rho=\rho_1\) and \(R=\lceil3/\rho\rceil\), since
+\(P(p)+1\le X^3\) for sufficiently large \(X\).
+We can continue to use \eqref{class} with at most a factor two
+change of constant.
+
+\subsection{Divisors of the quadratic values}\label{quadratic}
+
+To control the later terms fix \(2\le j\le X\) and write
+\(g=g_{P,j}\), \(N=(P(p)+j)/g\le X^3\). We only have a
+probability bound for divisors through \(X^{1/10}\). For a
+quadratic value even the square root can be much larger.
+Instead we use
+\begin{equation}\label{short}
+        \tau(N)\le 2^{30}
+             \sum_{\substack{d\mid N\\d\le X^{1/10}}}\tau(d)^{61}.
+\end{equation}
+Remove all prime factors greater than \(X^{1/10}\), at most 30
+counted with multiplicity. Group the others by merging any two
+groups whose product is at most \(X^{1/10}\) until no merger
+is possible. At most one remaining group has product at most
+\(X^{1/20}\), so there are at most 61 groups. Submultiplicativity
+of \(\tau\) bounds their combined contribution by the largest
+group divisor count to the power 61. If there are no groups use
+\(d=1\). This proves \eqref{short}.
+
+For \(d\le X^{1/10}\), the condition \(d\mid N\), or equivalently
+\(gd\mid P(p)+j\), requires at most
+\[
+                  4\cdot 2^{\omega(d)} h^{\ind_{h\mid d}}
+\]
+unit classes modulo \(Wd\) above the given class modulo \(W\).
+Omit the factor involving \(h\) in the single-polynomial case.
+To check this bound, consider one prime \(q\mid d\).
+\begin{itemize}
+\item If \(q\nmid W\), there are at most two roots modulo \(q\).
+      Each unit root lifts uniquely, since \(q\) is odd and the
+      derivative is a unit there.
+\item If \(q\mid W\), the full \(q\)-power of \(W\) must divide \(g\),
+      or there are no lifts. At an odd \(q\) not dividing the leading
+      coefficient the lift from the prescribed class is again unique.
+      At 2, a square congruence has at most four unit roots at any
+      exponent. This follows by factoring the difference of two odd
+      squares, since one of the two factors has valuation one.
+\item At \(q=h\) for \(hp^u+j\), first divide by \(h\)
+      when possible. This loses at most one power of \(h\) in the
+      modulus, hence at most a factor \(h\) in the count.
+\end{itemize}
+It follows from \eqref{class} that
+\begin{equation}\label{div}
+                  \Prob(d\mid N)\ll
+                       \frac{4^{\omega(d)}h^{\ind_{h\mid d}}}{d}
+                     \qquad(d\le X^{1/10}).
+\end{equation}
+
+We sum \eqref{div} with the weights of \eqref{short}. For an
+upper bound take the product over eligible primes of the sums
+over all their powers. A prime \(q\ne h\) has factor
+\[
+                 1+4\sum_{a\ge1}(a+1)^{61}/q^a=1+O(1/q).
+\]
+The factor at \(h\) is bounded absolutely since
+\(h\sum_{a\ge1}(a+1)^{61}/h^a=O(1)\).
+Primes in \(W\) that can occur must divide \(g\), so together
+they cost at most \(\tau(g)^{O(1)}\). The exceptional prime
+costs at most an absolute constant.
+
+For \(j\le J\), all other eligible primes satisfy \(q\le100j\) or
+\(Z_j<q\le X^{1/10}\). The sum of \(1/q\) over these ranges is
+\(O(\log(2j))\) by Mertens, since \(1/\rho_j\) grows polynomially
+in \(j\). For \(J<j\le X\) use all primes through \(X^{1/10}\).
+Including the factor \(\tau(g)\) to return to the original integer,
+we have proved, for absolute \(C_2,C_3\),
+\[
+  \E\tau(P(p)+j)
+       \ll \tau(g)^{C_2}
+           \begin{cases}
+             (j+1)^{C_3}&2\le j\le J,\\
+             (1+\log X)^{C_3}&J<j\le X .
+           \end{cases}
+\]
+By \eqref{gcond} the first factor is polynomial in \(j+1\) with
+constants depending only on \(A\). Choose \(B\) in the definition
+of \(J\) so large that \((1+\log X)^{C_3}\le 2^{J/2}\) for
+large \(X\). For \(j>X\) the trivial bound \(O_h(X^2+j)\)
+suffices after weighting by \(2^{-j}\).
+
+The sum of the left sides of \eqref{rest} over all the polynomials
+therefore has expectation bounded solely in terms of \(A\).
+At least half the remaining primes have this sum at most twice
+the bound. By \eqref{mass} the number left is at least
+\(cX\exp(-C_4J^2)/(\varphi(W)\log X)\) for absolute \(c,C_4>0\).
+Since \(B\) is absolute and
+\(\log(\varphi(W)\log X)=o((\log\log X)^2)\) for fixed \(W\),
+this is at least \(X\exp(-C'(\log\log X)^2)\) for an absolute
+\(C'\) and all sufficiently large \(X\). This proves \lem{sampling}. \hfill\(\square\)
+
+\section{The same digits in different bases}\label{formula}
+
+Which entries of the table in \sect{background} change when we
+increase \(b\)? We can decide this without knowing \(b\). The rule works on a long initial
+segment, though no one base can use it forever.
+
+Fix \(m\ge1\) and work with sequences indexed by \(n>m\).
+Write
+\[
+         (Zu)_n=\sum_{\substack{d\mid n\\d>m}}u_d,\qquad
+         (JH)_n=H_{n+1},\qquad V=Z^{-1}JZ .
+\]
+Thus to compute \(Vu\), take divisor sums, read them one position
+later, and undo the divisor sums. Explicitly, by M\"obius inversion,
+\begin{equation}\label{transform}
+       (Vu)_n=\sum_{\substack{d\mid n\\d>m}}\mu(n/d)(Zu)_{d+1},
+\end{equation}
+where \(\mu\) is the M\"obius function. We use \(\ind\) for an
+indicator.
+
+\begin{theorem}\label{rule}
+For each \(m\ge1\) there is a unique sequence \(u_n\in\{0,1\}\)
+on \(n>m\) satisfying
+\begin{equation}\label{sign}
+      u_{m+1}=1,\qquad (Zu)_n>0,\qquad
+                      u_n=\ind_{\{(Vu)_n>0\}}\quad(n>m).
+\end{equation}
+For every sufficiently large integer \(b\), uniformly for all \(m\ge1\),
+the multiplicities in the expansion of \(1/b^m\) satisfy
+\begin{equation}\label{affine}
+     a_n=b u_n-(Vu)_n\qquad (m<n\le m+N_b),\qquad
+     N_b=\left\lfloor b^{(\log\log b+\log\log\log b-2)/\log 3}\right\rfloor .
+\end{equation}
+For each fixed \(b\ge2\), using the formula on the right of
+\eqref{affine} at \emph{all} \(n>m\) gives an absolutely convergent
+signed expansion of \(1/b^m\) with coefficients unbounded below.
+\end{theorem}
+
+\subsection{Reading the rule backwards}\label{backward}
+
+The condition \((Zu)_p>0\) forces \(u_p=1\) at every prime \(p>m\).
+These fixed values allow us to use \eqref{sign}, although the formula
+for \(u_n\) involves \(u_{n+1}\).
+For instance, when \(m=1\) the primes \(2,3,5,7\) have bit one.
+Then
+\[
+   (Vu)_4=(Zu)_5-(Zu)_3=0,\qquad
+   (Vu)_6=(Zu)_7-(Zu)_4-(Zu)_3=-1 .
+\]
+Hence \(u_4=u_6=0\), and \((Vu)_5=(Zu)_6=2\).
+This explains the successive multiplicities \(0,b-2,1\)
+at positions \(4,5,6\).
+
+In general,
+\begin{equation}\label{next}
+          (Vu)_n=u_{n+1}+B_n(u),
+\end{equation}
+where \(B_n\) depends only on indices at most \(\lfloor n/2\rfloor+1\).
+Indeed the proper divisors of \(n+1\) and the indices \(d+1\)
+from proper divisors \(d\) of \(n\) all satisfy this bound.
+
+Suppose two candidate words first differ at \(n\). Then \(n>m+1\)
+and \(n\ge3\). For \(n\le i\le 2n-3\) the values \(B_i\) agree,
+so a disagreement at \(i\) forces another at \(i+1\) by
+\eqref{sign}. Yet there is a prime in \([n,2n-2]\) by Bertrand's
+postulate applied at \(n-1\). Both bits there are one.
+This proves uniqueness. It also shows how to compute the word
+once existence is known. At the next undecided \(n>m+1\), set the
+bit at the next prime \(p\ge n\) to one and work back from \(p-1\)
+to \(n\), using only earlier known bits in the \(B_i\)'s.
+
+\subsection{Why the carries give bits}
+
+Use \thm{exists} at the endpoint \(1/b^m\) for sufficiently large
+\(b\). Put \(F=Za\) on \(n>m\) and
+\[
+                H_n=\sum_{j\ge1} b^{-j}F(n-1+j).
+\]
+These numbers are positive integers. Indeed by \eqref{carry} their
+fractional parts are those of \(b^{n-1}/b^m\), and there are
+infinitely many later contributions. Also \(H_{m+1}=1\) since all
+earlier multiplicities vanish. From \(Za=bH-JH\) we get
+\begin{equation}\label{exact}
+          u^{(b)}=Z^{-1}H,\qquad
+          a_n=b u^{(b)}_n-(Vu^{(b)})_n .
+\end{equation}
+The two terms in the expression for \(a_n\) are integers. As long as
+\(\lvert(Vu^{(b)})_n\rvert<b\), the only way to keep \(a_n\)
+in \([0,b-1]\) is to take \(u^{(b)}_n=1\) when
+\((Vu^{(b)})_n>0\) and \(u^{(b)}_n=0\) otherwise.
+This gives \eqref{sign} on any initial segment with that bound.
+
+\subsection{How far the rule holds}\label{range}
+
+First suppose \(m\le N_b\). By \eqref{next} we need the bits
+through \(m+N_b+1\).
+The comparison in \sect{backward} may use a prime almost twice
+as large as the first disagreement. Thus it suffices to prove
+\[
+       |(Vu^{(b)})_n|<b \qquad (m<n\le 2(m+N_b)+2).
+\]
+
+Here \(n\le 4N_b+2\). We keep the second term in our estimate
+to get the extra \(\log\log\log b\) in \eqref{affine}.
+Write \(\alpha=\log 3\), \(\beta=\log 2\).
+For large \(N\) put \(Y=\log N\),
+\(\delta=\beta/\log Y\) and \(\xi=\alpha/\log Y\).
+We will take \(N=2N_b\). We first bound the divisor counts in
+\(H\), then the sum over divisors in the inversion.
+
+The prime number theorem gives
+\[
+        S(Y):=\sum_{q\le Y,\ q\ \mathrm{prime}}\log(Y/q)
+          =\int_2^Y\frac{\pi(t)}t\,dt\sim\frac{Y}{\log Y}.
+\]
+Here \(\pi(t)\) counts the primes through \(t\).
+We claim that for \(t\le5N\),
+\[
+          \tau(t)\le D_N t^\delta,\qquad
+          \log D_N\le(\beta+o(1))\frac{Y}{(\log Y)^2}.
+\]
+Indeed primes \(q\le Y^{2/3}\) cost at most
+\(O(Y^{2/3}\log Y)\) in \(\log D_N\), since their exponents are
+\(O(Y)\). For \(q>Y^{2/3}\) we have \(q^\delta>2^{2/3}>3/2\),
+so \((a+1)q^{-a\delta}\) decreases for integers \(a\ge1\).
+Its maximum for \(a\ge0\) is therefore \(\max(1,2q^{-\delta})\).
+The logarithms of these maxima sum to at most \(\delta S(Y)\),
+as claimed.
+
+For \(m<d\le 2N+2\) it follows that \(H_{d+1}\ll D_N d^\delta\).
+Indeed \(F(d+j)\le(b-1)\tau(d+j)\), \(d+j\le d(1+j)\) and
+\(\sum_{j\ge1}(b-1)b^{-j}(1+j)\le3\).
+For \(d+j>5N\) the trivial bound \(\tau(d+j)\le d+j\)
+suffices in the exponentially small remaining tail.
+
+In the inversion it pays to keep the absolute value of the
+M\"obius function. Only squarefree complementary divisors contribute.
+For \(m<n\le2N+2\),
+\[
+  |(Vu^{(b)})_n|\ll D_N\sum_{d\mid n}|\mu(n/d)|d^\delta
+              =D_N n^\delta\prod_{q\mid n,\ q\ \mathrm{prime}}
+                                      (1+q^{-\delta}).
+\]
+After dividing by \(n^\xi\), each prime power \(q^a\parallel n\)
+contributes \(q^{a(\delta-\xi)}(1+q^{-\delta})
+\le (1+q^\delta)q^{-\xi}\).
+For \(q\ge Y\) this is at most one by \(1+2^t\le3^t\) with
+\(t=\log q/\log Y\ge1\). For \(q<Y\) it is at most
+\(3q^{-\xi}=(Y/q)^\xi\). These smaller primes therefore add at
+most \(\xi S(Y)\) to the logarithm. Together with the estimate on
+\(D_N\) this gives
+\begin{equation}\label{uniform}
+ \log\big(1+|(Vu^{(b)})_n|\big)
+ \le \frac{\alpha Y}{\log Y}
+     +(\alpha+\beta+o(1))\frac{Y}{(\log Y)^2}.
+\end{equation}
+
+Set \(N=2N_b\) and \(\ell=\log\log b\). Then
+\(\alpha Y=(\ell+\log\ell-2)\log b+O(1)\) and
+\(\log Y=\ell+\log\ell-\log\alpha+o(1)\).
+Dividing the right side of \eqref{uniform} by \(\log b\) gives
+\[
+           1+\frac{\log\alpha-1+\beta/\alpha+o(1)}{\ell}<1
+\]
+for large \(b\), since \(\log\alpha<1/10\) and
+\(\beta/\alpha<2/3\). This proves the required strict bound
+for \(m\le N_b\).
+
+\paragraph{Passing to one word.}
+For each fixed \(m\), eventually \(m\le N_b\), so we have
+\eqref{sign} through
+\(2(m+N_b)+2\) for \(u^{(b)}\). As \(b\to\infty\), choose a
+subsequence on which every finite prefix stabilizes. All the
+conditions in \eqref{sign} pass to the limit, since each uses
+finitely many coordinates. This proves existence. The finite
+comparison in \sect{backward} gives agreement with the unique
+limiting word through \(m+N_b+1\) whenever \(m\le N_b\).
+Equations \eqref{next} and \eqref{exact} give \eqref{affine}
+through \(m+N_b\) in this case.
+
+For \(m>N_b\) we can read the answer directly from the complete
+grid in \sect{grid}. At \(1/b^m\) the first \(m+1\) digits after
+\(m\) are all \(b-1\). And for \(m<j\le 2m+1\) the only divisor
+of \(j\) above \(m\) is \(j\) itself. Hence \(u_j=(Zu)_j=1\)
+by \eqref{sign}. For \(m<n\le m+N_b\) this gives
+\((Vu)_n=u_{n+1}=1\), so \eqref{affine} gives exactly \(b-1\).
+The base cutoff is therefore independent of \(m\).
+
+\subsection{Why the rule cannot continue forever}
+
+For the limiting word \(u\), put \(H=Zu\). The signed coefficients
+\(c=bu-Vu\) grow at most polynomially by \eqref{transform},
+so absolute convergence justifies
+\[
+    \sum_{n>m}\frac{c_n}{b^n-1}
+       =\sum_{n>m}b^{-n}(bH_n-H_{n+1})
+       =b^{-m}H_{m+1}=\frac1{b^m}.
+\]
+At a prime \(p>m\), however, \(c_p=b-H_{p+1}\).
+Every prime divisor of \(p+1\) larger than \(m\) contributes one
+to \(H_{p+1}\). By Dirichlet's theorem, \(p\) can be chosen
+congruent to \(-1\) modulo a product of as many such primes as we
+wish. Thus \(c_p\) is unbounded below. This completes the proof of
+\thm{rule}. \hfill\(\square\)
+
+For instance, the common formula for \(m=1\) gives \(a_{10}=2\)
+and \(a_{17}=b-3\). Substituting \(b=2\) would already give
+an excessive multiplicity at position 10 and a negative one at 17.
+This illustrates a limitation of the formula. It says nothing
+about failure of the actual binary greedy procedure.
+
+\clearpage
+\section*{Verification}
+One AI reviewer checked the mathematics and exposition of both
+the 14-page draft and the 15-page revision, proposed strengthenings
+and independently reproduced the finite calculations. The reviewer
+supplied the result in \hyperref[further]{Appendix~\ref*{further}}
+during the second review. The proofs have not been formally verified.
+
+Run \texttt{python3 -IB verify.py} in the accompanying \texttt{checks/}
+directory. For \(2\le b\le10\) and \(1\le m\le4\), the program
+checks every target on both grids of \sect{grid} through the
+position given by its grid exponent. It checks the predicted
+prefixes on \(249{,}564\) targets on the first grids and locates
+all 180 omissions among \(2{,}227{,}584\) targets on the finer
+grids. For \hyperref[blocks]{Proposition~\ref*{blocks}} it
+enumerates \(4{,}041{,}456\) prefixes on ten further grids, confirming
+the locations of all \(1{,}379\) omissions. It also checks block
+endpoints on 162 grids. These tests concern finite prefixes only.
+
+For every \(2\le n\le16{,}000\) the program finds
+a prime \(n<p<2n\) for which
+\[
+          \frac1{b^2-1}+(b-1)\sum_{j\ge1}b^{-1-j}\tau(p+j)<1
+                           \qquad(b\ge7).
+\]
+At \(b=7\) it sums the first 35 contributions and bounds the
+rest using \(\tau(p+j)\le p+j\). For the same \(p\), each term
+of the bound decreases with \(b\ge7\). This verifies the strict upper bound needed
+in \eqref{read} on a finite range. It does not prove \thm{exists}
+at base 7.
+
+The program also checks the diagram, \(12{,}480\) local tests of
+\eqref{lifts}, \(192\) instances of \eqref{table} and the four-place
+cancellation on \(110\) ordered pairs of primes. It compares
+\eqref{affine} against \(53{,}155\) greedy decisions certified by
+integer bounds. These cover \(m=1,2,3,4,5,8,13,32,101\) at bases
+\(97,128,211,257,512\) through position \(1{,}200\).
+The proofs do not rely on these computations.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{Bertrand} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1932-01.pdf}{Beweis eines Satzes von Tschebyschef},
+\emph{Acta Sci. Math. (Szeged)} \textbf{5} (1932), 194--198.
+
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+
+\bibitem{E68} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1969-09.pdf}{On the irrationality of certain series},
+\emph{Math. Student} \textbf{36} (1968), 222--226.
+
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+
+\bibitem{Hong} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04466v1}{Erd\H{o}s Problem 257 fails under a uniform Hardy--Littlewood conjecture: Almost all surviving rationals are subsums},
+Hexagon 2612.04466v1, 2026.
+
+\bibitem{Layers} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.08114v1}{Erd\H{o}s Problem 257: Growing prime-factor bounds with a small radix},
+Hexagon 2612.08114v1, 2026.
+
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+
+\bibitem{Lau} C.~F.~Lau,
+\href{https://arxiv.org/abs/2604.15042v3}{On the number of prime factors of consecutive integers},
+arXiv:2604.15042v3, 2026.
+
+\bibitem{Maynard} J.~Maynard,
+\href{https://doi.org/10.1112/S0010437X16007296}{Dense clusters of primes in subsets},
+\emph{Compos. Math.} \textbf{152} (2016), 1517--1554.
+
+\bibitem{Petrow} I.~Petrow,
+\href{https://metaphor.ethz.ch/x/2018/hs/401-3100-68L/IANTnotes2018.pdf}{Introduction to analytic number theory},
+ETH Z\"urich lecture notes, 2018.
+
+\bibitem{Fixed} twinheterodox,
+\href{https://hexagonmath.org/2612.02532v1}{Rational subsums with fixed sparse Mersenne shifts},
+Hexagon 2612.02532v1, 2026.
+
+\bibitem{Variation} twinheterodox,
+\href{https://hexagonmath.org/2612.03007v1}{Variation of the coefficients of a rational Lambert sum},
+Hexagon 2612.03007v1, 2026.
+
+\bibitem{Large} twinheterodox,
+\href{https://hexagonmath.org/2701.00210v1}{Erd\H{o}s Problem 257 in all sufficiently large bases},
+Hexagon 2701.00210v1, 2027.
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Locating the gaps on finer grids}\label{further}
+
+In \sect{grid} the multiplicity at \(m+1\) shifts a whole block
+of numerators. As we refine the grid, more terms contribute a second
+time. Reading just their multiplicities locates every gap in the range below.
+
+\begin{proposition}\label{blocks}
+For every sufficiently large integer \(b\) and all integers \(m\ge1\),
+\(2m+1\le y\le3m+1\), exactly
+\[
+                  (b-1)\sum_{d=m+1}^{\lfloor y/2\rfloor} b^{y-2d}
+\]
+positive multiples of \(1/b^y\) in \((0,1/b^m]\) cannot be made
+with at most \(b-1\) copies of each \(w_n\). Every other such
+multiple has a unique infinite representation.
+\end{proposition}
+
+Here are the locations. Set \(s=m+1\), \(r=\lfloor y/2\rfloor\)
+and \(Q=b^{y-r}\). Write \(0\le H<b^{r-s+1}\) in \(r-s+1\)
+base-\(b\) digits \(a_s,\ldots,a_r\), including leading zeros.
+The representable numerators over \(b^y\) form the consecutive blocks
+\[
+         HQ+D(H)+1,\ \ldots,\ (H+1)Q+D(H),
+           \qquad D(H)=\sum_{d=s}^r a_d b^{y-2d},
+\]
+stopping at \(b^{y-m}\). If \(r<s\), there is just one block with
+\(H=D(H)=0\). At \(y=2s\) the shift is \(H\), giving the isolated
+omissions in \thm{exists}. At \(y=2s+1\) for \(m\ge2\) the shift
+is \(bH\), giving \(b-1\) runs of \(b\) consecutive omissions.
+
+\begin{proof}
+The first \(m\) digits vanish. Let \(A\) be the base-\(b\)
+integer with digits \(a_s,\ldots,a_y\), so \(H=\lfloor A/Q\rfloor\).
+In units of \(b^{-y}\), first occurrences through \(y\) contribute
+\(A\) and second occurrences contribute \(D(H)\). No third
+occurrence is that early.
+
+We show that all repetitions strictly after \(y\) contribute less
+than one unit even at full multiplicity. Let \(c_j\) count the
+factorizations \(y+j=kd\) with \(k\ge2,\ d\ge s\).
+Among the first four positions there is an empty one, say \(t\),
+with \(c_j\le1\) for \(j<t\). Indeed, if \(y\le3s-3\) only doubles
+are possible at \(y+1,y+2\), so take the odd position. At \(y=3s-2\)
+with \(s\) even, \(3s-1\) is already empty. For \(s\) odd the four
+counts are \(1,1,1,0\), since \(s\ge3\) and \(3s+2<4s\).
+
+Counting possible \(k\)'s gives \(c_j\le3+j/2\). Summing before
+and after the empty position gives, for \(b\ge7\),
+\[
+ (b-1)\sum_{j\ge1}c_j b^{-j}
+ \le 1-b^{1-t}+b^{-t}\left(3+\frac t2+\frac{b}{2(b-1)}\right)
+ \le 1-(b-6)b^{-t}<1 .
+\]
+Every nonempty selection has a repetition after \(y\), and first
+occurrences after \(y\) add at most one unit. Thus the numerator
+lies strictly between \(A+D(H)\) and \(A+D(H)+2\).
+Conversely, at \(A+D(H)+1\) the prefix leaves a remainder in
+\((0,b^{-y}]\). It is forced by \eqref{gap}, and \eqref{tiny} rules
+out any later failure as in \sect{grid}. The same denominator
+argument excludes a finite sum.
+
+For fixed \(H\) the last \(y-r\) digits give the stated \(Q\)
+consecutive numerators. The shifts increase strictly because
+\(D(H)\) reads the digits of \(H\) in base \(b^2\), multiplied by
+\(b^{y-2r}\). Their maximum is
+\[
+        D_{\max}=(b-1)\sum_{d=s}^{r} b^{y-2d}
+                       < b^{y-2s+1}\le Q .
+\]
+The uncut blocks contain \(b^{y-m}\) integers altogether. The last
+ends at \(b^{y-m}+D_{\max}\) and starts at or below \(b^{y-m}\).
+Truncation therefore removes exactly \(D_{\max}\) entries, leaving
+that many missing numerators in the grid.
+\end{proof}
+\end{document}

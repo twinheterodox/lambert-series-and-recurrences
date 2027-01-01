@@ -1,0 +1,11 @@
+Opening remainders for bases 2 through 1000 and all 56 diagram cells agree.
+Grid targets through the denominator exponent: 249564 coarse, 2227584 fine.
+Exact first-step gaps on the finer grids: 180
+Appendix A, ten exhaustive grids: 4041456 prefixes, 1379 omissions.
+Appendix A, endpoint bounds: 251976 blocks across 162 grids.
+Prime cuts for n=2,...,16000 at b=7: 15999 passed.
+Largest certified upper bound among the chosen cuts: 2646808452875681388257636853303/2651730845859653471779023381601 at n = 3546 p = 3547
+Local active and inactive residue tests: 12480
+Complete CRT rows with exact prescribed parts: 192
+Four-place identities on distinct ordered pairs of primes: 110
+Digit comparisons with certified greedy choices: 53155
