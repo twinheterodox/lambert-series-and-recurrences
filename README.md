@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
+- [Erdős Problem 257 in all sufficiently large bases](erdos-257-large-bases/output/pdf/erdos-257-large-bases.pdf) · [Source and checks](erdos-257-large-bases/README.md)
 - [Prime patterns in rational Lambert sums](lambert-sum-complexity/output/pdf/lambert-sum-complexity.pdf) · [Source and checks](lambert-sum-complexity/README.md) · [Lean proofs and hypotheses](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean/README.md)
 - [Binary digits and integer carries in Mersenne subsums](mersenne-digits-and-carries/output/pdf/mersenne-digits-and-carries.pdf) · [Source and checks](mersenne-digits-and-carries/README.md) · [Lean proofs and hypotheses](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2651d7943fc077c828f532efdeff18499d339cd5/mersenne-digits-and-carries/lean/README.md)
 - [Rational subsums for a typical Mersenne shift](typical-mersenne-shifts/output/pdf/typical-mersenne-shifts.pdf) · [Source and checks](typical-mersenne-shifts/README.md) · [Selected Lean results](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/45995fba776466e010fc395aaee04ac076e79ef3/typical-mersenne-shifts/lean/README.md)

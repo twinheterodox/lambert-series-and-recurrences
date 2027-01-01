@@ -1,0 +1,8 @@
+Rescaled tails and phases: 349,920 readings, 13,128 strict comparisons
+Fixed parts at depths 1 to 5: [8, 3, 2, 5, 348] [8, 3, 2, 5, 12]
+Progression pairs: 10,368, common positions: 48,384, later positions: 1,268,352
+Variable divisor comparisons: 6,048
+Comparisons with repeated terms: 3,584
+Dyadic grouping: 64,998 exponents, 495 nonempty classes
+Large divisors: 225,458 incidences, 9,477 exponents covered by n^2+1
+Two-band inclusion-exclusion: 537,600 survivors among 1,616,615 residues

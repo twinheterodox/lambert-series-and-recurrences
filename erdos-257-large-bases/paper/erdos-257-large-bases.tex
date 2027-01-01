@@ -1,0 +1,1131 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,graphicx}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Erd\H{o}s Problem 257 in all sufficiently large bases},
+ pdfsubject={Irrationality of arbitrary infinite Lambert subsums and a bound on repetitions}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Cset}{\mathcal C}
+\newcommand{\thm}[1]{\hyperref[#1]{Theorem~\ref*{#1}}}
+\newcommand{\lem}[1]{\hyperref[#1]{Lemma~\ref*{#1}}}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\propref}[1]{\hyperref[#1]{Proposition~\ref*{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\begin{document}
+\begin{center}
+{\fontsize{17}{21}\selectfont\bfseries Erd\H{o}s Problem 257 in all sufficiently large bases\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+In 1968 Erd\H{o}s suggested that for some integer \(b\ge2\) an
+infinite selection from
+\[
+                 \frac1{b-1},\quad\frac1{b^2-1},\quad
+                 \frac1{b^3-1},\quad\ldots
+\]
+might have a rational sum. We prove that this can happen for at most
+finitely many bases. For every sufficiently large integer \(b\),
+every infinite selection has irrational sum. This remains true even
+if each term can be used up to \(\lfloor\delta b\rfloor\) times,
+for an absolute constant \(\delta>0\).
+
+Now allow up to \(b\) copies of each term and suppose an infinite
+selection has rational sum. We prove that many of its exponents
+must have the same number \(s\) of prime factors, counted with
+multiplicity. For one fixed \(s\) bounded by an absolute constant
+and for every \(\epsilon>0\), more than \(x^{1-\epsilon}\) distinct
+selected exponents in \((x/2,x]\) have exactly \(s\) prime factors
+for arbitrarily large \(x\).
+The single-copy problem in base two, Erd\H{o}s Problem~257, remains open.
+\end{abstract}
+
+\section{Subtracting one from every denominator}
+
+Fix an integer \(b\ge2\). Choose infinitely many terms from
+\[
+                 \frac1b,\quad\frac1{b^2},\quad
+                 \frac1{b^3},\quad\ldots
+\]
+It is easy to obtain a rational sum. Taking every other term,
+starting with the second, gives \(1/(b^2-1)\). Any repeating
+pattern of choices works.
+
+Now subtract one from every denominator. Our previous sum,
+\(1/(b^2-1)\), is itself the second term of the new list.
+Can we still obtain a rational sum by choosing \emph{infinitely}
+many terms?
+
+\begin{theorem}\label{main}
+There is an absolute constant \(B\) such that for every integer
+\(b>B\) and every infinite set \(A\) of positive integers,
+\[
+                        \sum_{d\in A}\frac1{b^d-1}\notin\Q .
+\]
+More generally, let \(M\) be a positive integer and allow up to
+\(M\) copies of each term. Every infinite selection has irrational
+sum whenever \(b>BM\).
+\end{theorem}
+
+The cutoff is uniform over all choices of exponents, although
+the proof gives no useful numerical value for \(B\). The linear
+dependence on \(M\) has the right order. With \(b\) copies we can
+make every number between zero and the sum of all the copies,
+including \(1/b\), which requires infinitely many terms
+(\sect{copies}).
+
+\subsection{The question at small bases}
+
+Erd\H{o}s proved the irrationality of the full sum for every
+integer base \(b\ge2\) in 1948 \cite[pp.~63--64]{E48}. In 1968
+he wrote that he knew of no base and infinite selection giving a
+rational sum, though he thought such a choice likely
+\cite[p.~222, (2)]{E68}. He proved irrationality for pairwise
+coprime exponents with \(\sum_{d\in A}1/d<\infty\) and stated
+that coprimality could be dropped. Cook gives a proof of this
+extension \cite[\S1.1]{Cook}.
+
+For base two, Erd\H{o}s and Graham asked whether every infinite
+selection has irrational sum \cite[p.~62, (iii)]{EG},
+\cite[p.~105]{E88}. This is \href{https://www.erdosproblems.com/257}{Erd\H{o}s
+Problem~257}.
+
+Under a hypothesis on prime tuples, the argument recorded by Davis
+\cite{Davis} gives infinite selections summing to \(2^{-m}\)
+for every sufficiently large \(m\). Hong obtains this conclusion
+and a density theorem under a uniform Hardy--Littlewood hypothesis
+\cite[Corollary~16 and \S9]{UHL}. Our argument uses no such hypothesis.
+
+Write \(\Omega(d)\) for the number of prime factors of \(d\)
+with multiplicity, so \(\Omega(12)=3\) and \(\Omega(1)=0\).
+Even when enough copies are available to make rational sums,
+we can say something about the exponents that must occur.
+
+\begin{theorem}\label{layer}
+There are absolute positive integers \(r,A_*\) and absolute
+constants \(C,\beta>0\) with the following property. In any
+integer base \(b\ge2\), choose infinitely
+many terms with at most \(b\) copies of each. Let \(A\) be the set
+of exponents used. If the sum is rational, there are fixed positive
+integers \(c\le A_*\) and \(h\) with \(\Omega(c)+h\le r\) such
+that for arbitrarily large \(x\), at least
+\[
+                         x\exp\bigl(-C(\log\log x)^2\bigr)
+\]
+distinct \(d\in A\cap(x/2,x]\) have the form
+\[
+                  d=c p_1\cdots p_h,\qquad
+             x^\beta<p_1<\cdots<p_h,\qquad p_i\text{ prime}.
+\]
+\end{theorem}
+
+Thus the multiplier and the number of primes stay the same
+along an unbounded sequence of intervals. Put \(s=\Omega(c)+h\).
+Each of these exponents has exactly \(s\) prime factors. Their
+number exceeds \(x^{1-\epsilon}\) for every fixed \(\epsilon>0\)
+once \(x\) is sufficiently large along this sequence.
+In particular, for \(A_r(x)=\#\{d\in A:d\le x,\ \Omega(d)\le r\}\),
+\[
+                 \limsup_{x\to\infty}\frac{\log(1+A_r(x))}{\log x}=1 .
+\]
+
+Return to single copies. Split the list according as
+\(\Omega(d)\le r\) or \(\Omega(d)>r\), using the same \(r\) for
+every base. Every infinite selection from the first list has
+irrational sum by Hong \cite[Corollary~2]{Hong}, who allows a
+growing bound on the number of \emph{distinct} prime factors.
+Every infinite selection from the second list has irrational sum
+by \thm{layer}. A counterexample at base two would have to draw
+infinitely often from both lists.
+
+The size of the primes in \thm{layer} also matters. For example,
+allow all multiples of \(n^2+1\) for all sufficiently large integers
+\(n\). We prove that every infinite selection of allowed exponents
+gives an irrational sum, even in base two. The argument in
+\sect{covers} applies to a general family of divisors.
+
+\subsection{Why compare two parts of the same series?}
+
+On expanding each term as a geometric series, the coefficient of
+\(b^{-n}\) is the number of divisors of \(n\) that we chose. A
+large coefficient can affect many earlier digits through carries.
+Erd\H{o}s used congruences at consecutive positions to control these
+carries \cite[pp.~63--64]{E48}, \cite[pp.~222--223]{E68}.
+
+Imagine cutting this expansion after \(y\) places and moving the
+tail \(y\) places to the left. The first coefficient of the tail
+now has weight \(1/b\). If the sum is rational, the fractional
+parts of the rescaled tails eventually repeat. Two cuts a whole
+number of periods apart must therefore give tails that differ by
+an integer.
+
+Consider first a selection without repetitions. We will arrange
+for the first coefficients at two such cuts to differ by at least
+one and at most an absolute constant. We will also keep the total
+effect of all later differences below \(1/(4b)\). At large \(b\)
+this puts the difference of the two rescaled tails strictly between
+zero and one.
+
+The difficulty is to make the constants absolute. Even the second
+coefficient in each tail can be enormous. We prescribe a common
+factor of the two integers at that position. Every selected divisor
+of the common factor cancels. The key is to count how many of its
+divisors can still contribute when multiplied by new primes.
+
+\section{What rationality forces}\label{setup}
+
+Let \(1\le M\le b\) and let \(f(d)\in\{0,1,\ldots,M\}\) count
+the copies taken at exponent \(d\). We assume throughout the proof
+that the support \(A=\{d:f(d)>0\}\) is infinite and that
+\[
+    S=\sum_{d\ge1}\frac{f(d)}{b^d-1}\in\Q .
+\]
+This covers the full range of \thm{layer}. For \thm{main} it
+suffices to prove \(b\le BM\) in this range, since \(B\ge1\)
+makes the inequality automatic when \(M>b\).
+
+\subsection{Two integrality conditions}
+
+Let \(\tau(n)\) count the positive divisors of \(n\). Put
+\[
+ F(n)=\sum_{d\mid n}f(d),\qquad
+ T(y)=\sum_{j\ge1} b^{-j}F(y+j)\quad(y=0,1,\ldots).
+\]
+We call \(j\) the depth after the cut at \(y\). Since
+\(F(n)\le M\tau(n)\le Mn\), all the series converge absolutely.
+Summing first over the multiples of each \(d\) gives
+\begin{equation}\label{tails}
+ T(y)=\sum_{d\ge1}\frac{f(d)b^{\,y\bmod d}}{b^d-1}
+     =b^y S-\sum_{n=1}^{y} b^{y-n}F(n).
+\end{equation}
+In particular \(T(0)=S\). Choose \(Q\ge1\) with \(QS\in\Z\).
+When \(y>0\), every summand in the first expression is at least
+its value at zero, and the inequality is strict for every
+\(d\in A\) greater than \(y\). Thus
+\begin{equation}\label{gap}
+                         T(y)-S\ge 1/Q .
+\end{equation}
+This comparison is used in Cook \cite[\S1.1]{Cook},
+\cite[Lemma~6]{Variation} and Hong \cite[Lemma~4]{Hong}.
+
+We use \eqref{gap} only to get started. The bound \(1/Q\) can be
+arbitrarily small. For the rest of the proof observe that
+multiplication by \(b\) on the residue classes modulo \(Q\) makes
+\(b^y\bmod Q\) eventually periodic. For a period \(D\ge1\),
+\begin{equation}\label{period}
+     T(y)-T(y')\in\Z\qquad
+     (y\equiv y'\pmod D,\quad y,y'\text{ sufficiently large}).
+\end{equation}
+Even if \(Q\) shares primes with \(b\), the initial segment before
+periodicity causes no problem. We can take both cuts as late as we wish.
+
+\subsection{Which divisors can change?}\label{mult}
+
+Write \(P^-(u)\) for the least prime factor of \(u>1\). For
+each positive integer \(t\) define
+\[
+ \Cset_t=\{c\in\N:\text{ for every }z\text{ there exists }u>1
+   \text{ with }P^-(u)>z,\ \Omega(u)\le t,\ cu\in A\}.
+\]
+Here \(\N=\{1,2,\ldots\}\). Both the multiplier \(c\) and the
+bound \(t\) stay fixed as the primes of \(u\) tend to infinity.
+We will deduce from
+\eqref{gap} that some \(\Cset_t\) is nonempty. Write
+\[
+                       a_0=\min\bigcup_{t\ge1}\Cset_t
+\]
+once we have proved this. We will initially know no bound for
+\(a_0\), or for the least \(t\) with \(a_0\in\Cset_t\).
+
+Here is the advantage of using the \emph{least} such multiplier.
+Suppose the integers at a given depth are \(m u\) and \(m u'\).
+The factor \(m\) is fixed, and each cofactor has a bounded number
+of prime factors, all sufficiently large. In
+\begin{equation}\label{variable}
+            F(mu)=F(m)+\sum_{c\mid m}\ \sum_{\substack{w\mid u\\w>1}}f(cw),
+\end{equation}
+we have used \((m,u)=1\). The term \(F(m)\) cancels on subtraction.
+For every \(c<a_0\), the inner sum vanishes by the definition of
+\(a_0\). The map \(c\mapsto m/c\) gives
+\begin{equation}\label{complement}
+                  \#\{c\mid m:c\ge a_0\}\le m/a_0 .
+\end{equation}
+For example, if \(m=12\) and \(a_0=5\), only \(6\) and \(12\)
+can contribute to a change. More generally, for any
+integer \(m\le 2a_0\), at most two divisors can contribute
+in this way, however many divisors \(m\) has. When \(m=a_0\)
+there is just one candidate.
+
+We use this observation twice. First we set \(m=a_0\) at a
+carefully chosen depth. The change there will force a change
+among the first few positions, where the sieve gives an absolute
+bound for the number of prime factors of a cofactor. We then
+use the exponents found at these early positions to make a
+bounded change at any prescribed depth.
+
+\section{Sampling successive integers}\label{sampling}
+
+A congruence fixes some of the prime factors of \(y+j\).
+We need to keep the other factors large, especially at one
+chosen depth \(J\). It would be too costly to impose the same
+lower bound on the primes at every depth. We weaken it as \(j\)
+grows, but give \(J\) the same treatment as the first position.
+
+For \(j\ge1\) put
+\[
+       \rho_j=\frac{1}{2^{22}(j+1)^3},\qquad
+       R(j)=\lceil 2/\rho_j\rceil,\qquad R_0=R(1).
+\]
+We adapt the progression sieve of
+\cite[Lemma~5]{Variation}. See also Hong \cite[Lemma~3]{Hong}
+and \cite[\S2.1]{Patterns}. We give the proof in
+\hyperref[app]{Appendix~\ref*{app}} to specify precisely which
+estimates are independent of the progression. All implied
+constants are absolute unless indicated otherwise. Unsubscripted
+logarithms are natural.
+
+\begin{lemma}\label{sieve}
+Fix \(1\le J\le H\), a modulus \(W\) divisible by all primes
+through \(4H\), and a residue \(s\bmod W\). Write
+\[
+           y=s+Wz,\qquad g_j=(s+j,W),\qquad u_j=(y+j)/g_j .
+\]
+Assume \((u_j,W)=1\) for every \(z\in\Z\) and \(1\le j\le H\).
+For all sufficiently large \(X\) there is a sample of at least
+\[
+       \frac{X}{4W}\exp\bigl(-C(\log\log X)^2\bigr)
+\]
+such \(y\) in \((X,2X]\), with the following properties.
+\begin{enumerate}
+\item[(i)] Through depth \(H\), every prime factor of \(u_j\)
+exceeds \(X^{\rho_j}\), and \(\Omega(u_j)\le R(j)\). At \(j=J\)
+the stronger bounds \(X^{\rho_1}\) and \(R_0\) apply.
+\item[(ii)] Under uniform sampling, for every positive integer
+\(d\) and every residue \(h\),
+\[
+           \Prob(z\equiv h\bmod d)\ll 2^{\omega(d)}/d+X^{-2/3},
+\]
+where \(\omega(d)\) counts distinct prime factors.
+\item[(iii)] For \(j\le H\), \(\E\tau(u_j)\ll (j+1)^C\).
+If \(g_j\le jU(j)\) for \(j>H\), where
+\[
+             U(j)=j(j+1)(j+2)^{3+\lceil\sqrt{3j}\rceil},
+\]
+then \(\E\tau(y+j)\ll 2^{j/4}\) for all \(j>H\).
+\end{enumerate}
+The constant \(C\) is absolute. How large \(X\) must be may
+depend on all the fixed data.
+\end{lemma}
+
+The precise form of \(U\) comes from the congruences below.
+What matters is that \(\log U(j)=o(j)\). The allowance \(2^{j/4}\)
+in (iii) leaves ample room for summation against \(b^{-j}\).
+
+\begin{lemma}\label{start}
+Some \(\Cset_t\) is nonempty.
+\end{lemma}
+\begin{proof}
+Take \(J=1,\ W=(4H+2)!\) and \(s=0\) in \lem{sieve}.
+For \(j\le H\), \(g_j=j\) and each prime of \(W\) has the
+same valuation in \(y+j\) as in \(j\), since its valuation in
+\(W\) is strictly larger. For later \(j\), \(g_j\mid j\).
+Thus
+\[
+      \E\sum_{j>H}b^{-j}F(y+j)\ll M\sum_{j>H}2^{-3j/4}.
+\]
+Fix \(H\) large enough to make this less than \(1/Q\).
+For every sufficiently large \(X\) take a sample point with
+tail less than \(1/Q\). By \eqref{gap} some \(j\le H\)
+satisfies \(F(y+j)>F(j)\). By \eqref{variable} there is a
+\(c\mid j\) with \(cw\in A\) for some \(w>1\) dividing \(u_j\).
+As \(X\) tends to infinity, some \(c\) occurs along a subsequence.
+It belongs to \(\Cset_{R(H)}\).
+\end{proof}
+
+\section{Changing one prescribed factor}\label{pairsec}
+
+In \cite[Lemma~5]{Patterns} two cuts are compared by changing
+one prescribed prime power. Here we insert an entire product \(v\)
+at depth \(J\) on one side. Fix \(a\ge a_0\) and \(1\le J\le H\).
+The other positions through \(H\) must keep the same prescribed
+factors on both sides, however large the primes of \(v\) are.
+
+\begin{lemma}\label{pair}
+Let \(v>1\) have all prime factors greater than \(4H\) and
+greater than every prime factor of \(aD\). There are two
+progressions modulo the same fixed \(W\) whose residues agree
+modulo \(D\). For all sufficiently large \(X\) they have samples
+as in \lem{sieve} such that
+\begin{align}
+ y+J&=av u,           & y'+J&=a u',  \label{center}\\
+ y+j&=m_j u_j,        & y'+j&=m_j u'_j
+                 &&(1\le j\le H,\ j\ne J). \label{side}
+\end{align}
+The factors \(av,a,m_j\) shown on the right are the full parts
+supported on primes dividing \(W\). The remaining factors satisfy
+\lem{sieve}(i), with \(u,u'\) subject to the bound \(R_0\). Moreover
+\begin{equation}\label{boundm}
+                  m_j\le\gcd(a,|J-j|)\,U(j).
+\end{equation}
+Write \(\Delta_j=F(y+j)-F(y'+j)\). Choose \(y,y'\) independently
+and uniformly in their respective samples. For every integer \(n\ge0\),
+\begin{equation}\label{cost}
+       \E\sum_{\substack{j>n\\ j\ne J}} b^{-j}|\Delta_j|
+                 \le C M\,\frac a{a_0}\,\frac{2^{n/4}}{b^{n+1}}
+\end{equation}
+with an absolute constant \(C\).
+\end{lemma}
+
+Two features of \eqref{boundm} serve different purposes.
+Using the bound \(a\) for the gcd gives \eqref{cost}, independent
+of how late we place \(J\). Using \(|J-j|\) instead will allow us
+to force \(\Delta_j=0\) at every other position in a fixed window
+if \(a_0\) is too large.
+
+\subsection{The congruences}
+
+Use exactly the primes through \(4H\) and the primes dividing
+\(aDv\) to form \(W\). We write \(p^e\parallel a\) if \(e\) is
+the exact exponent of \(p\) in \(a\). At each prime choose
+representatives \(s_p,s'_p\) for the two progressions.
+\begin{enumerate}
+\item For \(p^e\parallel a\) take \(s_p=s'_p\) in \([0,2p^e)\)
+with \(p^e\parallel s_p+J\). Of the two choices congruent to
+\(-J\bmod p^e\), at most one gives a multiple of \(p^{e+1}\).
+\item For \(p^e\parallel v\) take \(s_p=p^e-J\) and \(s'_p=0\).
+\item At every other prime choose \(s_p=s'_p\) equal to \(0\)
+or \(1\) so that \(p\nmid s_p+J\).
+\end{enumerate}
+Take the exponent of \(p\) in \(W\) at least its exponent in \(D\)
+and strictly larger than the valuations of all the positive integers
+\(s_p+j,s'_p+j\) through depth \(H\). The Chinese remainder
+theorem gives the two progressions. Only primes of \(v\) distinguish
+them, and none divides \(D\). At such a prime only \(s_p+J\)
+is divisible by \(p\) among the two lists through \(H\).
+This proves the assertions about the fixed parts in
+\eqref{center} and \eqref{side}.
+
+For example, take \(a=12,\ v=29,\ H=J=5\) and suppose \(D=6\).
+Use \(7\) at \(2\), \(1\) at \(3\) and \(5\), and \(0\) at
+the other primes through \(20\). At \(29\) use \(24\) on one
+side and \(0\) on the other. The parts supported on \(W\) are
+\begin{center}
+   \includegraphics[width=.91\linewidth]{diagram.pdf}
+\end{center}
+At depth one the representative \(7\) gives \(7+1=8\),
+twice the factor \(\gcd(12,5-1)=4\) forced by divisibility at
+depth five. We must allow for such extra powers in \eqref{boundm}.
+
+\subsection{Extra powers and the tail}
+
+For either progression write \(g_j\) for the gcd at depth \(j\)
+with \(W\). Consider any \(j\ne J\), even beyond \(H\).
+The primes where the representative is chosen by rule~3
+together contribute a divisor of \(j(j+1)\). On the second
+progression we may include the primes of \(v\) in this group.
+
+For the remaining primes let \(p^e\) be the power prescribed at
+depth \(J\). Up to exponent \(e\) the contribution divides
+\(|J-j|\), since \(p^e\mid s_p+J\) on the first progression,
+and likewise on the second for the relevant primes. A higher power
+requires
+\[
+             p^{e+1}\le s_p+j<2p^e+j,\qquad (p-2)p^e<j .
+\]
+For \(p\ge3\) this implies \(p^2<3j\). Each such prime, and
+also \(2\), contributes an extra factor at most \(2+j\) beyond
+\(p^e\). The same bounds hold with \(s'_p\) in place of \(s_p\).
+They remain valid when the valuation is capped at its exponent in \(W\).
+
+Through \(H\), only primes of \(a\) enter this calculation
+away from \(J\), giving \eqref{boundm}. Beyond \(H\), the
+contribution up to the prescribed exponents still divides
+\(|J-j|\) even when primes of \(v\) occur. Thus \(g_j\le jU(j)\)
+for \(j>H\), independently of \(v\). This last observation lets
+us choose \(H\) before we have found the product to insert.
+
+\subsection{Bounding the difference}
+
+Apply \lem{sieve} separately on the two progressions. The
+prescribed valuations make the cofactors through \(H\) coprime
+to \(W\). In \eqref{side} every divisor of \(u_j\) or \(u'_j\)
+has at most \(R(H)\) prime factors, all exceeding \(X^{\rho_H}\).
+As there are only finitely many \(c<a_0\), for all sufficiently
+large \(X\) none of them can contribute to \eqref{variable}
+with \(w>1\). Equations \eqref{variable} and \eqref{complement}
+give
+\[
+ |\Delta_j|\le M\,\frac{m_j}{a_0}\bigl(\tau(u_j)+\tau(u'_j)\bigr).
+\]
+In particular \(\Delta_j=0\) if \(m_j<a_0\). For the mean,
+\eqref{boundm} and \lem{sieve}(iii) give
+\[
+         \E|\Delta_j|\ll M\,\frac a{a_0}\,U(j)(j+1)^C
+                     \ll M\,\frac a{a_0}\,2^{j/4}
+               \qquad(1\le j\le H,\ j\ne J).
+\]
+For \(j>H\) the last estimate holds by the bound for both full
+divisor counts, since \(a/a_0\ge1\). Sum the resulting geometric
+series, whose ratio is at most \(2^{-3/4}\), to obtain
+\eqref{cost}. This proves \lem{pair}. No independence between
+positions was used. \hfill\(\square\)
+
+\section{Forcing a change near the beginning}\label{first}
+
+We have found arbitrarily large exponents \(a_0 u\) in \(A\)
+with \(\Omega(u)\) bounded, but that bound may still depend on
+the putative rational sum. Our next step makes the bound absolute
+at the expense of allowing a multiplier a little larger than \(a_0\).
+
+\begin{lemma}\label{firstchange}
+There are absolute positive integers \(K,B_0\) with the following
+property. We can fix \(J>K,\ H=J\) and \(v\) in \lem{pair},
+with \(a=a_0\), so that for every sufficiently large \(X\),
+\begin{equation}\label{prob}
+          \Prob\bigl(\Delta_j\ne0\text{ for some }1\le j\le K\bigr)
+                      \ge 1/2 .
+\end{equation}
+At these depths \(m_j\le B_0a_0\). Consequently some
+\(c\le B_0a_0\) belongs to \(\Cset_{R(K)}\).
+\end{lemma}
+
+We want \(b^{-J}\Delta_J\) to be small enough to stay below
+one and large enough to dominate the errors beyond \(K\).
+Inserting many selected divisors gives a lower bound at \(J\),
+as in Hong \cite[\S4]{Hong}. But the sieve leaves a cofactor
+\(u\) in \(a_0vu\), and products of its primes with parts of
+\(v\) could create many more selected divisors. To control this
+increase we first choose how many prime factors to allow in \(v\).
+We then choose \(J\) to fit the resulting count.
+
+\subsection{Allowing room for the cofactor}
+
+We adapt the growth argument of \cite[Lemma~6]{Variation}.
+Here the sieve allows at most \(R_0\) prime factors in the
+cofactor, however large \(J\) is. We therefore need to control
+the increase in a maximum when its argument grows by just
+the fixed amount \(R_0\). Put
+\[
+ P(v)=\sum_{\substack{w\mid v\\w>1}} f(a_0 w),\qquad
+ V(t)=\lim_{z\to\infty}\ \max_{\substack{v>1,\ P^-(v)>z\\\Omega(v)\le t}}P(v)
+       \quad(t\ge1).
+\]
+For fixed \(t\) the maximum is a nonincreasing integer as \(z\)
+increases, bounded between \(0\) and \(M2^t\). It stabilizes, so
+we can attain \(V(t)\) above any sufficiently large prime cutoff.
+
+Also \(V(t)\) tends to infinity. Indeed, let \(a_0\in\Cset_{t_0}\).
+For any \(s\) we can find \(s\) pairwise coprime \(w_i>1\)
+with \(a_0w_i\in A\), \(\Omega(w_i)\le t_0\), all of whose primes
+exceed any prescribed cutoff. At each step raise the cutoff above
+all previous primes. Their product gives \(V(st_0)\ge s\), and
+\(V\) is nondecreasing.
+
+For arbitrarily large \(t\) we have
+\begin{equation}\label{growth}
+                      V(t+R_0)\le 2^{2R_0}V(t).
+\end{equation}
+Otherwise iteration from a sufficiently large \(t\) with \(V(t)>0\)
+would eventually violate \(V(t+nR_0)\le M2^{t+nR_0}\).
+We can absorb the entire factor \(2^{2R_0}\) by moving the chosen
+position a fixed number of places to the right.
+
+\subsection{Choosing the depth}
+
+We will leave \(k\) places to absorb the possible increase and
+another \(k\) to keep the error small compared with \(b^{-k}\).
+Choose an absolute integer \(k\) so large that, with \(C\)
+from \eqref{cost},
+\[
+             2^{2R_0+1-k}<1/4,\qquad C\,2^{-k/2}<1/8 .
+\]
+Set \(K=2k\) and \(B_0=\max_{1\le j\le K}U(j)\). Take \(t\)
+satisfying \eqref{growth} with \(V(t)>4M2^{R_0} b^K\). Put
+\[
+                  J=\lfloor\log_b V(t)\rfloor+k,\qquad H=J .
+\]
+In particular \(J>K\). The unshifted logarithm would put the
+contribution of \(V(t)\) between \(1\) and \(b\). The extra
+\(k\) places put it between \(b^{-k}\) and \(b^{1-k}\).
+
+Choose \(v\) attaining \(V(t)\) with \(\Omega(v)\le t\).
+Require its primes to exceed the thresholds in \lem{pair}, the
+stabilization thresholds for \(V(t)\) and \(V(t+R_0)\), and the
+cutoff excluding all multipliers \(c<a_0\) with at most \(t+R_0\)
+new prime factors. This is possible because the number of imposed
+thresholds is finite. Now let \(X\) tend to infinity with \(v\)
+and both progressions fixed.
+
+At depth \(J\), divisors of \(a_0\) alone cancel. Every contributing
+divisor with a factor from \(vu\) or \(u'\) must have multiplier
+exactly \(a_0\), since every proper divisor of \(a_0\) is smaller.
+For large \(X\), \eqref{center} therefore gives
+\[
+       \Delta_J=P(vu)-P(u'),\qquad
+       V(t)-M2^{R_0}\le\Delta_J\le V(t+R_0).
+\]
+The lower bound uses nonnegativity and \(v\mid vu\).
+By \eqref{growth} and the choice of \(k\),
+\begin{equation}\label{window}
+       \tfrac34 b^{-k}\ \le\ b^{-J}\Delta_J
+                 <2^{2R_0} b^{1-k}<\tfrac14 .
+\end{equation}
+
+For all other depths beyond \(K\), \eqref{cost} gives
+\[
+ \E\sum_{\substack{j>K\\j\ne J}}b^{-j}|\Delta_j|
+       \le C M\,2^{k/2}b^{-2k-1}
+       \le C\,2^{-k/2} b^{-k}<\tfrac18 b^{-k},
+\]
+since \(M\le b\). With probability at least \(1/2\) the sum on
+the left before averaging is less than \(b^{-k}/4\). For any such
+pair, if all counts through \(K\) agreed, \eqref{window} would give
+\(0<T(y)-T(y')<1\), contrary to \eqref{period}. This proves
+\eqref{prob}.
+
+For \(j\le K\), \eqref{boundm} gives \(m_j\le B_0a_0\).
+A difference at \(j\) requires a divisor \(cw\in A\) with
+\(c\mid m_j\) and \(w>1\) dividing \(u_j\) or \(u'_j\).
+Here \(\Omega(w)\le R(K)\) and \(P^-(w)>X^{\rho_K}\). Some
+\(c\) recurs for arbitrarily large \(X\), as required for
+\lem{firstchange}. \hfill\(\square\)
+
+\section{A bounded change at any depth}\label{second}
+
+By \lem{firstchange} we can fix \(c\le B_0a_0\) and find
+\(cw\in A\) with \(\Omega(w)\le R(K)\) and \(P^-(w)\) as large
+as we please. We can now insert a fixed number of these products
+and bound the change at the prescribed depth by an absolute
+constant times \(M\).
+
+\subsection{Choosing the repeated terms}
+
+When \(M=1\), it suffices to choose more products than the number
+of divisors that can contribute on the other side. With repetitions
+there is a potential loss. A single divisor on the other side
+could count \(M\) times. Inserting \(M\) times as many products
+would make the number of possible divisors exponential in \(M\).
+We avoid that loss by using the largest multiplicity available
+arbitrarily far out.
+
+\begin{lemma}\label{bounded}
+There are an absolute constant \(B_1\) and a multiplier \(a\)
+with \(a_0\le a\le B_0a_0\) such that for any fixed \(1\le J\le H\)
+we can choose \(v\) in \lem{pair} so that every sampled pair
+for sufficiently large \(X\) satisfies
+\[
+                             1\le\Delta_J\le B_1 M .
+\]
+\end{lemma}
+\begin{proof}
+Put \(R=R(K)\) and let \(m\) be the largest positive integer for
+which some \(a\le B_0a_0\) has
+\[
+            f(aw)=m,\qquad w>1,\qquad \Omega(w)\le R
+\]
+with \(P^-(w)\) arbitrarily large. Such an integer exists by
+\lem{firstchange} and finiteness of the possible multiplicities.
+Fix a corresponding \(a\). Then \(a\ge a_0\). Above one prime
+cutoff, for every \(c\le B_0a_0\) and every \(w>1\) with
+\(\Omega(w)\le R\), we have \(f(cw)\le m\). Indeed there are
+only finitely many \(c\) and forbidden multiplicities. Any failure above arbitrarily
+large cutoffs would contradict the maximality of \(m\).
+
+Take \(s=B_0 2^{R_0}+1\) pairwise coprime such \(w_i\) with
+\(f(aw_i)=m\). Use \(v=w_1\cdots w_s\) in \lem{pair}. Choose
+the primes large enough also to exclude all multipliers below
+\(a_0\) with up to \(sR+R_0\) new prime factors. This fixes \(v\)
+before \(X\) tends to infinity.
+
+Subtract the common contribution \(F(a)\) at depth \(J\).
+On the side \(y'+J=au'\), at most \(a/a_0\le B_0\) divisors of
+\(a\) can contribute with a divisor of \(u'\) greater than one.
+As \(\Omega(u')\le R_0\le R\), each term counts at most \(m\)
+times. Hence
+\[
+              F(au')-F(a)\le B_0 2^{R_0}m=(s-1)m .
+\]
+On the side \(y+J=avu\), the distinct \(aw_i\) alone contribute
+\(sm\) in addition to \(F(a)\). This gives \(\Delta_J\ge m\).
+For the upper bound, count all eligible divisors on this side,
+using \(\Omega(vu)\le sR+R_0\) and the original limit of \(M\)
+copies. We get
+\[
+           \Delta_J\le F(avu)-F(a)\le B_0 2^{sR+R_0} M .
+\]
+The coefficient of \(M\) is the required \(B_1\).
+\end{proof}
+
+\subsection{Bounding the base}
+
+\begin{proof}[Proof of \thm{main}]
+Take \(H=J=1\) in \lem{bounded}. The first position changes
+\(T(y)-T(y')\) by an amount between \(1/b\) and \(B_1M/b\).
+By \eqref{cost} with \(n=1\),
+\[
+               \E\sum_{j>1} b^{-j}|\Delta_j|
+                      \le C B_0\,2^{1/4} M/b^2 .
+\]
+Choose \(B\ge1\) so large that \(B_1/B<1/4\) and
+\(C B_0 2^{1/4}/B<1/4\). If \(b>BM\), some pair has the
+displayed tail less than \(1/(4b)\). Hence
+\[
+              0<\frac{3}{4b}<T(y)-T(y')<\frac14+\frac1{4b}<1 .
+\]
+This contradicts \eqref{period}.
+\end{proof}
+
+\subsection{Bounding the least multiplier}
+
+At small bases the second term need not be small compared with
+the first. We can still rule out a large value of \(a_0\). It
+would make every other count in a long fixed interval agree,
+allowing us to place the change far enough along for its upper
+bound to fall below one.
+
+\begin{lemma}\label{small}
+There is an absolute constant \(A_0\) such that \(a_0\le A_0\).
+\end{lemma}
+\begin{proof}
+Fix \(J\) so large that \(B_1 2^{1-J}<1/4\).
+Next fix \(H>J\) so large that \(C B_0 2^{J-3H/4}<1/4\).
+Use \lem{bounded} with these choices. Since \(M\le b\),
+\[
+                 b^{-J}\le b^{-J}\Delta_J
+                      \le B_1 b^{1-J}<1/4.
+\]
+By \eqref{cost} again,
+\[
+       b^J\,\E\sum_{j>H} b^{-j}|\Delta_j|
+              \le C B_0\,2^{H/4} b^{J-H}<1/4 .
+\]
+If \(a_0>A_0:=\max_{1\le j\le H,\ j\ne J}|J-j|U(j)\), then
+\eqref{boundm} gives \(m_j<a_0\) throughout this range. So
+\(\Delta_j=0\) there for all sufficiently large \(X\). Choosing
+a pair with tail less than \(b^{-J}/4\) once more contradicts
+\eqref{period}.
+\end{proof}
+
+\section{How many exponents must have few prime factors?}\label{many}
+
+The first comparison succeeds on at least half the pairs at
+every sufficiently large scale. We now use this frequency.
+The extraction of disjoint sets of primes follows
+Hong \cite[Lemma~4]{Hong} and \cite[Lemma~5]{Patterns}. The
+bounds for the small multiplier and the number of prime factors
+in those arguments could depend on the rational sum. Here we
+can fix both in advance.
+
+\begin{proposition}\label{mass}
+There are an absolute positive integer \(A_*\) and absolute
+constants \(\eta,\kappa,C_*>0\) with the following property. Suppose that \(S\) in
+\sect{setup} is rational, \(A\) is infinite and \(1\le M\le b\).
+For sufficiently large \(X\) put
+\[
+ \mathcal B_X=\{d\in A:d\le3X,\ d=cw,\ c\le A_*,\
+                    w>1\text{ squarefree},\ P^-(w)>X^\eta\}.
+\]
+Then
+\begin{equation}\label{recip}
+            \sum_{d\in\mathcal B_X}\frac1d
+                  \ge\exp\bigl(-C_*(\log\log X)^2\bigr).
+\end{equation}
+At least \(\kappa X^\eta\) members may be chosen with the same
+\(c\) and pairwise coprime \(w\)'s. This \(c\) may depend on \(X\),
+and the threshold for \(X\) may depend on the sum.
+\end{proposition}
+
+\begin{proof}
+Return to the progressions fixed in \lem{firstchange}. Set
+\(A_*=B_0 A_0\) and \(\eta=\rho_K\).
+By \lem{small}, \(m_j\le A_*\) for all \(j\le K\).
+With probability at least \(1/2\), some \(cw\in A\) occurs
+as in the last paragraph of \sect{first}, with \(w>1\)
+dividing one of the two cofactors at such a depth.
+
+For \(p\nmid W\), the event \(p^2\mid y+j\) imposes a single
+residue class on \(z\) modulo \(p^2\). Each of the cofactors
+through depth \(K\) is coprime to \(W\), and its primes exceed
+\(X^\eta\). Thus \lem{sieve}(ii) bounds the probability of any
+square factor on either side by
+\[
+       \ll K\sum_{X^\eta<p\le\sqrt{3X}} (p^{-2}+X^{-2/3})=o(1).
+\]
+With probability at least \(1/3\) we therefore obtain a divisor
+in \(\mathcal B_X\).
+
+On at least one side, a proportion at least \(1/6\) of the sample
+has such a divisor at one of the first \(K\) positions. Each
+\(d\in\mathcal B_X\) can account for at most \(3KX/d\) locations,
+by counting multiples through \(3X\). Hence
+\[
+        3KX\sum_{d\in\mathcal B_X}1/d
+               \ge\frac{X}{24W}\exp\bigl(-C(\log\log X)^2\bigr).
+\]
+Since \(W\) is fixed, \eqref{recip} follows with \(C_*=C+1\)
+by increasing the threshold for \(X\).
+
+For the last assertion, the probability that any of \(L\) forbidden
+primes occurs in the cofactors through \(K\) is
+\(O(KL(X^{-\eta}+X^{-2/3}))\), again by \lem{sieve}(ii).
+This is less than \(1/3\) for \(L\le c_1 X^\eta\) with a sufficiently
+small absolute \(c_1>0\). After each choice of \(cw\), forbid the
+at most \(R(K)\) primes in \(w\) for all subsequent choices.
+This gives at least \(c_1 X^\eta/R(K)\) choices before exhausting
+the allowance. Retain the most frequent of the at most \(A_*\)
+multipliers.
+\end{proof}
+
+\subsection{One multiplier and one number of primes}
+
+\begin{proof}[Proof of \thm{layer}]
+In \propref{mass} each \(d=cw\in\mathcal B_X\) exceeds \(X^\eta\).
+For large \(X\), \(w\le3X\le X^2\), so \(1\le\Omega(w)\le
+\lceil 2/\eta\rceil=R(K)\). Set
+\[
+        r=R(K)+\lfloor\log_2 A_*\rfloor,\qquad \beta=\eta/2 .
+\]
+Group the exponents by the pair \((c,h)\), where \(h=\Omega(w)\),
+using one factorization for each \(d\). There are at most
+\(A_*R(K)\) pairs and \(\Omega(c)+h\le r\).
+
+Split each group into intervals \((x/2,x]\) with \(x=3X/2^i\),
+\(i\ge0\), stopping when \(x/2\le X^\eta\). There are
+\(O(\log X)\) intervals. By \eqref{recip} some group in some
+interval has reciprocal sum
+\[
+             \gg \frac{\exp(-C_*(\log\log X)^2)}{\log X}.
+\]
+Each term is at most \(2/x\). Since \(X^\eta<x\le3X\), we have
+\(\log\log X=\log\log x+O_\eta(1)\). Thus the interval contains
+at least \(x\exp(-C(\log\log x)^2)\) members of that group
+for an absolute \(C\). Their factors \(w\) are squarefree with
+all primes above \(X^\eta\ge x^\beta\).
+
+The intervals obtained this way have unbounded upper endpoints.
+One of the finitely many pairs \((c,h)\) occurs for arbitrarily
+large endpoints. This proves the theorem.
+\end{proof}
+
+\subsection{Exponents covered by multiples}\label{covers}
+
+For a single large integer \(q\), the restriction \(A\subseteq q\N\)
+lets us use the larger base \(b^q\) in \thm{main}. We can also allow
+infinitely many different divisors with no common factor.
+
+\begin{corollary}\label{multiples}
+Let \(\mathcal H\) be a set of integers greater than \(A_*\) with
+\[
+             \#\{q\in\mathcal H:q\le y\}=O(y^{1-\delta})
+\]
+for some \(\delta>0\). Suppose that every sufficiently large
+member of an infinite set \(A\subseteq\N\) is divisible by at
+least one member of \(\mathcal H\). For every integer \(b\ge2\)
+and every choice of integers \(1\le f(d)\le b\) for \(d\in A\),
+\[
+                        \sum_{d\in A}\frac{f(d)}{b^d-1}\notin\Q .
+\]
+\end{corollary}
+\begin{proof}
+Assume rationality and take the intervals given by \thm{layer}.
+For large \(x\), each of the indicated exponents \(d=c p_1\cdots p_h\)
+has a divisor \(q\in\mathcal H\). Since \(q>A_*\ge c\), it must
+contain at least one of the primes \(p_i\). Hence \(q>x^\beta\).
+
+Counting all multiples of these divisors up to \(x\), even with
+overlaps, gives at most
+\[
+  x\sum_{\substack{q\in\mathcal H\\q>x^\beta}}\frac1q
+    \ll x\sum_{i\ge0}(2^i x^\beta)^{-\delta}
+    \ll x^{1-\beta\delta}.
+\]
+Here we grouped the divisors in intervals
+\((2^i x^\beta,2^{i+1}x^\beta]\). This contradicts \thm{layer}
+since \((\log\log x)^2=o(\log x)\).
+\end{proof}
+
+Take \(\mathcal H=\{n^2+1:n\ge n_0\}\) with \(n_0^2+1>A_*\).
+Its counting function is \(O(\sqrt y)\). The allowed exponents
+include every multiple of \(n_0^2+1\), yet no prime divides them
+all. Indeed, for any prime \(p\), take \(n\ge n_0\) divisible by
+\(p\). Then \(n^2+1\equiv1\pmod p\).
+
+For a finite list of divisors the smaller threshold \(A_0\)
+of \lem{small} suffices. If the sum were rational, the definition
+of \(a_0\) would give \(a_0u\in A\) with \(u>1\) and \(P^-(u)\)
+larger than every list member and every exceptional
+exponent. A list member dividing \(a_0u\) would then divide
+\(a_0\le A_0\), an impossibility.
+
+\section{How many copies are needed?}\label{copies}
+
+Let \(m(b)\) be the least number of copies of each term one must
+allow to make \emph{some} rational sum using infinitely many terms.
+We have
+\[
+                              b/B\le m(b)\le b .
+\]
+The lower bound is \thm{main}. For the upper bound, put
+\(w_d=1/(b^d-1)\). With \(b\) copies, the tail after \(d\) satisfies
+\[
+                L_d=b\sum_{j>d}w_j>
+                   \frac{b^{1-d}}{b-1}\ge w_d .
+\]
+Thus the intervals \([iw_d,iw_d+L_d]\) for \(0\le i\le b\)
+cover \([0,bw_d+L_d]\). Starting with any target in
+\([0,b\sum_{j\ge1}w_j]\), choose the number of copies at each
+step so that the remainder lies in \([0,L_d]\). Since \(L_d\to0\), the remainders tend to zero.
+This is the classical interval argument of Kakeya
+\cite[p.~251]{Kakeya}. The target \(1/b\) needs infinitely many
+terms, since each finite sum has denominator coprime to \(b\).
+
+With just \(b-1\) copies the situation changes. Since
+\(w_{d+j}<b^{-j}w_d\) for every \(j\ge1\),
+\[
+                    (b-1)\sum_{j\ge1}w_{d+j}<w_d.
+\]
+At the first differing exponent, one extra copy outweighs
+every possible later change. Representations are then unique.
+Is \(m(b)=b\) for every \(b\)? For \(b=2\) this asks exactly
+whether Erd\H{o}s Problem~257 has an affirmative answer.
+
+\appendix
+\section{Proof of the sampling lemma}\label{app}
+
+Here we prove \lem{sieve}. All the congruences within a sample
+involve the same variable \(z\). We will compare their joint
+effect with a model in which the residues at distinct primes are
+independent. A truncation at each range of primes makes that
+comparison accurate even relative to the small surviving fraction.
+
+\subsection{Which residues to exclude}
+
+Write \(L=\lceil100\log\log X\rceil\) and \(Z_k=X^{\rho_k}\)
+for \(1\le k\le L\). Take \(X\) large enough that \(L\ge H\).
+For \(k<L\), range \(k\) consists of the primes
+\(Z_{k+1}<p\le Z_k\), and range \(L\) consists of \(p\le Z_L\).
+Omit all primes of \(W\).
+
+At \(p\) in range \(k\), forbid the classes of \(z\bmod p\)
+for which \(p\mid s+Wz+i\) for any of the offsets
+\[
+                   i=J\quad\text{or}\quad
+                   1\le i\le\min(k,\lfloor p/4\rfloor).
+\]
+The number \(r_p\) of distinct classes satisfies
+\(r_p\le\min(2k,p/2)\), since \(p>4H\ge4\). Repeated offsets
+or coincident classes only help. In particular at depth \(j\le L\)
+all prime factors of \(y+j\) outside \(W\) are at most \(4j\)
+or exceed \(Z_j\). At \(J\) they all exceed \(Z_1\). Through
+\(H\) all primes at most \(4j\) divide \(W\), and \((u_j,W)=1\).
+Since \(u_j\le3X\), this proves (i) on the surviving set.
+
+For each range define
+\[
+               \mu_k=\sum_p r_p/p,\qquad
+               V_k=\prod_p(1-r_p/p),\qquad V=\prod_{k=1}^L V_k .
+\]
+We have \(V_k\ge\exp(-2\mu_k)\). To bound the sums, note that
+for \(x\ge2\)
+\[
+             \sum_{p\le x}\frac{\log p}{p}\le 2\log x,\qquad
+             \sum_{p\le x}\frac1p\le e\log(1+\log x).
+\]
+The first bound follows by counting multiples of \(p\) in
+\(\lfloor x\rfloor!\), using \(\lfloor x/p\rfloor\ge x/(2p)\).
+For the second, put \(\sigma=1+1/\log x\). Then
+\(1/p\le e p^{-\sigma}\) for \(p\le x\), and the Euler product
+gives \(\sum_p p^{-\sigma}\le\log\zeta(\sigma)
+\le\log(1+\log x)\) by integral comparison.
+Thus \(\mu_k\le16k\) for \(k<L\), using
+\(\log Z_k/\log Z_{k+1}<4\), and \(\mu_L\le2L^2\) for large \(X\).
+In particular \(V\ge\exp(-O(L^2))=X^{-o(1)}\).
+
+\subsection{Survival and residue classes}
+
+Let \(I_k\) indicate avoidance of all forbidden classes in range
+\(k\). Truncate inclusion--exclusion there at the even order
+\[
+     l_k=1000(k+1)\quad(k<L),\qquad l_L=1000(L+1)^2 .
+\]
+Call the resulting upper bound \(U_k\) and its last term \(G_k\).
+The preceding odd truncation gives \(0\le U_k-I_k\le G_k\).
+Under independent uniform residues at the primes, denoting
+expectation by \(\E_0\), we have \(\E_0 I_k=V_k\) and
+\[
+         \E_0G_k\le \mu_k^{l_k}/l_k!
+           \le(e\mu_k/l_k)^{l_k}\le 2^{-k-6} V_k .
+\]
+For the last inequality use \(e\mu_k/l_k<1/16\) and
+\(V_k\ge\exp(-2\mu_k)\).
+
+The product of the \(U_k\) is an upper bound for \(\prod I_k\).
+Subtracting \(\sum_k G_k\prod_{i\ne k}U_i\) gives a lower
+bound, by telescoping the difference of the products. Independence
+across ranges and \(\sum_{k\ge1}2^{-k-6}=1/64\) put the two
+model means between \(0.9V\) and \(2V\).
+
+Expand each product into individual residue conditions. Each
+condition specifies one class modulo a product of distinct primes.
+Its probability in the interval of \(z\)'s differs from its model
+probability by \(O(W/X)\). Counting terms with multiplicity,
+the number required for either bound is at most
+\[
+     (L+1)\prod_{k=1}^L(1+2kZ_k)^{l_k}\le X^{1/16+o(1)} .
+\]
+Indeed \(\sum_k l_k\rho_k\le
+1000\cdot 2^{-22}\bigl(\sum_{k\ge1}(k+1)^{-2}+1\bigr)<1/16\),
+and the other factors have logarithm \(O(L^2\log(2L))\).
+As \(W\) is fixed, the total error is \(O(W X^{-15/16+o(1)})=o(V)\).
+At least \(V/2\) of the progression survives, giving the asserted
+sample size.
+
+For the numerator in (ii), drop all restrictions at primes dividing
+\(d\), then impose \(z\equiv h\bmod d\). Dropping restrictions
+increases \(V\) by a factor at most \(2^{\omega(d)}\). The estimates
+for the upper truncation still hold with these primes omitted.
+The extra congruence multiplies each model probability by \(1/d\)
+by the Chinese remainder theorem, without increasing the number
+of terms. Dividing by the survival probability gives (ii),
+since the accumulated error divided by \(V/2\) is at most
+\(X^{-2/3}\) for all sufficiently large \(X\).
+
+\subsection{Counting divisors after conditioning}
+
+For \(j\le X\) the expression
+\[
+                      u_j=(s+j)/g_j+(W/g_j)z
+\]
+has coprime coefficients. Thus \(d\mid u_j\) is either impossible
+or imposes one class modulo \(d\). Pair the divisors of \(u_j\)
+and use (ii) for \(d\le\sqrt{3X}\). The additive errors total
+\(O(X^{-1/6})\). Without any prime restrictions the main term is
+\[
+                  \ll\sum_{d\le\sqrt{3X}}\frac{\tau(d)}d
+                  \ll (1+\log X)^2 .
+\]
+For \(j\le L\), instead bound the main term by a constant times
+the product of \(1+2/(p-1)\) over the eligible primes through
+\(3X\), by summing \(2^{\omega(d)}/d\) over their powers.
+
+Outside \(W\), the primes at most \(4j\) cost a factor at most
+\((4j)^2\), by \(1+2/(p-1)\le(1-1/p)^{-2}\) and telescoping
+over all integers from \(2\) to \(4j\). The primes above \(Z_j\)
+cost at most a power of \(j+1\). Indeed
+\(\sum_{u<p\le u^2}1/p\le4\) for \(u\ge2\) by the factorial
+estimate above. Starting at \(Z_j\), at most
+\(O(1+\log(1/\rho_j))=O(\log(j+1))\) successive squarings reach
+\(3X\), and \(\log(1+2/(p-1))\le4/p\).
+Through depth \(H\) no prime of \(W\) can divide \(u_j\).
+This proves the first bound in (iii).
+
+For \(H<j\le L\), any prime of \(W\) dividing \(u_j\) must
+divide \(g_j\), so these primes cost at most
+\(3^{\omega(g_j)}\le\tau(g_j)^2\). Multiplying also by
+\(\tau(g_j)\) to bound \(\tau(y+j)\), we obtain
+\[
+ \E\tau(y+j)\ll
+ \begin{cases}
+   (1+j)^C\tau(g_j)^3 & (H<j\le L),\\
+   (1+\log X)^2\tau(g_j) & (L<j\le X).
+ \end{cases}
+\]
+Now \(\tau(g_j)\le g_j\le jU(j)=\exp(o(j))\) under the tail
+hypothesis of (iii), and \((1+\log X)^2\ll e^{j/50}\) for \(j>L\).
+Both bounds are \(O(2^{j/4})\) with absolute constants. For
+\(j>X\) use \(\tau(y+j)\le 3j\). This completes the proof
+of \lem{sieve}. \hfill\(\square\)
+
+\section*{Verification}
+An independent AI audit on 31 December 2026 checked the proofs
+and exposition of the 13-page draft and reproduced its finite
+calculations. The audit also supplied the refinements of
+\thm{layer} and \hyperref[multiples]{Corollary~\ref*{multiples}}
+proved here. The revised proofs have not had a second independent review.
+
+Run \mbox{\texttt{python3 -IB verify.py}} in the accompanying
+\texttt{checks/} directory.
+The program checks the example in \sect{pairsec}, the fixed factors
+in \(10{,}368\) pairs of progressions, and finite instances of
+\eqref{tails}, \eqref{variable} and the multiplicity comparison.
+It also tests the grouping and divisor bounds of \sect{many} and
+both inclusion--exclusion bounds for two ranges of primes over a
+complete period. The proofs are independent of these calculations.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+\bibitem{Cook} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems},
+30 September 2026.
+
+\bibitem{Davis} C.~Davis, research session with Codex,
+\emph{A fixed prime-tuple distribution hypothesis would refute
+Erd\H{o}s 257}, 11 December 2026, \texttt{prime-tuples.md} in the
+\href{https://github.com/1337isnot1337/solved-conjectures}{research repository}.
+For the statement and attribution see
+\href{https://hexagonmath.org/pdf/2612.04466v1\#page=18}{Hong,
+\S9, p.~18} \cite{UHL}.
+
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+
+\bibitem{E68} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1969-09.pdf}{On the irrationality of certain series},
+\emph{Math. Student} \textbf{36} (1968), 222--226.
+
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+
+\bibitem{EG} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique \textbf{28} (1980).
+
+\bibitem{UHL} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04466v1}{Erd\H{o}s Problem 257 fails under a uniform Hardy--Littlewood conjecture: Almost all surviving rationals are subsums},
+Hexagon 2612.04466v1, 2026.
+
+\bibitem{Hong} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.08114v1}{Erd\H{o}s Problem 257: Growing prime-factor bounds with a small radix},
+Hexagon 2612.08114v1, 2026.
+
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+
+\bibitem{Variation} twinheterodox,
+\href{https://hexagonmath.org/2612.03007v1}{Variation of the coefficients of a rational Lambert sum},
+Hexagon 2612.03007v1, 2026.
+
+\bibitem{Patterns} twinheterodox,
+\href{https://hexagonmath.org/2612.09401v1}{Prime patterns in rational Lambert sums},
+Hexagon 2612.09401v1, 2026.
+\end{thebibliography}
+\end{document}

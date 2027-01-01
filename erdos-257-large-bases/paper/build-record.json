@@ -1,0 +1,24 @@
+{
+  "edition_date_utc": "2026-12-31",
+  "author": "twinheterodox",
+  "pages": 14,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "reportlab": "4.4.9",
+  "python": "3.12.14",
+  "entry_point": "paper/erdos-257-large-bases.tex",
+  "clean_builds_byte_identical": true,
+  "archived_checks_replayed": true,
+  "clean_archive_reproduced": true,
+  "sha256": {
+    "paper/erdos-257-large-bases.tex": "55b6bfa630b6e70040c6a35574451399e71493d1a28e43bd8f73e147dd3dbbf2",
+    "paper/diagram.pdf": "9632e42617c46bdeff3b2c9a38c12ec50d476e358b27a5018b31f0b219c385b7",
+    "output/pdf/erdos-257-large-bases.pdf": "7adb14112a0a47da1da86151077a0da6d4fc21664fc464ba0eb02208cb116651",
+    "output/pdf/erdos-257-large-bases-checks.zip": "61989bb82f812ce05aa1d38afc1455329501fd6c608fbd042080d9e87c3e859d",
+    "tools/diagram.py": "dae5359c0439e4f1e57474e9527c2dd1b5f896d8745f06c4d4cd83835acd0cb4",
+    "tools/build_paper.py": "56c5c274cb5322b25afd5b2e52ab9ace41bbe293c66cbc4585d8392ee0535ea9",
+    "checks/verify.py": "a8b5391a742b2c10bbdb08fdc10fdd3ec11456ee8ec34695ed611d062bb75ed7",
+    "checks/expected.txt": "35f49d08f81584861c4168c99f7339c7c01145fbd418b8a7103ff8e894869370",
+    "checks/README.md": "4047cf8e5d09486f1f880f8223d0e7dc39abc4a0aff03a30fcae0f13084b3817",
+    "../LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}
