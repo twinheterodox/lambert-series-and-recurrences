@@ -1179,7 +1179,7 @@ One AI reviewer checked the mathematics and exposition of both
 the 14-page draft and the 15-page revision, proposed strengthenings
 and independently reproduced the finite calculations. The reviewer
 supplied the result in \hyperref[further]{Appendix~\ref*{further}}
-during the second review. The proofs have not been formally verified.
+during the second review.
 
 Run \texttt{python3 -IB verify.py} in the accompanying \texttt{checks/}
 directory. For \(2\le b\le10\) and \(1\le m\le4\), the program
@@ -1211,6 +1211,27 @@ cancellation on \(110\) ordered pairs of primes. It compares
 integer bounds. These cover \(m=1,2,3,4,5,8,13,32,101\) at bases
 \(97,128,211,257,512\) through position \(1{,}200\).
 The proofs do not rely on these computations.
+
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2872ffb951ef2f3e38b7309e5cc67620f7092ec5/lambert-sum-multiplicities/lean/README.md}{Lean formalization} proves convergence, strict
+tail dominance and uniqueness as stated. It also proves that for
+\(b\ge4\) none of the \(b-1\) missing values in \thm{exists}
+can be represented with at most \(b-1\) copies of each term,
+even by a finite sum.
+
+Lean gives a conditional reduction of both grids in \thm{exists},
+the bound \(b-C\le m(b)\le b-1\) in \thm{cost} and the unique
+sign rule in \thm{rule} to Maynard's estimate \eqref{bvinput}.
+With this input, Lean proves \eqref{affine} through \(m+b^k\)
+for every fixed integer \(k\ge1\) and all sufficiently large
+\(b\), uniformly in \(m\).
+
+Lean proves the prime sampling bounds needed for these deductions.
+Comparator and an independent replay checked all five statements.
+The stronger progression and frequency assertions in \thm{cost},
+the explicit \(N_b\) and signed extension in \thm{rule}, the two
+corollaries, examples and Appendix~A are outside this verification.
+\clearpage
 
 \begin{thebibliography}{10}
 \small

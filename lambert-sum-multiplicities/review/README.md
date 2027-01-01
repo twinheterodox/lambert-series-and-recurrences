@@ -2,7 +2,11 @@
 
 The same AI reviewer checked the mathematics and exposition of the 14-page draft and the 15-page revision on 1 January 2027. The reviewer also proposed several of the strengthenings. The second pass found no remaining mathematical error, reproduced the PDF and verification ZIP, and checked 10,082,586 entries on the two grids of Theorem 1, including all 342 omissions. The earlier pass extended the digit comparison to 105,140 decisions. External prime estimates were accepted as inputs.
 
-During the second review the reviewer supplied the further grid theorem and its proof. The authoring agent checked this extension, included it as Proposition 9 in Appendix A and added a separate verification by prefix enumeration. The final 16-page text, including the appendix, has not received a separate referee review. No formal verification is claimed.
+During the second review the reviewer supplied the further grid theorem and its proof. The authoring agent checked this extension, included it as Proposition 9 in Appendix A and added a separate verification by prefix enumeration. The 16-page text with the appendix did not receive a separate referee review.
+
+## Lean verification
+
+The [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2872ffb951ef2f3e38b7309e5cc67620f7092ec5/lambert-sum-multiplicities/lean/README.md) proves convergence, strict tail dominance, uniqueness and the exclusion of every listed value as stated. It gives a conditional reduction of Theorem 1, the additive bound in Theorem 2, and the sign rule and uniform power windows in Theorem 8 to Maynard’s estimate in §5.1. Lean proves the required prime sampling bounds. The stronger progression and frequency conclusions, explicit cutoff, signed extension, two corollaries, examples and Appendix A remain outside the verification. The review history above concerns the earlier manuscripts.
 
 ## What changed
 

@@ -3,7 +3,7 @@
 **twinheterodox**<br>
 Prepared with Codex
 
-[Read the paper](output/pdf/lambert-sum-multiplicities.pdf) · [LaTeX source](paper/lambert-sum-multiplicities.tex) · [Verification archive](output/pdf/lambert-sum-multiplicities-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md)
+[Read the paper](output/pdf/lambert-sum-multiplicities.pdf) · [LaTeX source](paper/lambert-sum-multiplicities.tex) · [Verification archive](output/pdf/lambert-sum-multiplicities-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md) · [Lean proofs](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/2872ffb951ef2f3e38b7309e5cc67620f7092ec5/lambert-sum-multiplicities/lean/README.md)
 
 [Erdős Problem 257](https://www.erdosproblems.com/257) asks whether every infinite subsum of $\sum_{n\ge1}1/(2^n-1)$ is irrational. In [our earlier paper, Theorem 1](https://hexagonmath.org/2701.00210v1), we proved this when 2 is replaced by any sufficiently large integer $b$, even with up to $\lfloor\delta b\rfloor$ copies of each term for an absolute $\delta>0$.
 
@@ -41,7 +41,7 @@ $$
                   (b-1)\sum_{d=m+1}^{\lfloor y/2\rfloor}b^{y-2d}.
 $$
 
-For instance, when $m\ge2$, refining once more to $y=2m+3$ turns the $b-1$ isolated omissions into $b-1$ runs of $b$ consecutive missing numerators. The [appendix](output/pdf/lambert-sum-multiplicities.pdf#page=16) describes the intervening blocks by reading the first few multiplicities in base $b^2$.
+For instance, when $m\ge2$, refining once more to $y=2m+3$ turns the $b-1$ isolated omissions into $b-1$ runs of $b$ consecutive missing numerators. The [appendix](output/pdf/lambert-sum-multiplicities.pdf#page=17) describes the intervening blocks by reading the first few multiplicities in base $b^2$.
 
 ## Could another rational require fewer copies?
 
@@ -70,6 +70,14 @@ $$
 This is a guaranteed length, with the same cutoff on $b$ for all $m$. Extending the rule to all positions gives signed coefficients unbounded below at every fixed base.
 
 The paper gives no useful numerical cutoff on the base. It leaves the exact value of $m(b)$ open in general. At base two, [Erdős Problem 257](https://www.erdosproblems.com/257) asks whether $m(2)=2$.
+
+## Lean
+
+**Proved as stated.** Lean verifies convergence, strict tail dominance, uniqueness and the exclusion of all $b-1$ missing values, even for finite sums.
+
+**Conditional reduction.** With [Maynard’s prime distribution estimate](https://doi.org/10.1112/S0010437X16007296) as stated in §5.1, Lean proves both grids in Theorem 1, the additive bound $b-C\le m(b)\le b-1$ in Theorem 2 and the unique sign rule in Theorem 8. For each fixed natural $k$ the digit formula holds through $m+b^k$ for all sufficiently large $b$, uniformly in $m$. The new prime sampling bounds needed here are proved in Lean.
+
+Comparator and an independent replay checked five statements. The stronger progression and frequency assertions, the explicit cutoff and signed extension, Corollaries 4 and 5, examples and Appendix A are outside this verification.
 
 ## Reproduction
 

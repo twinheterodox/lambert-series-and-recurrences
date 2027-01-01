@@ -1,7 +1,7 @@
 {
   "edition_date_utc": "2027-01-01",
   "author": "twinheterodox",
-  "pages": 16,
+  "pages": 17,
   "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
   "reportlab": "4.4.9",
   "python": "3.12.14",
@@ -10,9 +10,9 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/lambert-sum-multiplicities.tex": "3625cc6995c4de3aac92b59ceca2be6f105957dd4bc566dbdd651f556c43b460",
+    "paper/lambert-sum-multiplicities.tex": "2088424e481337692415ef62b801e44ef36b00573edf3c04d25350a8c73205bd",
     "paper/diagram.pdf": "e875514ee5c6e4141ff5d00e175a45460baa9d42b8f1f45ea3c8d02bd95dc061",
-    "output/pdf/lambert-sum-multiplicities.pdf": "ca45454003e67b670b1a5f96ea874730be44c371b82c41cfa59b6afa61df7484",
+    "output/pdf/lambert-sum-multiplicities.pdf": "fdb4ad681de2a34761bfbf82b74e1b6f44b4c2033711490cd7d2f89071c05cf3",
     "output/pdf/lambert-sum-multiplicities-checks.zip": "4e9f76f8781512a3ca1d0a7d956f7982f9b809677521f205c10bd36db162e8ed",
     "tools/diagram.py": "e5caee2376c023d3405ebd42c2ac66beed44c72691b75d7926ddf98dbaf536d0",
     "tools/build_paper.py": "bd672f3b997b7b40392160245c5ef70037419fedded808fdbba7edd25be656ae",
