@@ -4,7 +4,7 @@ project:
   description: |-
     For every infinite set of pairwise coprime positive integers, the reciprocal Fibonacci and Lucas sums together with 1 are linearly independent over Q(√5). With weight pairs from a finite subset of Q(√5)², the combined sum belongs to Q(√5) exactly when only finitely many weight pairs are nonzero. Two choices of reciprocals have a difference in this field exactly when they disagree at finitely many indices.
 
-    For real or complex bases α of Pisot type, a Lambert sum with periodic coefficients from a fixed finite list over Q(α) belongs to Q(α) exactly when only finitely many indices carry a nonzero sequence. This gives the weighted criterion for two Lucas sequences with roots α and ±1/α. It also proves linear independence with 1 over Q(α) for four divisor series on odd indices and, separately, for the Lambert sums at distinct positive integer powers of α.
+    Let S be a set of pairwise coprime positive integers. For a real or complex base α of Pisot type, a Lambert sum indexed by S with periodic coefficients from a fixed finite list over Q(α) belongs to Q(α) exactly when only finitely many indices in S carry a nonzero sequence. This gives the weighted criterion for two Lucas sequences with roots α and ±1/α. It also proves linear independence with 1 over Q(α) for four divisor series on odd indices and, separately, for the Lambert sums at distinct positive integer powers of α.
   authors:
   - twinheterodox
   license: Apache-2.0
