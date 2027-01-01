@@ -1337,15 +1337,6 @@ On 1 January 2027 an AI reviewer audited the original 15-page
 manuscript, proposed three extensions and then checked the mathematics,
 exposition and finite calculations of the 17-page revision.
 
-The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/496563487592dea40414025df89e99fba6a638cf/normal-lambert-expansions/lean/README.md}{Lean formalization} proves the dimension,
-measure and normality claims of Theorem~1, continuum many normal
-records for \(1/2\), irrationality for normal records with ordinary
-integer-base weights, exact sparse recovery and Corollary~3.
-Comparator and an independent replay checked all six statements.
-The verification excludes the prefix, density and list bounds,
-recovery with errors, further variants, the full Theorem~11,
-the remaining parts of Proposition~12 and the examples.
-
 The archive \texttt{normal-lambert-expansions-checks.zip} includes
 the code and the expected output for the finite examples.
 The Python program \texttt{checks/verify.py} checks the prefix and gap estimates, the short relations
@@ -1357,9 +1348,18 @@ the record can be continued and to check the answer. Recovery itself
 uses only the 165 observations and the sum. All checks use integer
 or rational arithmetic. The limiting results rely on the proofs.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/496563487592dea40414025df89e99fba6a638cf/normal-lambert-expansions/lean/README.md}{Lean formalization} proves the dimension,
+measure and normality claims of Theorem~1, continuum many normal records
+for \(1/2\), irrationality for normal records with ordinary integer-base
+weights, exact sparse recovery and Corollary~3. Comparator and an
+independent replay checked all six statements. The verification excludes
+the prefix, density and list bounds, recovery with errors, further variants,
+the full Theorem~11, the rest of Proposition~12 and the examples.
+
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\itemsep}{1pt plus 1pt minus .5pt}
 \setlength{\parskip}{0pt}
 \bibitem{Baker} S.~Baker,
 \href{https://doi.org/10.1017/etds.2018.127}{Digit frequencies and self-affine sets with non-empty interior},
