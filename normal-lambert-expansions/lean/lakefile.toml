@@ -1,0 +1,27 @@
+name = "normal-lambert-expansions"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["NormalLambert"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "LargeBases"
+
+[[lean_lib]]
+name = "NormalLambertSolution"
+
+[[lean_lib]]
+name = "NormalLambertChallenge"
+
+[[lean_lib]]
+name = "NormalLambert"

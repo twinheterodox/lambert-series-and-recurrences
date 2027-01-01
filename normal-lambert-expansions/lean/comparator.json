@@ -1,0 +1,18 @@
+{
+  "challenge_module": "NormalLambertChallenge",
+  "solution_module": "NormalLambertSolution",
+  "theorem_names": [
+    "NormalLambert.dimension",
+    "NormalLambert.normality",
+    "NormalLambert.half",
+    "NormalLambert.ordinary",
+    "NormalLambert.recovery",
+    "NormalLambert.deletion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

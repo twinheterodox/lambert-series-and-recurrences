@@ -1,0 +1,263 @@
+version: v0.4
+project:
+  name: Normal Lambert expansions and sparse recovery
+  description: Normal representations of one half, dimension and almost sure normality of Lambert fibers, sparse
+    recovery and simultaneous transcendence after deletion.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11K16
+  - 28A78
+  - 11J81
+  - 11N36
+sources:
+- title: Normal Lambert expansions and sparse recovery
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2701.00912v1
+  note: Normal representations of one half, dimension and almost sure normality of Lambert fibers, sparse recovery
+    and simultaneous transcendence after deletion. Source TeX SHA-256 a12a58ecd3785c15c815aeefdcf2cbf5f52b3ec9a5f242db4d450badc5a18cde.
+  license: CC-BY-4.0
+- title: Digit frequencies and self-affine sets with non-empty interior
+  authors:
+  - S. Baker
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1017/etds.2018.127
+  location: Bibliography, Baker
+- title: On the complexity of the set of codings for self-similar sets and a variation on the construction of Champernowne
+  authors:
+  - S. Baker
+  - D. Kong
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1016/j.aim.2019.106934
+  location: Bibliography, BK
+- title: Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems
+  authors:
+  - W. Cook
+  type: paper
+  relationship: background
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  location: Bibliography, Cook
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1948-04.pdf
+  location: Bibliography, E48
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  location: Bibliography, E88
+- title: Counting rational survivors in the reciprocal Mersenne set via prime factors of digit dependencies
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.04767v1
+  location: Bibliography, Hong
+- title: 'Erdős Problem 257: Growing prime-factor bounds with a small radix'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.08114v1
+  location: Bibliography, Layers
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  type: paper
+  relationship: background
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  location: Bibliography, Kakeya
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1007/s10474-025-01528-0
+  location: Bibliography, KT
+- title: A digit-sum obstruction to a critical base for simply normal expansions
+  authors:
+  - J. Nistal
+  type: paper
+  relationship: background
+  id: https://aixiv.online/abs/2612.05544
+  location: Bibliography, Nistal
+- title: Introduction to analytic number theory
+  authors:
+  - I. Petrow
+  type: other
+  relationship: background
+  id: https://metaphor.ethz.ch/x/2018/hs/401-3100-68L/IANTnotes2018.pdf
+  location: Bibliography, Petrow
+- title: The Erdős–Borwein constant and the digits of Lambert series
+  authors:
+  - S. Ringer
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.01141v1
+  location: Bibliography, Ringer
+- title: Variation of the coefficients of a rational Lambert sum
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.03007v1
+  location: Bibliography, Variation
+- title: Linear independence of Lambert sums over power classes
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.03097v1
+  location: Bibliography, Powers
+- title: Sparse binary digits and rare repetitions in Mersenne subsums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.03199v1
+  location: Bibliography, Rare
+- title: The Mersenne subsum test at every polynomial depth
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.08691v1
+  location: Bibliography, Survival
+- title: Erdős Problem 257 in all sufficiently large bases
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2701.00210v1
+  location: Bibliography, Large
+- title: How many copies are needed for a rational Lambert sum?
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2701.00804v1
+  location: Bibliography, Copies
+- title: Über die Gleichverteilung von Zahlen mod. Eins
+  authors:
+  - H. Weyl
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1007/BF01475864
+  location: Bibliography, Weyl
+- title: Zur Theorie der Potenzreste
+  authors:
+  - K. Zsigmondy
+  type: paper
+  relationship: background
+  id: https://zenodo.org/records/2131326
+  location: Bibliography, Zsig
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.25645461
+  relationship: adapts
+  note: C. M. Hong, Erdős Problem 257, Lean certificate. CC BY 4.0. Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28.
+    Uses the Lean 4.36 port of the sieve, divisor, progression and tail arguments, adapted to two bounded records.
+    See NOTICE.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean
+  relationship: adapts
+  note: Prime patterns in rational Lambert sums by twinheterodox. The LargeBases library reuses this project’s sieve,
+    series and divisor arguments. Original code under Apache 2.0. Hong material retains CC BY 4.0.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean
+  relationship: adapts
+  note: Erdős Problem 257 in all sufficiently large bases by twinheterodox. Includes the LargeBases modules and
+    adapts the progression and divisor estimates to isolate disagreements between two records. Original code under
+    Apache 2.0. See NOTICE.
+status:
+  scope: For integers b,k ≥ 2 put q = bk and α = log k / log q. For every total strictly between zero and the maximum,
+    the base-q codes of the Lambert records have positive finite α-dimensional Hausdorff measure and dimension α.
+    For each total, the codes with a nonnormal representative have zero α-dimensional Hausdorff measure. Normality
+    requires the limiting frequency q^(−s) for every overlapping word of length s ≥ 1. There is an injection from
+    binary sequences into normal four-choice Lambert records of total 1/2 in base two. For every b,q ≥ 2, a normal
+    record on q symbols gives an irrational total with ordinary weights b^(−n). For any real function h tending
+    to infinity, one infinite set of positive indices containing 2, with at most h(X) observations through X for
+    all sufficiently large X, separates all four-choice base-two records of the same Lambert total. The same set
+    can be chosen so that for every integer base b ≥ 2 and every bounded signed integer sequence nonzero infinitely
+    often off the set, deletion of the set gives a convergent transcendental Lambert sum. The selection excludes
+    the sharp prefix counts, positive disagreement density, error tolerance, list sizes, further signed and protected
+    variants, the full countable family theorem, the geometric classification, irrational roots and numerical examples.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: Hexagon reports that AI agents carried out most research, proof development, computation and writing.
+      The human contributor chose the problem and guided decisions and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: OpenAI Codex developed Lean proofs using the earlier project and Lean with Mathlib. Scripts prepared
+      statement exports, checked the declared axioms, ran Comparator with independent replay and reproduced the
+      finite checks.
+  spend_usd: not tracked
+  notes: Six statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: Index zero is fixed to zero for digit records and contributes zero in each series. The exceptional
+    set includes codes with any nonnormal representative. Lean uses real indicator functions and direct prime counts
+    in place of exponential tests and an asymptotic prime sum. The continuum lower bound is an injection of binary
+    sequences. Recovery is exact. The selection excludes the sharp prefix counts, positive disagreement density,
+    error tolerance, list sizes, further signed and protected variants, the full countable family theorem, the geometric
+    classification, irrational roots and numerical examples.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. The review guide describes an AI audit of the original and revised manuscripts.
+    No independent human review of the Lean correspondence is claimed.
+alignment:
+  namespace: NormalLambert
+  statements:
+  - source: Theorem 1, measure and dimension
+    lean: NormalLambert.dimension
+    module: NormalLambert.Positive
+    status: proved
+  - source: Theorem 1, normality
+    lean: NormalLambert.normality
+    module: NormalLambert.Normality
+    status: proved
+  - source: Abstract and Theorem 1, one half
+    lean: NormalLambert.half
+    module: NormalLambert.Continuum
+    status: proved
+  - source: Abstract, ordinary weights and Proposition 12(i)
+    lean: NormalLambert.ordinary
+    module: NormalLambert.Ordinary
+    status: proved
+  - source: Abstract, exact recovery from Theorem 2
+    lean: NormalLambert.recovery
+    module: NormalLambert
+    status: proved
+  - source: Corollary 3
+    lean: NormalLambert.deletion
+    module: NormalLambert.Delete
+    status: proved
+acknowledgements: Prepared with OpenAI Codex, Lean and Mathlib. See NOTICE for the earlier certificate by C. M.
+  Hong and the adaptations.

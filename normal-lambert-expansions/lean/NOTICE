@@ -1,0 +1,35 @@
+Normal Lambert expansions and sparse recovery
+Copyright 2027 twinheterodox
+
+New original code is licensed under the Apache License 2.0 (LICENSE).
+LargeBases and its modules reproduce the earlier project below.
+NormalLambert adapts the series and progression arguments in that project
+to pairs of bounded sequences and large prime powers.
+The original attribution and the CC BY 4.0 terms for adapted material
+are preserved below.
+https://github.com/twinheterodox/lambert-series-and-recurrences/tree/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean
+
+Erdős Problem 257 in all sufficiently large bases
+Copyright 2027 twinheterodox
+
+Original code is licensed under the Apache License 2.0 (LICENSE).
+
+Parts of the project adapt Prime patterns in rational Lambert sums,
+copyright 2026 twinheterodox, Apache 2.0 for original code, from
+https://github.com/twinheterodox/lambert-series-and-recurrences/tree/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean
+
+Material adapted from the following certificate remains under the
+Creative Commons Attribution 4.0 International license (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+C. M. Hong, Erdős Problem 257: Growing Prime-Factor Bounds with a Small
+Radix, Lean certificate, https://doi.org/10.5281/zenodo.25645461
+Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28
+
+The earlier project ported parts of the certificate from Lean 4.29
+to 4.36. Here Sifting and Tools reorganize the sieve and divisor
+estimates. Series adapts the tail identities to integer weights.
+Sampling and Mean use paired shifts, control square factors and count
+good samples. CRT and Tails adapt progression and initial modulus
+arguments. The changes and new theorems are the responsibility
+of twinheterodox.
