@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
+- [Normal Lambert expansions and sparse recovery](normal-lambert-expansions/output/pdf/normal-lambert-expansions.pdf) · [Source and checks](normal-lambert-expansions/README.md)
 - [How many copies are needed for a rational Lambert sum?](lambert-sum-multiplicities/output/pdf/lambert-sum-multiplicities.pdf) · [Source and checks](lambert-sum-multiplicities/README.md)
 - [Erdős Problem 257 in all sufficiently large bases](erdos-257-large-bases/output/pdf/erdos-257-large-bases.pdf) · [Source and checks](erdos-257-large-bases/README.md)
 - [Prime patterns in rational Lambert sums](lambert-sum-complexity/output/pdf/lambert-sum-complexity.pdf) · [Source and checks](lambert-sum-complexity/README.md) · [Lean proofs and hypotheses](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean/README.md)

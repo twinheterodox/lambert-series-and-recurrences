@@ -1,0 +1,1440 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,graphicx,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Normal Lambert expansions and sparse recovery},
+ pdfsubject={Block frequencies and determination of multiplicities at an exact prescribed sum}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\norm}[1]{\left\|#1\right\|_{\R/\Z}}
+\newcommand{\thm}[1]{\hyperref[#1]{Theorem~\ref*{#1}}}
+\newcommand{\lem}[1]{\hyperref[#1]{Lemma~\ref*{#1}}}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\prop}[1]{\hyperref[#1]{Proposition~\ref*{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+\begin{center}
+{\fontsize{17}{20}\selectfont\bfseries Normal Lambert expansions and sparse recovery\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+Take zero, one, two or three copies of each fraction \(1/(2^n-1)\)
+and record the number taken at each position. We prove that the
+selected fractions can sum to exactly \(1/2\) while every possible
+block of length \(s\) occurs in the record with limiting frequency
+\(4^{-s}\) for all \(s\ge1\). There are continuum many such records,
+yet we can distinguish them by reading an arbitrarily sparse set
+of positions. One such set works for every prescribed sum.
+With the same four choices for \(1/2^n\), no rational sum admits
+even one such normal representation.
+
+More generally, allow \(0,\ldots,bk-1\) copies of each \(1/(b^n-1)\)
+for integers \(b,k\ge2\). For each sum strictly between zero and the
+maximum, the sequences of choices, encoded in base \(bk\), have Hausdorff
+dimension \(\log k/\log(bk)\). Almost every sequence in the corresponding
+Hausdorff measure is normal. We also show how to delete an arbitrarily
+sparse set of indices, once for all integer bases \(b\ge2\). On the
+remaining indices, every bounded sequence of signed integers \(c_n\)
+with infinitely many nonzero entries gives a transcendental sum
+\(\sum c_n/(b^n-1)\).
+\end{abstract}
+
+\section{How much of an expansion must we see?}\label{intro}
+
+Take up to three copies of each term in the list
+\[
+             1,\qquad \frac13,\qquad \frac17,\qquad
+             \frac1{15},\qquad \frac1{31},\qquad \ldots
+\]
+and write down the number of copies taken at each position.
+Can the selected fractions sum to exactly \(1/2\) while every finite pattern in this record
+occurs as often as it would under independent uniform choices?
+
+We must skip 1 and can take at most one copy of \(1/3\). Yet we can
+arrange for each of the four choices to occur a quarter of the time,
+each of the sixteen successive pairs a sixteenth of the time, and so
+on for every block length simultaneously. We call such a record
+\emph{normal}. There are continuum many ways to obtain a sum of
+\(1/2\) with a normal record.
+
+Suppose someone picks one of those records. How much of it must we
+see to tell which one they picked? We can specify an infinite list
+of positions in advance, with as few as \(\log\log N\) among the
+first \(N\) for all large \(N\), or with any slower growth tending
+to infinity. The entries on that list determine the entire record.
+The same list works for any exact sum we are told, even if the
+record has no regular frequencies at all.
+
+How can these facts coexist? Normality counts patterns at consecutive
+positions. By itself it gives no rule for predicting one choice from
+others. The arithmetic of the denominators ties together choices
+at widely separated positions. For example, taking one copy of \(1/7\)
+contributes at binary places \(3,6,9,\ldots\), since
+\(1/7=2^{-3}+2^{-6}+2^{-9}+\cdots\). We will use these repetitions twice.
+They allow all the prescribed frequencies to coexist with an exact sum,
+and they let us read an early choice from much later ones. In
+\sect{example}, knowing that the sum is \(1/2\), we recover the
+seventeenth choice from 165 later entries.
+
+\subsection{Results}
+
+Let \(b\ge2\) be the integer base and \(q\ge2\) the number of
+choices per term. For a record \(a\) with digits
+\(a_n\in\Da_q=\{0,\ldots,q-1\}\), write
+\[
+     w_n=\frac1{b^n-1},\qquad E_b=\sum_{n\ge1}w_n,\qquad
+     S_b(a)=\sum_{n\ge1}a_n w_n,\qquad
+     z_q(a)=\sum_{n\ge1}\frac{a_n}{q^n}.
+\]
+Thus \(S_b(a)\) is the sum we want to prescribe, while \(z_q(a)\)
+just stores the record as a number in \([0,1]\). For instance, the
+record beginning \(0,0,3,0,1,1\) gives
+\[
+ S_2(a)=\frac37+\frac1{31}+\frac1{63}+\sum_{n>6}a_n w_n,
+ \qquad z_4(a)=(0.003011\ldots)_4.
+\]
+Normality refers to the record of choices, even when the sum is a
+rational number. For every \(s\ge1\) and \(u\in\Da_q^s\) we require
+\[
+ \lim_{N\to\infty}\frac1N
+   \#\{1\le n\le N:(a_n,\ldots,a_{n+s-1})=u\}=q^{-s}.
+\]
+Occurrences may overlap. We use \(\N=\{1,2,\ldots\}\) and denote
+Hausdorff measure of dimension \(\alpha\) by \(\HH^\alpha\).
+
+\begin{theorem}[Normal representations]\label{normal}
+Let \(b,k\ge2\) be integers, \(q=bk\) and \(\alpha=\log k/\log q\).
+For every \(0<x<(q-1)E_b\), put
+\[
+        C_x=\{z_q(a):a\in\Da_q^{\N},\ S_b(a)=x\}.
+\]
+Then \(0<\HH^\alpha(C_x)<\infty\), and the nonnormal records in
+\(C_x\) have \(\HH^\alpha\)-measure zero.
+The number of length-\(n\) prefixes admitting a normal continuation
+of sum \(x\) is of order \(k^n\), as is the number admitting any
+continuation of that sum. The constants may depend on \(b,k,x\).
+\end{theorem}
+
+In the opening example, prescribing the sum reduces \(4^n\)
+possible prefixes to order \(2^n\). Requiring a normal continuation
+leaves the order unchanged. With six choices, the number that survive
+depends on which list we use. For any fixed interior sum it is of
+order \(3^n\) for \(1/(2^n-1)\) and \(2^n\) for \(1/(3^n-1)\).
+The dimensions are \(\log 3/\log 6\) and \(\log 2/\log 6\)
+respectively.
+
+Here is the recovery statement for the four choices. We give the
+general version in \sect{universal}. Write \(U(X)=\#(U\cap[1,X])\)
+for a set \(U\subseteq\N\).
+
+\begin{theorem}[Sparse recovery]\label{recovery}
+For every function \(h(X)\to\infty\) there is an infinite \(U\subseteq\N\)
+containing \(2\), with \(U(X)\le h(X)\) for all sufficiently large \(X\),
+such that the following holds. For any two distinct records \(a,a'\)
+over \(\Da_4\) with \(S_2(a)=S_2(a')\) and \(a_2=a'_2\),
+\begin{equation}\label{lower}
+   \liminf_{X\to\infty}
+   \frac{\#\{n\in U:n\le X,\ a_n\ne a'_n\}}{U(X)}>0 .
+\end{equation}
+\end{theorem}
+
+The same \(U\) works for all real sums and requires no normality
+assumption. If we know the sum and \(a_2\) exactly and the proportion of
+errors among the first \(m\) observations tends to zero, there can be only
+one compatible record. Two candidates would disagree only where at least
+one disagrees with the observations. The positive bound in
+\eqref{lower} can depend on the pair. The observations form an infinite
+sequence, and their positions can be very far away.
+
+\subsection{Why protect the second choice?}\label{protect}
+
+We can start in either of the following ways and still make \(1/2\)
+with the very same tail.
+\begin{center}
+\begin{tabular}{@{}lccccccr@{}}
+\toprule
+Term & \(1\)&\(1/3\)&\(1/7\)&\(1/15\)&\(1/31\)&\(1/63\)& Sum so far\\
+\midrule
+Copies in the first record  &0&1&0&2&0&0& \(7/15\)\\
+Copies in the second record &0&0&2&2&0&3& \(7/15\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed \(1/3=2/7+3/63\). The remaining \(1/30\) lies strictly
+between zero and \(3\sum_{n>6}w_n\), so the tail can even be chosen
+normal by the proof of \thm{normal}. A finite number of errors could
+therefore hide the difference. If we want one protected position
+to work for all sums, it must also distinguish one copy of \(1\)
+from three copies of \(1/3\). The only position common to the two
+sets of differences is 2. We prove its sufficiency in
+\sect{finite}. With just zero, one or two copies no position needs
+protection.
+
+\subsection{What changes when we subtract one?}\label{ordinary}
+
+Replace each \(1/(2^n-1)\) by \(1/2^n\), retaining all four choices.
+An ordinary carry now replaces \(1,0\) by \(0,2\) at any two adjacent
+positions. Any sample missing two consecutive positions fails to
+distinguish all records, even when we know the exact sum.
+
+There is also a reversal for normality. Write
+\(a_n=U_n+2V_n\) in bits. A normal record makes all blocks of
+pairs \((U_n,V_n)\) occur with the fair frequencies. Reading those
+blocks as binary rectangles, this means that
+\[
+       \big(\{2^m z_2(U)\},\{2^m z_2(V)\}\big),\qquad m\ge0,
+\]
+is uniformly distributed in the unit square. Braces denote fractional
+parts. The sum of the first coordinate and twice the second, taken
+modulo one, must then be uniformly distributed too. But if the
+ordinary sum \(z_2(U)+2z_2(V)\) is rational, its successive doublings
+visit only finitely many points modulo one.
+
+In fact, with \(bk\) choices and ordinary weights \(1/b^n\),
+an interior sum has a normal record exactly when its fractional
+part is normal in base \(b\) (\prop{geo}). For the Lambert
+weights the repetitions at multiples of each position remove
+this restriction. In the binary example one earlier choice can
+cancel a Fourier average that the ordinary weights leave untouched.
+With other numbers of choices we may need many such contributions
+acting together.
+
+\subsection{Relation to earlier questions}\label{earlier}
+
+\href{https://www.erdosproblems.com/257}{Erd\H{o}s Problem~257}
+\cite[p.~105]{E88} asks whether every infinite selection from the
+original list, with at most one copy per term, has irrational sum.
+Our earlier work asked how few copies suffice. In all sufficiently
+large integer bases \(b\), we obtained an infinite representation
+of \(1/b\) with at most \(b-1\) copies of each \(1/(b^n-1)\)
+\cite[Theorem~1]{Copies}. In base two we obtained every
+\(0<x<2E_2\) with at most two copies, using the second copy
+very rarely after an initial segment \cite[Theorem~3]{Rare}.
+
+Here we ask how much freedom remains once the sum is fixed.
+A normal four-choice record takes three copies a quarter of the
+time. It is the \emph{observations} that can be rare.
+
+Suppose we are allowed to delete a few indices before anyone makes
+a selection. For single copies there is an easy way to exclude even
+all algebraic sums of infinite selections. Each term outweighs all
+later terms combined, so at each base a given total determines at
+most one selection \cite[Remark~4.1]{KT}. Enumerate the resulting
+infinite selections over all bases and algebraic targets. From the
+\(i\)-th selection delete one index, larger than all previous deletions
+and so large that \(h(X)\ge i\) from there on. This works for any
+prescribed \(h(X)\to\infty\).
+
+Allow repetitions and this argument breaks down. Just one target,
+\(1/2\), already has uncountably many representations. Recovery lets
+us deal with all of them, even allowing subtraction.
+
+\begin{corollary}[Sparse deletion]\label{deletion}
+For every \(h(X)\to\infty\) there is an infinite set \(U\subseteq\N\)
+with \(U(X)\le h(X)\) eventually such that
+\[
+                       \sum_{n\notin U}\frac{c_n}{b^n-1}
+\]
+is transcendental for every integer \(b\ge2\) and every bounded
+sequence of signed integers \(c_n\) with infinitely many nonzero
+entries outside \(U\).
+\end{corollary}
+
+In fact we may prescribe any countable set of forbidden real totals
+before choosing \(U\). By \thm{all}, every bounded integer record
+of infinite support giving a forbidden total must be nonzero on a
+positive lower proportion of the observed positions. This still leaves
+the original question for the undeleted binary list open.
+
+For geometric weights, Baker and Kong \cite[Theorems~1.1--1.2
+and \S6]{BK} obtain uniform frequencies at a fixed block length,
+or the occurrence of every word, under hypotheses on the
+contractions of a self-similar system. They ask for a specific
+system in which every interior point has a normal coding. In
+\sect{geometric} we give examples with binary digits and weights
+\(2^{-n/r}\) for every integer \(r\ge2\).
+
+\section{Splitting a prescribed sum}\label{splitting}
+
+For \(q=bk\), separate the remainder and quotient on division by \(b\).
+We can write each choice uniquely as
+\[
+                 a_i=B_i+bD_i,\qquad
+                 B_i\in\Da_b,\quad D_i\in\Da_k .
+\]
+For example, in base three with six choices, \(a_i=5\) gives
+\(B_i=2\) and \(D_i=1\). We call \(D\) the free row. Choose its
+digits independently and uniformly from \(\Da_k\), and write \(\nu\)
+for this product probability. Abbreviate \(S=S_b\). The remaining
+row \(B\) must supply exactly
+\[
+                       y=x-bS(D).
+\]
+We shall see that there is at most one such row, and that the chance
+it exists is positive for every interior \(x\). This explains the
+factor \(k\) in the prefix count. The harder question is why the
+resulting pairs \((B_i,D_i)\) have uniform block frequencies even
+though the entire row \(B\) is forced by \(D\).
+
+\subsection{One row of digits}\label{one}
+
+A row \(B\) uses digits \(0,\ldots,b-1\). Put
+\[
+     K_s=\left\{\sum_{i>s}B_i w_i:B_i\in\Da_b\right\},
+     \qquad T_s=(b-1)\sum_{i>s}w_i,\qquad K=K_0 .
+\]
+The smallest closed interval containing \(K_s\) is \([0,T_s]\).
+We use \(|\cdot|\) for Lebesgue measure in the indicated dimension.
+For the binary set see Cook \cite[Theorem~1.8]{Cook}. We include
+the argument for general \(b\), extending the separation observation
+of Kova\v{c} and Tao \cite[Remark~4.1]{KT}.
+
+\begin{lemma}\label{K}
+Each \(u\in K\) comes from a unique row \(B\). For \(s\ge0\),
+\[
+             |K_s|=b^{-s},\qquad
+             b^{-s}<T_s\le\frac{b^{-s}}{1-b^{-(s+1)}}.
+\]
+Lebesgue measure on \(K\) becomes uniform measure on \([0,1]\)
+under \(S(B)\mapsto z_b(B)\).
+\end{lemma}
+\begin{proof}
+Bound the factors \(1/(1-b^{-i})\) in \(w_i=b^{-i}/(1-b^{-i})\)
+to obtain the displayed inequalities. For \(i\ge1\),
+\(w_{i+j}<b^{-j}w_i\) for \(j>0\), whence \(T_i<w_i\).
+Thus the first unequal digit decides the order. More precisely,
+two distinct partial sums through \(s\), first differing at \(i\),
+are separated by at least \(w_i-T_i+T_s>T_s\).
+
+Fixing the digits at \(s+1,\ldots,n\) gives \(b^{n-s}\) disjoint
+intervals of length \(T_n\) as the prefixes vary. Their unions
+decrease to \(K_s\), so \(|K_s|=\lim_n b^{n-s}T_n=b^{-s}\).
+In particular the set in \(K\) specified by a prefix of length
+\(s\) has the same measure as the corresponding base-\(b\) interval. This proves
+the measure assertion.
+\end{proof}
+
+\subsection{How much can the free row concentrate?}\label{concentrate}
+
+Let \(A_x=\{D:y\in K\}\), the event that \(B\) exists. A
+\emph{cylinder through \(n\)} fixes the first \(n\) digits of \(D\)
+and leaves all later choices unrestricted. On this cylinder the
+possible values of \(y\) lie in an interval of length at most
+\[
+                 b(k-1)\sum_{i>n}w_i=O_{b,k}(b^{-n}).
+\]
+By \lem{K} the possible partial sums of \(B\) through \(n\) are
+separated by more than \(b^{-n}\), and must lie within \(T_n\) of
+some such \(y\). Thus there are \(O_{b,k}(1)\) possible \(B\)-prefixes
+per cylinder.
+
+In the opening example \(k=b=2\), and \(S(D)\) is distributed
+according to Lebesgue measure on \(K\). For \(k<b\), the \(k^n\)
+prefixes of \(D\) cover its possible sums by intervals of total
+length \(O((k/b)^n)\). The distribution is then singular. We need
+an estimate for very short intervals that works in either case.
+
+\begin{lemma}\label{small}
+There exists \(0<\eta<1\) depending only on \(b,k\) such that,
+conditionally on any cylinder through \(n\), an interval of length
+\(C b^{-n-t}\) has probability \(O_{b,k,C}(\eta^t)\) of containing
+\(y\), for integers \(n,t\ge0\).
+\end{lemma}
+\begin{proof}
+Choose \(h\) so that \((k-1)/(b^h-1)<1/2\). Fix all the remaining
+digits except those at \(n+h,n+2h,\ldots\) through \(n+t\).
+At the first difference \(i\) between two assignments the later
+free digits can offset at most
+\[
+          (k-1)\sum_{j\ge1}w_{i+jh}
+               <\frac{k-1}{b^h-1}w_i<\frac12w_i .
+\]
+Their \(y\)-values therefore differ by at least
+\(b w_i/2>b^{1-n-t}/2\). Only \(O_{b,C}(1)\) of the
+\(k^{\lfloor t/h\rfloor}\) equally likely assignments can hit
+the interval. Average over the fixed digits and take
+\(\eta=k^{-1/h}\).
+\end{proof}
+
+\subsection{Hitting the required sum}\label{two}
+
+\begin{lemma}\label{positive}
+For every \(x\) in \thm{normal}, \(\nu(A_x)>0\). More generally,
+any prescribed finite prefix of the combined record leaving a
+remainder strictly between zero and the maximum available tail
+occurs on a positive-probability subset of \(A_x\).
+\end{lemma}
+
+\begin{proof}
+We first put the remaining target for \(B\) inside the interval
+spanned by its possible tails. We then show that the gaps in that
+interval take away less probability than we have gained.
+
+\smallskip\noindent
+\emph{Entering the interval.}
+At position \(i\) the available tail
+\((bk-1)\sum_{j>i}w_j\) exceeds \(w_i\), since
+\((bk-1)/(b-1)>2\) and \(w_i\le2b^{-i}\).
+Thus the open remainder intervals for adjacent choices overlap.
+By Kakeya's interval argument \cite[p.~251]{Kakeya} we can extend
+the prescribed prefix to any large depth \(d\), keeping the
+remainder interior.
+
+Complement both remaining rows if necessary, replacing
+\(B_i,D_i\) by \(b-1-B_i,k-1-D_i\). This reflects the tail
+about its midpoint and preserves the free probability. The
+smaller remainder \(t\) satisfies, for large \(d\),
+\[
+ 0<b^dt\le\frac{bk-1}{2(b-1)(1-b^{-d-1})}<k ,
+\]
+since \((bk-1)/(2(b-1))\le k-1/2\).
+Append zeros to both rows up to the first \(s\ge d\) for which
+\(R=b^st\ge1/(2b)\). If \(s>d\) then \(R<1/2\), so in all cases
+\(1/(2b)\le R<k\).
+
+On this scale the next two free digits \(i,j\) contribute nearly
+\(i+j/b\), and the remaining \(B\)-row has capacity just over one.
+We can choose \(0\le i<k\), \(j\in\{0,1\}\) so that
+\begin{equation}\label{place}
+              1/(2b)\le R-i-j/b\le1-1/(2b).
+\end{equation}
+Indeed the points \(i+j/b\) start at zero, end at \(k-1+1/b\)
+and have successive gaps at most \(1-1/b\).
+
+Condition only on the free prefix through \(s\). Ask for these
+next two free digits followed by a fixed number of zeros.
+For enough zeros and all sufficiently large \(s\),
+\[
+       \left|b^{s+1}\sum_{n>s}D_nw_n-i-j/b\right|<1/(4b) .
+\]
+The first two weights converge after scaling to \(1,1/b\), and
+after \(a\) prescribed free digits the scaled tail is \(O_{b,k}(b^{-a})\).
+Thus with probability at least a fixed \(\delta=k^{-a}>0\)
+the unscaled remainder
+\[
+                     Y=t-b\sum_{n>s}D_nw_n
+\]
+lies in \((0,b^{-s})\subset[0,T_s]\).
+
+\smallskip\noindent
+\emph{Missing the gaps.}
+At each level \(\ell>s\), adjacent choices of \(B_\ell\)
+leave gaps of length
+\[
+        w_\ell-T_\ell<w_\ell-b^{-\ell}=O_b(b^{-2\ell}).
+\]
+Together these gaps over all levels exhaust
+\([0,T_s]\setminus K_s\) by the nested intervals in \lem{K}.
+Their right endpoints at a fixed level are partial sums through
+\(\ell\), separated by more than \(b^{-\ell}\).
+Fix the free digits through \(\ell\). The possible values of
+\(Y\) lie in an interval of length \(O_{b,k}(b^{-\ell})\), so
+only boundedly many level-\(\ell\) gaps can matter.
+By \lem{small} with both the prefix length and the extra
+precision equal to \(\ell\), their conditional probability is \(O_{b,k}(\eta^\ell)\).
+The estimate applies directly to \(Y\), since it is a constant
+minus \(b\) times the sum of the remaining free terms in the
+chosen orientation.
+
+Average back to the cylinder through \(s\), without conditioning
+on the next \(a\) digits. All gaps together cost \(O_{b,k}(\eta^s)\).
+We may take the initial depth \(d\) so large that this is less
+than \(\delta\) for all \(s\ge d\). Hence \(Y\in K_s\) with
+positive probability. The prescribed free prefix has positive
+probability, and undoing the reflection gives the claim.
+\end{proof}
+
+For a numerical illustration take \(b=k=2\) and the prefix
+\(0,0,3,0,1,1\) of \sect{intro}. The remainder is
+\[
+       \frac12-\frac37-\frac1{31}-\frac1{63}
+          =\frac{13}{558}\in[1/64,1/32).
+\]
+Here we can bound the probability directly. Write \(t=13/558\)
+and \(y'=\sum_{n>6}D_n w_n\). On the free prefix through 6,
+the \emph{unnormalized} distribution of \(y'\) is Lebesgue
+measure restricted to \(K_6\), by \lem{K}. For
+\((t-1/64)/2\le y'\le t/2\), both \(y'\) and \(t-2y'\)
+belong to \([0,1/64]\). Requiring both to lie in \(K_6\) costs
+at most \((1+1/2)(T_6-1/64)\) in length. Since
+\(T_6-1/64=\sum_{i>6}4^{-i}/(1-2^{-i})\le(4/9)4^{-6}\),
+the combined prefix occurs on a set of probability at least
+\(1/128-(3/2)(4/9)4^{-6}=47/6144\).
+
+For the six choices in \sect{intro}, how many of the \(6^6\)
+prefixes of length six allow a normal continuation to \(1/2\)?
+The strict remainder test gives 152 in base two and 26 in base
+three (\texttt{checks/verify.py} in the
+\hyperref[verification]{verification archive}). An endpoint forces
+a constant tail. For the interior remainders, we still have to show
+that a positive probability of admissibility suffices for normality.
+
+\section{Normality at an exact sum}\label{distribution}
+
+Fix \(x\). We will show that for \(\nu\)-almost every \(D\) in
+\(A_x\) the pairs \((B_i,D_i)\) have the uniform block frequencies.
+We always measure exceptional sets using the original probability
+\(\nu\). Conditioning on admissibility at the start would destroy
+the independence we need.
+
+\subsection{Testing the two rows together}\label{test}
+
+Fix a word \(W\) of length \(a\ge1\) on \(\Da_k\). Let \(I_n\)
+indicate that \(D_{n+1},\ldots,D_{n+a}\) spells \(W\).
+The frequency of \(W\) is \(k^{-a}\) almost surely, by the
+strong law applied on each residue class of \(n\) modulo \(a\).
+Among these occurrences we want the next \(a\) digits of \(B\),
+starting at the very same places, to be uniform. Put
+\(\ee(t)=\exp(2\pi\mathrm i t)\). It suffices to show that
+for each integer \(f\ne0\),
+\begin{equation}\label{goal}
+       \frac1M\sum_{0\le n<M} I_n\,\ee(f b^n z_b(B))
+                   \longrightarrow0.
+\end{equation}
+Indeed, Weyl's criterion \cite[Satz~3, p.~319]{Weyl} on the
+subsequence of occurrences gives uniform distribution modulo one.
+A specified block of \(a\) digits of \(B\) occupies a base-\(b\)
+interval of length \(b^{-a}\). The resulting joint frequency is
+\(k^{-a}b^{-a}=q^{-a}\). An eventually constant tail of zeros
+or maximal digits in \(B\) is excluded by uniform distribution.
+Conversely, a normal joint record has these uniform distributions
+by counting blocks, padding either row to the longer length if
+necessary. All tests form a countable family.
+
+\subsection{Computing digits from the free row}\label{boxes}
+
+Write \(H(B)=S(B)-z_b(B)\). The repetitions that distinguish
+the Lambert weights from ordinary weights give
+\[
+ H(B)=\sum_{i\ge1}\sum_{j\ge2}B_i b^{-ji},
+       \qquad z_b(B)=x-bS(D)-H(B).
+\]
+To find \(B_w\), we need the first digit of the fractional part
+of \(t(w)=b^{w-1}z_b(B)\). Consider how \(D_{w+1}\) enters this
+calculation. Its first occurrence contributes \(-D_{w+1}/b\)
+to \(t(w)\). Increasing this free digit by one moves the digit
+we compute down by one modulo \(b\), provided the other contributions
+stay fixed. At a much later multiple of \(w\), that change can
+be read again. We will isolate several of these effects.
+
+Following the digit recursion of Hong
+\cite[\S\S2--4, especially (5)]{Hong}, we use a finite window.
+For the use of overlapping paths to estimate correlations see also
+\cite[\S\S4--5]{Survival}. Let \(N\) run through powers of two and take
+\[
+   N\le n<2N,\qquad m=\lfloor N^{4/5}\rfloor,\qquad
+           L=\lceil C\log N\rceil
+\]
+with \(C=C(b,k)\) sufficiently large. Fix the digits of \(D\)
+through \(m\). By \sect{concentrate} there are only \(O_{b,k}(1)\)
+candidate prefixes of \(B\) through \(m\). For each candidate, run
+the computation on the \emph{entire} free cylinder. In this computation
+the digits of \(D\) after \(m\) are independent and uniform, even
+though the candidate may be wrong.
+
+Use a subscript \(\le m\) for a prefix extended by zeros and set
+\(P=x-bS(D_{\le m})-H(B_{\le m})\). Compute successively for
+\(m<w\le3N\), with \(\{\,\cdot\,\}\) denoting fractional part,
+\begin{align}
+ \widehat t(w)&=b^{w-1}P
+  -\sum_{w\le i<w+L} b^{w-1-i} bD_i
+  -\sum_{\substack{i>m,\ j\ge2\\w\le ji<w+L}}
+              b^{w-1-ji}(\widehat B_i+bD_i)\pmod1,\label{rec}\\
+ \widehat B_w&=\lfloor b\{\widehat t(w)\}\rfloor .\notag
+\end{align}
+Terms before \(w\) contribute integers. The first sum reads a
+block of free digits. The second collects repetitions, and requires
+only earlier computed digits since \(i<(w+L)/2<w\).
+
+\begin{lemma}\label{errors}
+For sufficiently large \(C\), outside a set in \(A_x\) of
+\(\nu\)-measure \(O_{b,k}(N^{-2})\), the computation with the
+true prefixes gives every \(B_w\) correctly through \(3N\).
+The circular errors in \(\widehat t(w)\) are \(O_{b,k}(Nb^{-L})\).
+\end{lemma}
+\begin{proof}
+Until the first wrong digit the omitted terms contribute at most
+\[
+     (q-1)\sum_{u\ge w+L}u b^{w-1-u}=O_{b,k}(N b^{-L}),
+\]
+since \(u\) has at most \(u\) divisors. There is no addition of
+rounding errors from earlier steps, which use exact digits.
+
+Put \(l=\lfloor L/2\rfloor\). For large \(C\) and \(N\) the bound is
+less than \(b^{-1-l}\). A first failure at \(w\) requires \(t(w)\)
+within that distance of a digit boundary \(j/b\). In the true row
+the next \(l\) digits after \(B_w\) must then be all zero or all
+\(b-1\). This includes either expansion at an exact boundary.
+
+Fix \(D\) through \(w\). Only boundedly many prefixes of \(B\)
+through \(w\) are possible, so those two tails put \(y=S(B)\)
+in boundedly many intervals of length \(T_{w+l}=O_b(b^{-w-l})\).
+By \lem{small} the probability is \(O_{b,k}(\eta^l)\), uniformly
+in this free prefix. Average over the prefixes and sum over \(w\).
+Taking \(C\) large enough makes \(N\eta^l=O(N^{-2})\).
+\end{proof}
+
+\subsection{How a prime isolates one choice}\label{isolating}
+
+Write \(f=b^s u\) where \(s\ge0\) and \(b\nmid u\), even if \(b\)
+is composite. With \(v=n+1+s\), the computed version of the summand
+in \eqref{goal} is
+\[
+                 Z_n= I_n\,\ee(u\widehat t(v)).
+\]
+On the good set of \lem{errors} and for the true prefixes, the
+error is \(O_{b,k,f}(Nb^{-L})\).
+
+For a prime \(p\mid v\) in \(2L<p\le N^{1/10}\), let \(\ell=v/p\).
+Then \(\ell>m\), and \(\widehat B_\ell\) appears with coefficient
+\(-1/b\) in \(\widehat t(v)\). If we can vary \(D_{\ell+1}\)
+without any other effect, the exponential gains a factor
+\(\ee(u/b)\) per unit change. In the four-choice example \(b=k=2\)
+this factor is \(-1\), so one fair bit gives exact cancellation.
+For \(b=3,k=2\) the two phases are a third of a turn apart, and
+their mean has modulus \(1/2\). We need many such factors.
+
+\begin{lemma}\label{prime}
+Let \(P(v)\) count the primes just specified. On each whole free
+cylinder, for every candidate and all large \(N\),
+\begin{equation}\label{factor}
+       |\E Z_n|\le \theta^{P(v)},\qquad
+       \theta=\left|\frac1k\sum_{d=0}^{k-1}\ee(ud/b)\right|<1 ,
+\end{equation}
+with the empty product interpreted as one.
+\end{lemma}
+\begin{proof}
+Trace a use of an earlier digit in \eqref{rec} by a step
+\(w\mapsto(w+h)/j\) with \(0\le h<L\), \(j\ge2\), and integer
+output. Include a direct read of \(D_i\) in the second sum as one
+such step. A chain with product \(F\) of its divisors reaches a
+position in
+\begin{equation}\label{path}
+                      [v/F,v/F+L).
+\end{equation}
+This follows inductively from \((L+L)/j\le L\), as in Hong
+\cite[Lemma~3]{Hong}. The first sum can then read up to \(L-1\)
+positions farther, with \(F=1\) allowed at the start.
+
+For \(F\ne p\) we have
+\[
+              |v/F-v/p|\ge v/(p(p+1))>3L ,
+\]
+so that route cannot reach \(D_{\ell+1}\). For \(F=p\) there is
+only one step, and its offset must be divisible by \(p>L\), hence
+zero. The step reads \(D_\ell\) and \(\widehat B_\ell\). Only the
+calculation of \(\widehat B_\ell\) can use \(D_{\ell+1}\), and only
+in its first sum.
+
+\begin{samepage}
+For example, take \(v=2640,\ L=5,\ p=11\) to illustrate
+\eqref{path}. Division by 11 reads the block at 240 through 244.
+The digit we vary is \(D_{241}\). For \(F\ge12\) the block
+starts no later than \(2640/12+5=225\), and for \(F\le10\) it
+starts at 264 or later.
+\begin{center}
+\includegraphics[width=.96\linewidth]{diagram.pdf}
+\end{center}
+\end{samepage}
+
+The argument holds simultaneously for every selected prime.
+None of the positions \(\ell+1\) belongs to the fixed word test
+at \(n+1\). Condition on all free digits except these positions.
+Increasing any one of them by one decreases \(\widehat t(\ell)\)
+by \(1/b\), so decreases \(\widehat B_\ell\) by one modulo \(b\),
+including at an exact boundary. This changes \(\widehat t(v)\)
+by \(1/b\) modulo one, independently of all other selected digits.
+Averaging over their \(k\) choices gives \eqref{factor}.
+The terms for \(d=0,1\) differ because \(b\nmid u\).
+\end{proof}
+
+For uniform \(n\) on the dyadic interval, \(P(v)\) tends to infinity
+in probability. Indeed
+\[
+          \mu=\sum_{2L<p\le N^{1/10}}\frac1p\longrightarrow\infty
+\]
+over primes by Mertens' estimate \cite[Theorem~2.15, (2.6)]{Petrow}.
+The count has mean \(\mu+o(1)\) and variance at most \(\mu+o(1)\).
+To see this, count multiples of each prime and each pair of distinct primes
+with error \(O(1/N)\) in each probability. There are at most
+\(N^{1/5}\) pairs. Chebyshev's inequality shows that \(P(v)<\mu/2\)
+at only \(o(N)\) positions. At the others use \(\theta^{\mu/2}\).
+Thus \(N^{-1}\sum_{N\le n<2N}|\E Z_n|=o(1)\) uniformly in the
+cylinder and candidate.
+
+\subsection{From an average over free digits to one record}\label{concentration}
+
+We must control fluctuations around these means. All inputs to
+\(Z_n\) beyond the fixed prefix lie in intervals of the form
+\[
+         [v/F-s,v/F+2L+a],\qquad 1\le F\le4N/m .
+\]
+The term \(F=1\) includes the word test. The upper bound on \(F\)
+follows from \eqref{path} since each position reached exceeds
+\(m\). For fixed \(n\), only
+\(O_{a,s}((N/m)^3L)\) indices \(n'\) can have overlapping inputs.
+Indeed for each \(F,F'\), the constraint
+\(\left|v/F-(n'+1+s)/F'\right|\le 2L+a+s\) allows \(O_{a,s}(F'L)\)
+integers \(n'\). This explains the long prefix. We need
+\((N/m)^3\) much smaller than \(N\), while \(v/p\) still exceeds \(m\).
+
+All other pairs have zero covariance on the whole cylinder.
+For fixed \(1<t\le2\) we therefore have
+\[
+  \E\left|\frac1N\sum_{N\le n<tN}(Z_n-\E Z_n)\right|^2
+             \ll_{a,s}\frac{(N/m)^3L}{N}\ll_{a,s} N^{-2/5}L .
+\]
+This is summable over the powers of two. For each fixed tolerance,
+apply Chebyshev's inequality and take the union over the bounded
+number of candidates on each cylinder. Multiply the resulting
+bound by the cylinder probability and sum over cylinders. Only
+now restrict to \(A_x\) and the correct candidate. There is no
+division by a possibly small probability of admissibility.
+
+By Borel--Cantelli and \lem{errors}, almost every admissible free
+row has the required approximation and vanishing centered averages.
+The means contribute \(o(1)\) as shown above. Take a countable
+intersection over rational \(t\) and positive rational tolerances.
+A finite rational mesh and the bound one on the original summands
+give convergence uniformly in \(t\in[1,2]\). Summing completed
+dyadic intervals and a final partial one proves \eqref{goal}.
+Intersecting over \(W,f\) gives normality for almost every
+admissible free row.
+
+\section{Measuring all the representations}\label{measure}
+
+One prefix of the free row costs probability \(k^{-n}\).
+The corresponding record prefixes each occupy length \(q^{-n}\).
+The identity \((q^{-n})^\alpha=k^{-n}\) tells us which
+Hausdorff measure to use.
+
+\begin{proof}[Proof of \thm{normal}]
+Let \(\Phi:A_x\to C_x\) send \(D\) to \(z_q(B+bD)\), with
+\(B\) determined by \(D\). The two base-\(q\) codings of a
+terminating fraction cannot both give the prescribed sum. At
+their first difference \(i\), one extra copy would be exchanged
+for all \(q-1\) copies of each later term, and
+\((q-1)\sum_{n>i} w_n>w_i\).
+
+Each cylinder through \(n\) meets only \(O_{b,k}(1)\) possible
+prefixes of \(B\) by \sect{concentrate}. Its admissible part
+therefore maps into a bounded number of intervals of length
+\(q^{-n}\). For any \(D'\subseteq A_x\), covering \(D'\) by
+cylinders gives
+\[
+              \HH^\alpha(\Phi(D'))\ll_{b,k}\nu^*(D') .
+\]
+Here \(\nu^*\) denotes outer probability. Indeed any open set in
+the sequence space is a disjoint union of prefix cylinders, which
+we can subdivide to any required minimum depth. Outer regularity
+now gives the bound. This proves finiteness and transfers the
+exceptional null set of nonnormal records.
+
+Conversely an interval of length \(q^{-n}\) meets at most three
+closed base-\(q\) intervals of that length. Each corresponding
+prefix of \(a\) fixes the free digits through \(n\), so the
+preimage has probability at most \(3k^{-n}\). Cover \(C_x\) by
+intervals, rounding their lengths up to the next power of \(q\),
+to obtain
+\[
+              0<\nu(A_x)\ll_{b,k}\HH^\alpha(C_x).
+\]
+The strict inequality is \lem{positive}. Finally, at most \(O_{b,k}(k^n)\)
+record prefixes occur, and covering the normal records by their own
+prefix intervals gives the matching lower bound. By \lem{positive}
+the same argument gives a positive measure of normal continuations
+of every prefix leaving a strictly interior remainder.
+\end{proof}
+
+\section{Reading one choice from distant positions}\label{read}
+
+We now turn to recovery. The proof works for any fixed integer
+base \(b\ge2\) and for signed integer entries \(|a_n|\le M\),
+where \(M\ge1\) is an integer. Let \(x=S_b(a)\). We want a
+finite procedure which, given \(x\) and some entries of \(a\) far
+out in the sequence, finds one earlier entry \(a_d\).
+The observation positions must be chosen without knowing either
+\(x\) or \(a\).
+
+\begin{lemma}[Distant observations]\label{distant}
+For fixed \(b,M\) and every sufficiently large \(d\), there are
+nonempty finite sets of observation positions with arbitrarily large
+minimum, each of size at most
+\[
+                      C_{b,M}\,2^{\omega(d)}\tau(d),
+\]
+from which \(a_d\) is determined given \(x\) modulo one.
+Here \(\omega\) counts distinct prime factors and \(\tau\) counts
+positive divisors. The positions and the rule work for all such
+records simultaneously.
+\end{lemma}
+
+\subsection{Which integer must be recovered?}
+
+Expand the denominators as in Erd\H{o}s \cite[pp.~63--64]{E48}.
+Each \(a_i\) contributes at all multiples of \(i\), so with
+\(F(n)=\sum_{i\mid n}a_i\),
+\[
+       x=\sum_{n\ge1}b^{-n}F(n),\qquad
+       b^y x\equiv\sum_{j\ge1}b^{-j}F(y+j)\pmod1 .
+\]
+The series converge absolutely. Compare the readings at two
+large positive integers \(y_+,y_-\). We want all contributions
+from unobserved positions to cancel except at one depth \(J\),
+where we choose \(b^J>2M\). For the four choices in base two
+we can take \(J=3\). At that depth an integer is visible modulo
+8 if the total error on the circle is less than \(1/16\).
+
+Let \(P=p^a\) be the largest prime power dividing \(d\), with
+\(p^a\Vert d\), and write \(d=Pm\). For each squarefree \(k\mid m\)
+we aim to read, modulo \(b^J\), the difference
+\begin{equation}\label{differ}
+        F(e_+)-F(e_-),\qquad e_+=d/k,\quad e_-=d/(kp).
+\end{equation}
+This keeps just the divisors containing the full power \(P\).
+For example, with \(d=6p\) and \(p>3\), the four differences are
+\[
+\begin{array}{c@{\qquad}l}
+ k&F(e_+)-F(e_-)\\ \hline
+ 1&a_p+a_{2p}+a_{3p}+a_{6p}\\
+ 2&a_p+a_{3p}\\
+ 3&a_p+a_{2p}\\
+ 6&a_p .
+\end{array}
+\]
+Subtract the middle two rows from the first and add the last.
+In general, with \(\mu\) the M\"obius function,
+\begin{equation}\label{mob}
+     \sum_{k\mid m}\mu(k)\big(F(d/k)-F(d/(kp))\big)
+       =\sum_{k\mid m}\mu(k)\sum_{c\mid m/k}a_{Pc}=a_d .
+\end{equation}
+We will round each individual difference to its residue \emph{before}
+this addition. Thus the number of divisors of \(m\) will place no
+demand on the accuracy of a reading.
+
+\subsection{The input from the sieve}\label{sieve}
+
+For a fixed progression \(y\equiv s\pmod W\), put
+\(g_j=\gcd(s+j,W)\). We want every divisor of \(y+j\) that does
+not divide \(g_j\) to be large enough to observe far away.
+We also need to keep the number of these divisors bounded as \(y\)
+moves out. The following is the part of \cite[Lemma~3 and
+Appendix~A]{Large} we use. The progression sieve in that paper
+builds on \cite[Lemma~5]{Variation} and Hong
+\cite[Lemma~3]{Layers}.
+
+\begin{lemma}[Choice of a reading]\label{sample}
+Fix \(1\le J\le H\). Suppose \(W\) is divisible by all primes
+through \(4H\) and
+\[
+   \gcd((y+j)/g_j,W)=1\quad(1\le j\le H)
+                  \quad\text{for every } y\equiv s\pmod W .
+\]
+Assume also
+\begin{equation}\label{tailhyp}
+ g_j\le j\,U_0(j)\quad(j>H),\qquad
+ U_0(j)=j(j+1)(j+2)^{3+\lceil\sqrt{3j}\rceil}.
+\end{equation}
+For every sufficiently large \(X\) one can choose such a \(y\)
+in \((X,2X]\) with the following properties.
+For \(1\le j\le H\), write \(y+j=g_jR_j\). Every prime factor
+of \(R_j\) exceeds \(X^{\rho_H}\), and the number of prime factors
+of \(R_j\), counted with multiplicity, is at most \(D_H\), where
+\(\rho_H>0\) and \(D_H<\infty\) depend only on \(H\).
+In addition,
+\begin{equation}\label{taubound}
+             \sum_{j>H} b^{-j}\tau(y+j)\le C\,2^{-3H/4}
+\end{equation}
+with \(C\) absolute. The threshold for \(X\) may depend on all the
+fixed data.
+\end{lemma}
+\begin{proof}
+Use part (i) of the cited lemma with
+\(\rho_H=1/(2^{22}(H+1)^3)\) and \(D_H=\lceil2/\rho_H\rceil\).
+By part (iii), the mean of \(\tau(y+j)\) on its sample is
+\(O(2^{j/4})\) for every \(j>H\), with an absolute constant.
+Sum against \(b^{-j}\le2^{-j}\), and choose a member with tail
+at most the mean.
+\end{proof}
+
+\subsection{Matching the unobserved divisors}\label{match}
+
+We arrange \(g_J=e_+\) in one progression and \(g_J=e_-\) in
+the other, with exactly the same \(g_j\) for all other
+\(1\le j\le H\). The idea of changing just one prime coordinate
+by \(p^{a-1}\lfloor p/2\rfloor\) is due to Ringer
+\cite[Appendix~F.11.1, p.~134]{Ringer}. See also
+\cite[\S5.1, Lemma~9]{Powers} for its use at successive record
+prime powers. Here the position \(d\) is specified in advance.
+We must control the later terms uniformly even when \(d\)
+has many small prime factors.
+
+For now let \(H>2J\) and \(P>4H\). Take as the primes of \(W\)
+all those through \(4H\) and all divisors of \(dJ\) that are prime.
+For a prime \(l\mid dJ\), prescribe \(y+J\) to be congruent to
+a representative \(z_l\) modulo a high power of \(l\). For the
+desired \(e=e_+\) or \(e_-\), put \(u=v_l(e)\) and use
+\[
+ z_l=
+ \begin{cases}
+       (Jl+1)l^u,&u>0,\\
+       Jl+\lfloor l/2\rfloor,&u=0 .
+ \end{cases}
+\]
+On the minus side at \(p\) use instead
+\(z_p=(Jp+\lfloor p/2\rfloor)p^{a-1}\).
+At all other primes of \(W\) prescribe \(y\equiv0\) locally.
+Each \(z_l+j-J\) for \(1\le j\le H\) is positive. Take the
+exponent in \(W\) larger than all the required valuations on both
+sides, including those of \(j\) at unmodified primes. The Chinese
+remainder theorem now gives the two progressions and the
+coprimality required in \lem{sample}.
+
+At \(j=J\) the prescribed valuations give \(g_J=e\). At the other
+positions only the prime \(p\) could cause a difference. On the
+plus side \(z_p\) is a multiple of \(P\). On the minus side it is
+at distance at least \(P/3\) from any multiple of \(P\), and still
+divisible by \(p^{a-1}\). If \(0<|t|=|j-J|<P/3\), both valuations
+of \(z_p+t\) are \(v_p(t)\). For \(v_p(t)<a-1\) this follows by
+divisibility. For \(v_p(t)=a-1\) the distance bound prevents an
+increase on the minus side. This proves the required agreement.
+
+For every positive \(j\ne J\), including \(j>H\), we claim the
+bound
+\begin{equation}\label{growth}
+                    g_j\le\exp\big(O_J(\log^2(2j))\big).
+\end{equation}
+To see the uniformity in \(d,k\), write \(t=j-J\). Unmodified
+primes contribute a divisor of \(j\). At a modified prime \(l\)
+with \(u>0\), a contribution requires \(l\mid t\). If
+\(l^u>|t|\), the contribution divides \(|t|\). Otherwise
+\(z_l+t\ll_J (1+j)^2\), since \(l\le l^u\le|t|\). This bound
+includes the special minus representative. For \(u=0\), an odd
+contributing \(l\) divides \(2t-1\), so \(z_l+t\ll_J1+j\).
+The prime 2 with \(u=0\) satisfies this last bound directly.
+Thus the modified primes contributing divide \(2t(2t-1)\), with
+only \(O_J(\log(2j))\) possibilities. Each contributes at most
+a fixed power of \(2j\) up to a factor depending on \(J\).
+This proves \eqref{growth}.
+
+\subsection{Rounding the differences}\label{rounding}
+
+\begin{proof}[Proof of \lem{distant}]
+Choose \(J\) as above. Now choose \(H>2J\) large enough that
+\eqref{growth} implies \eqref{tailhyp} for every \(j>H\), and
+\[
+                      2MC\,2^{-3H/4}<1/(2b^J)
+\]
+with \(C\) from \eqref{taubound}. This choice precedes \(d\).
+All sufficiently large \(d\) have \(P>4H\), since the others
+divide \(\operatorname{lcm}(1,\ldots,4H)\). Fix such a \(d\).
+Only now, with the finitely many progressions fixed, take \(X\)
+arbitrarily large and apply \lem{sample} to each.
+
+For one reading observe all the entries with indices
+\[
+                c v,\qquad c\mid g_j,\quad 1<v\mid R_j,
+                         \qquad 1\le j\le H .
+\]
+By coprimality these account for precisely the divisors missed
+by \(F(g_j)\). From the observations form the known quantity
+\[
+       C_y=\sum_{j=1}^H b^{-j}
+                \sum_{\substack{c\mid g_j\\1<v\mid R_j}} a_{cv}.
+\]
+The two readings at \(y_+,y_-\) for a fixed \(k\) therefore give
+\[
+  \norm{(b^{y_+}-b^{y_-})x-(C_{y_+}-C_{y_-})
+                 -\frac{F(e_+)-F(e_-)}{b^J}}
+       <\frac1{2b^J},
+\]
+where the norm is distance to the nearest integer. The error comes
+only from the two tails, since the other \(F(g_j)\) cancel.
+The nearest point of the grid \(b^{-J}\Z/\Z\) gives \eqref{differ}
+modulo \(b^J\). Apply \eqref{mob}. Since \(b^J>2M\), the residue
+of \(a_d\) specifies a unique integer in \([-M,M]\) for these data.
+
+All observed positions exceed \(X^{\rho_H}\), and \(R_j>1\)
+for large \(X\). Each reading uses at most
+\(2^{D_H}\sum_{j\le H}\tau(g_j)\) entries. By \eqref{growth} the
+noncentral terms are bounded in terms of \(H,J\). At the centre
+\(g_J\mid d\). Summing over the two signs and the squarefree
+divisors of \(m\) gives the stated bound.
+\end{proof}
+
+\subsection{Recovering the seventeenth choice}\label{example}
+
+Here is a finite example with the sum fixed at \(1/2\). We give
+the numbers so that the rounding step can be checked without
+estimating the constants in the sieve. Use
+\[
+             y_+=56\,080,\qquad y_-=776\,800,\qquad H=12 .
+\]
+For \(1\le j\le12\) take \(g_j\) to be the largest divisor of
+\(y+j\) with all its prime factors at most 17. Direct factorization gives
+\begin{center}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+\(j\)&1&2&3&4&5&6&7&8&9&10&11&12\\
+\midrule
+\(g_j\) at \(y_+\)&1&78&17&28&15&2&1&72&11&10&21&4\\
+\(g_j\) at \(y_-\)&1&78&1&28&15&2&1&72&11&10&21&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+We observe the multiplicities at the divisors of \(y+j\) having a
+prime factor greater than 17. For instance \(56\,083=17\cdot3299\) and
+3299 is prime. At that place we read \(a_{3299}\) and \(a_{56\,083}\),
+leaving \(a_1+a_{17}\) unobserved. In all there are 165 distinct positions,
+all later than 17. At the third place the difference of the
+unobserved contributions is \(F(17)-F(1)=a_{17}\).
+Both \(2^{y_\pm}x\) are integers. Thus we need only round
+\(C_{y_-}-C_{y_+}\) modulo one to the nearest eighth.
+
+Indeed, summing the divisor counts through \(j=39\) and bounding
+\(\tau(y+j)\) by \(y+j\) thereafter gives
+\[
+  3\sum_{y\in\{y_+,y_-\}}
+   \left(\sum_{j=13}^{39}\frac{\tau(y+j)}{2^j}
+                   +\frac{y+41}{2^{39}}\right)
+       =\frac{2\,922\,476\,811}{274\,877\,906\,944}<\frac1{16}.
+\]
+For a concrete example, \texttt{checks/verify.py} in the
+\hyperref[verification]{verification archive} constructs a record
+through position \(776\,812\) and certifies that it admits a normal
+continuation to \(1/2\). Using only the 165 observations gives
+\[
+      C_{y_-}-C_{y_+}=\frac{48\,221-23\,137}{4096}
+                        \equiv\frac{508}{4096}\pmod1 .
+\]
+The nearest eighth is \(512/4096=1/8\), so \(a_{17}=1\).
+The error bound works for every record of sum \(1/2\), regardless
+of its frequencies.
+
+\section{One observation set for countably many totals}\label{universal}
+
+For a record of sum zero, \lem{distant} has an immediate consequence.
+If \(c_d\ne0\), every observation list for \(d\) must contain a
+nonzero entry. Otherwise the record and the all-zero record
+would agree on the list. For a general prescribed sum, observing
+only zeros may force a digit other than zero. We will use these
+predictions to handle a countable set of totals at once.
+
+\begin{theorem}\label{all}
+Fix a countable set \(T\subset\R\) and a function \(h(X)\to\infty\).
+There is an infinite \(U\subseteq\N\) containing \(2\), with
+\(U(X)\le h(X)\) eventually, such that for every integer \(b\ge2\)
+and every bounded integer sequence \(c\) of infinite support,
+\begin{equation}\label{rational}
+ S_b(c)\in T\quad\Longrightarrow\quad
+ \liminf_{X\to\infty}
+       \frac{\#\{n\in U:n\le X,\ c_n\ne0\}}{U(X)}>0 .
+\end{equation}
+For this same \(U\), in any fixed integer base \(b\) and with digits
+\(0,\ldots,M\), the exact sum and the first \(\max(6,M)\) digits,
+together with the observations on \(U\) subject to a vanishing
+proportion of errors, determine the entire record.
+\end{theorem}
+
+\begin{proof}
+Adjoin zero to \(T\). We first describe countably many families of
+observation lists. The lists in each family have bounded size and
+arbitrarily large minimum. Our aim is that the support of every
+record covered by \eqref{rational} meets \emph{every list of at least
+one family}.
+
+\smallskip\noindent
+\emph{Predicting a tail from zero observations.}
+Fix \(b\), an integer bound \(M\ge1\) and a total \(x\in T\).
+For each sufficiently large \(d\) take the lists in \lem{distant}.
+Label each by the forced value of \(c_d\) for records with
+\(|c_n|\le M\), sum \(x\) and all entries on the list zero.
+By the lemma this value is unique if such a record exists.
+Use the label \(*\) if none exists.
+
+Only finitely many labels are possible for each \(d\). Choose a
+label \(t_d\) occurring on lists with arbitrarily large minimum and
+retain the lists of that label as one family. If the positions
+with \(t_d\in\Z\setminus\{0\}\) are infinite, include one more
+family consisting of the singletons \(\{d\}\) at those positions.
+
+Consider an actual record of infinite support for this triple.
+If \(c_d\ne t_d\) for any of the chosen predictions, including a
+label \(*\), its support must meet every list of that family.
+If it agrees with all predictions, the predicted tail itself has
+infinite support. The singleton family then exists and the record
+meets every one of its lists. This proves the desired property.
+Repeat for all triples. Only countably many families arise, even
+when uncountably many records give a single total.
+
+\smallskip\noindent
+\emph{Allocating positions.}
+Enumerate these families by \(i=1,2,\ldots\) and let \(B_i\ge1\)
+bound the size of a list from family \(i\). Start with position 2.
+At stage \(n\ge1\), for each \(i\le n\), append
+\(\lfloor 2^{n-i}/B_i\rfloor\) lists from family \(i\).
+Place each new list entirely beyond the preceding positions.
+We add at most \(2^n\) positions at stage \(n\), so there are at
+most \(2^{n+1}\) through that stage. Place the first new position
+so far out that \(h(X)\ge2^{n+1}\) from then on. This gives the
+required sparsity even for nonmonotone \(h\).
+
+If a support meets every list of family \(i\), then at any point
+in stage \(n>i\) the preceding complete stage alone accounts for
+at least \(\lfloor 2^{n-1-i}/B_i\rfloor\) distinct hits.
+Dividing by \(2^{n+1}\) gives lower relative density at least
+\(2^{-i-2}/B_i\). The same estimate applies between stages.
+This proves \eqref{rational}. Taking \(T\) to be the real algebraic
+numbers and setting the entries on \(U\) equal to zero proves
+\hyperref[deletion]{Corollary~\ref*{deletion}}.
+
+\smallskip\noindent
+\emph{Resolving finite differences.}
+Two records compatible with the observations and the same sum
+have difference \(c\) of sum zero, with nonzero entries of relative
+density zero in \(U\). Since \(0\in T\) after enlargement,
+\eqref{rational} forces \(c\) to have finite support.
+If the last difference occurs at \(d>\max(6,M)\),
+Zsigmondy's theorem \cite[Satz~5, p.~283]{Zsig} supplies a prime
+dividing \(b^d-1\) at which \(b\) has order \(d\). This prime
+exceeds \(M\) and divides no earlier denominator. Clearing the
+denominators in \(S_b(c)=0\) with their least common multiple
+forces it to divide \(c_d\), which is impossible. Agreement
+through \(\max(6,M)\) now suffices.
+\end{proof}
+
+The construction depends on the prescribed set \(T\) and asserts
+existence. There is no need to decide effectively whether a given
+list of zeros is compatible with \(x\). The recovery conclusion
+works at every real total, including those outside \(T\), since
+it only uses the difference of two records.
+
+\subsection{The one protected observation in base two}\label{finite}
+
+\begin{proof}[Proof of \thm{recovery}]
+Take \(U\) from \thm{all}. If \eqref{lower} fails, that theorem
+and its primitive-divisor argument reduce the difference to
+\[
+        c_1+\frac{c_2}{3}+\frac{c_3}{7}+\frac{c_4}{15}
+             +\frac{c_5}{31}+\frac{c_6}{63}=0,\qquad |c_i|\le3 .
+\]
+The prime 31 forces \(c_5=0\) and 5 forces \(c_4=0\).
+Since \(c_2=0\), the remaining equation is
+\(63c_1+9c_3+c_6=0\). The last two terms have total absolute
+value at most 30, forcing \(c_1=0\), then \(c_3=c_6=0\).
+\end{proof}
+
+For the particular sum \(1/2\) there is a little more flexibility.
+Both first entries must be zero. The equation then reduces to
+\(21c_2+9c_3+c_6=0\), which with \(|c_i|\le3\) has only the
+nonzero solutions \(\pm(1,-2,-3)\) in positions \(2,3,6\).
+Protecting any one of those positions suffices at this sum.
+Only position 2 works on its own for all sums, by \sect{protect}.
+
+For the alphabet \(\{0,1,2\}\) we need no protected observation.
+Indeed the same calculation gives \(63c_1+21c_2+9c_3+c_6=0\).
+Reduction modulo 3 forces \(c_6=0\), reduction modulo 7 then gives
+\(c_3=0\), and \(3c_1+c_2=0\) forces both entries to vanish.
+
+Even with these three choices, \(1/2\) has continuum many representations.
+To see this, add two binary rows using indices after 1. By
+\lem{K}, \(K_1\) has measure \(1/2\), so the set of \(y\) with
+\(y,1/2-y\in K_1\) has positive measure. Indeed in \([0,1/2]\)
+the two requirements remove length at most \(2(T_1-1/2)<1/2\).
+For a fixed resulting record each occurrence of 0 or 2 fixes
+the corresponding bit of the first row. There must be infinitely
+many such occurrences, since an eventual tail of ones would make
+\(E_2\) rational, contrary to Erd\H{o}s \cite[p.~63]{E48}.
+The set of splittings producing a single record therefore has
+measure zero by \lem{K}. With this nonatomic distribution on
+records, every positive-measure prefix has two disjoint extensions
+of positive measure. Iterating and using compactness gives the
+continuum assertion. This argument makes no claim about normality
+on three symbols.
+
+\clearpage
+\section{Which ordinary expansions can be normal?}\label{geometric}
+
+For comparison, replace the Lambert weights by geometric weights.
+Given \(q\ge2\) and a real base \(1<\beta<q\), write
+\[
+    G_\beta(a)=\sum_{i\ge1} a_i\beta^{-i},\qquad
+    C^{\rm geom}_x=\{z_q(a):a\in\Da_q^\N,\ G_\beta(a)=x\}.
+\]
+The target \(x\) is interior if \(0<x<(q-1)/(\beta-1)\).
+For integer bases we use the same numbers of choices as in
+\thm{normal}. For the second family the base is an irrational
+root of the alphabet size, as in the binary example \(\sqrt2\).
+
+\begin{proposition}\label{geo}
+For every interior target \(x\) the following statements hold.
+\begin{enumerate}
+\item[(i)] If \(\beta=b\) and \(q=bk\) with \(b,k\ge2\) integers,
+a normal coding exists if and only if \(\{x\}\) is normal in base \(b\).
+\item[(ii)] If \(\beta=q^{1/r}\) is irrational for an integer \(r\ge2\),
+a normal coding always exists.
+\end{enumerate}
+In both cases, for \(\gamma=1-\log\beta/\log q\),
+\[
+            0<\HH^\gamma(C^{\rm geom}_x)<\infty .
+\]
+Whenever a normal coding exists, the nonnormal codings have
+\(\HH^\gamma\)-measure zero.
+\end{proposition}
+
+\subsection{Integer bases}
+
+\begin{proof}[Proof of (i)]
+Use \(a_i=B_i+bD_i\) and the free law \(\nu\) from \sect{splitting}.
+Unlike the Lambert calculation, this one has no terms at multiples
+of the earlier positions. The constraint is \(z_b(B)=x-bG_b(D)\). Thus
+\begin{equation}\label{geomid}
+    \ee(f b^n z_b(B))=\ee(f b^n x)\,\ee(-f b^{n+1}G_b(D))
+                     \qquad(f\in\Z).
+\end{equation}
+The second factor depends only on digits after \(n+1\).
+Keeping \(D_{n+2},\ldots,D_{n+l+1}\) there incurs error
+\(O_{b,k,f}(b^{-l})\), uniformly in \(n\). This lets us transfer
+the frequency test of \sect{test} in both directions.
+
+Suppose first that \(a\) is normal. For \(f\ne0\) the left side
+of \eqref{geomid} has average zero in the limit even when multiplied
+by any fixed function of a finite block of \(D\) starting at
+\(n+1\), by \eqref{goal} and linearity. Multiply by the conjugate
+of the truncated second factor, average and then let \(l\to\infty\).
+We obtain a vanishing average for \(\ee(f b^n x)\) for every
+\(f\ne0\). Weyl's criterion gives uniform distribution of
+\(\{b^n x\}\), equivalent by the base-\(b\) intervals to normality
+of \(\{x\}\).
+
+Conversely suppose \(\{x\}\) is normal in base \(b\).
+Given a bounded function \(A\) on words of length \(l+1\), put
+\(A_n=A(D_{n+1},\ldots,D_{n+l+1})\).
+Then for \(\nu\)-almost every \(D\), for each \(f\ne0\),
+\[
+              \frac1M\sum_{n<M}\ee(f b^n x) A_n\longrightarrow0 .
+\]
+Indeed \(\E A_n\) is constant, so its contribution tends to zero
+by normality. After centering, disjoint blocks have zero covariance,
+and the second moment of the average is \(O_{l,A}(1/M)\).
+Use Chebyshev and Borel--Cantelli at \(M=j^2\) and boundedness
+between successive squares.
+
+Apply this to the truncated second factor of \eqref{geomid}
+times \(I_n\), with \(l\) at least the length of the word.
+Let \(l\to\infty\) and intersect over the countably many tests.
+We obtain \eqref{goal} on the admissible set
+\(0\le x-bG_b(D)\le1\), up to a null set, and hence normality.
+
+The admissible set has positive probability by the interval step
+of \lem{positive} with \(w_i=b^{-i}\). Indeed the same placement
+\eqref{place} works, now with no error from the first two weights
+and no gaps to remove. Given \(D\) through \(n\), the possible
+values of \(x-bG_b(D)\) lie in an interval of length \(O_{b,k}(b^{-n})\).
+This interval meets only boundedly many closed base-\(b\) intervals
+of length \(b^{-n}\). Allow both expansions at ambiguous endpoints.
+The two covers in \sect{measure} still apply. Each free prefix
+gives a bounded number of record intervals of length \(q^{-n}\),
+and each record prefix fixes a free prefix of probability \(k^{-n}\). They give the measure assertions
+with \(\gamma=\log k/\log q\).
+\end{proof}
+
+\subsection{Irrational roots and a question of Baker and Kong}
+
+Baker and Kong \cite[\S6, p.~28 of the accepted manuscript]{BK}
+ask for an iterated function system in which every interior point
+has a normal coding. For example, take the two maps
+\(t\mapsto t/\sqrt2\) and \(t\mapsto(t+1)/\sqrt2\).
+A coding of \(x\) amounts to binary choices \(a_n\) satisfying
+\(x=\sum_{n\ge1} a_n 2^{-n/2}\). The odd and even digits give
+two ordinary binary expansions \(u\) and \(v\) with
+\[
+                    x=\sqrt2\,u+v,\qquad 0\le u,v\le1 .
+\]
+Nistal \cite[\S1]{Nistal} uses such interleaving to obtain equal
+frequencies of single digits. For blocks we need joint distribution.
+Here every nonzero integer linear combination of \(u,v\) has
+nonzero slope as a function of \(u\). Thus there is no constant
+direction like the one that detected \(x\) in (i).
+
+\begin{proof}[Proof of (ii)]
+Group consecutive digits into columns of length \(r\). Set
+\(u_j=\sum_{m\ge1}a_{mr-j}q^{-m}\) for \(0\le j<r\). We need
+\[
+                   x=u_0+\beta u_1+\cdots+\beta^{r-1}u_{r-1}.
+\]
+The section of the unit cube meets its interior, since we can take
+all \(u_j=x/(\sum_{i=0}^{r-1}\beta^i)\). Solve for \(u_0\).
+Every nonzero integer linear combination \(\sum_j f_j u_j\) is
+nonconstant on the resulting parameter domain. Otherwise
+\(f_j=f_0\beta^j\) for all \(j\), impossible at \(j=1\) for
+\(f_0\ne0\).
+
+A nonconstant affine function sends parameter volume to an
+absolutely continuous measure, by slicing along any coordinate
+with nonzero coefficient. Weyl's metric theorem
+\cite[pp.~344--346]{Weyl} applied to \(q^n\) therefore gives,
+for almost every parameter, uniform distribution modulo one of
+\(q^n\sum_j f_j u_j\) for every such integer vector \(f\).
+The vector criterion gives joint uniform distribution, hence the
+uniform frequencies of all blocks of consecutive columns.
+A word of length \(s\), starting at a given offset within a column
+and meeting \(l\) columns, has \(q^{rl-s}\) completions of those
+columns, each of frequency \(q^{-rl}\). Thus its frequency is
+\(q^{-s}\) at each offset and hence overall.
+
+Finally a parameter cube of side \(q^{-n}\) meets boundedly many
+prefixes through \(n\) in every row, since \(u_0\) is affine.
+Allowing both expansions at endpoints, the corresponding records
+lie in boundedly many intervals of length \(q^{-rn}\).
+Conversely an interval of that length meets at most three record
+intervals for \(n\) full columns, each fixing a parameter box
+of volume \(q^{-(r-1)n}\). The covering argument of
+\sect{measure} gives the result with \(\gamma=1-1/r\).
+Boundary faces and ambiguous row coordinates lie over countably
+many null hyperplanes, so even all their codings together have
+zero \(\HH^\gamma\)-measure.
+\end{proof}
+
+For \(q=2\), the bases \(2^{1/r}\) tend to 1 and give the specific
+systems requested in \cite[\S6]{BK}. Whether every base in a
+whole right neighborhood of 1 works for binary digits is the
+question attributed to Kempton by Baker \cite[Remark~7.4 in the
+preprint]{Baker}. These examples leave that question open.
+
+\clearpage
+\phantomsection\label{verification}\section*{Verification}
+
+On 1 January 2027 an AI reviewer audited the original 15-page
+manuscript, proposed three extensions and then checked the mathematics,
+exposition and finite calculations of the 17-page revision.
+The proofs have not been formally verified.
+
+The archive \texttt{normal-lambert-expansions-checks.zip} includes
+the code and the expected output for the finite examples.
+The Python program \texttt{checks/verify.py} checks the prefix and gap estimates, the short relations
+in \sect{finite}, matched divisors and M\"obius inversion. It runs
+\(1\,706\) comparisons with three isolated inputs in \lem{prime}
+and checks \(27\,776\) integer-base shift identities in \sect{geometric}.
+For \sect{example} the program uses the full prefix to certify that
+the record can be continued and to check the answer. Recovery itself
+uses only the 165 observations and the sum. All checks use integer
+or rational arithmetic. The limiting results rely on the proofs.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+\bibitem{Baker} S.~Baker,
+\href{https://doi.org/10.1017/etds.2018.127}{Digit frequencies and self-affine sets with non-empty interior},
+\emph{Ergodic Theory Dynam. Systems} \textbf{40} (2020), 1755--1787.
+We use the numbering of \href{https://arxiv.org/abs/1701.06773v1}{arXiv:1701.06773v1}.
+
+\bibitem{BK} S.~Baker and D.~Kong,
+\href{https://doi.org/10.1016/j.aim.2019.106934}{On the complexity of the set of codings for self-similar sets and a variation on the construction of Champernowne},
+\emph{Adv. Math.} \textbf{360} (2020), 106934.
+\href{https://pure-oai.bham.ac.uk/ws/files/84176324/Complexity_Champernowne_21_11_2019.pdf\#page=29}{Accepted manuscript, p.~28}.
+
+\bibitem{Cook} W.~Cook,
+\href{https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf}{Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems},
+30 September 2026.
+
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+
+\bibitem{Hong} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04767v1}{Counting rational survivors in the reciprocal Mersenne set via prime factors of digit dependencies},
+Hexagon 2612.04767v1, 2026.
+
+\bibitem{Layers} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.08114v1}{Erd\H{o}s Problem 257: Growing prime-factor bounds with a small radix},
+Hexagon 2612.08114v1, 2026.
+
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+
+\bibitem{KT} V.~Kova\v{c} and T.~Tao,
+\href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series},
+\emph{Acta Math. Hungar.} \textbf{175} (2025), 572--608.
+Numbering follows \href{https://arxiv.org/abs/2406.17593v4}{arXiv:2406.17593v4}.
+
+\bibitem{Nistal} J.~Nistal,
+\href{https://aixiv.online/abs/2612.05544}{A digit-sum obstruction to a critical base for simply normal expansions},
+aiXiv 2612.05544v1, 2026.
+
+\bibitem{Petrow} I.~Petrow,
+\href{https://metaphor.ethz.ch/x/2018/hs/401-3100-68L/IANTnotes2018.pdf}{Introduction to analytic number theory},
+ETH Z\"urich lecture notes, 2018.
+
+\bibitem{Ringer} S.~Ringer,
+\href{https://hexagonmath.org/2612.01141v1}{The Erd\H{o}s--Borwein constant and the digits of Lambert series},
+Hexagon 2612.01141v1, 2026.
+
+\bibitem{Variation} twinheterodox,
+\href{https://hexagonmath.org/2612.03007v1}{Variation of the coefficients of a rational Lambert sum},
+Hexagon 2612.03007v1, 2026.
+
+\bibitem{Powers} twinheterodox,
+\href{https://hexagonmath.org/2612.03097v1}{Linear independence of Lambert sums over power classes},
+Hexagon 2612.03097v1, 2026.
+
+\bibitem{Rare} twinheterodox,
+\href{https://hexagonmath.org/2612.03199v1}{Sparse binary digits and rare repetitions in Mersenne subsums},
+Hexagon 2612.03199v1, 2026.
+
+\bibitem{Survival} twinheterodox,
+\href{https://hexagonmath.org/2612.08691v1}{The Mersenne subsum test at every polynomial depth},
+Hexagon 2612.08691v1, 2026.
+
+\bibitem{Large} twinheterodox,
+\href{https://hexagonmath.org/2701.00210v1}{Erd\H{o}s Problem 257 in all sufficiently large bases},
+Hexagon 2701.00210v1, 2027.
+
+\bibitem{Copies} twinheterodox,
+\href{https://hexagonmath.org/2701.00804v1}{How many copies are needed for a rational Lambert sum?},
+Hexagon 2701.00804v1, 2027.
+
+\bibitem{Weyl} H.~Weyl,
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod.\ Eins},
+\emph{Math. Ann.} \textbf{77} (1916), 313--352.
+
+\bibitem{Zsig} K.~Zsigmondy,
+\href{https://zenodo.org/records/2131326}{Zur Theorie der Potenzreste},
+\emph{Monatsh. Math. Phys.} \textbf{3} (1892), 265--284.
+\end{thebibliography}
+\end{document}

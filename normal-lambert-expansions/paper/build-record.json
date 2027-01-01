@@ -1,0 +1,24 @@
+{
+  "edition_date_utc": "2027-01-01",
+  "author": "twinheterodox",
+  "pages": 17,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "reportlab": "4.4.9",
+  "python": "3.12.14",
+  "entry_point": "paper/normal-lambert-expansions.tex",
+  "clean_builds_byte_identical": true,
+  "archived_checks_replayed": true,
+  "clean_archive_reproduced": true,
+  "sha256": {
+    "paper/normal-lambert-expansions.tex": "a12a58ecd3785c15c815aeefdcf2cbf5f52b3ec9a5f242db4d450badc5a18cde",
+    "paper/diagram.pdf": "902178ad0369aedf02186d9fca4b9113fc50a70af3ebd3d3e376661c35e2388e",
+    "output/pdf/normal-lambert-expansions.pdf": "3e89935bcf3050ba8dfe7a8e0d428cb2d61e16b40168bd19eb1189027fa50f68",
+    "output/pdf/normal-lambert-expansions-checks.zip": "ccc148c8c882eaa1e13098bfb6b7c9d8cf15b0c76af4a6d36871f3bde539453f",
+    "tools/diagram.py": "616c1b9b34f3f1e24288d463407df8ae48b28c2b36b165b9d75cf7de522f72a8",
+    "tools/build_paper.py": "278d77fd601de222382034d253bd2da5f332684ab232c3370603aadd47eb6914",
+    "checks/verify.py": "b5145bc12aebb15a4ce638aa2e6d722f6466c235e1b5acd728f626295f38b1f7",
+    "checks/expected.txt": "b0dd2b51aaf6ac823ede30c5879f7676f7d127e9fae2f1da43f73f5909210932",
+    "checks/README.md": "e43e71b44a0d2a66da24f194a9f996105986a8ce9d7947b11ade500a96cbf824",
+    "../LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}
