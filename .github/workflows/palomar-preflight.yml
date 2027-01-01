@@ -1,0 +1,22 @@
+name: Palomar preflight for lambert-sum-multiplicities
+
+on:
+  push:
+    branches: [palomar-preflight-chain-2872ffb]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 2872ffb951ef2f3e38b7309e5cc67620f7092ec5
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain2872ffb
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"lambert-sum-multiplicities/lean","comparator_config_path":"lambert-sum-multiplicities/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
