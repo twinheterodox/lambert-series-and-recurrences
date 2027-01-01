@@ -1,0 +1,193 @@
+version: v0.4
+project:
+  name: Erdős Problem 257 in all sufficiently large bases
+  description: Irrationality of infinite Lambert subsums in large bases with bounded repetitions, and restrictions
+    on prime factors of selected exponents for any rational sum.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11N36
+  - 11N25
+  - 11A25
+sources:
+- title: Erdős Problem 257 in all sufficiently large bases
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2701.00210v1
+  note: Irrationality of infinite Lambert subsums in large bases with bounded repetitions, and restrictions on prime
+    factors of selected exponents for any rational sum. Source TeX SHA-256 55b6bfa630b6e70040c6a35574451399e71493d1a28e43bd8f73e147dd3dbbf2.
+  license: CC-BY-4.0
+- title: Reciprocal Mersenne subseries. Support criteria, finite arithmetic and conditional orbit problems
+  authors:
+  - W. Cook
+  type: paper
+  relationship: background
+  id: https://wcook04.github.io/practical-formal-verification/papers/erdos257-mersenne-reasoning-surface.pdf
+  location: Bibliography, Cook
+- title: A fixed prime-tuple distribution hypothesis would refute Erdős 257
+  authors:
+  - C. Davis
+  type: other
+  relationship: background
+  id: https://github.com/1337isnot1337/solved-conjectures
+  location: prime-tuples.md
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1948-04.pdf
+  location: Bibliography, E48
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1969-09.pdf
+  location: Bibliography, E68
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  location: Bibliography, E88
+- title: Old and new problems and results in combinatorial number theory
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  type: paper
+  relationship: background
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+  location: Bibliography, EG
+- title: 'Erdős Problem 257 fails under a uniform Hardy–Littlewood conjecture: Almost all surviving rationals are
+    subsums'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.04466v1
+  location: Bibliography, UHL
+- title: 'Erdős Problem 257: Growing prime-factor bounds with a small radix'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.08114v1
+  location: Bibliography, Hong
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  type: paper
+  relationship: background
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  location: Bibliography, Kakeya
+- title: Variation of the coefficients of a rational Lambert sum
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.03007v1
+  location: Bibliography, Variation
+- title: Prime patterns in rational Lambert sums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.09401v1
+  location: Bibliography, Patterns
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.25645461
+  relationship: adapts
+  note: C. M. Hong, Erdős Problem 257, Lean certificate. CC BY 4.0. Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28.
+    Uses the Lean 4.36 port of the sieve, divisor, progression and tail arguments, adapted to weighted selections
+    and quantitative paired samples. See NOTICE.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean
+  relationship: adapts
+  note: Prime patterns in rational Lambert sums by twinheterodox. Reorganized the sieve code, changed the two progressions
+    and their fixed factors, and adapted the series and divisor estimates. Original code under Apache 2.0. Hong
+    material retains CC BY 4.0.
+status:
+  scope: For b ≥ 2 the series with bounded nonnegative integer multiplicities converges. There is an absolute integer
+    B ≥ 1 such that for every M ≥ 1 and b > BM, every infinite selection with multiplicities at most M has irrational
+    sum. For all sufficiently large bases every infinite set of positive exponents gives an irrational sum. An absolute
+    δ > 0 suffices for all bases b ≥ 2 with multiplicities at most floor(δb). If multiplicities are at most b and
+    the selection is infinite with rational sum, fixed positive c and h satisfy c ≤ A and Ω(c)+h ≤ r. For arbitrarily
+    large x at least x exp(−C(log log x)²) distinct selected exponents in (x/2,x] equal c times h distinct primes
+    above x^β. The positive bounds r, A, C and β are absolute. Under the same conditions one fixed positive s bounded
+    by an absolute constant works for every ε > 0. More than x^(1−ε) distinct selected exponents in (x/2,x] have
+    exactly s prime factors counted with multiplicity for arbitrarily large x. The extra packing result in Proposition
+    9, Corollary 10, the limit superior refinements, examples, historical comparisons and the representation and
+    multiplicity bounds of Section 8 are outside this selection. The single-copy problem in base two remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: Hexagon reports that AI agents carried out most research, proof development, computation and writing.
+      The human contributor chose the problem and guided decisions and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: OpenAI Codex developed Lean proofs using the earlier project and Lean with Mathlib. Scripts prepared
+      statement exports, checked the declared axioms, ran Comparator with independent replay and reproduced the
+      finite checks.
+  spend_usd: not tracked
+  notes: Six statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: The zero summand is zero by Lean division, so infinite support is equivalent to infinitely many positive
+    exponents. The endpoints x are natural numbers. A squarefree cofactor with h prime factors represents the ordered
+    product of distinct primes. The proof uses its own sieve constants and direct counting. No additional mathematical
+    assumptions are needed.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. The manuscript reports a separate AI audit of an earlier draft. No independent
+    human review of the Lean correspondence is claimed.
+alignment:
+  namespace: LargeBases
+  statements:
+  - source: Section 2.1, convergence
+    lean: LargeBases.convergence
+    module: LargeBases
+    status: proved
+  - source: Theorem 1, bounded repetitions
+    lean: LargeBases.bounded_copies
+    module: LargeBases
+    status: proved
+  - source: Theorem 1, single copies
+    lean: LargeBases.single_copy
+    module: LargeBases
+    status: proved
+  - source: Abstract, linear repetition bound
+    lean: LargeBases.linear_copies
+    module: LargeBases
+    status: proved
+  - source: Theorem 2
+    lean: LargeBases.fixed_layer
+    module: LargeBases
+    status: proved
+  - source: Abstract and Section 7.1, consequence of Theorem 2
+    lean: LargeBases.fixed_prime_count
+    module: LargeBases
+    status: proved
+acknowledgements: Prepared with OpenAI Codex, Lean and Mathlib. See NOTICE for the earlier certificate by C. M.
+  Hong and the adaptations.

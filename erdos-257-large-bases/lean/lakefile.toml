@@ -1,0 +1,24 @@
+name = "erdos-257-large-bases"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["LargeBases"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+
+[[lean_lib]]
+name = "LargeBases"
+
+[[lean_lib]]
+name = "LargeBasesSolution"
+
+[[lean_lib]]
+name = "LargeBasesChallenge"

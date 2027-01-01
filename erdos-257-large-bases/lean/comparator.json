@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LargeBasesChallenge",
+  "solution_module": "LargeBasesSolution",
+  "theorem_names": [
+    "LargeBases.convergence",
+    "LargeBases.bounded_copies",
+    "LargeBases.single_copy",
+    "LargeBases.linear_copies",
+    "LargeBases.fixed_layer",
+    "LargeBases.fixed_prime_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
