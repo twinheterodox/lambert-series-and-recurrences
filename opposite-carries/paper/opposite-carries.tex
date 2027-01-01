@@ -1,0 +1,1168 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.34in,textheight=9.23in,top=.865in,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,graphicx,booktabs}
+\definecolor{cross}{RGB}{21,83,167}
+\definecolor{source}{RGB}{0,108,78}
+\definecolor{web}{RGB}{116,46,149}
+\usepackage[colorlinks,linkcolor=cross,citecolor=source,urlcolor=web,
+ breaklinks=true,pdfauthor={twinheterodox},
+ pdftitle={Carrying in opposite directions in a Lambert sum},
+ pdfsubject={Sharp multiplicity thresholds for simultaneous real and b-adic expansions}]{hyperref}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Da}{\mathcal D}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\fr}[1]{\left\{#1\right\}}
+\newcommand{\norm}[1]{\left\|#1\right\|_{\R/\Z}}
+\newcommand{\thm}[1]{\hyperref[#1]{Theorem~\ref*{#1}}}
+\newcommand{\lem}[1]{\hyperref[#1]{Lemma~\ref*{#1}}}
+\newcommand{\sect}[1]{\hyperref[#1]{\S\ref*{#1}}}
+\newcommand{\prop}[1]{\hyperref[#1]{Proposition~\ref*{#1}}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\begin{document}
+\begin{center}
+{\fontsize{17}{20}\selectfont\bfseries Carrying in opposite directions in a Lambert sum\par}
+\vspace{9pt}
+{\large twinheterodox\par}
+{\small Prepared with Codex\par}
+\end{center}
+
+\begin{abstract}
+We proved earlier that there are uncountably many ways to select
+fractions from \(1/7,1/15,1/31,\ldots\) that sum to exactly \(1/2\),
+using each fraction at most three times. Write the selected fractions
+in binary and add them again, carrying each pair of ones to the right.
+We prove that only an exponentially small fraction of all \(m\)-bit
+strings can appear in columns \(3\) through \(m+2\). Yet allowing a
+fourth copy of each fraction lets us spell any prescribed infinite
+message from column \(3\) onward while keeping the sum exactly \(1/2\).
+Seeing one bit ahead suffices. If we must choose how many copies
+to take as each bit arrives, the minimum is five.
+
+For every integer base \(b\ge2\), using the fractions \(1/(b^n-1)\)
+for \(n\ge3\), we prove that \(b^2\) copies per fraction are
+necessary and sufficient to realize every message at ordinary
+sum \(1/b\). At and above this threshold we give the interval of
+ordinary sums attainable for each message. Below it, fixing either
+reading leaves a set of upper box dimension strictly less than one
+for the other. Without advance notice we prove that the minima
+are 11 copies at sum \(1/3\) in base three and 19 copies at sum
+\(1/4\) in base four.
+\end{abstract}
+
+\section{Two ways to add the same columns}\label{intro}
+
+Can we make exactly \(1/2\) by adding copies of \(1/7,1/15,1/31,\ldots\)?
+Taking every fraction once falls short. Allowing two copies of each
+suffices by Kakeya's interval argument \cite[p.~251]{Kakeya}.
+In earlier work \cite[Theorem~1 and \S4]{Normal} we proved that
+with up to three copies there are uncountably many ways to obtain \(1/2\).
+
+Can we choose the copies so that ordinary addition gives the
+terminating binary expansion \(1/2=(0.1000\ldots)_2\), yet reversing
+the direction of carrying spells out any message we like?
+
+Take two copies of \(1/7\), one of \(1/15\), two of \(1/31\)
+and four of \(1/63\) to start. Each copy of \(1/7\) puts a one
+in every third binary place after the point, since
+\[
+          \frac17=\frac1{2^3}+\frac1{2^6}+\frac1{2^9}+\cdots .
+\]
+Count the ones in each column before carrying. Column 6 gets two
+from \(1/7\) and four from \(1/63\).
+
+In ordinary addition each pair of ones sends a one to the left.
+Now take the same column counts, start in column 3 and send
+each pair to the \emph{right}. The bits left over, in order,
+form the \emph{message}. No later choice can change a bit already read.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{diagram.pdf}
+\end{center}
+
+Carrying right, column 6 receives one more unit. It keeps a one
+and sends three to column 7. Carrying left, it receives two,
+keeps a zero and sends four to column 5. The two units sent left
+from column 3 combine to put a one in column 1. The carry entering
+column 8 from the right uses the continuation in \sect{example}.
+
+\subsection{Can the message be chosen freely?}
+
+First consider the sum alone. Since \(2^{-n}<1/(2^n-1)<2^{1-n}\)
+for \(n\ge3\), taking every fraction once gives less than \(1/2\)
+and taking each twice gives more. Why can we hit \(1/2\) exactly?
+Take as many copies of each fraction as possible, up to two, without
+overshooting. If we take both, the remainder and the available total
+decrease by the same amount. If we take fewer, the remainder is less
+than the current fraction, while the available total from later terms
+exceeds \(2\sum_{j>n}2^{-j}=2^{1-n}\). Thus the remainder never
+exceeds the available total, which tends to zero.
+
+For the message alone one copy suffices. Adding one copy of the
+next fraction flips the current bit without changing any earlier bit.
+If we allow at most \(D\) copies per fraction, how large must \(D\)
+be to meet both requirements?
+
+\begin{theorem}\label{binary}
+For the list above with ordinary sum \(1/2\), the least \(D\)
+that allows every infinite binary message depends on when the
+choices must be made.
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Message bits available when choosing a multiplicity & Least \(D\)\\
+\midrule
+The entire message & 4\\
+All bits through the current bit and one more & 4\\
+All bits through the current bit & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+With \(D=3\), at most \(O(2^{(1-\delta)m})\) of the \(2^m\)
+binary strings of length \(m\) can occur as the first \(m\) bits of a
+message, for some \(\delta>0\).
+\end{theorem}
+
+The last two rows require a single rule that works for all
+messages. For instance, the last row requires a decision on
+the number of copies of \(1/7\) from the first message bit alone.
+The first row asks only for existence for each message.
+
+Why is three a serious candidate? With three copies we have four
+choices at every position. Even with the ordinary sum fixed at \(1/2\), the number of
+possible prefixes of \(m\) multiplicities is of order \(2^m\),
+the same order as the number of \(m\)-bit messages.
+In fact, there are continuum many representations of \(1/2\) in
+which every block of \(s\) multiplicities has limiting frequency
+\(4^{-s}\), simultaneously for every \(s\ge1\). Both statements
+follow from \cite[Theorem~1 and the prefix assertion in \S4]{Normal}
+by prescribing zero copies at indices 1 and 2. The remainder is
+strictly interior since \(3\sum_{n\ge3}1/(2^n-1)>3/4\).
+The normal continuations have positive Hausdorff measure in
+dimension \(1/2\) when read in base four. Each prefix through
+\(m+2\) covers length \(4^{-(m+2)}\), so at least a constant
+times \(2^m\) prefixes are needed. The unrestricted upper bound
+in the cited theorem is \(O(2^{m+2})\).
+Even so, many different choices produce the same message prefix.
+Only an exponentially small fraction of the \(2^m\) strings occur.
+
+\subsection{The two readings in any base}\label{definitions}
+
+Fix an integer \(b\ge2\). For \(n\ge3\) put \(w_n=1/(b^n-1)\)
+and let \(a_n\in\{0,\ldots,D\}\) count the copies of \(w_n\).
+The ordinary sum and its column counts are
+\begin{equation}\label{ordinary}
+        S(a)=\sum_{n\ge3} a_n w_n
+           =\sum_{v\ge3} F_a(v)b^{-v},
+       \qquad F_a(v)=\sum_{\substack{n\mid v\\n\ge3}}a_n .
+\end{equation}
+Indeed \(w_n=\sum_{h\ge1}b^{-hn}\), and the series converge
+absolutely. In the opposite direction start with \(c_3=0\) and set
+\begin{equation}\label{right}
+        F_a(v)+c_v=e_v+b c_{v+1},\qquad
+                      0\le e_v<b,\qquad v\ge3 .
+\end{equation}
+The message is \(e_3,e_4,\ldots\). Its first \(m\) digits, with
+the first digit assigned the units place, specify the residue
+\begin{equation}\label{residues}
+         \sum_{v=3}^{m+2} e_v b^{v-3}
+              \equiv\sum_{v=3}^{m+2} F_a(v)b^{v-3}\pmod{b^m}.
+\end{equation}
+For example, the first six message bits in the diagram specify
+\(0+0+4+8+0+32=44\) modulo 64.
+
+We use \(\Z_b\) for the compatible sequences of residues modulo
+\(b^m\), equivalently the infinite messages. This notation needs
+no primality assumption on \(b\). The reverse reading is
+\begin{equation}\label{reverse}
+        R(a)=\sum_{v\ge3}F_a(v)b^{v-3}
+             =\sum_{n\ge3}a_n b^{n-3}u_n\quad\text{in }\Z_b,
+         \qquad u_n=\frac1{1-b^n}.
+\end{equation}
+The fraction \(u_n\) means the inverse of \(1-b^n\) modulo
+every \(b^m\). The identity follows by summing
+\(1+b^n+b^{2n}+\cdots\) at each finite precision. In particular
+the message and the ordinary sum come from the very same columns.
+The ordinary sum uses column 3 with weight \(b^{-3}\), while
+the reverse reading gives it weight one.
+
+\subsection{Main results}
+
+Write \(T_i=\sum_{n>i}w_n\) for \(i\ge2\).
+A message prefix of length \(m\) means one residue modulo \(b^m\).
+A real interval of length \(b^{-m}\) gives the comparable scale
+on the ordinary side.
+
+\begin{theorem}[The threshold]\label{threshold}
+The least \(D\) for which every message can be realized with
+\(S(a)=1/b\) is \(b^2\). More precisely, for each \(D\ge b^2\)
+and each message, the attainable ordinary sums form a closed
+interval, with endpoints given in \eqref{endpoints}. The intersection
+of all these intervals is exactly
+\begin{equation}\label{common}
+          I_D=[(b-1)T_2,\ (D-b+1)T_2] .
+\end{equation}
+For any prescribed sum in \(I_D\), the multiplicity at \(n\)
+can be chosen using only \(e_3,\ldots,e_{n+1}\).
+\end{theorem}
+
+\begin{theorem}[Uniform bounds below the threshold]\label{thin}
+Let \(0\le D\le b^2-1\). Put
+\begin{equation}\label{delta}
+               \delta_b=\frac{(b-1)^4}{90\,b^6\log b},
+\end{equation}
+where logarithms are natural. For every \(m\ge1\) the following hold.
+\begin{enumerate}
+\item[(i)] Restrict \(S(a)\) to any interval of length \(b^{-m}\).
+Then \(R(a)\) takes at most \(O_b(b^{(1-\delta_b)m})\) different
+residues modulo \(b^m\).
+\item[(ii)] Prescribe \(R(a)\) modulo \(b^m\). Then all possible
+\(S(a)\) are covered by \(O_b(b^{(1-\delta_b)m})\) intervals
+of length \(b^{-m}\).
+\end{enumerate}
+\end{theorem}
+
+In particular, fixing either reading exactly leaves upper box
+dimension at most \(1-\delta_b\) for the other. For messages we
+use distance \(b^{-l}\) when the common prefix has length \(l\).
+The upper box dimension here is the upper limit of the logarithm
+of the covering number at scale \(b^{-m}\), divided by \(m\log b\).
+
+\begin{theorem}[Decisions without advance notice]\label{online}
+If \(a_n\) may use only \(e_3,\ldots,e_n\), the least \(D\)
+that works for \emph{all} prescribed sums in \(I_{b^2}\) and
+all messages is \(b^2+b-1\). For the single target \(1/b\)
+the least \(D\) is either \(b^2+b-2\) or \(b^2+b-1\).
+For \(b=2,3,4\) the larger value is necessary, giving the
+exact minima \(5,11,19\).
+\end{theorem}
+
+The positive construction uses the next message digit to locate
+an overlap between two intervals of possible remainders. The
+negative result has a different source. Two short patterns of
+multiplicities make exactly the same contribution to both readings
+at the precision in question. We must prove that this coincidence
+still reduces the count exponentially after either reading has
+been prescribed. Sections~\ref{count}--\ref{loss} supply the
+argument. In \sect{extremes} we show that for almost every binary
+message at sum \(1/2\), every representation with up to four
+copies must use all four at more than \(m/75\,000\) of the first
+\(m\) positions for all sufficiently large \(m\). We also bound
+the Hausdorff dimension of the exceptional messages.
+
+\subsection{Background and scope}\label{prior}
+
+Erd\H{o}s \cite[pp.~63--64]{E48} used the divisor expansion
+\eqref{ordinary} in his irrationality proof for the full Lambert
+series. His question about arbitrary infinite selections
+\cite[p.~105]{E88} is \href{https://www.erdosproblems.com/257}{Problem~257}.
+We allow repetitions and leave the original question open.
+Hong \cite[Lemma~2.6]{Pin} gives a carry criterion for
+finite-order truncations at the target \(1/2\) and develops
+the carry analysis in \cite[\S3]{Pin}. See also \cite[\S1]{Digits}
+for the connection with divisor counts. Our counting proof uses
+the dependence of a column on its divisors, related to Hong's
+graph \cite[\S2]{Hong}. Recording carries at the ends of intervals
+lets us decode earlier choices in either direction.
+
+Simultaneous expansions have also been studied for geometric
+weights. G\"unt\"urk \cite[Theorems~1--2]{Gunturk} considers one
+sign sequence read in two real bases. His second statement allows
+independently prescribed small reals in several distinct bases
+sufficiently close to one. Hare and Sidorov \cite[\S1 and Theorem~1.2]{HS} study when the set of
+pairs of real values contains a neighborhood of the origin.
+Rossi and Thuswaldner \cite[\S\S4--6]{RT} use the same digits
+in \(\R\times\Q_2\) for base \(-3/2\), within the theory of
+rational self-affine tiles \cite[Definition~1 and Theorems~1--2]{ST}.
+In our setting the contribution at \(n\) repeats at every multiple
+of \(n\). No fixed geometric ratio describes the weights in
+\eqref{ordinary} or \eqref{reverse}.
+
+\section{The interval for a prescribed message}\label{interval}
+
+Suppose we have already decided how many copies to take through
+position \(i\). A copy taken earlier still contributes at later
+multiples. We subtract its \emph{whole} contribution to both
+readings. For \(i\ge2\) write
+\[
+       S_i(a)=\sum_{n>i}a_nw_n,\qquad
+       R_i(a)=\sum_{n>i}a_n b^{n-i-1}u_n,\qquad
+       W_i= R_i(1,1,\ldots).
+\]
+Thus \(S_2=S\), \(R_2=R\), and \(W_i\equiv1\pmod b\).
+For \(n=i+1\) the recursions are
+\[
+       S_{n-1}=a_n w_n+S_n,\qquad
+       R_{n-1}=a_n u_n+b R_n .
+\]
+In particular, the units digit of \(R_i\) is what we still
+need at column \(i+1\) after allowing for the earlier choices.
+
+\subsection{The smallest and largest sums}
+
+For \(z\in\Z_b\) there is exactly one sequence of digits from
+\(0,\ldots,b-1\) with \(R_i=z\). At position \(n=i+1\) take the
+least nonnegative residue \(r\) of \(z\) modulo \(b\), since
+\(u_n\equiv1\pmod b\). Continue with \((z-r u_n)/b\).
+Division by \(b\) here removes a zero units digit. Write
+\(\phi_i(z)\) for the ordinary sum of this sequence.
+
+We use the strict inequalities
+\begin{equation}\label{tail}
+              b^{-n}<(b-1)T_n<w_n .
+\end{equation}
+The left inequality follows by replacing \(w_j\) by \(b^{-j}\).
+For the right one sum \(w_{n+j}<b^{-j}w_n\). Compare the
+single-copy separation argument of Kova\v{c} and Tao
+\cite[Remark~4.1]{KT}.
+
+\begin{lemma}\label{endpoint}
+For each \(D\ge b-1\), the least and greatest values of \(S_i\)
+at \(R_i=z\) are respectively
+\begin{equation}\label{endpoints}
+            \phi_i(z),\qquad D T_i-\phi_i(D W_i-z).
+\end{equation}
+Consequently the intersection over \(z\) of the closed intervals
+between these endpoints is
+\([(b-1)T_i,(D-b+1)T_i]\), understood as empty if reversed.
+\end{lemma}
+\begin{proof}
+At the first difference from the least-residue sequence a competing
+digit must exceed the chosen digit by at least \(b\). The resulting
+increase of at least \(b w_n\) exceeds the entire remaining sum
+of the least-residue sequence by \eqref{tail}. This proves minimality
+even among all nonnegative sequences of finite sum. Replacing
+\(a_n\) by \(D-a_n\) proves maximality. The maximum of \(\phi_i\)
+is \((b-1)T_i\), attained by the constant row of digits \(b-1\).
+Translation and reflection permute \(\Z_b\), giving the assertion
+about the intersection.
+\end{proof}
+
+This also explains why the list begins at \(1/7\).
+If we included \(1/3\) and started the message at column 2,
+there would be an impossible message even with arbitrarily many
+copies. Prescribe the reverse reading of one copy of each fraction
+from \(1/3\) onward. By the same minimality argument its least
+ordinary sum is \(T_1>1/2\). In any base, \(b-1\) copies from
+column 2 onward similarly force at least \((b-1)T_1>1/b\).
+
+Do the endpoints in \eqref{endpoints} enclose any gaps?
+At the next digit, a
+prescribed message allows us to move in steps of \(b\) copies.
+Can the remaining terms make up the jump of \(b w_n\)?
+Kakeya's interval argument \cite[p.~251]{Kakeya} compares this
+jump with the available tail. Here changing the digit also
+changes the remaining message, hence both endpoints of the
+remaining interval.
+
+\subsection{One extra digit decides between adjacent choices}\label{switch}
+
+Let \(D\ge b^2\) and let \(z\) be the required reverse reading
+at the cut before \(n\). For each \(0\le d\le D\) with
+\(d\equiv z\pmod b\), put
+\[
+    z_d=(z-d u_n)/b,\qquad
+    L_d=d w_n+\phi_n(z_d),\qquad
+    H_d=d w_n+D T_n-\phi_n(D W_n-z_d).
+\]
+These are the endpoints conditional on \(a_n=d\). Each of
+\(L_d,H_d\) increases strictly with \(d\) along the allowed
+progression, by \eqref{tail}.
+
+\begin{lemma}\label{switchlemma}
+For consecutive allowed digits \(d,d+b\), let \(c\) be the least
+nonnegative residue of \(z_{d+b}\) modulo \(b\). Then
+\begin{equation}\label{switchpoint}
+             L_{d+b}<(d+b)w_n+(c+1)w_{n+1}<H_d .
+\end{equation}
+The middle quantity can be computed from \(z\bmod b^2\).
+\end{lemma}
+
+\begin{proof}
+The leading digit in \(\phi_n(z_{d+b})\) is \(c\), and its
+remaining tail is less than \(w_{n+1}\) by \eqref{tail}.
+This gives the first inequality.
+
+For the second, start with \(D=b^2\). The two messages controlling
+the possible gap have sum
+\[
+             z_{d+b}+(b^2 W_n-z_d)=b^2 W_n-u_n
+                          \equiv -1\pmod b .
+\]
+Their first digits must therefore add to \(b-1\), since each is
+between zero and \(b-1\). In particular the second starts with
+\(b-1-c\). Thus
+\[
+           \phi_n(b^2W_n-z_d)<(b-c)w_{n+1}.
+\]
+The two first digits cannot both be expensive. Bounding both
+by \(b-1\) separately would lose the overlap we need.
+
+For \(D>b^2\), add \(D-b^2\) to every digit in the minimizing
+sequence for \(b^2W_n-z_d\). Minimality gives
+\[
+      \phi_n(D W_n-z_d)\le
+      \phi_n(b^2 W_n-z_d)+(D-b^2)T_n .
+\]
+These estimates hold for any \(z_d\), including when \(d+b>b^2\).
+It now suffices to check
+\begin{equation}\label{slack}
+                 b w_n+(b+1)w_{n+1}< b^2 T_n .
+\end{equation}
+After multiplication by \(b^n\), the left side is
+\[
+      b+1+\frac1b+\frac{b}{b^n-1}
+                       +\frac{b+1}{b(b^{n+1}-1)} .
+\]
+Since \(n\ge3\), the last two terms sum to less than
+\[
+     \frac b{b^3-1}+\frac{b+1}{b(b^3-1)}
+                        =\frac1{b(b-1)} .
+\]
+The result is less than \(b^2/(b-1)\), which is less than
+\(b^n b^2 T_n\) by \eqref{tail}. Finally \(z_{d+b}\bmod b\)
+only requires \(z\bmod b^2\).
+\end{proof}
+
+\begin{proof}[Proof of the positive assertions of \thm{threshold}]
+Start at any cut with an ordinary remainder \(y\) in the interval
+\eqref{endpoints} for the required residual message \(z\).
+The first \(L_d\) and last \(H_d\) are the endpoints of that interval
+by \lem{endpoint}. Start with the smallest allowed \(d\). While
+\(d+b\le D\), move from \(d\) to \(d+b\) if
+\[
+                    y\ge (d+b)w_n+(c+1)w_{n+1},
+\]
+using \(c\) as in \lem{switchlemma}. Otherwise stop. Each move
+leaves \(y\) above the new lower endpoint. When we stop, \(y\)
+is at most the current upper endpoint. Hence we can take \(a_n=d\)
+and continue with \(y-d w_n\) and \(z_d\).
+
+At each step the ordinary remainder lies in \([0,D T_n]\),
+which shrinks to zero. Each step also settles another message digit.
+This proves that the entire interval is attained. At position \(n\)
+the current \(z\bmod b^2\) is known from the earlier choices and
+\(e_3,\ldots,e_{n+1}\), by the reverse recursion. The rule therefore
+uses one digit of advance notice. For rational targets all the
+comparisons are rational.
+
+By \lem{endpoint} the common interval is \eqref{common}. It contains
+\(1/b\) in its interior, since
+\[
+    (b-1)T_2<w_2<1/b,\qquad
+    (b^2-b+1)T_2>\frac{b^2-b+1}{b^2(b-1)}>1/b .
+\]
+\end{proof}
+
+\subsection{A binary example}\label{example}
+
+Prescribe the message \(0,0,1,1,0,1,0,0,\ldots\), with all
+subsequent bits zero. Its value in \(\Z_2\) is 44. We take
+\(D=4\) and start with \(y=1/2\). Since \(u_n\equiv1\pmod4\),
+one can compare neighboring even or odd choices using just the
+entries below. The last column gives the choice of our rule.
+\begin{center}
+\begin{tabular}{@{}crccc@{}}
+\toprule
+\(n\)& Ordinary remainder before \(n\)& \(z\bmod4\) & Allowed \(d\)& \(a_n\)\\
+\midrule
+3 & \(1/2\)           & 0 & \(0,2,4\) & 2\\
+4 & \(3/14\)          & 1 & \(1,3\)   & 1\\
+5 & \(31/210\)        & 2 & \(0,2,4\) & 2\\
+6 & \(541/6510\)      & 2 & \(0,2,4\) & 4\\
+7 & \(383/19530\)     & 1 & \(1,3\)   & 1\\
+8 & \(29111/2480310\) & 2 & \(0,2,4\) & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the first step the two switching points are
+\(2/7+2/15=44/105\) and \(4/7+1/15=67/105\). They straddle
+\(1/2\), so the rule takes two copies. At column 8 the required
+message bit is one. The earlier choice of \(1/15\) already puts
+one in this column, and two units arrive from column 7. Thus
+\(a_8\) must be even.
+
+What does the next bit tell us? If it is zero, as in this example,
+then \(z\bmod4=2\), and the switching point for going from zero
+to two copies is \(2/255+1/511\). If it is one, then \(z\bmod4=0\)
+and the switching point is \(2/255+2/511\). We have
+\begin{equation}\label{twocases}
+      \frac2{255}+\frac1{511}
+       <\frac{29\,111}{2\,480\,310}
+       <\frac2{255}+\frac2{511}.
+\end{equation}
+The rule takes two copies in the first case and none in the second.
+Indeed the switch to four copies is above the remainder in either
+case. The first five choices agree because the first six message bits
+agree. Next we will see why some decision of this kind is unavoidable.
+
+\section{What if each choice is due immediately?}\label{now}
+
+Suppose the ordinary target is given at the start. The digit
+\(a_n\) must be chosen when \(e_n\) arrives. After the decision
+the entire future message is still free, so the new real remainder
+must be achievable for \emph{every} residual message. This forces
+a stronger restriction than membership in the interval for one
+particular message.
+
+\begin{lemma}\label{live}
+A rule without advance notice must leave its ordinary remainder
+after \(n\) in
+\[
+           J_n(D)=[(b-1)T_n,(D-b+1)T_n]
+\]
+whenever \(D\ge b-1\). If
+\begin{equation}\label{spacing}
+          (D-2b+2)T_n\ge b w_n\qquad(n\ge3),
+\end{equation}
+there is such a rule for every starting target in \(J_2(D)\).
+\end{lemma}
+\begin{proof}
+After fixing the message digits through \(n\) the same choices
+have been made for every continuation. The residual message runs
+through all of \(\Z_b\), since the previous contributions are
+fixed and the higher digits arbitrary. Necessity follows from
+\lem{endpoint}.
+
+Conversely, for any required residue \(r\) at position \(n\)
+the possible ordinary remainders before this choice that allow
+a new remainder in \(J_n(D)\) form the union of
+\[
+          d w_n+J_n(D),\qquad
+          0\le d\le D,\quad d\equiv r\pmod b.
+\]
+Successive intervals overlap by \eqref{spacing}. The smallest
+allowed \(d\) is at most \(b-1\), and the largest is at least
+\(D-b+1\). Thus their union covers \(J_{n-1}(D)\).
+Choose any suitable \(d\), with a fixed tie rule, and iterate.
+The remainders tend to zero.
+\end{proof}
+
+\begin{proof}[Proof of \thm{online}]
+At \(D=b^2+b-1\), \eqref{tail} gives
+\[
+      (D-2b+2)T_n>
+       b^{-n}\left(b+\frac1{b-1}\right)>b w_n \qquad(n\ge3).
+\]
+This proves sufficiency. For \(D_0=b^2+b-2\), the opposite
+strict inequality holds because
+\((D_0-2b+2)T_n=b(b-1)T_n<b w_n\).
+At the first step require \(e_3=b-1\). The intervals for
+\(d=b-1\) and \(d=2b-1\) leave a gap
+\[
+  \big((b-1)w_3+(D_0-b+1)T_3,\quad
+                (2b-1)w_3+(b-1)T_3\big).
+\]
+This gap lies inside \(I_{b^2}\) since \(2b-1\le b^2-b+1\).
+Any target in it rules out a rule for the whole interval at
+\(D_0\), and hence at any smaller allowance.
+
+For the particular target \(1/b\), try \(D=b^2+b-3\).
+To leave a remainder in \(J_3(D)\) the first digit \(d\)
+must satisfy
+\[
+ b^2-\frac1b-(b^2-2)\frac{T_3}{w_3}\le d\le
+ b^2-\frac1b-(b-1)\frac{T_3}{w_3}.
+\]
+Since \(1-b^{-3}<(b-1)T_3/w_3<1\), the lower bound exceeds
+\(b^2-b-1\) and the upper bound is less than \(b^2-1\).
+The integers from \(b^2-b\) through \(b^2-2\) miss a residue
+class, so we cannot handle every first message digit.
+
+\smallskip\noindent
+\emph{A finite test for a common rule.}
+We now test the remaining allowance \(D_0=b^2+b-2\).
+Just before column \(n\), let \(y\) be the ordinary remainder
+and \(g_n\) the incoming rightward carry plus the contributions
+from earlier copies. For a requested digit \(e_n\) we need
+\(g_n+d\equiv e_n\pmod b\). Before \(e_n\) arrives we must be ready for all \(b\) possible
+digits. Hence the candidates \(d\) must include \emph{every}
+residue class modulo \(b\).
+
+By \lem{live} we require
+\[
+     (b-1)T_n\le y-dw_n\le (b^2-1)T_n .
+\]
+We use the slightly weaker test
+\begin{equation}\label{necessary}
+         1<b^n(y-dw_n)< b+1+\frac b{b^{n+1}-1}.
+\end{equation}
+Indeed, summing \(w_i-b^{-i}=b^{-2i}/(1-b^{-i})\) gives
+\[
+  0<T_n-\frac{b^{-n}}{b-1}
+           <\frac{b^{-2n}}{(b^2-1)(1-b^{-n-1})}.
+\]
+The interval for \(d\) in \eqref{necessary} has length
+\((1-b^{-n})(b+b/(b^{n+1}-1))<b\).
+Hence at most one candidate has the required residue. Even this
+weaker test forces all preceding choices in the examples below.
+
+For \(b=2\) request \(001101\) in arrival order. The choices force
+the same ordinary remainders as in \sect{example} until a decision
+becomes impossible.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Column & Pass \eqref{necessary} & Incoming carry plus earlier ones
+        & Message bit & Forced choice\\
+\midrule
+3 & \(1,2\)&0&0&2\\
+4 & \(1,2\)&1&0&1\\
+5 & \(2,3\)&1&1&2\\
+6 & \(3,4\)&3&1&4\\
+7 & \(0,1\)&3&0&1\\
+8 & \(1\)&3&1&None\\
+\bottomrule
+\end{tabular}
+\end{center}
+At column 8 the choice zero fails the upper bound since
+\(256\cdot29\,111/2\,480\,310>3+2/511\), and two or more fail
+the lower bound. The only candidate, one, gives the wrong bit.
+This rules out a common rule. The message itself is possible,
+as \eqref{twocases} demonstrates.
+
+For bases three and four we give the full calculation in compact
+form. Start again at \(y=1/b\), \(c_3=0\). Each entry \(l\)--\(r\)
+denotes all integers from \(l\) to \(r\) passing \eqref{necessary}
+within \([0,D_0]\). In each column select the unique \(d\)
+in this range with \(g_n+d\equiv e_n\pmod b\), subtract \(dw_n\)
+from \(y\), and put \(c_{n+1}=(g_n+d-e_n)/b\). To obtain
+\(g_{n+1}\), add the multiplicities at proper divisors of \(n+1\)
+to \(c_{n+1}\), starting with divisor 3.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(b=3,\ D_0=10\) & \multicolumn{6}{c}{Message \(010021\)}\\
+\midrule
+Column \(n\)&3&4&5&6&7&8\\
+Pass \eqref{necessary}&5--7&5--7&6--8&5--7&3--5&7--8\\
+\(g_n\)&0&2&2&9&5&7\\
+\(e_n\)&0&1&0&0&2&1\\
+Forced \(d\)&6&5&7&6&3&None\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}l*{11}{r}@{}}
+\toprule
+\(b=4,\ D_0=18\) & \multicolumn{11}{c}{Message \(02032220112\)}\\
+\midrule
+Column \(n\)&3&4&5&6&7&8&9&10&11&12&13\\
+Pass \eqref{necessary}&11--14&11--14&12--15&11--14&12--15&13--16&4--7&0--3&11--14&8--11&3--5\\
+\(g_n\)&0&3&3&16&6&15&19&19&5&38&12\\
+\(e_n\)&0&2&0&3&2&2&2&0&1&1&2\\
+Forced \(d\)&12&11&13&11&12&15&7&1&12&11&None\\
+\bottomrule
+\end{tabular}
+\end{center}
+In base three the last possible totals \(g_n+d\) are 14 and 15,
+neither congruent to 1 modulo 3. In base four they are 15, 16
+and 17, none congruent to 2 modulo 4. Thus \(D_0+1\) is necessary
+in all three cases. The file \texttt{checks/verify.py} in the
+\hyperref[check]{verification archive} checks each row by exact
+arithmetic.
+\end{proof}
+
+For \(b\ge5\) our bounds for the single sum \(1/b\) leave two
+possibilities. A prefix on which \eqref{necessary} forces failure
+would establish the larger minimum for that base. Passing the
+test for a finite number of steps does not establish a rule for
+all messages.
+
+\section{Counting records after one reading is fixed}\label{count}
+
+We now prove the bound for up to \(b^2-1\) copies. Since smaller
+allowances just remove possibilities, we work with the full
+alphabet \(0,\ldots,b^2-1\). Each multiplicity contains two
+base-\(b\) digits. Fixing one reading appears to consume one
+digit per position, leaving just enough freedom to specify the
+other reading. We must find where the remaining freedom is lost.
+
+\subsection{A coincidence in both directions}
+
+In base two look at the two four-position patterns
+\[
+                        2\,0\,0\,2,\qquad 0\,3\,3\,0 .
+\]
+With place values \(8,4,2,1\) both totals are 18. With place
+values \(1,2,4,8\) both totals are again 18. The same identity
+in base \(b\) uses the patterns
+\begin{equation}\label{words}
+       A=(b,0,0,b),\qquad B=(0,h,h,0),\qquad h=b^2-b+1 ,
+\end{equation}
+since \(b(1+b^3)=h(b+b^2)\). Both fit in the alphabet.
+
+The multiplicities also contribute at later multiples of their
+positions. To keep those repetitions out of the calculation,
+cut the column counts at \(N\) and make the exchange strictly
+above \(N/2\). For \(m=N-2\) define two integers
+\begin{equation}\label{finite}
+      L_N=\sum_{v=3}^N b^{N-v}F_a(v),\qquad
+      P_N=\sum_{v=3}^N b^{v-3}F_a(v).
+\end{equation}
+Exchanging \(A\) and \(B\) in any four consecutive positions
+above \(N/2\) through \(N\) leaves \emph{both integers} unchanged.
+In particular it preserves their residues modulo \(b^m\).
+The exchange need not preserve the infinite ordinary sum.
+
+\subsection{How many patterns can we discard?}
+
+The same exchange works whenever the resulting entries stay in
+the alphabet. In a block \((l,r,t,u)\) satisfying
+\begin{equation}\label{eligible}
+                  l,u\ge b,\qquad r,t\le b-2 ,
+\end{equation}
+replace the entries by \((l-b,r+h,t+h,u-b)\), with \(h\) from
+\eqref{words}. The new middle entries lie between \(h\) and
+\(b^2-1\), so this block no longer satisfies \eqref{eligible}.
+In base two we can thus discard \(2002,2003,3002,3003\).
+In general the fraction of all length-four blocks we can discard is
+\begin{equation}\label{fraction}
+          f_b=\frac{(b^2-b)^2(b-1)^2}{b^8}
+                      =\frac{(b-1)^4}{b^6}.
+\end{equation}
+
+In fact these exchanges account for every coincidence of both
+four-place totals. If two different blocks agree in both directions,
+their difference polynomial has roots \(b\) and \(1/b\), hence
+equals
+\[
+          (v+wX)(X-b)(bX-1).
+\]
+The coefficients \(v,w\) are integers of magnitude at most \(b-1\),
+since the two endpoint differences are multiples of \(b\) by
+reduction of the totals modulo \(b\). The middle differences are
+\(bw-(b^2+1)v\) and \(bv-(b^2+1)w\). If either parameter has
+magnitude at least two, one difference has magnitude at least
+\(2(b^2+1)-b(b-1)>b^2-1\). If exactly one parameter is zero
+or they have opposite signs, one difference again exceeds the
+allowed magnitude. Thus \(v=w=\pm1\), as claimed.
+
+The problem is to obtain the saving \eqref{fraction} after one
+reading has been fixed. Its digits already impose restrictions
+on the blocks, so simply multiplying the number of admissible
+records by \(1-f_b\) would be unjustified.
+
+\subsection{What one output leaves free}\label{bands}
+
+Write
+\[
+      a_v=b H_v+E_v,\qquad 0\le H_v,E_v<b,\qquad
+      G_v=\sum_{\substack{d\mid v\\3\le d<v}}a_d .
+\]
+Thus \(F_a(v)=G_v+bH_v+E_v\).
+For either of the two residues in \eqref{finite}, the usual
+finite addition starts with carry zero. The output digit \(o_v\)
+and the incoming and outgoing carries satisfy
+\begin{equation}\label{carry}
+         G_v+bH_v+E_v+C_{\rm in}(v)=o_v+bC_{\rm out}(v).
+\end{equation}
+For \(L_N\) process \(v=N,N-1,\ldots,3\), and for \(P_N\)
+process \(v=3,4,\ldots,N\). The outgoing carry at each step
+is the incoming carry at the next. In either direction the
+specified residue fixes all \(m\) output digits.
+
+Partition \([3,N]\cap\Z\) into consecutive intervals, called
+bands, each with largest index less than twice its smallest.
+Every proper divisor of a position lies below its band. Store
+the carry entering each band in the applicable direction.
+As \(F_a(v)\le(b^2-1)N\), all carries are at most
+\((b+1)N\) by induction. With \(O(\log N)\) bands the total
+number of carry lists is \(\exp(O_b(\log^2 N))\).
+
+Given the list and all \(m\) high digits \(H_v\), recover the
+multiplicities by visiting the bands from smallest to largest.
+Inside each band use the direction for the chosen output.
+All \(G_v\) there are known from earlier bands. Reduction of
+\eqref{carry} modulo \(b\) gives \(E_v\), after which the
+equation gives \(C_{\rm out}(v)\). This proves injectivity, even
+though arbitrary data might lead to inconsistent carries across
+band boundaries.
+
+We have described a record with one free digit per position
+and a short list of carries. To exclude the patterns in
+\eqref{eligible} we need \emph{both} digits in many four-position windows.
+We next show that their low digits can replace suitably chosen
+high digits far below the windows.
+
+\section{Seeing both digits in many windows}\label{windows}
+
+Fix one output residue and the carries entering the bands.
+Put \(\sigma=1\) for \(L_N\) and \(\sigma=-1\) for \(P_N\),
+so the next column after \(q\) in processing order is
+\(q-\sigma\).
+
+Suppose we change the high digit at \(d\) by \(\Delta\)
+without changing its low digit. At a multiple \(q=pd\) this
+adds \(b\Delta\) to \(G_q\). On its own, this change leaves
+\(E_q\) untouched and adds \(\Delta\) to the outgoing carry.
+Thus \(E_{q-\sigma}\) has to change by \(-\Delta\) modulo \(b\).
+If we can isolate this effect, we can recover the high digit at
+\(d\) from the low digit at \(q-\sigma\).
+
+\subsection{Five bands}\label{tracking}
+
+Which earlier positions can influence a column near the end?
+Above \(5N/6\) we will use the divisors obtained by dividing by
+2, 3 and 5. We also need to account for division by 4. Dividing
+by any integer at least 6 leaves a quotient at most \(N/6\). This suggests reserving the following
+five bands in the partition of \sect{bands}.
+\[
+          B_h=\left(\frac{5N}{6h},\frac Nh\right]\cap\Z,
+                  \qquad h=1,\ldots,5 .
+\]
+They are disjoint since \(1/(h+1)\le5/(6h)\) for \(1\le h\le4\).
+Each has largest index less than twice its smallest for large \(N\).
+Split the gaps at powers of two to get \(O(\log N)\) bands in all.
+
+We want both digits at many positions in \(B_1\). We will erase
+high digits only in \(B_2,B_3,B_5\). Thus the recurrence with the
+stored carries determines every multiplicity through \(N/6\) before
+any erasure is encountered. For \(v\in B_h\) and \(k\ge2\)
+dividing \(v\), either \(v/k\le N/6\) if \(hk\ge6\), or
+\(v/k\in B_{hk}\). The table lists all possible sources of
+proper inputs above \(N/6\).
+\[
+ \begin{array}{c|c}
+ \text{Position of }v &\text{Possible bands for proper divisors of }v
+                          \text{ above }N/6\\ \hline
+ B_5,\ B_4,\ B_3&\text{none}\\
+ B_2&B_4\\
+ B_1&B_2,\ B_3,\ B_4,\ B_5 .
+ \end{array}
+\]
+In particular \(B_4\) is fixed. All proper inputs to the three
+source bands \(B_2,B_3,B_5\) are fixed as well.
+A change in \(B_p\), \(p=2,3,5\), can reach \(B_1\) only by
+direct multiplication by \(p\). Changes in the intervening gaps
+cannot contribute, since their positions are absent from the
+table and the entering carries are fixed.
+
+\subsection{Two windows per thirty columns}\label{positions}
+
+Take four consecutive images \(Q,\ldots,Q+3\) in \(B_1\).
+We want to store the low digits at \(Q-\sigma,\ldots,Q+3-\sigma\).
+For each image we need a source obtained by division by 2, 3 or 5.
+Choose
+\begin{equation}\label{window}
+          5N/6+1<Q\le N-4,\qquad Q\equiv 2\ \text{or}\ 25\pmod{30}.
+\end{equation}
+Assign the divisors in order as follows.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(Q\bmod30\)&\(Q\)&\(Q+1\)&\(Q+2\)&\(Q+3\)\\
+\midrule
+2&2&3&2&5\\
+25&5&2&3&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each image \(q\) with assigned divisor \(p\), erase \(H_{q/p}\)
+and store \(E_{q-\sigma}\) in its place.
+The starts have successive spacings 23 and 7, so the windows
+are disjoint. Two starts per 30 positions in the last sixth of
+the columns give \(M=N/90+O(1)\) windows. Distinct
+images divided by the same prime give distinct sources, and
+different primes give disjoint source bands.
+
+For example \(N=120,\ Q=115\) gives
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Image \(q\)&115&116&117&118\\
+\midrule
+Divisor \(p\)&5&2&3&2\\
+Erase high digit at \(q/p\)&23&58&39&59\\
+Store low digit carrying left&114&115&116&117\\
+Store low digit carrying right&116&117&118&119\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the leftward calculation we recover the high digit at 59
+first, from the low digit at 117. The position 117 is itself
+the image of 39. The order of recovery matters.
+
+\subsection{Recovering the erased digits}\label{decoder}
+
+\begin{lemma}\label{injection}
+For fixed output digits and entering carries the replacements
+above give an injective description. In fact, order the images
+\(q_j\) from largest to smallest for \(L_N\) and smallest to
+largest for \(P_N\). Write \(h_j\) for the erased high digit
+with image \(q_j\). With the other high digits fixed, the
+stored digits satisfy
+\begin{equation}\label{decode}
+          E_{q_j-\sigma}\equiv
+          f_j(h_1,\ldots,h_{j-1})-h_j\pmod b
+\end{equation}
+for functions \(f_j\) computable by \eqref{carry}.
+\end{lemma}
+\begin{proof}
+Use the local recurrence in each band with its stored entering
+carry, even if the carry leaving another band disagrees with it.
+This lets us vary one \(h_j\) at a time.
+
+Change \(h_j\) by \(\Delta\), holding all other high digits fixed.
+At its source \(d=q_j/p\) the proper inputs are fixed, and so
+is the incoming carry since all earlier positions in the source
+band are unchanged. Equation~\eqref{carry} leaves \(E_d\)
+unchanged, so \(a_d\) changes by \(b\Delta\). Any further changes
+in that band occur later in processing order. None of the other
+source bands changes.
+
+Multiplication by \(p\) preserves the order, so the first change
+to a proper input in \(B_1\) occurs at \(q_j\). There the change
+is exactly \(b\Delta\). Hence \(E_{q_j}\) is unchanged and
+the outgoing carry changes by \(\Delta\). The next possible
+arrival from the same band is at least \(p\) positions away.
+Consequently \(E_{q_j-\sigma}\) changes by \(-\Delta\) modulo \(b\).
+
+A change at a later image cannot affect this stored digit.
+Even if that image is \(q_j-\sigma\) itself, its own first
+contribution is a multiple of \(b\) and leaves its low digit
+unchanged. This proves \eqref{decode}.
+
+To decode, insert the already recovered \(h_1,\ldots,h_{j-1}\)
+and temporarily set every remaining erased digit to zero.
+Compute the low digit at \(q_j-\sigma\) by \eqref{carry}.
+Subtract the stored value from this computed value modulo \(b\)
+to obtain \(h_j\). After the last step all the high digits
+are known, so \sect{bands} recovers the full record.
+\end{proof}
+
+\section{The exponential loss}\label{loss}
+
+\begin{proof}[Proof of \thm{thin}]
+Put \(N=m+2\) and fix one residue in \eqref{finite} modulo \(b^m\).
+First consider all finite records without requiring an infinite
+continuation at any specified sum. For every pair of residues
+attained, choose a representative avoiding \eqref{eligible}
+in all the windows \([Q-\sigma,Q+3-\sigma]\) of \eqref{window}.
+This is possible since each window lies above \(N/2\).
+An exchange at one window preserves both integers and changes
+no other selected window. Use the carry list of the resulting
+representative.
+
+For each list, \lem{injection} describes the representative by
+\(m\) base-\(b\) digits. In each window all four high digits
+were retained and all four low digits inserted. These eight
+slots are disjoint from those for other windows. In each such set of eight slots a fraction
+\(f_b\) of the \(b^8\) assignments is forbidden by \eqref{eligible}. Counting even descriptions with
+inconsistent carries, we obtain at most
+\begin{equation}\label{saving}
+              \exp(O_b(\log^2 N))\, b^m(1-f_b)^M
+\end{equation}
+opposite residues. The product counts assignments to disjoint
+slots and assumes no independence of actual multiplicities.
+
+It remains to pass from truncated columns to the infinite readings.
+The reverse residue is exact by \eqref{residues}. For the ordinary
+sum, \(F_a(v)\le(b^2-1)v\) gives
+\begin{equation}\label{margin}
+        0\le S(a)-b^{-N} L_N\le
+            (b^2-1)\sum_{v>N} v b^{-v}=O_b(N b^{-N}).
+\end{equation}
+Thus one interval of length \(b^{-m}\) for \(S\) allows
+\(O_b(N)\) integers \(L_N\), each subject to \eqref{saving}.
+Conversely a residue of \(L_N\) has only \(O_b(1)\) possible
+integer lifts because \(0\le b^{-N}L_N\le(b^2-1)T_2\).
+For each lift, \eqref{margin} costs at most \(O_b(N)\)
+intervals of length \(b^{-m}\).
+
+By \eqref{window}, \(M=N/90+O(1)\). Since
+\(-\log(1-f_b)>f_b\), the strict difference absorbs the cost of
+the carry lists and the polynomial factors above. More explicitly,
+the logarithm of either count is at most
+\[
+     m\log b+\frac{m}{90}\log(1-f_b)+O_b(\log^2 m)
+             \le (1-\delta_b)m\log b
+\]
+for all sufficiently large \(m\). Enlarge the implied constant
+for the remaining \(m\). This proves \eqref{delta} is admissible,
+without asserting optimality.
+\end{proof}
+
+At a fixed ordinary sum, realizing every message would require
+all \(b^m\) residues for every \(m\). This contradicts \thm{thin}
+below \(b^2\) copies and completes \thm{threshold}. Taking
+\(b=2\) and using \thm{online} proves \thm{binary}.
+
+\section{How often is the last copy needed?}\label{extremes}
+
+Four copies suffice in the binary problem. Could we get by with
+three except on a sparse set of positions, perhaps chosen after
+seeing the message? We can bound the size of the exceptional set
+on which this is possible. For \(0<\eta<1/2\) write
+\[
+          H(\eta)=-\eta\log\eta-(1-\eta)\log(1-\eta).
+\]
+
+\begin{corollary}\label{density}
+Take \(D=b^2\) and choose \(0<\eta<1/2\) with
+\(H(\eta)<\delta_b\log b\), where \(\delta_b\) is given by
+\eqref{delta}. Fix either an ordinary sum in \(I_D\) or
+an arbitrary message. Among the attainable values of the other
+reading, outside a set of Hausdorff dimension at most
+\begin{equation}\label{exceptional}
+              1-\delta_b+\frac{H(\eta)}{\log b}<1,
+\end{equation}
+the following holds for every sufficiently large \(m\).
+In \emph{every} representation of the pair, more than \(\eta m\)
+of the first \(m\) multiplicities equal \(D\), and more than
+\(\eta m\) equal zero.
+\end{corollary}
+
+\begin{proof}
+Suppose at most \(\eta m\) multiplicities equal \(D\) among
+positions \(3,\ldots,m+2\). Specify their locations and replace
+these entries by zeros. Discard all multiplicities beyond \(m+2\).
+The resulting record uses at most \(D-1\) copies. The marked
+locations specify exact changes in both readings, including
+their contributions at later multiples. The discarded tail
+changes the ordinary sum by at most \(D T_{m+2}=O_b(b^{-m})\)
+and does not affect the message modulo \(b^m\).
+
+If we fixed the ordinary sum, the modified sum lies in a known
+interval of length \(O_b(b^{-m})\). By \thm{thin}(i), for
+each choice of locations the original messages then lie in
+\(O_b(b^{(1-\delta_b)m})\) cylinders with \(m\) specified digits.
+If we fixed the message, the modified residue is known, so
+\thm{thin}(ii) covers the original sums by as many intervals
+of length \(O_b(b^{-m})\).
+
+In either direction, allowing every set of marked locations
+multiplies the count by at most
+\[
+             \sum_{j\le\eta m}\binom mj\le\exp(mH(\eta)),
+\]
+by the binomial theorem. Replacing \(a_n\) by \(D-a_n\)
+reflects \(S\) about \(D T_2/2\) and sends \(R\) to \(D W_2-R\),
+an isometry of the message space. This gives the same cover for
+too few zeros.
+
+For any \(s\) greater than the bound in \eqref{exceptional},
+the sum over \(m\) of the \(s\)-powers of the covering diameters
+is therefore bounded by a constant times
+\[
+           \sum_{m\ge1}
+             \exp\big(m[(1-\delta_b-s)\log b+H(\eta)]\big)<\infty .
+\]
+The covers from arbitrarily large \(m\) onward give zero
+\(s\)-dimensional Hausdorff measure for the set covered infinitely
+often. At each \(m\) we included every pair admitting even one
+offending representation. This gives a common starting length
+for all representations of each nonexceptional pair.
+\end{proof}
+
+In particular the exceptional set is null for ordinary length
+or for independent uniform message digits, as applicable.
+In base two, \(\delta_2\log2=1/5760\) and
+\[
+ H(1/75\,000)<\frac{1+\log 75\,000}{75\,000}
+           <\frac{13}{75\,000}<\frac1{5760}.
+\]
+Thus at sum \(1/2\), for almost every message every representation
+must take the fourth copy at more than \(m/75\,000\) of the
+first \(m\) positions for all sufficiently large \(m\).
+For this counting argument we need the exponential saving
+\emph{after fixing the sum}. A null set of pairs alone could
+still contain every message at one particular sum.
+
+\section*{Verification}\label{check}
+
+On 1 January 2027 an AI reviewer independently checked the proofs,
+exposition and finite calculations of the original 12-page manuscript.
+The same reviewer proposed the five-band argument, two further
+obstruction certificates and the dimension bound, then checked the
+14-page revision. The proofs have not been formally verified.
+
+The archive \texttt{opposite-carries-checks.zip} contains the Python
+program \texttt{checks/verify.py} and its expected output. It checks
+\(90\,743\) decisions, reproduces the diagram and the three obstruction
+tables, and enumerates all four-position coincidences in bases 2
+through 5. It tests \eqref{decode} on \(175\,370\) assignments
+and recovers \(1\,736\) erased digits from complete records.
+The proofs do not rely on the computation.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{E48} P.~Erd\H{o}s,
+\href{https://users.renyi.hu/~p_erdos/1948-04.pdf}{On arithmetical properties of Lambert series},
+\emph{J. Indian Math. Soc.} \textbf{12} (1948), 63--66.
+
+\bibitem{E88} P.~Erd\H{o}s,
+\href{https://doi.org/10.1017/CBO9780511897184.009}{On the irrationality of certain series: problems and results},
+in \emph{New Advances in Transcendence Theory}, Cambridge University Press,
+1988, 102--109.
+
+\bibitem{Gunturk} C.~S.~G\"unt\"urk,
+\href{https://cims.nyu.edu/~gunturk/Gunturk_Hybrid_and_Simultaneous.pdf}{Simultaneous and hybrid beta-encodings},
+in \emph{42nd Annual Conference on Information Sciences and Systems},
+2008, 743--748.
+
+\bibitem{HS} K.~G.~Hare and N.~Sidorov,
+\href{https://doi.org/10.1017/etds.2015.41}{On a family of self-affine sets: topology, uniqueness, simultaneous expansions},
+\emph{Ergodic Theory Dynam. Systems} \textbf{37} (2017), 193--227.
+Numbering follows \href{https://arxiv.org/abs/1410.4101v4}{arXiv:1410.4101v4}.
+
+\bibitem{Pin} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04769v1}{On the rationality of reciprocal Mersenne subsums: carry pinning, quasi-polynomial certificates, and exact computation},
+Hexagon 2612.04769v1, 2026.
+
+\bibitem{Hong} C.~M.~Hong,
+\href{https://hexagonmath.org/2612.04767v1}{Counting rational survivors in the reciprocal Mersenne set via prime factors of digit dependencies},
+Hexagon 2612.04767v1, 2026.
+
+\bibitem{Kakeya} S.~Kakeya,
+\href{https://doi.org/10.11429/ptmps1907.7.14_250}{On the set of partial sums of an infinite series},
+\emph{Proc. Tokyo Math.-Phys. Soc.} (2) \textbf{7} (1914), 250--251.
+
+\bibitem{KT} V.~Kova\v{c} and T.~Tao,
+\href{https://doi.org/10.1007/s10474-025-01528-0}{On several irrationality problems for Ahmes series},
+\emph{Acta Math. Hungar.} \textbf{175} (2025), 572--608.
+Numbering follows \href{https://arxiv.org/abs/2406.17593v4}{arXiv:2406.17593v4}.
+
+\bibitem{RT} L.~Rossi and J.~M.~Thuswaldner,
+\href{https://doi.org/10.1080/00029890.2022.2061281}{A number system with base \(-3/2\)},
+\emph{Amer. Math. Monthly} \textbf{129} (2022), 539--553.
+Numbering follows \href{https://arxiv.org/abs/2102.11106v1}{arXiv:2102.11106v1}.
+
+\bibitem{ST} W.~Steiner and J.~M.~Thuswaldner,
+\href{https://doi.org/10.1090/S0002-9947-2015-06264-3}{Rational self-affine tiles},
+\emph{Trans. Amer. Math. Soc.} \textbf{367} (2015), 7863--7894.
+Numbering follows \href{https://arxiv.org/abs/1203.0758v2}{arXiv:1203.0758v2}.
+
+\bibitem{Digits} twinheterodox,
+\href{https://hexagonmath.org/2612.09502v1}{Binary digits and integer carries in Mersenne subsums},
+Hexagon 2612.09502v1, 2026.
+
+\bibitem{Normal} twinheterodox,
+\href{https://hexagonmath.org/2701.00912v1}{Normal Lambert expansions and sparse recovery},
+Hexagon 2701.00912v1, 2027.
+\end{thebibliography}
+\end{document}

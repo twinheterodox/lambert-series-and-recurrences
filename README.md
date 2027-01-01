@@ -4,6 +4,7 @@ Project-owned material is available under the [Apache License, Version 2.0](LICE
 
 ## Prime and sparse exponents
 
+- [Carrying in opposite directions in a Lambert sum](opposite-carries/output/pdf/opposite-carries.pdf) · [Source and checks](opposite-carries/README.md)
 - [Normal Lambert expansions and sparse recovery](normal-lambert-expansions/output/pdf/normal-lambert-expansions.pdf) · [Source and checks](normal-lambert-expansions/README.md)
 - [How many copies are needed for a rational Lambert sum?](lambert-sum-multiplicities/output/pdf/lambert-sum-multiplicities.pdf) · [Source and checks](lambert-sum-multiplicities/README.md)
 - [Erdős Problem 257 in all sufficiently large bases](erdos-257-large-bases/output/pdf/erdos-257-large-bases.pdf) · [Source and checks](erdos-257-large-bases/README.md)

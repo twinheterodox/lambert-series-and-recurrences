@@ -1,0 +1,52 @@
+Tail, switch and spacing tests: 2970 cuts in bases 2 to 100
+First six multiplicities: 2 1 2 4 1 2
+Ordinary carries at the seven cuts: 2 2 3 4 2 3 3
+Column counts: 2 1 2 6 1 3
+Reverse carries at the seven cuts: 0 1 1 1 3 2 2
+Message: 0 0 1 1 0 1
+Base 2 cap 4 message 001101
+Column, ordinary remainder, passing digits, prior units, requested, possible
+3 1/2 [1, 2] 0 0 [2]
+4 3/14 [1, 2] 1 0 [1]
+5 31/210 [2, 3] 1 1 [2]
+6 541/6510 [3, 4] 3 1 [4]
+7 383/19530 [0, 1] 3 0 [1]
+8 29111/2480310 [1] 3 1 []
+Minimum without advance notice: 5
+Base 3 cap 10 message 010021
+Column, ordinary remainder, passing digits, prior units, requested, possible
+3 1/3 [5, 6, 7] 0 0 [6]
+4 4/39 [5, 6, 7] 2 1 [5]
+5 25/624 [6, 7, 8] 2 0 [7]
+6 841/75504 [5, 6, 7] 9 0 [6]
+7 1531/528528 [3, 4, 5] 5 2 [3]
+8 880591/577681104 [7, 8] 7 1 []
+Minimum without advance notice: 11
+Base 4 cap 18 message 02032220112
+Column, ordinary remainder, passing digits, prior units, requested, possible
+3 1/4 [11, 12, 13, 14] 0 0 [12]
+4 5/84 [11, 12, 13, 14] 3 2 [11]
+5 39/2380 [12, 13, 14, 15] 3 0 [13]
+6 8957/2434740 [11, 12, 13, 14] 16 3 [11]
+7 2693/2712996 [12, 13, 14, 15] 6 2 [12]
+8 3854489/14815671156 [13, 14, 15, 16] 15 2 [15]
+9 119093605/3807627487092 [4, 5, 6, 7] 19 2 [7]
+10 72478769617/15843537973789812 [0, 1, 2, 3] 19 0 [1]
+11 58803409459781/16239626423134557300 [11, 12, 13, 14] 5 1 [12]
+12 17254599876591046681/22704637941810847695687300 [8, 9, 10, 11] 38 1 [11]
+13 3995285521228972608307/38302724207834900062624475100 [3, 4, 5] 12 2 []
+Minimum without advance notice: 19
+Input words including the preview digit: 18019
+Decisions verified by both readings and tail bounds: 90743
+Individual adjacent switches: 67728
+Paired raw integer identities: 3332
+Base 2 excluded blocks 4 distinct pairs 252
+Base 3 excluded blocks 144 distinct pairs 6417
+Base 4 excluded blocks 1296 distinct pairs 64240
+Base 5 excluded blocks 6400 distinct pairs 384225
+Binary entropy bound: 13/75000 < 1/5760
+left single-window assignments 15332 two-window assignments 72353
+right single-window assignments 15332 two-window assignments 72353
+High-digit assignments tested: 175370
+Digits recovered sequentially from complete records: 1736
+All finite checks passed.

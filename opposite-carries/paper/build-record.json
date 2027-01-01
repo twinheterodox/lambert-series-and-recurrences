@@ -1,0 +1,24 @@
+{
+  "edition_date_utc": "2027-01-01",
+  "author": "twinheterodox",
+  "pages": 14,
+  "compiler": "pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)",
+  "reportlab": "4.4.9",
+  "python": "3.12.14",
+  "entry_point": "paper/opposite-carries.tex",
+  "clean_builds_byte_identical": true,
+  "archived_checks_replayed": true,
+  "clean_archive_reproduced": true,
+  "sha256": {
+    "paper/opposite-carries.tex": "4e4b8990665ad35f8289db01c1fbdf352d2a10e249a76d14665db8e57e677c2b",
+    "paper/diagram.pdf": "8a8cfaa8c7040f904b3012fdb5a6c832bda9c54ff2c7c72eb0b95087fade308c",
+    "output/pdf/opposite-carries.pdf": "c7d901c25e2fa5b6821a8e28e8eaae2bc582bd250f82225424a2b37515f74d8e",
+    "output/pdf/opposite-carries-checks.zip": "bb10d7c5d0d686157a765941f8fb92b6238ceddebf71b9b701f1c2b04d245ad6",
+    "tools/diagram.py": "5b6ce04f6c2cd16f61b0c4d85c627cec329a8b225ad49e3726a07fff940e00ad",
+    "tools/build_paper.py": "e123abf37e95514594090345fb301a8e8484202c0d088a6485986c9c3e07a55d",
+    "checks/verify.py": "b710c210fa70582b8bbb2d45f693428e2446527ece6cb3302d9126cf7917a827",
+    "checks/expected.txt": "54e53eee1b9fdc98d3e597e6272937939716f7eb2c22a0fbb50b473cbd86c335",
+    "checks/README.md": "726b5ae3437e63d86bb0bc160bc58cde094f15278da57fe3277655eb1165b5e2",
+    "../LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+}
