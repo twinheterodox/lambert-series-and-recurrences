@@ -1,0 +1,22 @@
+name: Palomar preflight for normal-lambert-expansions
+
+on:
+  push:
+    branches: [palomar-preflight-chain-4965634]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: 496563487592dea40414025df89e99fba6a638cf
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chain4965634
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"normal-lambert-expansions/lean","comparator_config_path":"normal-lambert-expansions/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
