@@ -1,0 +1,17 @@
+{
+  "challenge_module": "MultiplicityChallenge",
+  "solution_module": "MultiplicitySolution",
+  "theorem_names": [
+    "Multiplicity.dominance",
+    "Multiplicity.exclusions",
+    "Multiplicity.grid_theorem",
+    "Multiplicity.minimum_copies",
+    "Multiplicity.digit_rule"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

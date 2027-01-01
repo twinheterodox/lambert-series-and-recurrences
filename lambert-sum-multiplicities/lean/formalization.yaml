@@ -1,0 +1,227 @@
+version: v0.4
+project:
+  name: How many copies are needed for a rational Lambert sum?
+  description: The least copy limit for rational infinite Lambert sums, the exact grids with one fewer copy than
+    the base and the common digit rule.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11J72
+  - 11N36
+  - 11A63
+  - 11A25
+sources:
+- title: How many copies are needed for a rational Lambert sum?
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2701.00804v1
+  note: The least copy limit for rational infinite Lambert sums, the exact grids with one fewer copy than the base
+    and the common digit rule. Source TeX SHA-256 3625cc6995c4de3aac92b59ceca2be6f105957dd4bc566dbdd651f556c43b460.
+  license: CC-BY-4.0
+- title: Beweis eines Satzes von Tschebyschef
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1932-01.pdf
+  location: Bibliography, Bertrand
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1948-04.pdf
+  location: Bibliography, E48
+- title: On the irrationality of certain series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1969-09.pdf
+  location: Bibliography, E68
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  location: Bibliography, E88
+- title: 'Erdős Problem 257 fails under a uniform Hardy–Littlewood conjecture: Almost all surviving rationals are
+    subsums'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.04466v1
+  location: Bibliography, Hong
+- title: 'Erdős Problem 257: Growing prime-factor bounds with a small radix'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.08114v1
+  location: Bibliography, Layers
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  type: paper
+  relationship: background
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  location: Bibliography, Kakeya
+- title: On the number of prime factors of consecutive integers
+  authors:
+  - C. F. Lau
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2604.15042v3
+  location: Bibliography, Lau
+- title: Dense clusters of primes in subsets
+  authors:
+  - J. Maynard
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1112/S0010437X16007296
+  location: Bibliography, Maynard
+  note: J. Maynard, Dense clusters of primes in subsets, doi:10.1112/S0010437X16007296, proof of Theorem 3.2 p.
+    1526 following (6.15), in the form of §5.1 of this paper.
+- title: Introduction to analytic number theory
+  authors:
+  - I. Petrow
+  type: other
+  relationship: background
+  id: https://metaphor.ethz.ch/x/2018/hs/401-3100-68L/IANTnotes2018.pdf
+  location: Bibliography, Petrow
+- title: Rational subsums with fixed sparse Mersenne shifts
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.02532v1
+  location: Bibliography, Fixed
+- title: Variation of the coefficients of a rational Lambert sum
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.03007v1
+  location: Bibliography, Variation
+- title: Erdős Problem 257 in all sufficiently large bases
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2701.00210v1
+  location: Bibliography, Large
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.25645461
+  relationship: adapts
+  note: C. M. Hong, Erdős Problem 257, Lean certificate. CC BY 4.0. Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28.
+    Uses the Lean 4.36 port of the sieve, divisor, progression and tail arguments, adapted to weighted selections
+    and quantitative paired samples. See NOTICE.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean
+  relationship: adapts
+  note: Prime patterns in rational Lambert sums by twinheterodox. Reorganized the sieve code, changed the two progressions
+    and their fixed factors, and adapted the series and divisor estimates. Original code under Apache 2.0. Hong
+    material retains CC BY 4.0.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean
+  relationship: adapts
+  note: Erdős Problem 257 in all sufficiently large bases by twinheterodox. Includes the LargeBases modules and
+    adapts the sieve, sampling and divisor estimates to shifted prime values. Original code under Apache 2.0. See
+    NOTICE.
+status:
+  scope: For b ≥ 2 the series with bounded nonnegative integer multiplicities converges. With at most b−1 copies
+    of each term the entire later tail weighs less than the term. The representation is unique when it exists. For
+    b ≥ 4 and m ≥ 1 the numerators k(b^(m+1)+1) with 1 ≤ k < b are impossible over b^(2m+2), even allowing finite
+    selections with digits below b. For all sufficiently large b, uniformly for m ≥ 1, every positive multiple of
+    1/b^(2m+1) through 1/b^m has a unique infinite representation with digits below b. With spacing 1/b^(2m+2) the
+    same holds except for exactly the b−1 stated exceptions. For all sufficiently large b the least copy limit for
+    an infinite rational sum exists and lies between b−C and b−1 for an absolute C. In particular b−1 copies suffice.
+    For each m ≥ 1 there is a unique binary word u satisfying the sign rule. For every fixed natural k and all sufficiently
+    large b, uniformly in m, the unique expansion of 1/b^m has digits b u(n) − (Vu)(n) for m < n ≤ m+b^k. The two
+    grids, minimum and sign rule use Maynard’s estimate in §5.1 as an input. The stronger frequency and progression
+    assertions of Theorem 2, Corollaries 4 and 5, the explicit cutoff and the all-index signed extension with unbounded
+    negative coefficients in Theorem 8, Appendix A, examples and the b-copy background are outside the selection.
+    The binary problem remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: Hexagon reports that AI agents carried out most research, proof development, computation and writing.
+      The human contributor chose the problem and guided decisions and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: OpenAI Codex developed Lean proofs using the earlier project and Lean with Mathlib. Scripts prepared
+      statement exports, checked the declared axioms, ran Comparator with independent replay and reproduced the
+      finite checks.
+  spend_usd: not tracked
+  notes: Five statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: The zero digit is set to zero. The dyadic prime estimate in §5.1 is an explicit external input in
+    three statements. The cited version absorbs constants into γ, uses a dummy prime if necessary and a nonnegative
+    error majorant. The dyadic prime count and new sampling arguments are proved. One marked successor suffices
+    for the minimum. Every fixed power window captures the abstract but does not assert the sharper cutoff of Theorem
+    8.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. The review guide describes separate AI checks of earlier drafts. No independent
+    human review of the Lean correspondence is claimed.
+alignment:
+  namespace: Multiplicity
+  statements:
+  - source: Section 1, strict tail bound and uniqueness
+    lean: Multiplicity.dominance
+    module: Multiplicity
+    status: proved
+  - source: Theorem 1, excluded values
+    lean: Multiplicity.exclusions
+    module: Multiplicity
+    status: proved
+  - source: Theorem 1
+    lean: Multiplicity.grid_theorem
+    module: Multiplicity
+    status: conditional
+    hypotheses:
+    - For some absolute γ > 0 and any fixed bound, for all sufficiently large integers X there is a prime e above
+      the bound such that the sum over 1 ≤ q ≤ X^(1/3) coprime to e of the maximum over reduced a modulo q of |π_X(q,a)
+      − π_X/φ(q)| is at most X exp(−γ√(log X)). Here π_X counts primes in (X,2X), with π_X(q,a) restricted to a
+      modulo q. See Primes.Maynard and §5.1.
+  - source: Theorem 2, additive bound
+    lean: Multiplicity.minimum_copies
+    module: Multiplicity
+    status: conditional
+    hypotheses:
+    - For some absolute γ > 0 and any fixed bound, for all sufficiently large integers X there is a prime e above
+      the bound such that the sum over 1 ≤ q ≤ X^(1/3) coprime to e of the maximum over reduced a modulo q of |π_X(q,a)
+      − π_X/φ(q)| is at most X exp(−γ√(log X)). Here π_X counts primes in (X,2X), with π_X(q,a) restricted to a
+      modulo q. See Primes.Maynard and §5.1.
+  - source: Theorem 8, sign rule and uniform range in the abstract
+    lean: Multiplicity.digit_rule
+    module: Multiplicity
+    status: conditional
+    hypotheses:
+    - For some absolute γ > 0 and any fixed bound, for all sufficiently large integers X there is a prime e above
+      the bound such that the sum over 1 ≤ q ≤ X^(1/3) coprime to e of the maximum over reduced a modulo q of |π_X(q,a)
+      − π_X/φ(q)| is at most X exp(−γ√(log X)). Here π_X counts primes in (X,2X), with π_X(q,a) restricted to a
+      modulo q. See Primes.Maynard and §5.1.
+acknowledgements: Prepared with OpenAI Codex, Lean and Mathlib. See NOTICE for the earlier certificate by C. M.
+  Hong and the adaptations.
