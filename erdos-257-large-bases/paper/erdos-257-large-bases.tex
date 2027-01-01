@@ -1075,6 +1075,20 @@ It also tests the grouping and divisor bounds of \sect{many} and
 both inclusion--exclusion bounds for two ranges of primes over a
 complete period. The proofs are independent of these calculations.
 
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean/README.md}{Lean formalization} proves convergence and
+\thm{main}, including the bound \(b>BM\) for \(M\) copies and
+the consequence for \(\lfloor\delta b\rfloor\) copies. It proves
+\thm{layer} with the same \(c,h\) along the sequence of intervals
+and counts distinct exponents. In particular, the same \(s\) works
+for every \(\epsilon>0\) in the abstract.
+
+The proofs include the required sieve estimates. Comparator and
+an independent replay checked all six statements. The additional
+packing assertion of Proposition~9, Corollary~10, the limit
+superior refinements, examples and \sect{copies} are outside
+the formalization.
+
 \begin{thebibliography}{10}
 \small
 \setlength{\itemsep}{3pt plus 1pt minus 1pt}

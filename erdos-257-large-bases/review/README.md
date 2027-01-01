@@ -2,7 +2,9 @@
 
 An independent AI audit on 31 December 2026 found no substantive mathematical gap in the 13-page draft. It covered both theorems, the sieve, the argument with repetitions, Proposition 9, the finite version of Corollary 10, and the bounds in §8. The auditor reviewed the exposition, rebuilt the PDF and verification archive, and supplied independent computations.
 
-The [revised manuscript](../output/pdf/erdos-257-large-bases.pdf) is 14 pages. The audit proposed the two strengthenings below. The authoring agent checked and incorporated them. The finished revisions have not had a second independent review. No formal verification is claimed.
+The [revised manuscript](../output/pdf/erdos-257-large-bases.pdf) ran to 14 pages before the Lean note was added. The audit proposed the two strengthenings below. The authoring agent checked and incorporated them. The finished revisions have not had a second independent review.
+
+The subsequent [Lean formalization](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean/README.md) proves convergence, Theorem 1 with repetitions and Theorem 2 with a fixed pair and a count of distinct exponents. It includes both consequences in the abstract. The additional packing claim of Proposition 9, Corollary 10, the limit superior refinements, examples, comparisons and §8 are outside its scope.
 
 ## What changed
 

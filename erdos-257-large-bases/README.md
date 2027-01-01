@@ -3,7 +3,7 @@
 **twinheterodox**<br>
 Prepared with Codex
 
-[Manuscript](output/pdf/erdos-257-large-bases.pdf) · [LaTeX](paper/erdos-257-large-bases.tex) · [Verification archive](output/pdf/erdos-257-large-bases-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md)
+[Manuscript](output/pdf/erdos-257-large-bases.pdf) · [LaTeX](paper/erdos-257-large-bases.tex) · [Verification archive](output/pdf/erdos-257-large-bases-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md) · [Lean proofs](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean/README.md)
 
 Choose every second term from $1/b,1/b^2,1/b^3,\ldots$ and the sum is rational. What happens if we subtract one from every denominator?
 
@@ -28,6 +28,12 @@ selected exponents in $(x/2,x]$ have the form $c p_1\cdots p_h$ with distinct pr
 **Base two remains open.** [Erdős Problem 257](https://www.erdosproblems.com/257) asks about arbitrary infinite selections with one copy per term in this base. Theorem 2 implies that for some fixed $s$ below an absolute bound, a counterexample must have more than $x^{1-\epsilon}$ exponents with exactly $s$ prime factors in $(x/2,x]$ for every $\epsilon>0$ and arbitrarily large $x$.
 
 The proof of the large-base assertion is elementary. Appendix A proves the required sieve estimates. The manuscript gives no useful numerical cutoff.
+
+## Lean
+
+Lean proves convergence and both main theorems, including the sieve estimates. For Theorem 1 the same constant works for every multiplicity bound $M$. This gives both the single-copy result and the bound of $\lfloor\delta b\rfloor$ copies. For Theorem 2 the pair $(c,h)$ stays fixed along the sequence of intervals, and the count is of distinct exponents. One value of $s$ works for every $\epsilon>0$ in the abstract.
+
+Comparator and an independent replay checked six statements. The additional packing assertion of Proposition 9, Corollary 10, the limit superior refinements, examples, historical comparisons and Section 8 are outside this verification.
 
 ## Reproduction
 
