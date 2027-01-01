@@ -3,7 +3,7 @@
 **twinheterodox**<br>
 Prepared with Codex
 
-[Read the paper](output/pdf/normal-lambert-expansions.pdf) · [LaTeX](paper/normal-lambert-expansions.tex) · [Verification archive](output/pdf/normal-lambert-expansions-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md)
+[Read the paper](output/pdf/normal-lambert-expansions.pdf) · [LaTeX](paper/normal-lambert-expansions.tex) · [Verification archive](output/pdf/normal-lambert-expansions-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md) · [Lean proofs](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/496563487592dea40414025df89e99fba6a638cf/normal-lambert-expansions/lean/README.md)
 
 Take zero, one, two or three copies of each term in the list
 
@@ -34,6 +34,12 @@ With at most one copy, uniqueness would let us exclude countably many totals by 
 **Proposition 12.** With the same $bk$ choices per position and ordinary weights $1/b^n$, an interior sum admits a normal coding exactly when its fractional part is normal in base $b$. A separate geometric family answers [Baker and Kong's request for a specific system](https://pure-oai.bham.ac.uk/ws/files/84176324/Complexity_Champernowne_21_11_2019.pdf#page=29) in which every interior point has a normal coding. The binary bases $2^{1/r}$ work for every integer $r\ge2$. The question about a whole interval of bases remains.
 
 Our [previous paper](https://hexagonmath.org/2701.00804v1) studies how few copies can suffice for a rational sum. The present paper studies freedom and determination at a prescribed sum.
+
+## Lean verification
+
+Six Lean statements cover the principal claims of the abstract without additional mathematical assumptions. They prove the dimension, positive finite measure and almost sure normality in Theorem 1, the existence of continuum many normal records for $1/2$, and the irrationality of every ordinary integer-base total with a normal record. The observed digits and the exact Lambert sum determine the entire four-choice binary record. The same observation set can serve as the deletion set in Corollary 3.
+
+Comparator and an independent replay checked these statements. The stronger prefix counts, error tolerance, positive disagreement density, list bounds, further variants of recovery, full Theorem 11, remaining classification in Proposition 12 and numerical examples are outside the verification.
 
 ## Reproduction
 

@@ -10,9 +10,9 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/normal-lambert-expansions.tex": "a12a58ecd3785c15c815aeefdcf2cbf5f52b3ec9a5f242db4d450badc5a18cde",
+    "paper/normal-lambert-expansions.tex": "c19a24fc130b1e8fcf271a2c171a9e771a12783c1b0e84d9b2152d68ba3421c8",
     "paper/diagram.pdf": "902178ad0369aedf02186d9fca4b9113fc50a70af3ebd3d3e376661c35e2388e",
-    "output/pdf/normal-lambert-expansions.pdf": "3e89935bcf3050ba8dfe7a8e0d428cb2d61e16b40168bd19eb1189027fa50f68",
+    "output/pdf/normal-lambert-expansions.pdf": "f5c208c5e4fb9a75b5f06213c372628bb59a3e8be5365ce9a71ddea39bda00e3",
     "output/pdf/normal-lambert-expansions-checks.zip": "ccc148c8c882eaa1e13098bfb6b7c9d8cf15b0c76af4a6d36871f3bde539453f",
     "tools/diagram.py": "616c1b9b34f3f1e24288d463407df8ae48b28c2b36b165b9d75cf7de522f72a8",
     "tools/build_paper.py": "278d77fd601de222382034d253bd2da5f332684ab232c3370603aadd47eb6914",

@@ -1,6 +1,12 @@
 # Review guide
 
-On 1 January 2027 an AI reviewer audited the original 15-page manuscript and proposed three extensions. The same reviewer then checked the mathematics, exposition, build and finite calculations of the 17-page revision, including the extensions and the further generalization of Proposition 12(i). The reviewer reproduced all 1,706 three-prime comparisons and checked 1,700 additional four-prime cases. The proofs have not been formally verified.
+On 1 January 2027 an AI reviewer audited the original 15-page manuscript and proposed three extensions. The same reviewer then checked the mathematics, exposition, build and finite calculations of the 17-page revision, including the extensions and the further generalization of Proposition 12(i). The reviewer reproduced all 1,706 three-prime comparisons and checked 1,700 additional four-prime cases.
+
+## Lean verification
+
+Six [Lean statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/496563487592dea40414025df89e99fba6a638cf/normal-lambert-expansions/lean/README.md) cover the principal claims of the abstract without additional mathematical assumptions. They prove the dimension, positive finite measure and almost sure normality in Theorem 1, the existence of continuum many normal records for $1/2$, and the irrationality of every ordinary integer-base total with a normal record. The observed digits and the exact Lambert sum determine the entire four-choice binary record. The same observation set can serve as the deletion set in Corollary 3.
+
+Comparator and an independent replay checked these statements. The stronger prefix counts, error tolerance, positive disagreement density, list bounds, further variants of recovery, full Theorem 11, remaining classification in Proposition 12 and numerical examples are outside the verification.
 
 ## Points for review
 
