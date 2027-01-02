@@ -1,0 +1,22 @@
+name: Palomar preflight for opposite-carries
+
+on:
+  push:
+    branches: [palomar-preflight-chain-b93ada7]
+    paths: [.github/workflows/palomar-preflight.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: twinheterodox/lambert-series-and-recurrences
+      commit: b93ada777623495aa40abe183d7ee699d7e8ea38
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      request_id: chainb93ada7
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"opposite-carries/lean","comparator_config_path":"opposite-carries/lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}
