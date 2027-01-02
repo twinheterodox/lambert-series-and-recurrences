@@ -1,0 +1,235 @@
+version: v0.4
+project:
+  name: Carrying in opposite directions in a Lambert sum
+  description: Multiplicity thresholds for opposite carry directions, fixed-message intervals, uniform covering
+    bounds, upper box dimensions and optimal decisions with limited advance notice.
+  authors:
+  - twinheterodox
+  license: Apache-2.0
+  responsible_maintainers:
+  - twinheterodox
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11A63
+  - 11K16
+  - 28A78
+  - 11A25
+sources:
+- title: Carrying in opposite directions in a Lambert sum
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2701.01014v1
+  note: Multiplicity thresholds for opposite carry directions, fixed-message intervals, uniform covering bounds,
+    upper box dimensions and optimal decisions with limited advance notice. Source TeX SHA-256 4e4b8990665ad35f8289db01c1fbdf352d2a10e249a76d14665db8e57e677c2b.
+  license: CC-BY-4.0
+- title: On arithmetical properties of Lambert series
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://users.renyi.hu/~p_erdos/1948-04.pdf
+  location: Bibliography, E48
+- title: 'On the irrationality of certain series: problems and results'
+  authors:
+  - P. Erdős
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1017/CBO9780511897184.009
+  location: Bibliography, E88
+- title: Simultaneous and hybrid beta-encodings
+  authors:
+  - C. S. Güntürk
+  type: paper
+  relationship: background
+  id: https://cims.nyu.edu/~gunturk/Gunturk_Hybrid_and_Simultaneous.pdf
+  location: Bibliography, Gunturk
+- title: 'On a family of self-affine sets: topology, uniqueness, simultaneous expansions'
+  authors:
+  - K. G. Hare
+  - N. Sidorov
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1017/etds.2015.41
+  location: Bibliography, HS
+- title: 'On the rationality of reciprocal Mersenne subsums: carry pinning, quasi-polynomial certificates, and exact
+    computation'
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.04769v1
+  location: Bibliography, Pin
+- title: Counting rational survivors in the reciprocal Mersenne set via prime factors of digit dependencies
+  authors:
+  - C. M. Hong
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.04767v1
+  location: Bibliography, Hong
+- title: On the set of partial sums of an infinite series
+  authors:
+  - S. Kakeya
+  type: paper
+  relationship: background
+  id: https://doi.org/10.11429/ptmps1907.7.14_250
+  location: Bibliography, Kakeya
+- title: On several irrationality problems for Ahmes series
+  authors:
+  - V. Kovač
+  - T. Tao
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1007/s10474-025-01528-0
+  location: Bibliography, KT
+- title: A number system with base −3/2
+  authors:
+  - L. Rossi
+  - J. M. Thuswaldner
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1080/00029890.2022.2061281
+  location: Bibliography, RT
+- title: Rational self-affine tiles
+  authors:
+  - W. Steiner
+  - J. M. Thuswaldner
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1090/S0002-9947-2015-06264-3
+  location: Bibliography, ST
+- title: Binary digits and integer carries in Mersenne subsums
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2612.09502v1
+  location: Bibliography, Digits
+- title: Normal Lambert expansions and sparse recovery
+  authors:
+  - twinheterodox
+  type: paper
+  relationship: background
+  id: https://hexagonmath.org/2701.00912v1
+  location: Bibliography, Normal
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.25645461
+  relationship: adapts
+  note: C. M. Hong, Erdős Problem 257, Lean certificate. CC BY 4.0. Archive SHA-256 2ccdfea18e2c7d0e79434fb16ea1ace770a33004a7170876e620fc0fbbfcca28.
+    Adapts the series and tail identities through the earlier projects below. See NOTICE.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/395dcfc64f7e26293a26501ea4bf1568b9247baa/lambert-sum-complexity/lean
+  relationship: adapts
+  note: Prime patterns in rational Lambert sums by twinheterodox. The LargeBases library reuses this project’s sieve,
+    series and divisor arguments. Original code under Apache 2.0. Hong material retains CC BY 4.0.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/346c3a510197b4111e43a2cfbbc0268cff312add/erdos-257-large-bases/lean
+  relationship: adapts
+  note: Erdős Problem 257 in all sufficiently large bases by twinheterodox. The weighted Lambert series argument
+    comes from LargeBases.Series via the normal expansions project. Original code under Apache 2.0. See NOTICE.
+- id: https://github.com/twinheterodox/lambert-series-and-recurrences/tree/496563487592dea40414025df89e99fba6a638cf/normal-lambert-expansions/lean
+  relationship: adapts
+  note: Normal Lambert expansions and sparse recovery by twinheterodox. Adapted the divisor series and tail bounds
+    to multiplicities starting at column 3. Original code under Apache 2.0. See NOTICE.
+status:
+  scope: At sum 1/2 the least copy limits for unrestricted choice, one bit of advance notice and immediate choice
+    are 4, 4 and 5. With at most three copies per fraction and sum 1/2, at most C times 2^((1−δ₂)m) prefixes of
+    length m occur for any m ≥ 1. For every integer b ≥ 2 and fractions 1/(b^n−1) from n = 3 onward, the least limit
+    D realizing every message at sum 1/b is b², also with just one future digit. For D ≥ b² the attainable sums
+    for a given message form the closed interval between the sums obtained with the smallest and the largest allowable
+    multiplicities in each required residue class. For D ≥ b² the sums attainable with every message are exactly
+    [(b−1)T₂,(D+1−b)T₂], where T₂ sums the fractions from n = 3. For D ≥ b² any common target admits a single rule
+    using the digits through the next one. With D ≥ b²+b−1 the rule can use just the digits through the current
+    one. For every D < b² and m ≥ 1, restricting either reading to one interval or prefix at scale b^(−m) leaves
+    the other covered by at most C(b) times b^((1−δ_b)m) prefixes or intervals at that scale, where δ_b = (b−1)^4/(90
+    b^6 log b). Fixing either reading exactly gives upper box dimension at most 1−δ_b for the other when D < b²,
+    with δ_b positive. The least copy limit for immediate choice at every target of the common interval for b² copies
+    is b²+b−1. For immediate choice at 1/b the minimum is between b²+b−2 and b²+b−1 inclusive. For bases 2, 3 and
+    4 the exact minima at 1/b with immediate choice are 5, 11 and 19. The selection excludes the exceptional-set
+    and frequency results of Section 7, the classification of four-position coincidences, worked examples, earlier
+    normal expansion results and the open single-target cases in larger bases.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6.3-Astra max
+    tool_setup: Hexagon reports that AI agents carried out most research, proof development, computation and writing.
+      The human contributor chose the problem and guided decisions and exposition.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - GPT-6
+    tool_setup: OpenAI Codex developed Lean proofs using the earlier project and Lean with Mathlib. Scripts prepared
+      statement exports, checked the declared axioms, ran Comparator with independent replay and reproduced the
+      finite checks.
+  spend_usd: not tracked
+  notes: Eleven statement placeholders occur only in the separate challenge.
+fidelity:
+  divergences: Multiplicities and messages have zeros at indices 0, 1 and 2. A length-m prefix records columns 3
+    through m+2. The rule for each sum is a function of the full message with a proved bound on its dependence on
+    later digits. The two dimensions use the limsup of covering numbers at the paper’s scales. The selection excludes
+    the exceptional-set and frequency results of Section 7, the classification of four-position coincidences, worked
+    examples, earlier normal expansion results and the open single-target cases in larger bases.
+review:
+  status: self-assessed
+  notes: Lean and Mathlib 4.36.0. The review guide describes an AI audit of the original and revised manuscripts.
+    No independent human review of the Lean correspondence is claimed.
+alignment:
+  namespace: OppositeCarries
+  statements:
+  - source: Theorem 1, binary thresholds
+    lean: OppositeCarries.binary
+    module: OppositeCarries.Threshold
+    status: proved
+  - source: Theorem 1, binary prefixes
+    lean: OppositeCarries.binary_sparse
+    module: OppositeCarries.Threshold
+    status: proved
+  - source: Theorem 2, threshold
+    lean: OppositeCarries.threshold
+    module: OppositeCarries.Threshold
+    status: proved
+  - source: Theorem 2, endpoints
+    lean: OppositeCarries.intervals
+    module: OppositeCarries.Intervals
+    status: proved
+  - source: Theorem 2, common interval
+    lean: OppositeCarries.universal_iff
+    module: OppositeCarries.Intervals
+    status: proved
+  - source: Theorem 2, choice rule
+    lean: OppositeCarries.strategy_iff
+    module: OppositeCarries.Intervals
+    status: proved
+  - source: Theorem 3, uniform bounds
+    lean: OppositeCarries.uniform_bounds
+    module: OppositeCarries.Covers
+    status: proved
+  - source: Consequence of Theorem 3, upper box dimensions
+    lean: OppositeCarries.dimensions
+    module: OppositeCarries.Dimension
+    status: proved
+  - source: Theorem 4, full interval
+    lean: OppositeCarries.online_all
+    module: OppositeCarries.Online
+    status: proved
+  - source: Theorem 4, single target
+    lean: OppositeCarries.unit_online
+    module: OppositeCarries.Online
+    status: proved
+  - source: Theorem 4, bases two through four
+    lean: OppositeCarries.online_minima
+    module: OppositeCarries.Online
+    status: proved
+acknowledgements: Prepared with OpenAI Codex, Lean and Mathlib. See NOTICE for the earlier certificate by C. M.
+  Hong and the adaptations.

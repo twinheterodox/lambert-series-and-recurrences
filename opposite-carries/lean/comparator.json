@@ -1,0 +1,23 @@
+{
+  "challenge_module": "OppositeCarriesChallenge",
+  "solution_module": "OppositeCarriesSolution",
+  "theorem_names": [
+    "OppositeCarries.binary",
+    "OppositeCarries.binary_sparse",
+    "OppositeCarries.threshold",
+    "OppositeCarries.intervals",
+    "OppositeCarries.universal_iff",
+    "OppositeCarries.strategy_iff",
+    "OppositeCarries.uniform_bounds",
+    "OppositeCarries.dimensions",
+    "OppositeCarries.online_all",
+    "OppositeCarries.unit_online",
+    "OppositeCarries.online_minima"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
