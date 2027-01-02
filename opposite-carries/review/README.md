@@ -2,7 +2,13 @@
 
 On 1 January 2027 an AI reviewer independently audited the mathematics, exposition and finite calculations of the original 12-page manuscript. The reviewer proposed the five-band proof and decoder, the base-three and base-four certificates, and the Hausdorff dimension bound.
 
-The same reviewer checked the 14-page revision that day and found no mathematical gaps. A second derivation of Lemma 8 led to an alternative decoder that recovered all 176,640 erased digits across 18,048 test records. These figures come from the reviewer's own tests, separate from the [packaged checks](../checks/README.md). The proofs have not been formally verified.
+The same reviewer checked the 14-page revision that day and found no mathematical gaps. A second derivation of Lemma 8 led to an alternative decoder that recovered all 176,640 erased digits across 18,048 test records. These figures come from the reviewer's own tests, separate from the [packaged checks](../checks/README.md).
+
+## Lean verification
+
+Eleven [Lean statements](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b93ada777623495aa40abe183d7ee699d7e8ea38/opposite-carries/lean/README.md) cover Theorems 1–4 and the two upper box dimension bounds following Theorem 3. The proofs include the counting argument and the finite obstructions in bases 2, 3 and 4. They use no additional mathematical assumptions. Comparator and an independent replay checked each statement.
+
+The exceptional-set and frequency results in Section 7, the classification of four-position coincidences and the examples remain outside this verification.
 
 ## What to check in the revision
 

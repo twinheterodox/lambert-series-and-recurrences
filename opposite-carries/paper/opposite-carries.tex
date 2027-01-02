@@ -1096,7 +1096,7 @@ On 1 January 2027 an AI reviewer independently checked the proofs,
 exposition and finite calculations of the original 12-page manuscript.
 The same reviewer proposed the five-band argument, two further
 obstruction certificates and the dimension bound, then checked the
-14-page revision. The proofs have not been formally verified.
+14-page revision.
 
 The archive \texttt{opposite-carries-checks.zip} contains the Python
 program \texttt{checks/verify.py} and its expected output. It checks
@@ -1105,6 +1105,14 @@ tables, and enumerates all four-position coincidences in bases 2
 through 5. It tests \eqref{decode} on \(175\,370\) assignments
 and recovers \(1\,736\) erased digits from complete records.
 The proofs do not rely on the computation.
+
+\section*{Lean}
+The \href{https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b93ada777623495aa40abe183d7ee699d7e8ea38/opposite-carries/lean/README.md}{Lean formalization} proves Theorems~1--4 and both
+upper box dimension bounds following \thm{thin}. It includes the
+counting argument and the three finite obstructions. Comparator and
+an independent replay checked all eleven statements. The results of
+\sect{extremes}, the classification of four-position coincidences and
+the examples lie outside this verification.
 
 \begin{thebibliography}{99}
 \small

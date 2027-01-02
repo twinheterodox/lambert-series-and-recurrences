@@ -10,9 +10,9 @@
   "archived_checks_replayed": true,
   "clean_archive_reproduced": true,
   "sha256": {
-    "paper/opposite-carries.tex": "4e4b8990665ad35f8289db01c1fbdf352d2a10e249a76d14665db8e57e677c2b",
+    "paper/opposite-carries.tex": "e3aecfb9d05a5bb7c61b0b9671f02c654fcdd9f83837b39807759dfe606628e0",
     "paper/diagram.pdf": "8a8cfaa8c7040f904b3012fdb5a6c832bda9c54ff2c7c72eb0b95087fade308c",
-    "output/pdf/opposite-carries.pdf": "c7d901c25e2fa5b6821a8e28e8eaae2bc582bd250f82225424a2b37515f74d8e",
+    "output/pdf/opposite-carries.pdf": "992d02697f79da929686df256e27967fdc1cb0c3345bd608c9fdb279583a589c",
     "output/pdf/opposite-carries-checks.zip": "bb10d7c5d0d686157a765941f8fb92b6238ceddebf71b9b701f1c2b04d245ad6",
     "tools/diagram.py": "5b6ce04f6c2cd16f61b0c4d85c627cec329a8b225ad49e3726a07fff940e00ad",
     "tools/build_paper.py": "e123abf37e95514594090345fb301a8e8484202c0d088a6485986c9c3e07a55d",

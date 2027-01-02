@@ -3,7 +3,7 @@
 **twinheterodox**<br>
 Prepared with Codex
 
-[Paper](output/pdf/opposite-carries.pdf) · [LaTeX](paper/opposite-carries.tex) · [Verification archive](output/pdf/opposite-carries-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md)
+[Paper](output/pdf/opposite-carries.pdf) · [LaTeX](paper/opposite-carries.tex) · [Verification archive](output/pdf/opposite-carries-checks.zip) · [Checks](checks/README.md) · [Sources](sources/README.md) · [Review guide](review/README.md) · [Lean proofs](https://github.com/twinheterodox/lambert-series-and-recurrences/blob/b93ada777623495aa40abe183d7ee699d7e8ea38/opposite-carries/lean/README.md)
 
 Can we make exactly $1/2$ by adding copies of $1/7,1/15,1/31,\ldots$? Taking every fraction once falls short. Allowing two copies of each suffices. With up to three copies, [we proved earlier](https://hexagonmath.org/2701.00912v1) that there are uncountably many ways to make the selected fractions sum to exactly $1/2$.
 
@@ -51,6 +51,12 @@ The paper leaves the choice between the two bounds open for $b\ge5$ at the singl
 Theorem 3 gives the saving $\delta_b=(b-1)^4/(90b^6\log b)$ below the threshold. Its proof uses an explicit [sequential decoder](output/pdf/opposite-carries.pdf#page=11) to recover omitted digits after either reading has been prescribed. At $D=b^2$, Corollary 9 gives an explicit Hausdorff dimension bound for the exceptional values of the other reading when extreme multiplicities are rare.
 
 The proof uses finite column counts, elementary congruences and an encoding of the carries. It imposes no primality restriction on the base. The single-copy irrationality question in [Erdős Problem 257](https://www.erdosproblems.com/257) remains open.
+
+## Lean verification
+
+Eleven Lean statements cover Theorems 1–4 and the two upper box dimension bounds following Theorem 3. The proofs include the counting argument and the finite obstructions in bases 2, 3 and 4. They use no additional mathematical assumptions. Comparator and an independent replay checked each statement.
+
+The exceptional-set and frequency results in Section 7, the classification of four-position coincidences and the examples remain outside this verification.
 
 ## Reproduction
 
